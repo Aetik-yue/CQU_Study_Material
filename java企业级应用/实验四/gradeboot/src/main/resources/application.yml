@@ -1,0 +1,42 @@
+server:
+  port: 8080
+spring:
+  application.name: gradeboot
+  datasource:
+    url: jdbc:mysql://localhost:3306/gradeboot_db?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: root
+    password: root
+    hikari:
+      maximum-pool-size: 10
+      connection-timeout: 8000
+  sql.init:
+    mode: always
+    schema-locations: classpath:sql/schema.sql
+    data-locations: classpath:sql/data.sql
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: Asia/Shanghai
+    generator:
+      write-bigdecimal-as-plain: true
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.slf4j.Slf4jImpl
+  global-config:
+    banner: false
+jwt:
+  secret: "gradeboot-jwt-secret-key-please-change-2026-cqu-03"
+  access-ttl-minutes: 120
+  refresh-ttl-days: 7
+gradeboot:
+  login:
+    max-fail: 5
+    lock-minutes: 10
+  task:
+    pool-size: 2
+  cors:
+    allowed-origin: "http://localhost:5173"
+logging:
+  file.name: logs/gradeboot.log
+  level:
+    com.cqu.gradeboot: info

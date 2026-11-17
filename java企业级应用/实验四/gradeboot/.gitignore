@@ -1,0 +1,7 @@
+target/
+logs/
+*.log
+.idea/
+*.iml
+# ui build output
+src/main/resources/static/
