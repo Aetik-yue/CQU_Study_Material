@@ -1,7 +1,14 @@
+# ============================================================
+# 主配置（默认 = 生产形态 A：单 jar 同源服务 SPA + API）
+# profile 差异用 application-dev.yml 覆盖（附录A 坑 17：dev/prod 分文件）
+# ============================================================
 server:
   port: 8080
 spring:
   application.name: gradeboot
+  # ---- 数据源（坑 5：建库 CREATE DATABASE 放 run.bat 用 mysql 客户端执行，
+  #      连不上库 Boot 起不来；坑 14：serverTimezone 必带否则时间差 8 小时；
+  #      坑 21：characterEncoding 只能填 Java 字符集名 UTF-8，填 utf8mb4 起不来）----
   datasource:
     url: jdbc:mysql://localhost:3306/gradeboot_db?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
     username: root
@@ -9,10 +16,13 @@ spring:
     hikari:
       maximum-pool-size: 10
       connection-timeout: 8000
+  # ---- SQL 初始化（坑 5：mode=always + 幂等 SQL（CREATE IF NOT EXISTS / INSERT IGNORE），
+  #      每次启动自动建表灌种子；坑 26：INSERT IGNORE 永不自愈已写坏的行）----
   sql.init:
     mode: always
     schema-locations: classpath:sql/schema.sql
     data-locations: classpath:sql/data.sql
+  # ---- Jackson 全局序列化（坑 13：write-bigdecimal-as-plain 防 ECharts 拿到科学计数法渲染 NaN）----
   jackson:
     date-format: yyyy-MM-dd HH:mm:ss
     time-zone: Asia/Shanghai
@@ -21,21 +31,38 @@ spring:
 mybatis-plus:
   configuration:
     map-underscore-to-camel-case: true
+    # SQL 走 Slf4jImpl 落 mapper logger；dev profile 在 application-dev.yml 调 debug 观察
     log-impl: org.apache.ibatis.logging.slf4j.Slf4jImpl
   global-config:
     banner: false
+# ---- JWT 双 token（坑 3：secret UTF-8 字节 <32 启动即 WeakKeyException；
+#      smoke-auth check 9 以 -Djwt.access-ttl-minutes=1 临时缩短 TTL 验证静默续期）----
 jwt:
-  secret: "gradeboot-jwt-secret-key-please-change-2026-cqu-03"
+  # 环境变量可覆盖（评审整改第 2 轮 #6）：生产部署必须通过 JWT_SECRET 环境变量
+  # 外置真实密钥；冒号后为教学演示默认值，仅限本地/课堂环境使用，严禁带入生产
+  secret: ${JWT_SECRET:gradeboot-jwt-secret-key-please-change-2026-cqu-03}
   access-ttl-minutes: 120
   refresh-ttl-days: 7
 gradeboot:
+  # ---- 登录安全（验证码开关供 smoke/自动化关闭，生产必须保持 true）----
   login:
     max-fail: 5
     lock-minutes: 10
+    captcha-enabled: true
+  # ---- 异步任务线程池核心数（AsyncConfig.taskExecutor 读取，max=core*2）----
   task:
     pool-size: 2
+  # ---- CORS（坑 17：默认关——生产形态 A 同源无跨域；dev profile 开启供 Vite 直连调试）----
   cors:
+    enabled: false
     allowed-origin: "http://localhost:5173"
+  # ---- 审计（评审整改第 2 轮 #1）：trust-xff 控制审计 IP 取值口径——
+  #      false（默认）忽略 X-Forwarded-For 头，直接取 getRemoteAddr()（TCP 层真实
+  #      对端地址，防客户端伪造 XFF 污染审计 IP 追溯）；true 取 XFF 第一个非空段，
+  #      仅在部署于可信反向代理之后才可置 true（生产形态 A 单 jar 直连必须 false）----
+  audit:
+    trust-xff: false
+# ---- 日志（坑 1：java 进程必须带 -Dstdout.encoding=UTF-8 -Dfile.encoding=UTF-8）----
 logging:
   file.name: logs/gradeboot.log
   level:

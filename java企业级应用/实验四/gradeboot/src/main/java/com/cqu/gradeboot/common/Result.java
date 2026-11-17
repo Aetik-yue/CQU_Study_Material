@@ -87,6 +87,23 @@ public class Result<T> {
     }
 
     /**
+     * 失败响应（错误码枚举 + 自定义提示消息 + 业务数据，评审整改 A9 重载）。
+     *
+     * <p>适用场景：失败时仍需携带明细载荷（如 400 参数校验失败返回
+     * {字段名: 错误提示} 明细）。全工程失败响应一律走本静态工厂族，
+     * 不得手写 {@code new Result<>(...)}（唯一例外：反序列化）。</p>
+     *
+     * @param errorCode 业务错误码枚举（决定 code）
+     * @param message   自定义提示消息
+     * @param data      失败明细数据（可为 null）
+     * @param <T>       数据类型
+     * @return 失败响应
+     */
+    public static <T> Result<T> fail(ErrorCode errorCode, String message, T data) {
+        return new Result<>(errorCode.getCode(), message, data);
+    }
+
+    /**
      * 获取响应码。
      *
      * @return 响应码

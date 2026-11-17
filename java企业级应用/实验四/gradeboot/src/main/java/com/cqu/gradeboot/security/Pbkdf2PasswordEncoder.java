@@ -24,17 +24,25 @@ import java.security.spec.InvalidKeySpecException;
  * 防御时序侧信道攻击。</p>
  *
  * <p>与实验二的差异：原实现抛出自定义 BusinessException，本工程为保持纯类
- * 无外部依赖，改为抛出 {@link IllegalArgumentException}，语义不变。</p>
+ * 无外部依赖，改为抛出 {@link IllegalArgumentException}，语义不变；
+ * 原静态单例 {@code getInstance()} 已于 M2 移除（评审裁定收口"双轨"——
+ * 静态单例与 Spring 容器单例并存会造成装配口径漂移），本类实例唯一来源为
+ * {@code config/SecurityBeans#passwordEncoder} 的 @Bean，调用方一律构造注入
+ * {@link PasswordEncoder} 接口。</p>
  *
- * <p>设计模式：单例 Singleton（饿汉式，通过 {@link #getInstance()} 获取）；
- * 策略 Strategy——{@link PasswordEncoder} 的一种实现。</p>
+ * <p><strong>实例化例外声明（评审整改第 2 轮 #5）</strong>：上段"唯一来源 @Bean"
+ * 的唯一例外是 {@code auth/AuthController} 的静态常量 DUMMY_HASH——它在类加载期
+ * 即需构造实例编码 dummy 口令（防"账号不存在"与"密码错误"两条失败路径的时序
+ * 侧信道探测），此时容器尚未就绪、无法注入，只能 {@code new Pbkdf2PasswordEncoder()}
+ * 直接构造；该常量仅为时序侧信道防护专用（与真实哈希同代价比对一次后即弃），
+ * 不参与任何业务口令的编码/校验。</p>
+ *
+ * <p>设计模式：策略 Strategy——{@link PasswordEncoder} 的一种实现；
+ * 生命周期单例由 Spring 容器管理（bean 默认 singleton 作用域）。</p>
  *
  * @author 20240395严浩睿
  */
 public final class Pbkdf2PasswordEncoder implements PasswordEncoder {
-
-    /** 单例实例（饿汉式，类加载即创建，线程安全） */
-    private static final Pbkdf2PasswordEncoder INSTANCE = new Pbkdf2PasswordEncoder();
 
     /** 加密算法：JDK 标准命名的 PBKDF2 变体 */
     private static final String ALGORITHM = "PBKDF2WithHmacSHA256";
@@ -58,18 +66,9 @@ public final class Pbkdf2PasswordEncoder implements PasswordEncoder {
     private static final char[] HEX = "0123456789abcdef".toCharArray();
 
     /**
-     * 私有构造：强制通过 {@link #getInstance()} 获取单例。
+     * 构造（public，实例化路径收口为 SecurityBeans 的 @Bean 方法）。
      */
-    private Pbkdf2PasswordEncoder() {
-    }
-
-    /**
-     * 获取单例实例。
-     *
-     * @return 全局唯一的 Pbkdf2PasswordEncoder
-     */
-    public static Pbkdf2PasswordEncoder getInstance() {
-        return INSTANCE;
+    public Pbkdf2PasswordEncoder() {
     }
 
     /**
@@ -120,20 +119,6 @@ public final class Pbkdf2PasswordEncoder implements PasswordEncoder {
         byte[] actualHash = pbkdf2(rawPassword.toCharArray(), salt, ITERATIONS, expectedHash.length * 8);
         // 恒定时间比较，避免时序侧信道
         return MessageDigest.isEqual(expectedHash, actualHash);
-    }
-
-    /**
-     * 从编码串中提取盐值（hex 形式），供盐列单独存储等场景使用。
-     *
-     * @param encodedPassword 编码串
-     * @return 盐的十六进制字符串；编码串非法时返回 null
-     */
-    public String extractSalt(String encodedPassword) {
-        if (encodedPassword == null) {
-            return null;
-        }
-        int idx = encodedPassword.indexOf(SEPARATOR);
-        return idx > 0 ? encodedPassword.substring(0, idx) : null;
     }
 
     /**

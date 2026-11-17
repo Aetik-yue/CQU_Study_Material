@@ -7,10 +7,15 @@ rem    a) kill any old gradeboot.jar java process (by command line
 rem       match = primary; port 8080 listening = fallback)
 rem    b) ensure MySQL is running (tools\mysql-start.bat, idempotent)
 rem    c) create database gradeboot_db
-rem    d) launch target\gradeboot.jar minimized
+rem    d) launch target\gradeboot.jar minimized with captcha disabled
+rem       (admin login below needs the switch off: captcha check would
+rem       401 without cid/code, same automation switch as smoke-auth)
 rem    e) poll GET /api/ping until body contains "code":0 (max 120s,
 rem       first run also builds tables + seeds + backfills passwords)
-rem    f) check GET /v3/api-docs returns HTTP 200
+rem    f) check /v3/api-docs authorization (review fix A4):
+rem       f1) no token  -> HTTP 401 (docs now behind JWT chain)
+rem       f2) login admin/Admin@123 -> extract Bearer token
+rem       f3) GET /v3/api-docs with admin Bearer -> HTTP 200
 rem    g) verify seed data counts in gradeboot_db:
 rem       sys_user at least 3, biz_student at least 30,
 rem       biz_score(status=1) at least 80, biz_class at least 6 AND 6 rows
@@ -68,12 +73,12 @@ if errorlevel 1 (
     goto cleanup
 )
 
-echo [smoke] step d) launch gradeboot.jar minimized ...
+echo [smoke] step d) launch gradeboot.jar minimized with captcha disabled ...
 set "JVM_EXE="
 if defined JAVA_HOME if exist "%JAVA_HOME%\bin\javaw.exe" set "JVM_EXE=%JAVA_HOME%\bin\javaw.exe"
 if not defined JVM_EXE if defined JAVA_HOME if exist "%JAVA_HOME%\bin\java.exe" set "JVM_EXE=%JAVA_HOME%\bin\java.exe"
 if not defined JVM_EXE set "JVM_EXE=java"
-start "gradeboot-smoke" /min "%JVM_EXE%" -Dstdout.encoding=UTF-8 -Dfile.encoding=UTF-8 -jar target\gradeboot.jar
+start "gradeboot-smoke" /min "%JVM_EXE%" -Dstdout.encoding=UTF-8 -Dfile.encoding=UTF-8 -Dgradeboot.login.captcha-enabled=false -jar target\gradeboot.jar
 
 echo [smoke] step e) polling GET /api/ping (max 120s, first run seeds DB) ...
 set "PING_FILE=%TEMP%\gradeboot_ping.txt"
@@ -94,14 +99,37 @@ echo [smoke] ping OK, body:
 type "%PING_FILE%"
 echo.
 
-echo [smoke] step f) check GET /v3/api-docs HTTP status ...
+echo [smoke] step f) check /v3/api-docs authorization (review fix A4) ...
+
+rem ---- f1) no token -> HTTP 401 (docs are behind the JWT chain now) ----
 set "HTTP_CODE=000"
 for /f %%R in ('curl -s -o nul -w "%%{http_code}" http://localhost:8080/v3/api-docs') do set "HTTP_CODE=%%R"
-if not "%HTTP_CODE%"=="200" (
-    echo [smoke] FAILED. /v3/api-docs HTTP status: %HTTP_CODE% - expected 200.
+if not "%HTTP_CODE%"=="401" (
+    echo [smoke] FAILED. /v3/api-docs without token: HTTP %HTTP_CODE% - expected 401.
     goto cleanup
 )
-echo [smoke] api-docs HTTP %HTTP_CODE% OK.
+echo [smoke] api-docs without token HTTP %HTTP_CODE% OK.
+
+rem ---- f2) login admin/Admin@123, extract Bearer token ----
+set "RESP_FILE=%TEMP%\gradeboot_admin_login.json"
+curl -s -H "Content-Type: application/json" -d "{\"username\":\"admin\",\"password\":\"Admin@123\"}" http://localhost:8080/api/auth/login > "%RESP_FILE%" 2>nul
+call :extract "%RESP_FILE%" "accessToken" ADMIN_TOKEN
+if "%ADMIN_TOKEN%"=="" (
+    echo [smoke] FAILED. admin login failed, response:
+    type "%RESP_FILE%"
+    echo.
+    goto cleanup
+)
+echo [smoke] admin login OK, bearer token extracted.
+
+rem ---- f3) GET /v3/api-docs with admin Bearer -> HTTP 200 ----
+set "HTTP_CODE=000"
+for /f %%R in ('curl -s -o nul -w "%%{http_code}" -H "Authorization: Bearer %ADMIN_TOKEN%" http://localhost:8080/v3/api-docs') do set "HTTP_CODE=%%R"
+if not "%HTTP_CODE%"=="200" (
+    echo [smoke] FAILED. /v3/api-docs with admin bearer: HTTP %HTTP_CODE% - expected 200.
+    goto cleanup
+)
+echo [smoke] api-docs with admin bearer HTTP %HTTP_CODE% OK.
 
 echo [smoke] step g) verify seed data counts in gradeboot_db ...
 set "CNT_FILE=%TEMP%\gradeboot_cnt.txt"
@@ -210,6 +238,14 @@ if "%SMOKE_RC%"=="0" (
     echo [smoke] FAILED.
 )
 endlocal & exit /b %SMOKE_RC%
+
+rem ---- helper: extract data property from a Result JSON file ----
+rem %1 = json file path, %2 = property name, %3 = output variable name
+rem uses PowerShell ConvertFrom-Json (JWT values contain only dots, safe)
+:extract
+set "%~3="
+for /f "usebackq delims=" %%V in (`powershell -NoProfile -Command "(Get-Content -Raw -LiteralPath '%~1' | ConvertFrom-Json).data.%~2"`) do set "%~3=%%V"
+goto :eof
 
 rem ---- primary cleanup: kill java/javaw whose command line references gradeboot.jar ----
 rem matching the command line also works during the window before the process

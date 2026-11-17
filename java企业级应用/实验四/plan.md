@@ -186,7 +186,7 @@ REST 约定：`GET /api/<模块>` 分页列表（query 参数）、`POST /api/<�
 | /api/auth/captcha | GET | 公开 | — |
 | /api/auth/login · /refresh · /logout | POST | 公开/携带 refresh/登录即可 | — |
 | /api/auth/me | GET | 登录即可 | 全部 |
-| /api/dashboard/stats | GET | 登录即可（按数据范围裁剪） | 全部 |
+| /api/dashboard/stats | GET | dashboard:view（实现口径：登录级码，三角色全授，按数据范围裁剪） | 全部 |
 | /api/students | CRUD | student:list/:create/:update/:delete | ADMIN |
 | /api/teachers | CRUD | teacher:list/:create/:update/:delete | ADMIN |
 | /api/courses | CRUD | course:list/:create/:update/:delete | ADMIN |
@@ -203,11 +203,13 @@ REST 约定：`GET /api/<模块>` 分页列表（query 参数）、`POST /api/<�
 | /api/warnings | GET/PUT | warn:view/:handle | TEACHER/ADMIN |
 | /api/my/scores · /api/my/rank | GET | my:score | STUDENT |
 | /api/notifications · /api/notifications/stream(SSE) | GET/SSE | notify:view（只看本人） | 全部 |
-| /api/profile · /api/profile/password | GET/PUT | 登录即可 | 全部 |
+| /api/profile · /api/profile/password | GET/PUT | profile:view（实现口径：登录级码，三角色全授） | 全部 |
 | /api/rbac/users · roles · permissions · resources | CRUD | rbac:user/:role/:perm/:res | ADMIN |
 | /api/rbac/audits · /api/rbac/tasks | GET | rbac:audit/:task | ADMIN |
 | /actuator/health,metrics | GET | rbac:metrics | ADMIN |
 | /swagger-ui.html · /v3/api-docs | GET | rbac:metrics | ADMIN |
+
+> URL 级映射说明：URL → 权限码的映射以 `security/PermissionInterceptor` 代码规则表为**单一事实源**（本表为设计口径）；`sys_resource` 表仅用于 M3 资源管理功能演示与资源级校验，不承载 URL 映射。
 
 ### 5.2 RBAC 三级控制（实验二模型，Spring 化重写）
 
@@ -221,7 +223,7 @@ REST 约定：`GET /api/<模块>` 分页列表（query 参数）、`POST /api/<�
 ### 5.3 认证设计（JWT 双 token）
 
 - **登录**：验证码校验 → PBKDF2 比对 → 签发 accessToken（HS256，2h，claims：uid/username/roles）+ refreshToken（7 天，随机 256bit，**只存 SHA-256 哈希**入库 sys_login_token）；
-- **续期**：401 → 前端单飞 POST /api/auth/refresh → 旧 refresh 旋转作废、签发新对（防重放）；
+- **续期**：401 → 前端单飞 POST /api/auth/refresh → 旧 refresh 旋转作废、签发新对（防重放）；**60 秒幂等窗口**：窗口内旧 refresh 复用返回**同一新对**（多标签页良性并发），logout/窗口过期/跨重启后复用判真重放 → 吊销全部会话并 423（implement.md 坑 28）；
 - **注销**：吊销 refresh 记录 + 前端清 Pinia/localStorage；
 - **锁定**：连续 5 次失败锁 10 分钟（实验二迁移）；验证码失败同样计数；
 - **SSE 鉴权**：EventSource 不能带 header → `/api/notifications/stream?access_token=<短时JWT>`，仅校验 access token 有效性（报告安全设计章节论述取舍）。

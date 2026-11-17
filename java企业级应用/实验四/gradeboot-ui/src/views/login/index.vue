@@ -1,28 +1,84 @@
 <script setup>
-import { reactive, ref } from 'vue'
+import { onMounted, reactive, ref } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
+import { useAuthStore } from '@/stores/auth'
+import { captcha as captchaApi } from '@/api/auth'
 
-// M0 登录表单壳:仅静态布局与占位交互。
-// M2 扩展点:验证码图(GET /api/auth/captcha,点击刷新) + 调 POST /api/auth/login
-// + 登录失败提示(423 显示锁定剩余分钟)。
+const route = useRoute()
+const router = useRouter()
+const auth = useAuthStore()
+
 const loading = ref(false)
+// 表单下方红色错误提示(401 用户名/密码/验证码错误等;423 走 ElMessage 弹锁定分钟)
+const errorMsg = ref('')
+// 验证码开关与图形(base64 dataURL):后端返回 enabled:false 时隐藏验证码行
+const captchaEnabled = ref(false)
+const captchaImage = ref('')
+
 const form = reactive({
   username: '',
-  password: ''
+  password: '',
+  cid: '',
+  code: ''
 })
 
-// 模拟后端延迟(毫秒):让按钮 loading 态可见,M2 接真实接口后删除
-const MOCK_LATENCY_MS = 300
-
-const handleLogin = async () => {
-  // TODO(M2): 走 api/request.js 调 POST /api/auth/login,成功后 token 写入 stores/auth 并跳转首页;
-  // 真实接口请在 try/catch/finally 中处理,保证异常路径也复位 loading
-  loading.value = true
-  // 300ms 模拟后端响应,演示 loading 的真实异步复位
-  await new Promise((resolve) => setTimeout(resolve, MOCK_LATENCY_MS))
-  loading.value = false
-  ElMessage.info('演示提示:登录接口将在 M2 阶段接入,当前为 M0 表单壳。')
+/** 拉取/刷新验证码(GET /api/auth/captcha);失败时静默降级为无验证码模式 */
+const loadCaptcha = async () => {
+  try {
+    const data = await captchaApi()
+    captchaEnabled.value = Boolean(data?.enabled)
+    captchaImage.value = data?.image || ''
+    form.cid = data?.cid || ''
+    form.code = ''
+  } catch (e) {
+    // 验证码服务不可用:隐藏验证码行,登录时由后端判定
+    captchaEnabled.value = false
+    captchaImage.value = ''
+  }
 }
+
+/** 提交登录 */
+const handleLogin = async () => {
+  errorMsg.value = ''
+  if (!form.username.trim() || !form.password) {
+    errorMsg.value = '请输入用户名和密码'
+    return
+  }
+  if (captchaEnabled.value && !form.code) {
+    errorMsg.value = '请输入验证码'
+    return
+  }
+  loading.value = true
+  try {
+    const payload = { username: form.username.trim(), password: form.password }
+    if (captchaEnabled.value) {
+      payload.cid = form.cid
+      payload.code = form.code
+    }
+    const meData = await auth.login(payload)
+    ElMessage.success('欢迎回来，' + (meData?.user?.realName || payload.username))
+    // 登录后首屏:携带 redirect 回跳;否则走 '/' 的角色差异化重定向
+    // (有 /dashboard 菜单进仪表盘,否则进用户第一个菜单)
+    const redirect = route.query.redirect
+    const target = typeof redirect === 'string' && redirect.startsWith('/') ? redirect : '/'
+    router.push(target)
+  } catch (e) {
+    if (e?.code === 423) {
+      // 锁定:message 含剩余分钟,直接弹出
+      ElMessage.error(e?.message || '账号已被锁定，请稍后再试')
+      loadCaptcha()
+    } else {
+      // 401(用户名/密码/验证码错误)等:表单下方红色提示;验证码错误自动刷新验证码
+      errorMsg.value = e?.message || '登录失败，请稍后重试'
+      loadCaptcha()
+    }
+  } finally {
+    loading.value = false
+  }
+}
+
+onMounted(loadCaptcha)
 </script>
 
 <template>
@@ -33,10 +89,23 @@ const handleLogin = async () => {
       </template>
       <el-form :model="form" label-width="60px" @submit.prevent>
         <el-form-item label="用户名">
-          <el-input v-model="form.username" placeholder="请输入用户名" clearable />
+          <el-input v-model="form.username" placeholder="请输入用户名" clearable @keyup.enter="handleLogin" />
         </el-form-item>
         <el-form-item label="密码">
-          <el-input v-model="form.password" type="password" placeholder="请输入密码" show-password />
+          <el-input v-model="form.password" type="password" placeholder="请输入密码" show-password @keyup.enter="handleLogin" />
+        </el-form-item>
+        <el-form-item v-if="captchaEnabled" label="验证码">
+          <div class="captcha-row">
+            <el-input v-model="form.code" placeholder="请输入验证码" maxlength="4" clearable @keyup.enter="handleLogin" />
+            <img
+              v-if="captchaImage"
+              :src="captchaImage"
+              class="captcha-img"
+              alt="验证码"
+              title="点击刷新验证码"
+              @click="loadCaptcha"
+            />
+          </div>
         </el-form-item>
         <el-form-item>
           <el-button type="primary" class="login-btn" :loading="loading" @click="handleLogin">
@@ -44,6 +113,8 @@ const handleLogin = async () => {
           </el-button>
         </el-form-item>
       </el-form>
+      <!-- 401 等业务错误:表单下方红色提示 -->
+      <div v-if="errorMsg" class="form-error">{{ errorMsg }}</div>
     </el-card>
   </div>
 </template>
@@ -58,7 +129,7 @@ const handleLogin = async () => {
 }
 
 .login-card {
-  width: 380px;
+  width: 400px;
 }
 
 .login-title {
@@ -69,7 +140,33 @@ const handleLogin = async () => {
   color: #303133;
 }
 
+.captcha-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.captcha-row .el-input {
+  flex: 1;
+}
+
+.captcha-img {
+  height: 32px;
+  border-radius: 4px;
+  border: 1px solid #dcdfe6;
+  cursor: pointer;
+}
+
 .login-btn {
   width: 100%;
+}
+
+.form-error {
+  margin-top: -6px;
+  padding-bottom: 6px;
+  color: #f56c6c;
+  font-size: 13px;
+  text-align: center;
 }
 </style>

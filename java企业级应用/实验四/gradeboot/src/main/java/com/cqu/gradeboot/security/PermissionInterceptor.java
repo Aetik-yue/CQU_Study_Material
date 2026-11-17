@@ -1,0 +1,219 @@
+package com.cqu.gradeboot.security;
+
+import com.cqu.gradeboot.common.ErrorCode;
+import com.cqu.gradeboot.common.Result;
+import com.cqu.gradeboot.event.AuditEvent;
+import com.cqu.gradeboot.event.AuditPublisher;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.web.servlet.HandlerInterceptor;
+
+import java.io.IOException;
+import java.util.List;
+import java.util.regex.Pattern;
+
+/**
+ * URL 级权限拦截器（三级鉴权第二级：URL 级，M2.1，order=2，在 JwtAuth 之后）。
+ *
+ * <p>按 plan §5.1 API 权威表维护「URL 模式 + HTTP 方法 &rarr; 权限码」规则表
+ * （本类 {@link #RULES}，正则匹配，顺序敏感：具体路径在前、宽前缀在后）：</p>
+ * <ul>
+ *   <li>命中规则且当前用户无对应权限码 &rarr; 写回 403 Result JSON +
+ *       发布鉴权失败审计事件（module=authz、operation=权限码、result=0）；</li>
+ *   <li>无规则命中的 /api 路径（如 /api/auth/me、未来新增模块）只要求登录
+ *       （登录即可），细粒度控制交给方法上的 @RequiresPermission 切面；</li>
+ *   <li>白名单路径（登录/验证码/刷新/ping）与 OPTIONS 预检直接放行。</li>
+ * </ul>
+ *
+ * <p>规则表覆盖范围含 /api/**、/actuator/** 与 Swagger/OpenAPI 文档
+ * （/v3/api-docs*、/swagger-ui* → rbac:metrics，仅 ADMIN，plan §5.1，
+ * 评审整改 A4）；特例规则（/api/rank/gpa → my:score）必须排在泛规则
+ * ^/api/rank(/.*)?$ 之前（顺序敏感：先匹配者生效），WebMvcConfig 以相同
+ * 模式注册本拦截器。</p>
+ *
+ * @author 20240395严浩睿
+ */
+public class PermissionInterceptor implements HandlerInterceptor {
+
+    /** 日志记录器 */
+    private static final Logger log = LoggerFactory.getLogger(PermissionInterceptor.class);
+
+    /** 匿名放行白名单（与 JwtAuthInterceptor 同一份，由 WebMvcConfig 构造传入） */
+    private final List<String> whitelist;
+
+    /** Jackson 序列化器（写 403 JSON） */
+    private final ObjectMapper objectMapper;
+
+    /** 审计事件发布器（越权留痕） */
+    private final AuditPublisher auditPublisher;
+
+    /**
+     * URL -> 权限码规则表（顺序敏感：先匹配者生效，具体路径必须排在宽前缀之前）。
+     *
+     * <p>来源：plan §5.1 API 权威表 + implement.md M2.1 PermissionInterceptor 职责。
+     * method="*" 表示不限方法；GET list / POST create / PUT update / DELETE delete
+     * 为 CRUD 模块通用约定。</p>
+     */
+    private static final List<Rule> RULES = List.of(
+            // ---- 成绩（具体子路径在前，防被宽前缀吞掉）----
+            new Rule("^/api/classes/[^/]+/scores$", "GET", "score:list"),
+            new Rule("^/api/classes/[^/]+/scores$", "PUT", "score:edit"),
+            new Rule("^/api/scores/generate$", "POST", "score:generate"),
+            new Rule("^/api/scores/publish$", "POST", "score:publish"),
+            new Rule("^/api/scores/template$", "*", "score:import"),
+            new Rule("^/api/scores/import$", "POST", "score:import"),
+            new Rule("^/api/scores/export$", "*", "score:import"),
+            new Rule("^/api/scores/[^/]+$", "PUT", "score:edit"),
+            new Rule("^/api/scores(/.*)?$", "GET", "score:list"),
+            // ---- 业务 CRUD 四模块（students/teachers/courses/classes）----
+            new Rule("^/api/students$", "GET", "student:list"),
+            new Rule("^/api/students$", "POST", "student:create"),
+            new Rule("^/api/students/[^/]+$", "PUT", "student:update"),
+            new Rule("^/api/students/[^/]+$", "DELETE", "student:delete"),
+            new Rule("^/api/teachers$", "GET", "teacher:list"),
+            new Rule("^/api/teachers$", "POST", "teacher:create"),
+            new Rule("^/api/teachers/[^/]+$", "PUT", "teacher:update"),
+            new Rule("^/api/teachers/[^/]+$", "DELETE", "teacher:delete"),
+            new Rule("^/api/courses$", "GET", "course:list"),
+            new Rule("^/api/courses$", "POST", "course:create"),
+            new Rule("^/api/courses/[^/]+$", "PUT", "course:update"),
+            new Rule("^/api/courses/[^/]+$", "DELETE", "course:delete"),
+            new Rule("^/api/classes$", "GET", "class:list"),
+            new Rule("^/api/classes$", "POST", "class:create"),
+            new Rule("^/api/classes/[^/]+$", "PUT", "class:update"),
+            new Rule("^/api/classes/[^/]+$", "DELETE", "class:delete"),
+            // ---- 选课 ----
+            new Rule("^/api/selects$", "GET", "select:list"),
+            new Rule("^/api/selects$", "POST", "select:select"),
+            new Rule("^/api/selects(/.*)?$", "DELETE", "select:drop"),
+            // ---- 统计 / 排名 / 预警 / 我的 / 通知 / 个人 / 仪表盘 ----
+            new Rule("^/api/stats(/.*)?$", "GET", "stats:view"),
+            // plan §5.1 特例（评审整改 A3，必须排在下方 rank 泛规则之前）：
+            // 学生 GPA 排名走 my:score（STUDENT 全量授码），rank:view 仅 TEACHER/ADMIN
+            new Rule("^/api/rank/gpa$", "GET", "my:score"),
+            new Rule("^/api/rank(/.*)?$", "GET", "rank:view"),
+            new Rule("^/api/warnings(/.*)?$", "GET", "warn:view"),
+            new Rule("^/api/warnings(/.*)?$", "PUT", "warn:handle"),
+            new Rule("^/api/my(/.*)?$", "GET", "my:score"),
+            new Rule("^/api/notifications(/.*)?$", "GET", "notify:view"),
+            new Rule("^/api/profile(/.*)?$", "*", "profile:view"),
+            new Rule("^/api/dashboard(/.*)?$", "GET", "dashboard:view"),
+            // ---- RBAC 管理 / 任务 / actuator ----
+            new Rule("^/api/rbac/users(/.*)?$", "*", "rbac:user"),
+            new Rule("^/api/rbac/roles(/.*)?$", "*", "rbac:role"),
+            new Rule("^/api/rbac/permissions(/.*)?$", "*", "rbac:perm"),
+            new Rule("^/api/rbac/resources(/.*)?$", "*", "rbac:res"),
+            new Rule("^/api/rbac/audits(/.*)?$", "*", "rbac:audit"),
+            new Rule("^/api/rbac/tasks(/.*)?$", "*", "rbac:task"),
+            new Rule("^/api/tasks(/.*)?$", "GET", "rbac:task"),
+            new Rule("^/actuator(/.*)?$", "*", "rbac:metrics"),
+            // ---- Swagger/OpenAPI 文档（评审整改 A4，对齐 plan §5.1：仅 ADMIN，权限码 rbac:metrics）----
+            new Rule("^/v3/api-docs.*", "GET", "rbac:metrics"),
+            new Rule("^/swagger-ui.*", "GET", "rbac:metrics"));
+
+    /**
+     * 构造注入（由 WebMvcConfig 创建实例）。
+     *
+     * @param objectMapper    Jackson 序列化器
+     * @param auditPublisher  审计事件发布器
+     * @param whitelist       匿名放行白名单
+     */
+    public PermissionInterceptor(ObjectMapper objectMapper, AuditPublisher auditPublisher,
+                                 List<String> whitelist) {
+        this.objectMapper = objectMapper;
+        this.auditPublisher = auditPublisher;
+        this.whitelist = whitelist;
+    }
+
+    /**
+     * 请求前鉴权：按规则表校验 URL 级权限码。
+     *
+     * @param request  当前请求
+     * @param response 当前响应
+     * @param handler  目标处理器
+     * @return true 放行；false 已写回 403 JSON
+     * @throws Exception 写响应失败等 IO 异常
+     */
+    @Override
+    public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler)
+            throws Exception {
+        long begin = System.nanoTime(); // 越权审计真实耗时起点（评审整改 A9：以实际耗时替代 0L）
+        // OPTIONS 预检与匿名白名单放行（登录/验证码/刷新在 JwtAuth 已放行，此处跳过权限判定）
+        if ("OPTIONS".equalsIgnoreCase(request.getMethod()) || whitelist.contains(request.getRequestURI())) {
+            return true;
+        }
+        String uri = request.getRequestURI();
+        Rule matched = match(uri, request.getMethod());
+        if (matched == null) {
+            // 无规则命中：登录即可（JwtAuth 已保证 UserContext 存在），细粒度交给 AOP 切面
+            return true;
+        }
+        LoginUser user = UserContext.getRequired(); // 双保险：理论上 JwtAuth 已注入
+        if (user.hasPermission(matched.code())) {
+            return true;
+        }
+        // 越权：审计留痕（module=authz、operation=权限码、result=0，耗时真实计时）+ 403 JSON
+        auditPublisher.publish(AuditEvent.fail(user.getUserId(), user.getUsername(), "authz",
+                matched.code(), request.getMethod() + " " + uri,
+                "url permission denied: " + matched.code(), auditPublisher.currentIp(),
+                (System.nanoTime() - begin) / 1_000_000L));
+        return write403(response);
+    }
+
+    /**
+     * 按规则表匹配 URI 与 HTTP 方法（顺序敏感，首个命中生效）。
+     *
+     * @param uri    请求 URI
+     * @param method HTTP 方法
+     * @return 命中的规则；无命中返回 null
+     */
+    private Rule match(String uri, String method) {
+        for (Rule rule : RULES) {
+            if (rule.pattern().matcher(uri).matches()
+                    && ("*".equals(rule.method()) || rule.method().equalsIgnoreCase(method))) {
+                return rule;
+            }
+        }
+        return null;
+    }
+
+    /**
+     * 写回 403 Result JSON。
+     *
+     * @param response 当前响应
+     * @return 恒 false（终结请求）
+     * @throws IOException 写响应失败
+     */
+    private boolean write403(HttpServletResponse response) throws IOException {
+        log.debug("[authz] url permission denied");
+        response.setStatus(ErrorCode.FORBIDDEN.getCode());
+        response.setContentType("application/json;charset=UTF-8");
+        objectMapper.writeValue(response.getWriter(), Result.fail(ErrorCode.FORBIDDEN));
+        return false;
+    }
+
+    /**
+     * 规则条目（不可变 record）：URI 正则 + HTTP 方法 + 权限码。
+     *
+     * @param pattern URI 匹配正则（预编译）
+     * @param method  HTTP 方法（"*" 不限）
+     * @param code    所需权限码
+     * @author 20240395严浩睿
+     */
+    private record Rule(Pattern pattern, String method, String code) {
+
+        /**
+         * 便捷构造：正则字符串自动预编译。
+         *
+         * @param regex  URI 正则
+         * @param method HTTP 方法
+         * @param code   权限码
+         */
+        private Rule(String regex, String method, String code) {
+            this(Pattern.compile(regex), method, code);
+        }
+    }
+}

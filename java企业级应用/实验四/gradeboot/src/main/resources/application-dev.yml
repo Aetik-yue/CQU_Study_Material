@@ -1,0 +1,19 @@
+# ============================================================
+# dev profile 覆盖配置（附录A 坑 17：dev/prod 差异分文件管理）
+# 激活方式：--spring.profiles.active=dev 或 SPRING_PROFILES_ACTIVE=dev
+# 仅用于本地联调/前后端分离调试；演示验收用默认（生产形态 A 单 jar）
+# ============================================================
+gradeboot:
+  cors:
+    # dev 开 CORS：允许 Vite dev server 来源直连 8080 调试（通常走 proxy 无跨域，此项备用）
+    enabled: true
+
+# SQL 日志 debug：MyBatis 的 Slf4jImpl 把 SQL 打到 mapper 接口 logger，
+# dev 调到 debug 可在控制台/日志文件直接看到完整 SQL 与参数（排障利器）
+logging:
+  level:
+    # 根包 debug 已覆盖其全部子包（含 com.cqu.gradeboot.mapper）：
+    # 原文件重复列出 mapper 行属冗余且"com.cqu.gradeboot..mapper"双点为笔误
+    # （评审整改 A9 修正），logger 前缀层级继承关系见 logback 规范
+    com.cqu.gradeboot: debug
+    com.baomidou.mybatisplus: debug

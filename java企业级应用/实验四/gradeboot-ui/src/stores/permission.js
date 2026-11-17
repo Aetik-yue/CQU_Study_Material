@@ -1,0 +1,147 @@
+import { defineStore } from 'pinia'
+import { readJson, writeJson, removeJson } from '@/utils/storage'
+
+// localStorage 持久化 key(权限码集合 / MENU 树,与 auth store 一同保证守卫同步判定)
+const PERMS_KEY = 'gb_perms'
+const MENUS_KEY = 'gb_menus'
+
+/**
+ * ROUTE_MAP:MENU path → 页面组件懒加载器。
+ * 构建期静态映射表(implement.md M2.2 动态路由映射约定,禁止运行时拼接 import 路径),
+ * key 集合与后端 MENU path 集合(20 个)一一对应。
+ * M2 仅 /dashboard、/profile 有专属页面,其余 18 项指向 Placeholder 建设中页,
+ * 后续里程碑(M3-M7)逐项替换为真实页面组件即可,权限/菜单链路无需改动。
+ */
+const Placeholder = () => import('@/views/Placeholder.vue')
+const ROUTE_MAP = {
+  '/dashboard': () => import('@/views/dashboard/index.vue'),
+  '/biz/students': Placeholder,
+  '/biz/teachers': Placeholder,
+  '/biz/courses': Placeholder,
+  '/biz/classes': Placeholder,
+  '/biz/selects': Placeholder,
+  '/score/center': Placeholder,
+  '/stats/analysis': Placeholder,
+  '/stats/warnings': Placeholder,
+  '/rank/gpa': Placeholder,
+  '/notify/center': Placeholder,
+  '/mine/scores': Placeholder,
+  '/mine/select': Placeholder,
+  '/profile': () => import('@/views/profile/index.vue'),
+  '/rbac/users': Placeholder,
+  '/rbac/roles': Placeholder,
+  '/rbac/permissions': Placeholder,
+  '/rbac/resources': Placeholder,
+  '/rbac/audits': Placeholder,
+  '/rbac/tasks': Placeholder
+}
+
+// 拥有专属页面的 path:生成动态路由时不透传 title prop(仅 Placeholder 需要标题 prop)
+const OWN_PAGE_PATHS = new Set(['/dashboard', '/profile'])
+
+/** 宽容读取:确保水合值为数组(readJson 由 utils/storage.js 统一收口,评审整改 B2) */
+const toArr = (value) => (Array.isArray(value) ? value : [])
+
+// 模块级运行时状态(非响应式、不持久化):
+// 已挂载的动态路由名列表 + ensureRoutes 绑定的 router 实例(resetRoutes 移除路由时复用)
+let addedRouteNames = []
+let boundRouter = null
+
+/**
+ * 权限 store:权限码集合 + MENU 树 + 动态路由生成(plan §5.2 三级鉴权前端侧:菜单级)。
+ * 菜单级:动态路由由本 store 按后端 MENU 树生成——无权限的页面在路由表中根本不存在,
+ * 直输 URL 也无路由可跳(落到 404 兜底)。
+ */
+export const usePermissionStore = defineStore('permission', {
+  state: () => ({
+    // 权限码集合:me 返回数组转 Set,localStorage 同步水合
+    permissions: new Set(toArr(readJson(PERMS_KEY))),
+    // MENU 权限树(后端已按角色裁剪),localStorage 同步水合
+    menus: toArr(readJson(MENUS_KEY)),
+    // 动态路由是否已生成(会话内幂等标志;刷新页面归 false,由守卫重建——附录A 坑 15)
+    routesReady: false
+  }),
+  getters: {
+    /**
+     * 是否拥有权限码:支持单码或数组(数组=任一命中即视为有权限)
+     * @returns (code: string|string[]) => boolean
+     */
+    has: (state) => (code) => {
+      if (!code) return true
+      if (Array.isArray(code)) {
+        return code.some((item) => state.permissions.has(item))
+      }
+      return state.permissions.has(code)
+    }
+  },
+  actions: {
+    /**
+     * 用 GET /api/auth/me 的结果填充权限与菜单并持久化。
+     * 口径:此处只更新数据、不做路由热替换——动态路由在下次重新登录(或刷新页面重建)
+     * 时全量生效;侧边菜单响应式读取 menus,显示层面立即刷新。
+     */
+    setFromMe(meData) {
+      const perms = toArr(meData?.permissions)
+      this.permissions = new Set(perms)
+      this.menus = toArr(meData?.menus)
+      writeJson(PERMS_KEY, perms)
+      writeJson(MENUS_KEY, this.menus)
+    },
+
+    /**
+     * 按 MENU 树生成动态路由(幂等,已生成直接返回):
+     * 每条 MENU 挂为 Layout 的 children——addRoute('Layout', {path,name:code,component,meta})。
+     * @param {object} router vue-router 实例(守卫传入)
+     */
+    ensureRoutes(router) {
+      if (this.routesReady) return
+      boundRouter = router
+      addedRouteNames = []
+      // 深度优先遍历 MENU 树(M2 种子数据为扁平 20 项,兼容树形 children)
+      const walk = (nodes) => {
+        for (const menu of nodes || []) {
+          const loader = menu.path ? ROUTE_MAP[menu.path] : null
+          if (loader && menu.code) {
+            const route = {
+              path: menu.path,
+              name: menu.code,
+              component: loader,
+              meta: { codes: [menu.code], title: menu.name }
+            }
+            if (!OWN_PAGE_PATHS.has(menu.path)) {
+              // Placeholder 建设中页透传菜单名作标题;专属页面无需
+              route.props = { title: menu.name }
+            }
+            router.addRoute('Layout', route)
+            addedRouteNames.push(route.name)
+          }
+          if (Array.isArray(menu.children) && menu.children.length) walk(menu.children)
+        }
+      }
+      walk(this.menus)
+      this.routesReady = true
+    },
+
+    /**
+     * 登出清理:移除全部动态路由并复位生成标志;同时清空权限/菜单及 localStorage,
+     * 防止同浏览器更换账号登录读到残留权限(手动登出与 401 强制重登共用本方法)。
+     */
+    resetRoutes() {
+      if (boundRouter) {
+        for (const name of addedRouteNames) {
+          try {
+            boundRouter.removeRoute(name)
+          } catch (e) {
+            // 路由可能已被移除,忽略
+          }
+        }
+      }
+      addedRouteNames = []
+      this.routesReady = false
+      this.permissions = new Set()
+      this.menus = []
+      removeJson(PERMS_KEY)
+      removeJson(MENUS_KEY)
+    }
+  }
+})

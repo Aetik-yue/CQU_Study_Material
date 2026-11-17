@@ -1,20 +1,85 @@
 import { createRouter, createWebHistory } from 'vue-router'
+import { useAuthStore } from '@/stores/auth'
+import { usePermissionStore } from '@/stores/permission'
 
-// M0 静态路由:仅登录页。
-// M2 扩展点:router.beforeEach 全局守卫——无 token 跳 /login;
-// 有 token 且动态路由未生成时先 GET /api/auth/me 按 MENU 树 addRoute,
-// 并以 next({ ...to, replace: true }) 重进一次(否则刷新白屏,implement.md 附录A 坑 15)。
+/**
+ * 静态路由:仅 /login、布局壳(/)、404 兜底。
+ * 业务页面路由由 stores/permission.js 的 ensureRoutes 按 MENU 树动态挂载为 Layout children。
+ */
 const routes = [
   {
     path: '/login',
     name: 'Login',
     component: () => import('@/views/login/index.vue')
+  },
+  {
+    path: '/',
+    name: 'Layout',
+    component: () => import('@/layout/MainLayout.vue'),
+    // 动态路由挂载点(ensureRoutes → router.addRoute('Layout', route))
+    children: [],
+    // '/' 重定向首屏:用户有 /dashboard MENU 则进仪表盘,否则取其第一个菜单
+    // (管理员/教师/学生首屏差异化);无任何菜单时兜底 /dashboard,由 404 页承接
+    redirect: () => {
+      const permission = usePermissionStore()
+      const paths = collectMenuPaths(permission.menus)
+      if (paths.includes('/dashboard')) return '/dashboard'
+      return paths[0] || '/dashboard'
+    }
+  },
+  {
+    // 404 兜底:手输不存在/无权路由落到此页(动态路由注册后匹配优先级高于通配)
+    path: '/:pathMatch(.*)*',
+    name: 'NotFound',
+    component: () => import('@/views/Placeholder.vue'),
+    props: { title: '页面不存在或暂无访问权限' }
   }
 ]
+
+/** 收集 MENU 树全部可用 path(深度优先,扁平) */
+function collectMenuPaths(menus) {
+  const paths = []
+  const walk = (nodes) => {
+    for (const menu of nodes || []) {
+      if (menu.path) paths.push(menu.path)
+      if (Array.isArray(menu.children) && menu.children.length) walk(menu.children)
+    }
+  }
+  walk(menus)
+  return paths
+}
 
 const router = createRouter({
   history: createWebHistory(),
   routes
+})
+
+/**
+ * 全局守卫(守卫内不异步拉取 /api/auth/me——登录态/菜单由 localStorage 同步水合,
+ * 最新权限在 MainLayout 挂载后静默刷新,见 MainLayout.vue):
+ * 1) 已登录访问 /login → 回首屏(Layout redirect 按角色差异化);
+ * 2) 未登录访问受保护页 → /login(携带 redirect,登录后回跳);
+ * 3) 已登录且动态路由未生成 → ensureRoutes 生成后以 {...to, replace:true} 重进一次,
+ *    否则 matched 为空、刷新白屏(附录A 坑 15)。
+ */
+router.beforeEach((to) => {
+  const auth = useAuthStore()
+  const permission = usePermissionStore()
+
+  // 已登录不再看登录页
+  if (to.path === '/login') {
+    return auth.isLoggedIn ? { path: '/' } : true
+  }
+  // 未登录一律回登录页并记录来路
+  if (!auth.isLoggedIn) {
+    return { path: '/login', query: { redirect: to.fullPath } }
+  }
+  // 动态路由未生成:生成后重进一次,使新注册路由参与匹配(坑 15)
+  if (!permission.routesReady) {
+    permission.ensureRoutes(router)
+    return { ...to, replace: true }
+  }
+  return true
 })
 
 export default router

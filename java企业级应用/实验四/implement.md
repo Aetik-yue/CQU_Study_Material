@@ -20,7 +20,7 @@
 7. **时间**：实体统一 `LocalDateTime`；Jackson 全局 `yyyy-MM-dd HH:mm:ss`、时区 Asia/Shanghai。
 8. **日志**：SLF4J → `logs/gradeboot.log`（按天+10MB 滚动）；审计走 Spring Event 异步落库，不进日志文件噪音。
 9. **注释**：每个类/方法中文 Javadoc，复杂 SQL 行注释（zip 提交要求）。
-10. **前端约定**：组件 `<script setup>` 组合式 API；store 三件（auth/permission/notify）；请求层一律走 `api/request.js` 封装，禁止裸 axios。
+10. **前端约定**：组件 `<script setup>` 组合式 API；store 三件（auth/permission/notify）；请求层一律走 `api/request.js` 封装，禁止裸 axios；**本地持久化一律走 `utils/storage.js`**（JSON 系 readJson/writeJson + raw 系 readRaw/writeRaw，禁止散落裸调 localStorage）。
 11. **优先级纪律**：特色功能 P0/P1/P2（plan §7）——P0 未完成前不动 P2；砍单从 P2 往上砍。
 12. **每完成一个 M 阶段 `git commit`**；交付前打 tag。
 
@@ -246,8 +246,8 @@ biz_task            (id PK AI, task_no UK, task_type VARCHAR(20), status VARCHAR
 | 类 | 职责（关键签名） |
 | --- | --- |
 | security/JwtProperties | `@ConfigurationProperties(prefix="jwt")`：secret/accessTtlMinutes/refreshTtlDays |
-| security/JwtTokenProvider | `String createAccess(LoginUser)`（HS256，claims：uid/uname/roles）；`LoginUser parseAccess(String jwt)`；密钥 `Keys.hmacShaKeyFor(secret.getBytes())`（≥32 字节） |
-| security/RefreshTokenService | 签发（随机 256bit → SHA-256 存 sys_login_token）/轮换（旧 revoked=1 + 换新，检测旧 token 重放）/吊销（logout） |
+| security/JwtTokenProvider | `String createAccess(long,String,Set[,long ttlMinutes])`（HS256，claims：uid/uname/roles；带 ttlMinutes 重载供 M7 SSE 5 分钟短时 token）；`TokenPayload parse(String)`；密钥 `Keys.hmacShaKeyFor(secret.getBytes())`（≥32 字节） |
+| security/RefreshTokenService | 签发（随机 256bit → SHA-256 存 sys_login_token）/轮换（旧 revoked=1 + 换新；**60 秒幂等窗口**：窗口内旧 token 复用返回同一新对，logout/过期/重启后判真重放 → 吊销全部会话 + 423 + 审计）/吊销（logout） |
 | security/LoginUser | 不可变快照：userId/username/roles(Set)/permissions(Set)/dataScope |
 | security/UserContext | `ThreadLocal<LoginUser>` + `getRequired()`；拦截器 afterCompletion 必须 remove（线程池复用泄漏坑） |
 | security/RequiresPermission | `@Target(METHOD)` RUNTIME，value=权限码 |
@@ -255,10 +255,10 @@ biz_task            (id PK AI, task_no UK, task_type VARCHAR(20), status VARCHAR
 | security/JwtAuthInterceptor | preHandle：放行白名单（/api/auth/login、/captcha、/refresh）→ 取 Authorization Bearer → parseAccess → UserContext 注入；**SSE 端点额外接受 ?access_token=** |
 | security/PermissionInterceptor | URL 级：按 §5.1 表前缀映射权限码（MENU 级不拦，OP 级拦） |
 | security/CaptchaService | Java2D 4 位验证码 → Caffeine cache（cid→code，2 分钟 TTL） |
-| security/LoginGuard | 失败计数（key=username+ip），≥5 次锁 10 分钟（Caffeine + 过期自动解锁） |
+| security/LoginGuard | 失败计数（**key=username**，任一来源可锁号属既定取舍——解锁走 M3 管理员重置密码），≥5 次锁 10 分钟（Caffeine + 过期自动解锁） |
 | auth/AuthController | POST /api/auth/captcha(GET)/login/refresh/logout、GET /api/auth/me（返回 LoginUser + MENU 权限树） |
 | support/AuthorizationFacade | `@Cacheable(cacheNames="userPerms", key="#userId")` 聚合用户权限（角色继承链∪）；`@CacheEvict` 点：角色授权/用户分配角色/权限修改——**缓存失效必须在此层做，不散落在 Controller** |
-| config/SecurityBeans | PasswordEncoder(PBKDF2 实验二迁移)、CacheManager(Caffeine, expireAfterWrite 5min)、事件发布器 |
+| config/SecurityBeans | PasswordEncoder(PBKDF2 实验二迁移)、CacheManager(Caffeine, expireAfterWrite 5min)；事件发布器为 event/AuditPublisher（统一发布收口 + try-catch 兜底 + currentIp XFF 口径） |
 
 `config/WebMvcConfig`：注册两拦截器（order：Jwt→Permission）；dev profile 注册 CORS（allowedOrigin=/cors.allowed-origin）；`ErrorViewRegistrar`：404 → forward /index.html（**排除路径**：/api/**、/actuator/**、/v3/api-docs、/swagger-ui——未知 API 路径由 ApiNotFoundController 返回 JSON 404）。
 
@@ -266,7 +266,7 @@ biz_task            (id PK AI, task_no UK, task_type VARCHAR(20), status VARCHAR
 
 `config/AsyncConfig`：两个 `ThreadPoolTaskExecutor`：`auditExecutor`(core1/max2) 与 `taskExecutor`(core2/max4，queue 100，Rejected=CallerRuns)；`@EnableAsync`。
 
-**验收**（Swagger/HTTP 文件逐条）：无 token 401；user1 无权限 403；登录→me→refresh 轮换→旧 refresh 再用被拒（423）；5 次错密码锁定 423。
+**验收**（Swagger/HTTP 文件逐条）：无 token 401；s001 无权限 403；登录→me→refresh 轮换→**旧 refresh 再用：60 秒幂等窗口内返回同一新对（HTTP 0，良性并发），logout 后/窗口过期/跨重启后复用被拒（423）**；5 次错密码锁定 423。（自动化：smoke-auth.bat check 1-9，其中 check 9 用 `-Djwt.access-ttl-minutes=1` 自动验证 401 静默续期）
 
 ### M2.2 前端认证与动态路由（★核心）
 
@@ -472,3 +472,8 @@ Controller×5（`biz/controller/`）：StudentController、TeacherController、C
 24. bat 的 echo 文本里绝不能出现未转义的 `>`（如 `(expect >= 3)`）——会被解析为重定向：输出被吞还在目录里生成以 `3)` 命名的垃圾文件。改用 `(expect at least 3)` 等无歧义写法。
 25. Jackson 全局 Long→String 会波及所有 Long 字段：分页计数/名次/人数等**数值语义字段**必须字段级 `@JsonSerialize(using = NumberSerializer.class)` 豁免（PageResult 已示范），新增 VO 时逐字段检查，否则 el-pagination/ECharts 拿到字符串渲染 NaN。
 26. 固定主键 + INSERT IGNORE 的种子**重跑永不自愈已写坏的行**：种子错误只能"修生成器 → 重生成 → DROP DATABASE 重建"；smoke 守卫断言要覆盖关键列的值域（如 term/capacity 对齐），不能只数行数。
+27. 审计线程池禁止默认 AbortPolicy（publish 必须 try-catch 兜底）——审计洪峰（低权刷 403）会打穿业务。
+28. refresh 旋转必须带"最近旋转缓存"幂等窗口（CAS 败者先查缓存再判重放），前端 doRefresh 必须重读 localStorage——否则多标签页良性并发触发全吊销。
+29. JWT 鉴权角色必须从库聚合（JWT 只带 uid），AuthorizationFacade 缓存命中窗口内旧快照最长 TTL——禁用用户必须显式 evictUser。
+30. URL 规则表与 @RequiresPermission 是"双登记"纪律：新端点必须两处同步；规则表特例（rank/gpa→my:score）排在泛规则之前；M8 计划加反射断言（全部 @RequiresPermission 码能在 RULES 找到对应 URL 规则）把纪律机制化。
+31. 审计 IP 取 X-Forwarded-For 必须有 trust-xff 开关（默认 false，直连防客户端伪造审计溯源）；注释与实现能力必须一致，不得写"防伪造"却无条件采信首段。

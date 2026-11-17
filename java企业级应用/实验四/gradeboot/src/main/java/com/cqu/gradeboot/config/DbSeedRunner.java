@@ -6,7 +6,7 @@ import com.cqu.gradeboot.biz.mapper.BizScoreMapper;
 import com.cqu.gradeboot.rbac.entity.SysUser;
 import com.cqu.gradeboot.rbac.mapper.SysRolePermissionMapper;
 import com.cqu.gradeboot.rbac.mapper.SysUserMapper;
-import com.cqu.gradeboot.security.Pbkdf2PasswordEncoder;
+import com.cqu.gradeboot.security.PasswordEncoder;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.boot.ApplicationArguments;
@@ -60,19 +60,25 @@ public class DbSeedRunner implements ApplicationRunner {
     /** 成绩 Mapper（完整性校验用） */
     private final BizScoreMapper bizScoreMapper;
 
+    /** 密码编码器（M2 收口：构造注入 SecurityBeans 容器单例，替代原静态单例获取） */
+    private final PasswordEncoder passwordEncoder;
+
     /**
      * 构造注入（构造器注入便于测试与不可变依赖）。
      *
      * @param sysUserMapper           用户 Mapper
      * @param sysRolePermissionMapper 角色-权限 Mapper
      * @param bizScoreMapper          成绩 Mapper
+     * @param passwordEncoder         密码编码器（PBKDF2）
      */
     public DbSeedRunner(SysUserMapper sysUserMapper,
                         SysRolePermissionMapper sysRolePermissionMapper,
-                        BizScoreMapper bizScoreMapper) {
+                        BizScoreMapper bizScoreMapper,
+                        PasswordEncoder passwordEncoder) {
         this.sysUserMapper = sysUserMapper;
         this.sysRolePermissionMapper = sysRolePermissionMapper;
         this.bizScoreMapper = bizScoreMapper;
+        this.passwordEncoder = passwordEncoder;
     }
 
     /**
@@ -102,7 +108,6 @@ public class DbSeedRunner implements ApplicationRunner {
                 log.info("[DbSeedRunner] no pending password placeholder, skip backfill.");
                 return;
             }
-            Pbkdf2PasswordEncoder encoder = Pbkdf2PasswordEncoder.getInstance();
             for (SysUser user : pending) {
                 String raw = RAW_PASSWORDS.get(user.getUsername());
                 if (raw == null) {
@@ -112,7 +117,7 @@ public class DbSeedRunner implements ApplicationRunner {
                                     + user.getUsername());
                 }
                 // encode 每次独立生成 16 字节随机盐，同明文不同用户哈希不同（防彩虹表）
-                user.setPassword(encoder.encode(raw));
+                user.setPassword(passwordEncoder.encode(raw));
                 sysUserMapper.updateById(user);
                 log.info("[DbSeedRunner] password hash backfilled for user: {}", user.getUsername());
             }

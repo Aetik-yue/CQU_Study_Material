@@ -63,8 +63,9 @@ public class GlobalExceptionHandler {
             fieldErrors.put(fieldError.getField(), fieldError.getDefaultMessage());
         }
         log.warn("参数校验失败: {}", fieldErrors);
+        // 静态工厂口径（评审整改 A9）：消除全工程唯一一处手写 new Result<>
         return ResponseEntity.badRequest()
-                .body(new Result<>(ErrorCode.BAD_REQUEST.getCode(), "参数校验失败", fieldErrors));
+                .body(Result.fail(ErrorCode.BAD_REQUEST, "参数校验失败", fieldErrors));
     }
 
     /**
