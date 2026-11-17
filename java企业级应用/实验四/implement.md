@@ -224,7 +224,7 @@ biz_task            (id PK AI, task_no UK, task_type VARCHAR(20), status VARCHAR
 | 用户 | admin/Admin@123、t001/Teacher@123、s001/Student@123（PBKDF2 哈希由 DbSeedRunner 生成——**密码哈希不进 SQL**，data.sql 只插占位，启动时 Runner 检测占位标记并回填真实哈希） |
 | 角色 | ADMIN(ALL)、TEACHER(SELF)、STUDENT(SELF)；TEACHER→AUDIT_VIEWER 演示角色继承可省（P2） |
 | 权限树 | MENU：/dashboard、/biz/students、/biz/teachers、/biz/courses、/biz/classes、/biz/selects、/score/center、/stats/analysis、/stats/warnings、/rank/gpa、/notify/center、/mine/scores、/mine/select、/profile、/rbac/users、/rbac/roles、/rbac/permissions、/rbac/resources、/rbac/audits、/rbac/tasks；OP：对应 §5.1 全部操作码（student:list/create/update/delete、score:list/edit/generate/publish/import、rank:view、warn:view/handle、stats:view、my:score、rbac:user/role/perm/res/audit/task/metrics、notify:view、select:list/select/drop…） |
-| 绑定 | admin→ADMIN 全量；t001→TEACHER（业务+成绩+统计+预警）；s001→STUDENT（选课+我的成绩+通知+个人中心，13 条）；**rank:view 仅 TEACHER/ADMIN**（学生 GPA 排名接口走 my:score，防 URL 级越权） |
+| 绑定 | admin→ADMIN 全量；t001→TEACHER（业务**只读 list 码**+成绩+统计+预警——名册写操作仅 ADMIN，plan §5.1 口径）；s001→STUDENT（选课+我的成绩+通知+个人中心，13 条）；**rank:view 仅 TEACHER/ADMIN**（学生 GPA 排名接口走 my:score，防 URL 级越权） |
 | 业务数据 | 2 教师（张伟/李芳）、8 门课、30 学生（学号 2024039501-2024039530，行政班 计算机2401/2402 各 15 人）、6 教学班、成绩 90 行（**85 已发布 + 5 行草稿样本**，每班 2-3 个不及格样本，保证排名/雷达/预警/大屏首开有数据）、3 条通知样例、**3 条预警样例（2 COURSE_FAIL + 1 GPA_LOW）** |
 
 ### M1.3 MyBatis-Plus 配置
@@ -330,7 +330,7 @@ Controller×5（`biz/controller/`）：StudentController、TeacherController、C
 - `GET /api/classes/{id}/scores`：班级成绩表（含分项、总分、等级、状态）；仅任教教师/ADMIN；
 - `PUT /api/scores/{id}`：分项录入（部分更新，自动重算 total/grade）；
 - `POST /api/scores/generate`：模拟生成全班分项（status 保持草稿）；
-- `POST /api/scores/publish`：全部分项齐→重算→status=1→published_at→**发布 AuditEvent + 通知事件**（成绩发布 → 每位选课学生 sys_notification 一条 + SSE 实时推送）；
+- `POST /api/scores/publish`：全部分项齐→重算→status=1→published_at→**发布 AuditEvent + 通知事件**（成绩发布 → 每位选课学生 sys_notification 一条 + SSE 实时推送）；**通知事件走独立事件类（如 event/ScorePublishedEvent + 独立监听器），不得复用 AuditPublisher**（审计可吞异常、通知不可静默丢，二者失败语义不同，implement.md 坑 27 的 AuditPublisher 语义是审计专用）
 - `GET /api/scores/export?classId=`：SXSSF 导出带样式 xlsx（表头样式/冻结首行/斑马纹，`filename*=UTF-8''` 中文编码）。
 
 ### M5.3 排名查询（用户点名需求）
@@ -363,7 +363,7 @@ Controller×5（`biz/controller/`）：StudentController、TeacherController、C
 → 前端 GET /api/tasks/{no} 1.5s 轮询 → 完成/失败终态停轮询
 ```
 
-`excel/ScoreTemplateExporter`、`excel/ScoreExcelImporter`（POI；DataFormatter 读单元格防科学计数法）；`task/TaskService` 状态机 QUEUED→RUNNING→SUCCESS/FAILED（异常捕获落 FAILED）。
+`excel/ScoreTemplateExporter`、`excel/ScoreExcelImporter`（POI；DataFormatter 读单元格防科学计数法）；`task/TaskService` 状态机 QUEUED→RUNNING→SUCCESS/FAILED（异常捕获落 FAILED）。**定界口径**：biz_task 查询 API 在 `rbac/service/TaskService`（权限 rbac:task），M6 写侧状态机放 `task/` 包并复用 `biz/TaskStatus` 枚举——同名双 Service 按读写分属两包，状态常量单一来源。
 
 页面：`views/score/import.vue`（el-upload 手动上传 + 进度 el-progress + 失败明细表格）。
 
@@ -470,7 +470,7 @@ Controller×5（`biz/controller/`）：StudentController、TeacherController、C
 22. Spring Boot 3.2+ 访问不存在的静态资源抛 `NoResourceFoundException`，全局兜底 @ExceptionHandler(Exception) 会把它吞成 500——必须为 404/405/400 框架异常单设 handler 返回正确状态码。
 23. bat 内 mysql.exe 路径用 `MYSQL_HOME` 环境变量兜底默认值 `C:\Users\yanha\.tools\mysql-8.4.11-winx64`，并预校验存在性，避免硬编码换机即断。
 24. bat 的 echo 文本里绝不能出现未转义的 `>`（如 `(expect >= 3)`）——会被解析为重定向：输出被吞还在目录里生成以 `3)` 命名的垃圾文件。改用 `(expect at least 3)` 等无歧义写法。
-25. Jackson 全局 Long→String 会波及所有 Long 字段：分页计数/名次/人数等**数值语义字段**必须字段级 `@JsonSerialize(using = NumberSerializer.class)` 豁免（PageResult 已示范），新增 VO 时逐字段检查，否则 el-pagination/ECharts 拿到字符串渲染 NaN。
+25. Jackson 全局 Long→String 会波及所有 Long 字段：分页计数/名次/人数等**数值语义字段**必须字段级 `@JsonSerialize` 豁免——**用自研 `common/NumberRawSerializer`（无参构造），不能用 jackson 自带 NumberSerializer**（其带参构造经 SpringHandlerInstantiator createBean 实例化会因缺 Class<Number> Bean 运行期 500，M3 实测）；新增 VO 计数字段逐字段检查，否则 el-pagination/ECharts 拿到字符串渲染 NaN。
 26. 固定主键 + INSERT IGNORE 的种子**重跑永不自愈已写坏的行**：种子错误只能"修生成器 → 重生成 → DROP DATABASE 重建"；smoke 守卫断言要覆盖关键列的值域（如 term/capacity 对齐），不能只数行数。
 27. 审计线程池禁止默认 AbortPolicy（publish 必须 try-catch 兜底）——审计洪峰（低权刷 403）会打穿业务。
 28. refresh 旋转必须带"最近旋转缓存"幂等窗口（CAS 败者先查缓存再判重放），前端 doRefresh 必须重读 localStorage——否则多标签页良性并发触发全吊销。

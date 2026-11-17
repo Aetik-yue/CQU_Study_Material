@@ -135,16 +135,19 @@ const ops = [
 const permissions = [...menus, ...ops]; // 统一为 [id, code, name, type, parentId, path, icon, sort]
 
 // ---------- 4. 角色-权限绑定（用权限码表达，再翻译成 id） ----------
+// TEACHER 绑定口径（plan §5.1 新版，评审整改 B1）：名册写操作仅 ADMIN，
+// TEACHER 只读名册——仅保留全部 :list 码 + 成绩/统计/预警/排名/选课记录/通知/个人中心/仪表盘
 const teacherCodes = [
   '/dashboard', '/biz/students', '/biz/teachers', '/biz/courses', '/biz/classes', '/biz/selects',
   '/score/center', '/stats/analysis', '/stats/warnings', '/rank/gpa', '/notify/center', '/profile',
-  'dashboard:view', 'student:list', 'student:create', 'student:update', 'student:delete',
-  'teacher:list', 'teacher:create', 'teacher:update', 'teacher:delete',
-  'course:list', 'course:create', 'course:update', 'course:delete',
-  'class:list', 'class:create', 'class:update', 'class:delete',
+  'dashboard:view', 'student:list',
+  'teacher:list',
+  'course:list',
+  'class:list',
   'select:list',
   'score:list', 'score:edit', 'score:generate', 'score:publish', 'score:import',
   'stats:view', 'warn:view', 'warn:handle', 'rank:view', 'notify:view', 'profile:view',
+  'rbac:task', // 教师本人任务可见（M6 导入进度轮询；plan §5.1 /api/tasks TEACHER/ADMIN，收尾清理补回）
 ];
 const studentCodes = [
   '/dashboard', '/rank/gpa', '/notify/center', '/mine/scores', '/mine/select', '/profile',
@@ -370,7 +373,8 @@ sql.push(rows(permissions.map(([id, code, name, iconOrParent, sort]) => {
 sql.push(`;`);
 sql.push(``);
 
-sql.push(`-- ========== 角色-权限绑定（ADMIN 59 全量 / TEACHER 41 / STUDENT 13） ==========`);
+sql.push(`-- ========== 角色-权限绑定（ADMIN 59 全量 / TEACHER 29 只读名册 / STUDENT 13） ==========`);
+sql.push(`-- TEACHER 仅名册 :list 只读码，名册写操作仅 ADMIN（plan §5.1 新版口径，评审整改 B1）`);
 sql.push(`-- STUDENT 不绑定 rank:view（班级排名仅 TEACHER/ADMIN），学生 GPA 名次走 my:score`);
 sql.push(`INSERT IGNORE INTO sys_role_permission (role_id, permission_id) VALUES`);
 sql.push(rows(rolePermissions));

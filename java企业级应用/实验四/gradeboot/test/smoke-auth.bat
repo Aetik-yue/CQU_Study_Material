@@ -9,9 +9,10 @@ rem    check 3) GET /api/auth/me with Bearer s001   -> "STUDENT" role in body
 rem    check 4) GET /api/students with Bearer s001  -> "code":403
 rem             (URL-level rule student:list hits, STUDENT lacks it
 rem              - PermissionInterceptor rejects before the controller)
-rem    check 5) GET /api/students with Bearer admin -> "code":404
-rem             (admin holds student:list so the chain opens, and the
-rem              path has no controller yet - catch-all returns JSON 404)
+rem    check 5) GET /api/students with Bearer admin -> "code":0 page
+rem             (UPDATED in M3/M4: originally asserted catch-all JSON 404
+rem              because no students controller existed; M4 added one, so the
+rem              admin request now must return a normal page envelope)
 rem    check 6) POST /api/auth/refresh rotation + IDEMPOTENT reuse window
 rem             (review fix A2 / pitfall 28):
 rem             6a) first refresh -> "code":0, new pair extracted
@@ -214,8 +215,11 @@ if errorlevel 1 (
 )
 echo [smoke-auth] check 4 OK.
 
-rem ---- check 5: students with admin -> 404 (catch-all JSON) ----
-echo [smoke-auth] check 5) login admin and expect students returns "code":404 ...
+rem ---- check 5: students with admin -> code 0 page (M4 controller exists now) ----
+rem UPDATED in M3/M4: this check asserted "code":404 (catch-all JSON) when the
+rem students path had NO controller yet. M4 added StudentController, so the same
+rem admin request must now open the chain and return a normal page envelope.
+echo [smoke-auth] check 5) login admin and expect students returns "code":0 ...
 curl -s -H "Content-Type: application/json" -d "{\"username\":\"admin\",\"password\":\"Admin@123\"}" http://localhost:8080/api/auth/login > "%RESP%" 2>nul
 call :extract "%RESP%" "accessToken" ADMIN_ACCESS
 if "%ADMIN_ACCESS%"=="" (
@@ -225,14 +229,21 @@ if "%ADMIN_ACCESS%"=="" (
     goto cleanup
 )
 curl -s -H "Authorization: Bearer %ADMIN_ACCESS%" http://localhost:8080/api/students > "%RESP%" 2>nul
-findstr /C:"\"code\":404" "%RESP%" >nul
+findstr /C:"\"code\":0" "%RESP%" >nul
 if errorlevel 1 (
-    echo [smoke-auth] FAILED. check 5 expected 404, got:
+    echo [smoke-auth] FAILED. check 5 expected code 0 page, got:
     type "%RESP%"
     echo.
     goto cleanup
 )
-echo [smoke-auth] check 5 OK (chain open, catch-all JSON 404).
+findstr /C:"\"total\"" "%RESP%" >nul
+if errorlevel 1 (
+    echo [smoke-auth] FAILED. check 5 page envelope missing total, got:
+    type "%RESP%"
+    echo.
+    goto cleanup
+)
+echo [smoke-auth] check 5 OK (chain open, M4 page envelope returned).
 
 rem ---- check 6: refresh rotation + idempotent reuse window (review fix A2) ----
 echo [smoke-auth] check 6a) refresh rotation, expect new pair ...

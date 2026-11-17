@@ -1,0 +1,89 @@
+package com.cqu.gradeboot.rbac.controller;
+
+import com.cqu.gradeboot.common.PageQuery;
+import com.cqu.gradeboot.common.PageResult;
+import com.cqu.gradeboot.common.Result;
+import com.cqu.gradeboot.rbac.dto.ResourceSaveDTO;
+import com.cqu.gradeboot.rbac.service.ResourceService;
+import com.cqu.gradeboot.rbac.vo.ResourceVO;
+import jakarta.validation.Valid;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+/**
+ * 接口资源管理接口（/api/rbac/resources，M3，权限码 rbac:res）。
+ *
+ * <p>sys_resource 表标准 CRUD。<strong>plan 口径（类 Javadoc 契约）</strong>：
+ * 资源管理用于管理页演示与资源级校验登记，<strong>不承载 URL 到权限码的映射</strong>
+ * ——映射单一事实源是 PermissionInterceptor.RULES（plan §5.1 表注）。</p>
+ *
+ * @author 20240395严浩睿
+ */
+@RestController
+@RequestMapping("/api/rbac/resources")
+public class ResourceController {
+
+    /** 资源管理 Service */
+    private final ResourceService resourceService;
+
+    /**
+     * 构造注入。
+     *
+     * @param resourceService 资源管理 Service
+     */
+    public ResourceController(ResourceService resourceService) {
+        this.resourceService = resourceService;
+    }
+
+    /**
+     * 分页查询资源列表（keyword 对资源码/名称/地址模糊）。
+     *
+     * @param query 分页查询参数
+     * @return 资源分页
+     */
+    @GetMapping
+    public Result<PageResult<ResourceVO>> page(PageQuery query) {
+        return Result.ok(resourceService.page(query));
+    }
+
+    /**
+     * 新增资源（code 唯一）。
+     *
+     * @param dto 新增请求体
+     * @return 新资源 VO
+     */
+    @PostMapping
+    public Result<ResourceVO> create(@Valid @RequestBody ResourceSaveDTO dto) {
+        return Result.ok(resourceService.create(dto));
+    }
+
+    /**
+     * 修改资源（code 唯一性排除自身）。
+     *
+     * @param id  资源 id
+     * @param dto 修改请求体
+     * @return 修改后的资源 VO
+     */
+    @PutMapping("/{id}")
+    public Result<ResourceVO> update(@PathVariable Long id, @Valid @RequestBody ResourceSaveDTO dto) {
+        return Result.ok(resourceService.update(id, dto));
+    }
+
+    /**
+     * 删除资源。
+     *
+     * @param id 资源 id
+     * @return 恒成功
+     */
+    @DeleteMapping("/{id}")
+    public Result<Void> delete(@PathVariable Long id) {
+        resourceService.delete(id);
+        return Result.ok();
+    }
+}

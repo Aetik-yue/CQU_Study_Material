@@ -86,7 +86,11 @@ public class PermissionInterceptor implements HandlerInterceptor {
             new Rule("^/api/classes/[^/]+$", "PUT", "class:update"),
             new Rule("^/api/classes/[^/]+$", "DELETE", "class:delete"),
             // ---- 选课 ----
-            new Rule("^/api/selects$", "GET", "select:list"),
+            // GET 宽规则覆盖子路径 /mine /available（评审整改 A2：学生端查询子路径
+            // 同 select:list，plan §5.1 口径）；POST 仅根路径 select:select；
+            // DELETE 宽规则 select:drop。顺序敏感：三条方法互斥无覆盖冲突，
+            // 但 POST/DELETE 特例仍保持在宽 GET 规则之后显式登记（坑 30 双登记纪律）
+            new Rule("^/api/selects(/.*)?$", "GET", "select:list"),
             new Rule("^/api/selects$", "POST", "select:select"),
             new Rule("^/api/selects(/.*)?$", "DELETE", "select:drop"),
             // ---- 统计 / 排名 / 预警 / 我的 / 通知 / 个人 / 仪表盘 ----
@@ -107,7 +111,9 @@ public class PermissionInterceptor implements HandlerInterceptor {
             new Rule("^/api/rbac/permissions(/.*)?$", "*", "rbac:perm"),
             new Rule("^/api/rbac/resources(/.*)?$", "*", "rbac:res"),
             new Rule("^/api/rbac/audits(/.*)?$", "*", "rbac:audit"),
-            new Rule("^/api/rbac/tasks(/.*)?$", "*", "rbac:task"),
+            // M34 收尾清理：删除原 ^/api/rbac/tasks(/.*)? 死规则——前端任务页已改走
+            // /api/tasks（下方现役规则），且 rbac 包内从未有 /api/rbac/tasks 控制器
+            // 路由（TaskController 映射 /api/tasks），该规则永不命中，徒增维护噪音
             new Rule("^/api/tasks(/.*)?$", "GET", "rbac:task"),
             new Rule("^/actuator(/.*)?$", "*", "rbac:metrics"),
             // ---- Swagger/OpenAPI 文档（评审整改 A4，对齐 plan §5.1：仅 ADMIN，权限码 rbac:metrics）----

@@ -224,6 +224,22 @@ if not "%CNT_GUARD%"=="0" (
     echo [smoke] FAILED. STUDENT role holds rank:view - privilege regression, fix sql/data.sql.
     goto cleanup
 )
+rem ---- RBAC guard: the TEACHER role must hold the rbac:task binding. ----
+rem ---- plan section 5.1: /api/tasks is visible to TEACHER/ADMIN for own tasks; ----
+rem ---- M6 import-progress polling depends on it. The B1 roster narrowing once ----
+rem ---- dropped it during regeneration, so count = 1 is the regression guard. ----
+"%MYSQL_EXE%" -u root -proot -N -e "SELECT COUNT(*) FROM gradeboot_db.sys_role_permission rp JOIN gradeboot_db.sys_role r ON r.id=rp.role_id JOIN gradeboot_db.sys_permission p ON p.id=rp.permission_id WHERE r.code='TEACHER' AND p.code='rbac:task'" > "%CNT_FILE%" 2>nul
+if errorlevel 1 (
+    echo [smoke] FAILED. query TEACHER rbac:task guard returned error.
+    goto cleanup
+)
+set "CNT_TASK=0"
+for /f "usebackq delims=" %%C in ("%CNT_FILE%") do set "CNT_TASK=%%C"
+echo [smoke] TEACHER rbac:task binding count = %CNT_TASK% (expect 1)
+if not "%CNT_TASK%"=="1" (
+    echo [smoke] FAILED. TEACHER role lost rbac:task - teacher cannot poll own tasks, fix sql/data.sql.
+    goto cleanup
+)
 echo [smoke] seed counts OK: sys_user=%CNT_USER% biz_student=%CNT_STU% biz_score_published=%CNT_SCORE% biz_class=%CNT_CLASS%
 
 set "SMOKE_RC=0"

@@ -97,7 +97,8 @@ INSERT IGNORE INTO sys_permission (id, code, name, type, parent_id, path, icon, 
 (2038, 'rbac:task', '任务查看', 'OP', 1019, NULL, NULL, 1, 1, '2024-08-20 09:00:00')
 ;
 
--- ========== 角色-权限绑定（ADMIN 59 全量 / TEACHER 41 / STUDENT 13） ==========
+-- ========== 角色-权限绑定（ADMIN 59 全量 / TEACHER 29 只读名册 / STUDENT 13） ==========
+-- TEACHER 仅名册 :list 只读码，名册写操作仅 ADMIN（plan §5.1 新版口径，评审整改 B1）
 -- STUDENT 不绑定 rank:view（班级排名仅 TEACHER/ADMIN），学生 GPA 名次走 my:score
 INSERT IGNORE INTO sys_role_permission (role_id, permission_id) VALUES
 (1, 1000),
@@ -173,21 +174,9 @@ INSERT IGNORE INTO sys_role_permission (role_id, permission_id) VALUES
 (2, 1013),
 (2, 2000),
 (2, 2002),
-(2, 2003),
-(2, 2004),
-(2, 2005),
 (2, 2006),
-(2, 2007),
-(2, 2008),
-(2, 2009),
 (2, 2010),
-(2, 2011),
-(2, 2012),
-(2, 2013),
 (2, 2014),
-(2, 2015),
-(2, 2016),
-(2, 2017),
 (2, 2018),
 (2, 2021),
 (2, 2022),
@@ -200,6 +189,7 @@ INSERT IGNORE INTO sys_role_permission (role_id, permission_id) VALUES
 (2, 2029),
 (2, 2031),
 (2, 2032),
+(2, 2038),
 (3, 1000),
 (3, 1009),
 (3, 1010),

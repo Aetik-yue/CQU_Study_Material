@@ -1,7 +1,6 @@
 package com.cqu.gradeboot.common;
 
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.fasterxml.jackson.databind.ser.std.NumberSerializer;
 
 import java.util.List;
 
@@ -15,8 +14,14 @@ import java.util.List;
  * 一律序列化为字符串——这是针对主键 id 超 JS Number 2^53 安全整数范围防精度丢失的
  * 设计；但本类的 total/size/current 是分页计数，值恒为小整数且前端
  * el-pagination 等组件要求<strong>数值型</strong>才能正常算页，因此这三个字段
- * 用字段级 {@code @JsonSerialize(NumberSerializer)} 覆盖全局类型序列化，
- * 保持 JSON 数值输出。即：id 走字符串防精度丢失、分页计数保持数值。</p>
+ * 用字段级 {@code @JsonSerialize(using = NumberRawSerializer.class)} 覆盖全局
+ * 类型序列化，保持 JSON 数值输出。即：id 走字符串防精度丢失、分页计数保持数值。</p>
+ *
+ * <p>坑 25 落地口径（M3 修复）：豁免序列化器不用 jackson 自带 NumberSerializer——
+ * Spring 环境下 @JsonSerialize 声明的序列化器由 SpringHandlerInstantiator 经容器
+ * createBean 实例化，NumberSerializer 需要构造器注入 {@code Class&lt;Number&gt;}
+ * 参数会直接装配失败（500）；本工程 {@link NumberRawSerializer} 无参构造可被
+ * 容器安全实例化，行为等价（详见其类 Javadoc）。</p>
  *
  * @param <T> 记录类型
  * @author 20240395严浩睿
@@ -28,24 +33,24 @@ public class PageResult<T> {
 
     /**
      * 总记录数。
-     * <p>字段级 NumberSerializer 覆盖全局 Long-&gt;String 序列化，保持数值
+     * <p>字段级 NumberRawSerializer 覆盖全局 Long-&gt;String 序列化，保持数值
      * （前端 el-pagination 的 total 期望 number，字符串会导致分页组件失效）。</p>
      */
-    @JsonSerialize(using = NumberSerializer.class)
+    @JsonSerialize(using = NumberRawSerializer.class)
     private long total;
 
     /**
      * 每页大小。
      * <p>同 {@link #total}：保持 JSON 数值输出，不走全局 Long-&gt;String。</p>
      */
-    @JsonSerialize(using = NumberSerializer.class)
+    @JsonSerialize(using = NumberRawSerializer.class)
     private long size;
 
     /**
      * 当前页码（从 1 开始）。
      * <p>同 {@link #total}：保持 JSON 数值输出，不走全局 Long-&gt;String。</p>
      */
-    @JsonSerialize(using = NumberSerializer.class)
+    @JsonSerialize(using = NumberRawSerializer.class)
     private long current;
 
     /**

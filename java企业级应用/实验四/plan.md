@@ -187,11 +187,11 @@ REST 约定：`GET /api/<模块>` 分页列表（query 参数）、`POST /api/<�
 | /api/auth/login · /refresh · /logout | POST | 公开/携带 refresh/登录即可 | — |
 | /api/auth/me | GET | 登录即可 | 全部 |
 | /api/dashboard/stats | GET | dashboard:view（实现口径：登录级码，三角色全授，按数据范围裁剪） | 全部 |
-| /api/students | CRUD | student:list/:create/:update/:delete | ADMIN |
-| /api/teachers | CRUD | teacher:list/:create/:update/:delete | ADMIN |
-| /api/courses | CRUD | course:list/:create/:update/:delete | ADMIN |
-| /api/classes | CRUD | class:list/:create/:update/:delete | ADMIN |
-| /api/selects | GET/POST/DELETE | select:list/:select/:drop | ADMIN、STUDENT(本人) |
+| /api/students | CRUD | student:list/:create/:update/:delete | ADMIN（TEACHER 仅 :list 只读名册） |
+| /api/teachers | CRUD | teacher:list/:create/:update/:delete | ADMIN（TEACHER 仅 :list） |
+| /api/courses | CRUD | course:list/:create/:update/:delete | ADMIN（TEACHER 仅 :list） |
+| /api/classes | CRUD | class:list/:create/:update/:delete | ADMIN（TEACHER 仅 :list 看任教班） |
+| /api/selects | GET/POST/DELETE | select:list/:select/:drop | ADMIN、STUDENT(本人)、TEACHER(仅 :list 管理视图)；GET 子路径 /mine /available 同 select:list |
 | /api/classes/{id}/scores | GET/PUT | score:list/:edit | TEACHER(任教)/ADMIN |
 | /api/scores/generate · /publish | POST | score:generate/:publish | TEACHER |
 | /api/scores/template · /import · /export | GET/POST | score:import | TEACHER |
@@ -320,7 +320,7 @@ REST 约定：`GET /api/<模块>` 分页列表（query 参数）、`POST /api/<�
 | 模板方法 | MyBatis-Plus BaseMapper 固定 CRUD 骨架（vs 实验二 AbstractJdbcDao）；AbstractScorePolicy |
 | 工厂 | Spring IoC 容器本身（超级工厂）；ScorePolicyFactory |
 | 单例 | Spring Bean 默认 singleton 作用域（讲 Bean 生命周期替代手写单例） |
-| 建造者 | Result<T> 静态工厂 + JWTBuilder 链式构建 |
+| 建造者 | jjwt 的 `Jwts.builder()` 链式构建 access token（三方库实战落点）；LoginUser/TokenPayload 不可变值对象 |
 | 责任链 | 拦截器链 preHandle 顺序：Jwt → Permission（对位实验三 Filter 链） |
 | 外观 | AuthorizationFacade：权限聚合/判定/菜单树统一入口（@Cacheable） |
 

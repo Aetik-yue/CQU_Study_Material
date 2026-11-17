@@ -9,17 +9,18 @@ const MENUS_KEY = 'gb_menus'
  * ROUTE_MAP:MENU path → 页面组件懒加载器。
  * 构建期静态映射表(implement.md M2.2 动态路由映射约定,禁止运行时拼接 import 路径),
  * key 集合与后端 MENU path 集合(20 个)一一对应。
- * M2 仅 /dashboard、/profile 有专属页面,其余 18 项指向 Placeholder 建设中页,
- * 后续里程碑(M3-M7)逐项替换为真实页面组件即可,权限/菜单链路无需改动。
+ * M3/M4 已替换 11 项为真实管理页(/biz/* 五页 + /rbac/* 六页);
+ * 其余 7 项(score/stats/rank/notify/mine)仍指向 Placeholder 建设中页,
+ * 后续里程碑(M5-M7)逐项替换即可,权限/菜单链路无需改动。
  */
 const Placeholder = () => import('@/views/Placeholder.vue')
 const ROUTE_MAP = {
   '/dashboard': () => import('@/views/dashboard/index.vue'),
-  '/biz/students': Placeholder,
-  '/biz/teachers': Placeholder,
-  '/biz/courses': Placeholder,
-  '/biz/classes': Placeholder,
-  '/biz/selects': Placeholder,
+  '/biz/students': () => import('@/views/biz/students/index.vue'),
+  '/biz/teachers': () => import('@/views/biz/teachers/index.vue'),
+  '/biz/courses': () => import('@/views/biz/courses/index.vue'),
+  '/biz/classes': () => import('@/views/biz/classes/index.vue'),
+  '/biz/selects': () => import('@/views/biz/selects/index.vue'),
   '/score/center': Placeholder,
   '/stats/analysis': Placeholder,
   '/stats/warnings': Placeholder,
@@ -28,16 +29,22 @@ const ROUTE_MAP = {
   '/mine/scores': Placeholder,
   '/mine/select': Placeholder,
   '/profile': () => import('@/views/profile/index.vue'),
-  '/rbac/users': Placeholder,
-  '/rbac/roles': Placeholder,
-  '/rbac/permissions': Placeholder,
-  '/rbac/resources': Placeholder,
-  '/rbac/audits': Placeholder,
-  '/rbac/tasks': Placeholder
+  '/rbac/users': () => import('@/views/rbac/users/index.vue'),
+  '/rbac/roles': () => import('@/views/rbac/roles/index.vue'),
+  '/rbac/permissions': () => import('@/views/rbac/permissions/index.vue'),
+  '/rbac/resources': () => import('@/views/rbac/resources/index.vue'),
+  '/rbac/audits': () => import('@/views/rbac/audits/index.vue'),
+  '/rbac/tasks': () => import('@/views/rbac/tasks/index.vue')
 }
 
-// 拥有专属页面的 path:生成动态路由时不透传 title prop(仅 Placeholder 需要标题 prop)
-const OWN_PAGE_PATHS = new Set(['/dashboard', '/profile'])
+// 拥有专属页面的 path:生成动态路由时不透传 title prop(仅 Placeholder 需要标题 prop)。
+// 从 ROUTE_MAP 派生(评审整改 C7:值 !== Placeholder 即专属页,消除双处维护——
+// M5-M7 替换 Placeholder 时这里自动跟随,无需再改)
+const OWN_PAGE_PATHS = new Set(
+  Object.entries(ROUTE_MAP)
+    .filter(([, loader]) => loader !== Placeholder)
+    .map(([path]) => path)
+)
 
 /** 宽容读取:确保水合值为数组(readJson 由 utils/storage.js 统一收口,评审整改 B2) */
 const toArr = (value) => (Array.isArray(value) ? value : [])

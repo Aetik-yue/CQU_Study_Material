@@ -80,15 +80,36 @@ public class AuditPublisher {
     }
 
     /**
+     * 计时起点工具（评审整改 B5：审计计时样板收口）。
+     *
+     * <p>调用方写法统一为两行样板：</p>
+     * <pre>{@code
+     *   long begin = AuditPublisher.nowNanos();
+     *   // ... 业务逻辑 ...
+     *   auditPublisher.publishSuccess(module, op, target, begin);
+     * }</pre>
+     *
+     * @return 当前 {@link System#nanoTime()} 计时值
+     */
+    public static long nowNanos() {
+        return System.nanoTime();
+    }
+
+    /**
      * 成功事件便捷发布：自动填充当前 UserContext 身份（未登录容错为 null）与
      * {@link #currentIp()}，适用于已登录用户的业务成功埋点。
+     *
+     * <p>第 4 参数口径（评审整改 B5）：传 {@link #nowNanos()} 取到的<strong>计时起点
+     * beginNanos</strong>，毫秒耗时由本方法内部计算——调用方不再各自维护
+     * elapsedMs 私有方法与手算样板。</p>
      *
      * @param module     业务模块（auth / authz / score / rbac / biz ...）
      * @param operation  操作名
      * @param target     操作对象标识
-     * @param durationMs 操作耗时毫秒（无统计场景传 0）
+     * @param beginNanos 计时起点（{@link #nowNanos()} 的返回值）
      */
-    public void publishSuccess(String module, String operation, String target, long durationMs) {
+    public void publishSuccess(String module, String operation, String target, long beginNanos) {
+        long durationMs = (System.nanoTime() - beginNanos) / 1_000_000L;
         LoginUser user = UserContext.get(); // 未登录容错：匿名成功事件 userId/username 为 null
         publish(AuditEvent.success(user == null ? null : user.getUserId(),
                 user == null ? null : user.getUsername(),
