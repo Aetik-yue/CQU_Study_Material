@@ -3,6 +3,7 @@ import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import echarts from '@/utils/echarts'
 import { disposeRadar, renderRadar, resizeRadar } from '@/utils/radar'
+import { brandGradient, chartTextColor, watchThemeChange } from '@/utils/chartTheme'
 import { listClasses } from '@/api/biz'
 import { classStats, listClassScores, studentRadarById } from '@/api/score'
 
@@ -81,15 +82,9 @@ let barChart = null
 
 /**
  * ECharts 文字色跟随 Element Plus 深浅主题(截图实测缺陷 3 整改):
- * canvas 的 fillStyle 不解析 CSS var(),必须取 html 上 EP 变量的计算值;
- * 变量缺失(极端场景)退回中性灰 #909399——深浅卡片底均可读。
+ * canvas 的 fillStyle 不解析 CSS var(),取 html 上 EP 变量的计算值——
+ * M10 收口到 utils/chartTheme.js(与仪表盘/雷达共用同一口径)。
  */
-const chartTextColor = () => {
-  const value = getComputedStyle(document.documentElement)
-    .getPropertyValue('--el-text-color-secondary')
-    .trim()
-  return value || '#909399'
-}
 
 /**
  * 渲染分数段直方图。
@@ -127,8 +122,12 @@ const renderBarChart = () => {
           name: '人数',
           type: 'bar',
           barWidth: '55%',
-          itemStyle: { color: '#409eff' },
-          label: { show: true, position: 'top' },
+          itemStyle: {
+            // M10:垂直渐变柱(indigo→violet)+ 顶部圆角
+            color: brandGradient(1, 0.55),
+            borderRadius: [6, 6, 0, 0]
+          },
+          label: { show: true, position: 'top', color: chartTextColor() },
           data: bins.map((bin) => Number(bin.count) || 0)
         }
       ]
@@ -200,21 +199,22 @@ const handleResize = () => {
   resizeRadar(radarEl)
 }
 
-// 主题切换(html.dark class)后重绘直方图:ECharts 文字色取的是 EP CSS 变量计算值,
-// 不会随 class 切换自动刷新;监听 class 变化按新主题重设(雷达无文字色诉求,不重绘)
-const themeObserver = new MutationObserver(() => renderBarChart())
+// 主题切换(html.dark class)后重绘直方图与雷达:ECharts 文字色取的是 EP CSS 变量
+// 计算值,不会随 class 切换自动刷新;监听 class 变化按新主题重设
+// (M10:雷达渐变/文字色同样主题感知,改为两者都重绘;解绑函数成对清理)
+let unwatchTheme = null
 
 onMounted(() => {
   window.addEventListener('resize', handleResize)
-  themeObserver.observe(document.documentElement, {
-    attributes: true,
-    attributeFilter: ['class']
+  unwatchTheme = watchThemeChange(() => {
+    renderBarChart()
+    renderRadar(radarEl, radarVo.value)
   })
 })
 
 onUnmounted(() => {
   window.removeEventListener('resize', handleResize)
-  themeObserver.disconnect()
+  if (unwatchTheme) unwatchTheme()
   barChart?.dispose()
   barChart = null
   disposeRadar(radarEl)

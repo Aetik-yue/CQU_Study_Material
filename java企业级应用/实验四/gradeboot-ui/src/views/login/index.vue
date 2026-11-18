@@ -2,9 +2,11 @@
 import { onMounted, reactive, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
+import { Lock, Picture, User } from '@element-plus/icons-vue'
 import { useAuthStore } from '@/stores/auth'
 import { usePermissionStore } from '@/stores/permission'
 import { captcha as captchaApi } from '@/api/auth'
+import ParticleField from '@/components/ParticleField.vue'
 
 const route = useRoute()
 const router = useRouter()
@@ -90,90 +92,326 @@ onMounted(loadCaptcha)
 
 <template>
   <div class="login-container">
-    <el-card class="login-card" shadow="always">
-      <template #header>
-        <h2 class="login-title">学生成绩管理系统</h2>
-      </template>
-      <el-form :model="form" label-width="60px" @submit.prevent>
-        <el-form-item label="用户名">
-          <el-input v-model="form.username" placeholder="请输入用户名" clearable @keyup.enter="handleLogin" />
-        </el-form-item>
-        <el-form-item label="密码">
-          <el-input v-model="form.password" type="password" placeholder="请输入密码" show-password @keyup.enter="handleLogin" />
-        </el-form-item>
-        <el-form-item v-if="captchaEnabled" label="验证码">
-          <div class="captcha-row">
-            <el-input v-model="form.code" placeholder="请输入验证码" maxlength="4" clearable @keyup.enter="handleLogin" />
-            <img
-              v-if="captchaImage"
-              :src="captchaImage"
-              class="captcha-img"
-              alt="验证码"
-              title="点击刷新验证码"
-              @click="loadCaptcha"
-            />
-          </div>
-        </el-form-item>
-        <el-form-item>
-          <el-button type="primary" class="login-btn" :loading="loading" @click="handleLogin">
-            登 录
-          </el-button>
-        </el-form-item>
-      </el-form>
-      <!-- 401 等业务错误:表单下方红色提示 -->
-      <div v-if="errorMsg" class="form-error">{{ errorMsg }}</div>
-    </el-card>
+    <!-- 极光背景:三层渐变光斑漂移 + 粒子网络(纯装饰层,pointer-events 均不拦截) -->
+    <div class="aurora aurora-1" />
+    <div class="aurora aurora-2" />
+    <div class="aurora aurora-3" />
+    <ParticleField />
+
+    <main class="login-glass">
+      <!-- 品牌:渐变徽标 + 标题 + 英文副题 -->
+      <div class="brand">
+        <div class="brand-mark">🎓</div>
+        <h1 class="brand-title">学生成绩管理系统</h1>
+        <p class="brand-sub">GRADEBOOK · SPRINGBOOT + VUE3 前后端分离</p>
+      </div>
+
+      <el-input
+        v-model="form.username"
+        class="login-input"
+        placeholder="请输入用户名"
+        :prefix-icon="User"
+        size="large"
+        clearable
+        autocomplete="username"
+        @keyup.enter="handleLogin"
+      />
+      <el-input
+        v-model="form.password"
+        class="login-input"
+        type="password"
+        placeholder="请输入密码"
+        :prefix-icon="Lock"
+        size="large"
+        show-password
+        autocomplete="current-password"
+        @keyup.enter="handleLogin"
+      />
+      <div v-if="captchaEnabled" class="captcha-row">
+        <el-input
+          v-model="form.code"
+          class="captcha-input"
+          placeholder="请输入验证码"
+          :prefix-icon="Picture"
+          size="large"
+          maxlength="4"
+          clearable
+          @keyup.enter="handleLogin"
+        />
+        <img
+          v-if="captchaImage"
+          :src="captchaImage"
+          class="captcha-img"
+          alt="验证码"
+          title="点击刷新验证码"
+          @click="loadCaptcha"
+        />
+      </div>
+
+      <el-button type="primary" class="login-btn" size="large" :loading="loading" @click="handleLogin">
+        <span class="btn-shine" aria-hidden="true" />
+        <span class="btn-label">登 录</span>
+      </el-button>
+
+      <!-- 401 等业务错误:表单下方红色提示(动画滑入) -->
+      <transition name="error-pop">
+        <div v-if="errorMsg" class="form-error">{{ errorMsg }}</div>
+      </transition>
+
+      <!-- 特性胶囊:呼应系统三大特色,纯展示 -->
+      <div class="feature-row">
+        <span class="feature-pill">三级鉴权 RBAC</span>
+        <span class="feature-pill">SSE 实时通知</span>
+        <span class="feature-pill">Excel 导入导出</span>
+      </div>
+    </main>
+
+    <footer class="login-footer">Java 企业级应用 · 实验四 · 20240395 严浩睿</footer>
   </div>
 </template>
 
 <style scoped>
+/* 自持深色舞台:不随 html.dark 切换(登录页固定夜景,保证观感稳定) */
 .login-container {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
   height: 100vh;
-  background: linear-gradient(135deg, #1f3b73 0%, #2f5fac 100%);
+  overflow: hidden;
+  background:
+    radial-gradient(1200px 560px at 78% 8%, rgba(99, 102, 241, 0.22), transparent 60%),
+    radial-gradient(900px 480px at 12% 82%, rgba(34, 211, 238, 0.12), transparent 58%),
+    linear-gradient(160deg, #0b1226 0%, #101a35 52%, #0a1122 100%);
 }
 
-.login-card {
+/* 极光光斑:大尺寸模糊渐变,gb-float 漂移(周期错开) */
+.aurora {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.55;
+  pointer-events: none;
+  animation: gb-float 14s ease-in-out infinite;
+}
+
+.aurora-1 {
+  width: 460px;
+  height: 460px;
+  top: -120px;
+  right: -80px;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.55), transparent 68%);
+}
+
+.aurora-2 {
+  width: 380px;
+  height: 380px;
+  bottom: -110px;
+  left: -70px;
+  background: radial-gradient(circle, rgba(34, 211, 238, 0.4), transparent 66%);
+  animation-duration: 18s;
+  animation-delay: -6s;
+}
+
+.aurora-3 {
+  width: 300px;
+  height: 300px;
+  top: 46%;
+  left: 58%;
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.4), transparent 66%);
+  animation-duration: 16s;
+  animation-delay: -11s;
+}
+
+/* 玻璃拟态卡片:半透明 + 背景模糊 + 细描边 */
+.login-glass {
+  position: relative;
+  z-index: 2;
   width: 400px;
+  max-width: calc(100vw - 32px);
+  padding: 34px 32px 26px;
+  border-radius: 20px;
+  background: rgba(13, 22, 45, 0.58);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  box-shadow:
+    0 24px 70px -18px rgba(2, 6, 23, 0.85),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  animation: gb-fade-up 0.5s var(--gb-ease) both;
 }
 
-.login-title {
-  margin: 0;
+.brand {
+  margin-bottom: 24px;
   text-align: center;
-  font-size: 20px;
-  font-weight: 600;
-  color: #303133;
 }
 
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 12px;
+  border-radius: 18px;
+  font-size: 28px;
+  background: var(--gb-grad-brand);
+  box-shadow: 0 10px 28px -6px rgba(99, 102, 241, 0.6);
+  animation: gb-pop 0.55s var(--gb-ease) both;
+}
+
+.brand-title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #f8fafc;
+}
+
+.brand-sub {
+  margin: 8px 0 0;
+  font-size: 11px;
+  letter-spacing: 2.5px;
+  color: rgba(148, 163, 184, 0.75);
+}
+
+/* 输入:半透明底 + 品牌聚焦光晕(全局光晕之上再调底色) */
+.login-input {
+  margin-bottom: 6px;
+}
+
+.login-glass :deep(.el-input__wrapper) {
+  background: rgba(30, 41, 59, 0.55);
+  box-shadow: 0 0 0 1px rgba(148, 163, 184, 0.2) inset;
+  border-radius: 10px;
+}
+
+.login-glass :deep(.el-input__wrapper.is-focus) {
+  box-shadow:
+    0 0 0 1px #7b7df3 inset,
+    0 0 0 3px rgba(123, 125, 243, 0.18);
+}
+
+.login-glass :deep(.el-input__inner) {
+  color: #e2e8f0;
+}
+
+.login-glass :deep(.el-input__inner::placeholder) {
+  color: rgba(148, 163, 184, 0.6);
+}
+
+.login-glass :deep(.el-input__prefix),
+.login-glass :deep(.el-input__suffix) {
+  color: rgba(148, 163, 184, 0.75);
+}
+
+/* 验证码行:输入 + 右侧图(契约类 captcha-img 保留) */
 .captcha-row {
   display: flex;
   align-items: center;
   gap: 10px;
   width: 100%;
+  margin-top: 4px;
 }
 
-.captcha-row .el-input {
+.captcha-row .captcha-input {
   flex: 1;
 }
 
 .captcha-img {
-  height: 32px;
-  border-radius: 4px;
-  border: 1px solid #dcdfe6;
+  height: 40px;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.28);
   cursor: pointer;
+  transition: transform 0.2s var(--gb-ease);
 }
 
+.captcha-img:hover {
+  transform: scale(1.03);
+}
+
+/* 登录按钮:全局品牌渐变之上加扫光与箭头 */
 .login-btn {
+  position: relative;
   width: 100%;
+  height: 44px;
+  margin-top: 16px;
+  font-size: 15px;
+  letter-spacing: 6px;
+  overflow: hidden;
 }
 
+.btn-label {
+  margin-left: -6px; /* 抵消 letter-spacing 尾部空隙,视觉居中 */
+}
+
+.btn-shine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 40%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.28),
+    transparent
+  );
+  animation: gb-shine 3.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* 错误提示滑入 */
 .form-error {
-  margin-top: -6px;
-  padding-bottom: 6px;
-  color: #f56c6c;
+  margin-top: 12px;
+  padding: 8px 12px;
+  color: #fca5a5;
   font-size: 13px;
   text-align: center;
+  border-radius: 8px;
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.error-pop-enter-active {
+  animation: gb-fade-up 0.25s ease both;
+}
+
+.error-pop-leave-active {
+  transition: opacity 0.15s ease;
+}
+
+.error-pop-leave-to {
+  opacity: 0;
+}
+
+/* 特性胶囊 */
+.feature-row {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+.feature-pill {
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  color: rgba(199, 210, 254, 0.85);
+  background: rgba(99, 102, 241, 0.14);
+  border: 1px solid rgba(99, 102, 241, 0.32);
+}
+
+/* 页脚落款 */
+.login-footer {
+  position: absolute;
+  bottom: 18px;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  text-align: center;
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: rgba(148, 163, 184, 0.5);
 }
 </style>

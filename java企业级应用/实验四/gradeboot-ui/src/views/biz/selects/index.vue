@@ -62,6 +62,21 @@ const remainTag = (cls) => {
   return { text: `余量 ${remain}`, type: 'success' }
 }
 
+/** 容量进度条百分比(M10):enrolledCount/capacity,容量非法时 0(与余量同数值口径) */
+const percentOf = (cls) => {
+  const capacity = Number(cls?.capacity)
+  if (!capacity || capacity <= 0) return 0
+  return Math.min(100, Math.round((Number(cls?.enrolledCount) / capacity) * 100))
+}
+
+/** 进度条颜色随余量语义:满员红 / 紧张琥珀 / 充足品牌色 */
+const progressColorOf = (cls) => {
+  const remain = remainOf(cls)
+  if (remain === 0) return '#ef4444'
+  if (remain != null && remain <= 5) return '#f59e0b'
+  return '#6d70f3'
+}
+
 /** 刷新学生视图两个数据源(选课/退课/冲突后统一走此收口) */
 const loadStudentView = async () => {
   cardLoading.value = true
@@ -142,6 +157,14 @@ onMounted(() => {
           <el-col v-for="cls in availableClasses" :key="cls.id" :xs="24" :sm="12" :md="8" :lg="6">
             <el-card shadow="hover" class="class-card">
               <div class="class-card__title">{{ cls.courseName || cls.name || '-' }}</div>
+              <!-- 容量进度条(M10):颜色随余量语义(满员红/紧张琥珀/充足品牌色) -->
+              <el-progress
+                class="card-progress"
+                :percentage="percentOf(cls)"
+                :show-text="false"
+                :stroke-width="6"
+                :color="progressColorOf(cls)"
+              />
               <div class="class-card__row">教学班:{{ cls.name || cls.classNo || '-' }}</div>
               <div class="class-card__row">教师:{{ cls.teacherName || '-' }}</div>
               <div class="class-card__row">
@@ -221,7 +244,20 @@ onMounted(() => {
 }
 
 .class-card {
+  position: relative;
   margin-bottom: 14px;
+  overflow: hidden;
+}
+
+/* 卡片顶部品牌渐变条(M10) */
+.class-card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  right: 0;
+  height: 3px;
+  background: var(--gb-grad-brand);
 }
 
 .class-card__title {
@@ -229,6 +265,14 @@ onMounted(() => {
   font-size: 15px;
   font-weight: 600;
   color: var(--el-text-color-primary);
+}
+
+.card-progress {
+  margin-bottom: 10px;
+}
+
+.card-progress :deep(.el-progress-bar__outer) {
+  border-radius: 999px;
 }
 
 .class-card__row {

@@ -3,6 +3,7 @@ import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import { Document } from '@element-plus/icons-vue'
+import confetti from 'canvas-confetti'
 import { usePermissionStore } from '@/stores/permission'
 import { listClasses } from '@/api/biz'
 import {
@@ -220,6 +221,16 @@ const handlePublish = async () => {
     const res = await publishScores(classId.value)
     const message = res?.message && res.message !== 'success' ? res.message : ''
     ElMessage.success(message || '发布成功，学生端已可见成绩与名次')
+    // 发布成功彩带(M10):幂等短路(无变更)不撒;reduced-motion 时不撒
+    const isNoChange = Boolean(res?.message && res.message.includes('无变更'))
+    if (!isNoChange && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      confetti({
+        particleCount: 90,
+        spread: 72,
+        origin: { y: 0.68 },
+        colors: ['#6366F1', '#8B5CF6', '#22D3EE', '#10B981']
+      })
+    }
   } catch (e) {
     return // 缺分项 400("还有 N 名学生成绩未录完")由请求层直接展示后端 message
   }

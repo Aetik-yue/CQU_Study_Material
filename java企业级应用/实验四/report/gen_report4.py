@@ -6,6 +6,7 @@
 """
 import io
 import os
+import re
 import sys
 
 from docx import Document
@@ -57,6 +58,27 @@ def set_run(run, size=12, ea=EA_BODY, ascii_=ASCII_BODY, bold=False, italic=Fals
     return run
 
 
+# 内容源里的 **加粗** 内联标记（mini-markup）：渲染为粗体 run，成对才生效
+BOLD_RE = re.compile(r'\*\*(.+?)\*\*')
+
+
+def add_rich_runs(p, text, size=12, ea=EA_BODY, ascii_=ASCII_BODY, bold=False):
+    """把带 **加粗** 标记的文本拆成多 run 写入段落；无标记时与单 run 行为一致。"""
+    pos = 0
+    matched = False
+    for m in BOLD_RE.finditer(text):
+        matched = True
+        if m.start() > pos:
+            set_run(p.add_run(text[pos:m.start()]), size=size, ea=ea, ascii_=ascii_, bold=bold)
+        set_run(p.add_run(m.group(1)), size=size, ea=ea, ascii_=ascii_, bold=True)
+        pos = m.end()
+    if not matched:
+        set_run(p.add_run(text), size=size, ea=ea, ascii_=ascii_, bold=bold)
+        return
+    if pos < len(text):
+        set_run(p.add_run(text[pos:]), size=size, ea=ea, ascii_=ascii_, bold=bold)
+
+
 def base_para(container, text, size=12, indent=True, ea=EA_BODY, ascii_=ASCII_BODY,
               bold=False, align=None, before=0, after=0, keep=False, line=None):
     p = container.add_paragraph()
@@ -69,7 +91,7 @@ def base_para(container, text, size=12, indent=True, ea=EA_BODY, ascii_=ASCII_BO
         pf.first_line_indent = Pt(size * 2)
     if align is not None:
         p.alignment = align
-    set_run(p.add_run(text), size=size, ea=ea, ascii_=ascii_, bold=bold)
+    add_rich_runs(p, text, size=size, ea=ea, ascii_=ascii_, bold=bold)
     return p
 
 
@@ -92,7 +114,8 @@ def bullet(container, text):
     pf.space_after = Pt(0)
     pf.left_indent = Pt(24)
     pf.first_line_indent = Pt(-12)
-    set_run(p.add_run('• ' + text))
+    set_run(p.add_run('• '))
+    add_rich_runs(p, text)
     return p
 
 
@@ -174,7 +197,7 @@ def add_table(container, header, rows, widths=None, cap=None):
             p = cell.paragraphs[0]
             p.alignment = WD_ALIGN_PARAGRAPH.LEFT
             p.paragraph_format.line_spacing = Pt(15)
-            set_run(p.add_run(text), size=10)
+            add_rich_runs(p, text, size=10)
     for j, w in enumerate(widths):
         for i in range(len(rows) + 1):
             tbl.cell(i, j).width = Cm(w)

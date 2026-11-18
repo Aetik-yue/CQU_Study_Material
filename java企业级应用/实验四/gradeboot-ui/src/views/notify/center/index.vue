@@ -229,13 +229,14 @@ const unreadCount = computed(() => notify.unread)
   min-width: 0;
 }
 
-/* 未读左点(标题行内,不占列宽) */
+/* 未读左点(标题行内,不占列宽;M10:红色脉冲呼吸) */
 .unread-dot {
   width: 7px;
   height: 7px;
   border-radius: 50%;
   background-color: var(--el-color-danger);
   flex-shrink: 0;
+  animation: gb-pulse 2s ease-out infinite;
 }
 
 .title-label {

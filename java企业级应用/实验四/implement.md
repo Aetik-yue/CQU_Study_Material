@@ -444,6 +444,17 @@ Controller×5（`biz/controller/`）：StudentController、TeacherController、C
 
 ---
 
+## M10 前端视觉升级（Aurora 设计语言，规范见 ui-beautify.md）
+
+报告成稿后追加的全站视觉迭代（用户要求"华丽效果"，调研 soybean-admin/EP Theming/DataV/glassmorphism 后落地方案）：
+
+- **新增依赖仅两个**：`@kjgl77/datav-vue3`（大屏边框装饰，具名按需引入只进 bigscreen 懒加载块）、`canvas-confetti`（发布成功彩带，3.6KB）；其余全部自研（styles/index.css 设计令牌 + CountUp.vue + ParticleField.vue + chartTheme.js）；
+- **EP 主色覆盖纪律**：`--el-color-primary` 必须连派生 light-3/5/7/8/9 + dark-2 成组覆盖，且 `:root` 与 `html.dark` 双套（官方 Theming 口径，只改基色会按钮/标签错位）；
+- **契约零破坏验收**：shots.py 26 张截图（登录 placeholder/`.login-btn`/`.theme-toggle`/各页根类/`.el-statistic__number` 等 DOM 契约清单钉死在 ui-beautify.md §4）全部复拍成功；后端零改动；
+- 迭代期修复 2 个缺陷：大屏重写漏 `import { useRouter }`（生产构建不报错、运行时 ReferenceError——vite 对未知标识符按全局处理，懒加载页务必实跑验证）；截图启动误加 `--spring.profiles.active=prod` 导致 swagger 404 超时（M8 已在 prod 关文档，截图流水线必须用默认 profile）。
+
+---
+
 ## 附录A 关键坑清单（开发期贴墙）
 
 1. bat 纯 ASCII + CRLF；`java -jar` 必须带 `-Dstdout.encoding=UTF-8 -Dfile.encoding=UTF-8`。

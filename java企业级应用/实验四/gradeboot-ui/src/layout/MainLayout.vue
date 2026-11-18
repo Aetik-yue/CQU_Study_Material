@@ -115,9 +115,11 @@ onMounted(() => {
   }
 })
 
-// 组件卸载(登出跳转 /login 会卸载本布局):SSE 必须成对关闭(坑 16)
+// 组件卸载(登出跳转 /login 会卸载本布局):SSE 必须成对关闭(坑 16),
+// 摆动定时器同步清理
 onUnmounted(() => {
   notify.closeSse()
+  clearTimeout(bellSwingTimer)
 })
 
 /**
@@ -149,6 +151,23 @@ watch(bellVisible, (visible) => {
   notify.setRecentOpen(visible)
 })
 
+// 铃铛摆动(M10 视觉升级):未读数增加时摆动一下提醒(定时器成对清理,坑 15 口径)
+const bellSwing = ref(false)
+let bellSwingTimer = null
+
+watch(
+  () => notify.unread,
+  (now, before) => {
+    if (Number(now) > Number(before || 0)) {
+      bellSwing.value = true
+      clearTimeout(bellSwingTimer)
+      bellSwingTimer = setTimeout(() => {
+        bellSwing.value = false
+      }, 1200)
+    }
+  }
+)
+
 /** 查看全部:关下拉 → 通知中心页 */
 const gotoNotifyCenter = () => {
   bellVisible.value = false
@@ -160,7 +179,7 @@ const gotoNotifyCenter = () => {
   <el-container class="main-layout">
     <el-aside :width="isCollapse ? '64px' : '220px'" class="layout-aside">
       <div class="aside-brand" :class="{ 'is-collapse': isCollapse }">
-        <el-icon :size="20"><Menu /></el-icon>
+        <span class="brand-mark">🎓</span>
         <span v-show="!isCollapse" class="brand-title">成绩管理系统</span>
       </div>
       <el-scrollbar class="aside-scroll">
@@ -205,7 +224,7 @@ const gotoNotifyCenter = () => {
             :offset="8"
           >
             <template #reference>
-              <span class="notify-bell" title="通知中心">
+              <span class="notify-bell" :class="{ 'is-swing': bellSwing }" title="通知中心">
                 <el-badge :value="notify.unread" :hidden="notify.unread <= 0">
                   <el-icon :size="18"><Bell /></el-icon>
                 </el-badge>
@@ -251,7 +270,13 @@ const gotoNotifyCenter = () => {
         </div>
       </el-header>
       <el-main class="layout-main">
-        <router-view />
+        <!-- 路由过渡(M10):fade-up 进入 + 淡出离开;key 取 path(query 变化不重挂,
+             保证 /score/center?classId= 深链切换不丢页面状态) -->
+        <router-view v-slot="{ Component }">
+          <transition name="gb-page" mode="out-in">
+            <component :is="Component" :key="route.path" />
+          </transition>
+        </router-view>
       </el-main>
     </el-container>
   </el-container>
@@ -265,8 +290,9 @@ const gotoNotifyCenter = () => {
 .layout-aside {
   display: flex;
   flex-direction: column;
-  background-color: #001529;
-  transition: width 0.2s;
+  /* 常暗侧边栏(M10):渐变深海军蓝,浅色主题下同样成立(soybean 风格) */
+  background: linear-gradient(180deg, #101731 0%, #0b1120 100%);
+  transition: width 0.28s var(--gb-ease);
   overflow: hidden;
 }
 
@@ -274,8 +300,8 @@ const gotoNotifyCenter = () => {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  height: 56px;
+  gap: 10px;
+  height: 60px;
   color: #ffffff;
   flex-shrink: 0;
 }
@@ -285,10 +311,25 @@ const gotoNotifyCenter = () => {
   gap: 2px;
 }
 
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  font-size: 18px;
+  background: var(--gb-grad-brand);
+  box-shadow: 0 6px 16px -4px rgba(99, 102, 241, 0.55);
+  flex-shrink: 0;
+}
+
 .brand-title {
-  font-size: 14px;
-  font-weight: 600;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 1px;
   white-space: nowrap;
+  color: #f1f5f9;
 }
 
 .aside-scroll {
@@ -297,15 +338,49 @@ const gotoNotifyCenter = () => {
 
 .layout-menu {
   border-right: none;
-  --el-menu-bg-color: #001529;
-  --el-menu-text-color: rgba(255, 255, 255, 0.65);
-  --el-menu-active-color: #409eff;
-  --el-menu-hover-bg-color: #0d2137;
+  background: transparent;
+  --el-menu-bg-color: transparent;
+  --el-menu-text-color: rgba(226, 232, 240, 0.68);
+  --el-menu-active-color: #ffffff;
+  --el-menu-hover-bg-color: rgba(148, 163, 184, 0.1);
+}
+
+/* 菜单项 pill 化(M10):内边距留白、圆角、active 品牌渐变+辉光 */
+.layout-menu :deep(.el-menu-item) {
+  height: 44px;
+  margin: 4px 10px;
+  border-radius: 10px;
+  transition:
+    background-color 0.22s var(--gb-ease),
+    transform 0.22s var(--gb-ease),
+    box-shadow 0.22s var(--gb-ease);
+}
+
+.layout-menu :deep(.el-menu-item:hover) {
+  background-color: rgba(148, 163, 184, 0.12);
+  transform: translateX(2px);
+}
+
+.layout-menu :deep(.el-menu-item.is-active) {
+  color: #ffffff;
+  background: var(--gb-grad-brand);
+  box-shadow: 0 6px 16px -4px rgba(99, 102, 241, 0.55);
+}
+
+.layout-menu :deep(.el-menu-item.is-active:hover) {
+  transform: translateX(0);
+}
+
+/* 折叠态:窄栏内边距收窄,图标居中 */
+.layout-menu.el-menu--collapse :deep(.el-menu-item) {
+  margin: 4px 8px;
 }
 
 .layout-menu :deep(.el-menu-item-group__title) {
-  color: rgba(255, 255, 255, 0.4);
-  padding-top: 14px;
+  color: rgba(148, 163, 184, 0.5);
+  padding: 14px 18px 4px;
+  font-size: 12px;
+  letter-spacing: 2px;
 }
 
 /* 折叠态隐藏分组标题,保持窄栏整洁 */
@@ -321,9 +396,45 @@ const gotoNotifyCenter = () => {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  /* R12 全站主题一致:header 用 Element Plus CSS 变量,深色模式自动跟随(评审整改 B3) */
-  border-bottom: 1px solid var(--el-border-color);
+  /* R12 全站主题一致:header 用 Element Plus CSS 变量,深色模式自动跟随(评审整改 B3);
+     M10:毛玻璃 header——先写不透明底色兜底(不支持 color-mix 时回退),
+     再用 color-mix 半透明 + blur 透出 body 极光层 */
   background-color: var(--el-bg-color);
+  background: color-mix(in srgb, var(--el-bg-color) 72%, transparent);
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  border-bottom: 1px solid var(--el-border-color-lighter);
+}
+
+/* 头部图标钮:统一悬浮芯片反馈(折叠/铃铛/主题) */
+.collapse-btn,
+.notify-bell,
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  cursor: pointer;
+  color: var(--el-text-color-regular);
+  transition:
+    background-color 0.2s var(--gb-ease),
+    color 0.2s var(--gb-ease),
+    transform 0.2s var(--gb-ease);
+}
+
+.collapse-btn:hover,
+.notify-bell:hover,
+.theme-toggle:hover {
+  background: rgba(99, 102, 241, 0.1);
+  color: var(--el-color-primary);
+}
+
+/* 铃铛摆动:新通知到达时触发一次(M10) */
+.notify-bell.is-swing {
+  animation: gb-swing 1.1s ease;
+  transform-origin: top center;
 }
 
 .header-left {
@@ -419,9 +530,6 @@ const gotoNotifyCenter = () => {
 }
 
 .theme-toggle {
-  display: inline-flex;
-  cursor: pointer;
-  color: #606266;
   outline: none;
 }
 
@@ -440,12 +548,20 @@ html.dark .user-entry {
   cursor: pointer;
   color: #303133;
   outline: none;
+  padding: 4px 10px;
+  border-radius: 10px;
+  transition: background-color 0.2s var(--gb-ease);
+}
+
+.user-entry:hover {
+  background: rgba(99, 102, 241, 0.08);
 }
 
 .user-avatar {
-  background-color: #409eff;
+  background: var(--gb-grad-brand);
   color: #ffffff;
   font-size: 14px;
+  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.25);
 }
 
 .user-name {
@@ -453,8 +569,8 @@ html.dark .user-entry {
 }
 
 .layout-main {
-  /* R12:主内容区底色用页面级变量,深色模式自动跟随(评审整改 B3) */
-  background-color: var(--el-bg-color-page);
-  padding: 16px;
+  /* M10:主区底色置透明,透出 body 的极光渐变层(原为不透明页面底色) */
+  background: transparent;
+  padding: 18px;
 }
 </style>

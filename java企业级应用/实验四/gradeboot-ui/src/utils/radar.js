@@ -18,6 +18,7 @@
  */
 
 import echarts from '@/utils/echarts'
+import { brandGradient, chartTextColor } from '@/utils/chartTheme'
 
 /** dom -> echarts 实例（按 DOM 惰性 init，WeakMap 随 DOM 回收自动清理） */
 const radarInstances = new WeakMap()
@@ -59,11 +60,19 @@ export function renderRadar(domRef, radarVo) {
   // 未录分项 null 按 0 占位渲染（仅图形口径；表格/卡片保留 "-" 原值）
   const studentValue = (radarVo.student || []).map((v) => (v == null ? 0 : Number(v)))
   const classAvgValue = (radarVo.classAvg || []).map((v) => Number(v) || 0)
+  // M10:文字色主题感知(canvas 不解析 CSS 变量,取 EP 变量计算值) + 渐变面积
+  const textColor = chartTextColor()
   chart.setOption(
     {
       tooltip: {},
-      legend: { data: ['本人', '班级均值'], bottom: 0 },
-      radar: { indicator: indicators, radius: '62%' },
+      legend: { data: ['本人', '班级均值'], bottom: 0, textStyle: { color: textColor } },
+      radar: {
+        indicator: indicators,
+        radius: '62%',
+        axisName: { color: textColor },
+        splitLine: { lineStyle: { color: 'rgba(148, 163, 184, 0.22)' } },
+        splitArea: { areaStyle: { color: ['rgba(148, 163, 184, 0.04)', 'transparent'] } }
+      },
       series: [
         {
           type: 'radar',
@@ -71,14 +80,17 @@ export function renderRadar(domRef, radarVo) {
             {
               name: '本人',
               value: studentValue,
-              areaStyle: { opacity: 0.25 },
-              itemStyle: { color: '#409eff' }
+              lineStyle: { width: 2.5, color: '#6d70f3' },
+              itemStyle: { color: '#6d70f3' },
+              symbolSize: 5,
+              areaStyle: { color: brandGradient(0.38, 0.06) }
             },
             {
               name: '班级均值',
               value: classAvgValue,
-              areaStyle: { opacity: 0.12 },
-              itemStyle: { color: '#67c23a' }
+              lineStyle: { width: 2, color: '#10b981', type: 'dashed' },
+              itemStyle: { color: '#10b981' },
+              areaStyle: { color: 'rgba(16, 185, 129, 0.1)' }
             }
           ]
         }

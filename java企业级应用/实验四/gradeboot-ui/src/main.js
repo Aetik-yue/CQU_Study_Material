@@ -5,6 +5,9 @@ import 'element-plus/dist/index.css'
 // Element Plus 深色主题变量(评审整改 B3,implement.md M2.2 头部"深浅切换"+ R12 全站主题一致):
 // 引入后向 html 加 .dark class 即整体切换,配合 MainLayout 的主题切换按钮
 import 'element-plus/theme-chalk/dark/css-vars.css'
+// 全局设计系统(M10 视觉升级,ui-beautify.md):设计令牌 + EP 变量覆盖 + 组件精修
+// + 动效。必须在本行(dark css-vars)之后引入,令牌覆盖才能压过 EP 预计算变量
+import '@/styles/index.css'
 import * as ElementPlusIconsVue from '@element-plus/icons-vue'
 
 import App from './App.vue'

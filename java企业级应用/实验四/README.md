@@ -14,10 +14,23 @@
 │   └── build.bat  run.bat  stop.bat  build-ui.bat
 ├── gradeboot-ui/       前端：Vue3 + Element Plus + Pinia + ECharts SPA
 │   └── src/views/      按权限动态路由的页面（RBAC/成绩/统计/预警/通知/大屏…）
-├── implement.md        实施记录（M0-M9 逐阶段 + 附录A 31 条坑） 
+├── implement.md        实施记录（M0-M10 逐阶段 + 附录A 31 条坑） 
 ├── plan.md             实施计划（含 API 权威表 §5.1 / 架构叙事 §8）
+├── ui-beautify.md      前端视觉升级规范（M10：设计语言/动效/契约保护清单）
 └── 实验报告模板 docx   交付报告按模板四部分成稿
 ```
+
+## 前端视觉体系（M10 · Aurora 设计语言）
+
+在 Element Plus 之上的自研视觉层（规范见 ui-beautify.md，开源参考：soybean-admin / DataV）：
+
+- **设计令牌**：品牌渐变 `#6366F1→#8B5CF6` 成组覆盖 EP 主色派生变量（`:root` 与 `html.dark` 双套），卡片/表格/对话框/滚动条全局精修；
+- **登录页**：极光光斑 + 自研 canvas 粒子网络（`ParticleField.vue`，页签隐藏暂停）+ 玻璃拟态卡片；
+- **布局**：常暗渐变侧边栏 + 菜单 pill 活动态 + 毛玻璃头部 + 未读铃铛摆动 + 路由 fade-up 过渡；
+- **数据呈现**：统计卡图标芯片 + 数字滚动（`CountUp.vue`）、图表品牌渐变（柱/雷达/面积）且文字色随主题重绘、GPA 排名奖牌徽章、选课卡片容量进度条；
+- **大屏**：DataV（@kjgl77/datav-vue3）BorderBox13 边框 + Decoration 头部动效 + 扫描线；
+- **细节**：发布成功彩带（canvas-confetti）、`prefers-reduced-motion` 全量动效降级。
+
 
 ## 与实验一/二/三的关系
 

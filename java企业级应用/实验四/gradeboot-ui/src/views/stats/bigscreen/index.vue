@@ -1,7 +1,10 @@
 <script setup>
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
+import { BorderBox13, Decoration10, Decoration8 } from '@kjgl77/datav-vue3'
+import '@kjgl77/datav-vue3/dist/style.css'
 import echarts from '@/utils/echarts'
+import { brandGradient } from '@/utils/chartTheme'
 import { bigscreenStats } from '@/api/score'
 
 /**
@@ -11,6 +14,10 @@ import { bigscreenStats } from '@/api/score'
  * 内容:各班平均分柱状图、及格率/优秀率横向条形图、Top10 表格轮播(CSS 过渡动画);
  * 每 10s 自动轮换高亮班级(setInterval,onUnmounted 清理);右上角"退出大屏"返回
  * /stats/analysis。ECharts 实例 onUnmounted dispose,resize 监听同步移除。
+ *
+ * M10 视觉升级:DataV(@kjgl77/datav-vue3)BorderBox13 面板边框 + Decoration8
+ * 头部装饰对 + Decoration10 底部动线 + 全屏扫描线;柱状图改品牌渐变。
+ * 契约类名保留:.bigscreen-page/.screen-grid/.chart-avg/.top10-table(shots.py)。
  *
  * 比率口径备注:passRate/excellentRate 按后端百分数数值(0-100)消费,拼接 % 展示
  * (与 stats/analysis 页同口径,留评审确认)。
@@ -25,6 +32,9 @@ const activeIndex = ref(0)
 const loading = ref(false)
 
 const activeClass = computed(() => classList.value[activeIndex.value] || null)
+
+/** DataV 边框配色(品牌 indigo→青,逐面板一致) */
+const borderColors = ['#5b6cf5', '#2bd6c8']
 
 // ---------- 图表实例与轮播定时器(非响应式) ----------
 let avgChart = null
@@ -82,9 +92,9 @@ const buildAvgOption = () => ({
       data: classList.value.map((item, index) => ({
         value: Number(item.avg) || 0,
         itemStyle: {
-          // 高亮班级用金色,其余蓝色降饱和
-          color: index === activeIndex.value ? '#f5c542' : '#2f7bff',
-          opacity: index === activeIndex.value ? 1 : 0.72,
+          // 高亮班级用金色,其余品牌渐变柱(M10)
+          color: index === activeIndex.value ? '#f5c542' : brandGradient(0.95, 0.4),
+          opacity: index === activeIndex.value ? 1 : 0.85,
           borderRadius: [4, 4, 0, 0]
         }
       })),
@@ -125,7 +135,7 @@ const buildRateOption = () => ({
       name: '及格率',
       type: 'bar',
       barWidth: 10,
-      itemStyle: { color: '#38b26f', borderRadius: [0, 5, 5, 0] },
+      itemStyle: { color: '#10b981', borderRadius: [0, 5, 5, 0] },
       label: { show: true, position: 'right', color: '#c9d8f0', formatter: '{c}%' },
       data: classList.value.map((item) => Number(item.passRate) || 0)
     },
@@ -133,7 +143,7 @@ const buildRateOption = () => ({
       name: '优秀率',
       type: 'bar',
       barWidth: 10,
-      itemStyle: { color: '#f5a623', borderRadius: [0, 5, 5, 0] },
+      itemStyle: { color: '#f59e0b', borderRadius: [0, 5, 5, 0] },
       label: { show: true, position: 'right', color: '#c9d8f0', formatter: '{c}%' },
       data: classList.value.map((item) => Number(item.excellentRate) || 0)
     }
@@ -198,58 +208,88 @@ const top10 = computed(() => activeClass.value?.top10 || [])
 
 <template>
   <div class="bigscreen-page">
-    <!-- 顶栏:标题 + 退出大屏(右上角) -->
+    <!-- 全屏扫描线(纯装饰,gb-scan-vh 上下扫动) -->
+    <div class="scan-line" aria-hidden="true" />
+
+    <!-- 顶栏:两侧 DataV 装饰 + 标题 + 退出大屏 -->
     <header class="screen-header">
+      <Decoration8 class="header-deco" :color="borderColors" />
       <div class="screen-title">
         <span class="title-main">成绩班级对比大屏</span>
         <span class="title-sub">GRADES COMPARISON · 每 10 秒轮换高亮班级</span>
       </div>
+      <Decoration8 class="header-deco" :reverse="true" :color="borderColors" />
       <el-button class="exit-btn" plain size="small" @click="exitBigscreen">退出大屏</el-button>
     </header>
+    <Decoration10 class="header-divider" :color="borderColors" />
 
     <div v-loading="loading" class="screen-body" element-loading-background="rgba(5, 12, 30, 0.8)">
       <template v-if="classList.length">
         <div class="screen-grid">
-          <!-- 左:各班平均分柱状 -->
+          <!-- 左:各班平均分柱状(BorderBox13 面板) -->
           <section class="panel panel-left">
-            <h3 class="panel-title">各班平均分</h3>
-            <div ref="avgEl" class="chart chart-avg"></div>
+            <BorderBox13
+              class="panel-frame"
+              :color="borderColors"
+              background-color="rgba(10, 22, 48, 0.55)"
+            >
+              <div class="panel-inner">
+                <h3 class="panel-title">各班平均分</h3>
+                <div ref="avgEl" class="chart chart-avg"></div>
+              </div>
+            </BorderBox13>
           </section>
 
           <!-- 右上:及格率/优秀率横向条形 -->
           <section class="panel panel-right-top">
-            <h3 class="panel-title">及格率 / 优秀率</h3>
-            <div ref="rateEl" class="chart chart-rate"></div>
+            <BorderBox13
+              class="panel-frame"
+              :color="borderColors"
+              background-color="rgba(10, 22, 48, 0.55)"
+            >
+              <div class="panel-inner">
+                <h3 class="panel-title">及格率 / 优秀率</h3>
+                <div ref="rateEl" class="chart chart-rate"></div>
+              </div>
+            </BorderBox13>
           </section>
 
           <!-- 右下:高亮班级 Top10 表格轮播(transition CSS 动画) -->
           <section class="panel panel-right-bottom">
-            <h3 class="panel-title">
-              {{ activeClass.className }} · Top10
-              <span class="panel-badge">{{ activeClass.courseName }} · {{ activeClass.teacherName }}</span>
-            </h3>
-            <div class="top10-wrap">
-              <transition name="slide-fade" mode="out-in">
-                <table :key="activeClass.classId" class="top10-table">
-                  <thead>
-                    <tr>
-                      <th class="col-rank">名次</th>
-                      <th>学生</th>
-                      <th class="col-total">总分</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr v-for="(item, index) in top10" :key="index">
-                      <td class="col-rank">
-                        <span class="rank-badge" :class="{ 'rank-top3': index < 3 }">{{ index + 1 }}</span>
-                      </td>
-                      <td>{{ item.studentName }}</td>
-                      <td class="col-total">{{ (Number(item.total) || 0).toFixed(1) }}</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </transition>
-            </div>
+            <BorderBox13
+              class="panel-frame"
+              :color="borderColors"
+              background-color="rgba(10, 22, 48, 0.55)"
+            >
+              <div class="panel-inner">
+                <h3 class="panel-title">
+                  {{ activeClass.className }} · Top10
+                  <span class="panel-badge">{{ activeClass.courseName }} · {{ activeClass.teacherName }}</span>
+                </h3>
+                <div class="top10-wrap">
+                  <transition name="slide-fade" mode="out-in">
+                    <table :key="activeClass.classId" class="top10-table">
+                      <thead>
+                        <tr>
+                          <th class="col-rank">名次</th>
+                          <th>学生</th>
+                          <th class="col-total">总分</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr v-for="(item, index) in top10" :key="index">
+                          <td class="col-rank">
+                            <span class="rank-badge" :class="{ 'rank-top3': index < 3 }">{{ index + 1 }}</span>
+                          </td>
+                          <td>{{ item.studentName }}</td>
+                          <td class="col-total">{{ (Number(item.total) || 0).toFixed(1) }}</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </transition>
+                </div>
+              </div>
+            </BorderBox13>
           </section>
         </div>
       </template>
@@ -264,29 +304,62 @@ const top10 = computed(() => activeClass.value?.top10 || [])
 <style scoped>
 /* 独立深色全屏容器:不经 MainLayout,自带背景与排版(不依赖 html.dark) */
 .bigscreen-page {
+  position: relative;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  overflow: hidden;
   background:
-    radial-gradient(1200px 500px at 20% -10%, rgba(47, 123, 255, 0.18), transparent 60%),
-    radial-gradient(900px 420px at 90% 110%, rgba(56, 178, 111, 0.12), transparent 60%),
+    radial-gradient(1200px 500px at 20% -10%, rgba(99, 102, 241, 0.22), transparent 60%),
+    radial-gradient(900px 420px at 90% 110%, rgba(34, 211, 238, 0.14), transparent 60%),
     #071026;
   color: #dfeaff;
+}
+
+/* 全屏扫描线(M10):自上而下匀速扫过,低透明度不干扰阅读 */
+.scan-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 90px;
+  background: linear-gradient(180deg, transparent, rgba(91, 108, 245, 0.08), transparent);
+  pointer-events: none;
+  animation: gb-scan-vh 8s linear infinite;
+}
+
+@keyframes gb-scan-vh {
+  from {
+    transform: translateY(-100px);
+  }
+
+  to {
+    transform: translateY(110vh);
+  }
 }
 
 .screen-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 18px 28px 12px;
-  border-bottom: 1px solid rgba(142, 166, 201, 0.18);
+  gap: 16px;
+  padding: 18px 28px 8px;
+}
+
+.header-deco {
+  width: 220px;
+  height: 46px;
+  flex-shrink: 1;
 }
 
 .title-main {
-  font-size: 22px;
+  font-size: 24px;
   font-weight: 700;
-  letter-spacing: 2px;
+  letter-spacing: 3px;
   color: #ffffff;
+  text-shadow:
+    0 0 18px rgba(91, 108, 245, 0.65),
+    0 0 42px rgba(91, 108, 245, 0.35);
 }
 
 .title-sub {
@@ -294,6 +367,12 @@ const top10 = computed(() => activeClass.value?.top10 || [])
   font-size: 12px;
   letter-spacing: 1px;
   color: rgba(201, 216, 240, 0.55);
+}
+
+.header-divider {
+  width: 100%;
+  height: 10px;
+  flex-shrink: 0;
 }
 
 .exit-btn {
@@ -309,7 +388,7 @@ const top10 = computed(() => activeClass.value?.top10 || [])
 
 .screen-body {
   flex: 1;
-  padding: 20px 28px 24px;
+  padding: 16px 28px 24px;
 }
 
 .screen-grid {
@@ -317,14 +396,25 @@ const top10 = computed(() => activeClass.value?.top10 || [])
   grid-template-columns: 3fr 2fr;
   grid-template-rows: 1fr 1fr;
   gap: 18px;
-  min-height: calc(100vh - 140px);
+  min-height: calc(100vh - 150px);
 }
 
+/* .panel 保留契约类名:仅承担网格定位,视觉交给 DataV BorderBox13 */
 .panel {
-  background: rgba(12, 24, 48, 0.72);
-  border: 1px solid rgba(142, 166, 201, 0.18);
-  border-radius: 10px;
-  padding: 14px 18px 16px;
+  min-height: 0;
+}
+
+.panel-frame {
+  width: 100%;
+  height: 100%;
+}
+
+.panel-inner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 14px 18px 14px;
+  box-sizing: border-box;
 }
 
 .panel-left {
@@ -383,7 +473,7 @@ const top10 = computed(() => activeClass.value?.top10 || [])
 }
 
 .top10-table tbody tr:hover {
-  background: rgba(47, 123, 255, 0.12);
+  background: rgba(91, 108, 245, 0.14);
 }
 
 .col-rank {
@@ -410,8 +500,9 @@ const top10 = computed(() => activeClass.value?.top10 || [])
 
 .rank-top3 {
   color: #071026;
-  background: #f5c542;
+  background: linear-gradient(135deg, #fde047, #f5c542);
   font-weight: 700;
+  box-shadow: 0 0 10px rgba(245, 197, 66, 0.45);
 }
 
 /* 轮播过渡:上滑淡入 / 上滑淡出(mode out-in,classId 作 key 触发) */

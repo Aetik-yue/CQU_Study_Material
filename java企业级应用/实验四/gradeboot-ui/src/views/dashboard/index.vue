@@ -1,7 +1,24 @@
 <script setup>
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
+import {
+  Avatar,
+  Bell,
+  Collection,
+  DataLine,
+  Document,
+  List,
+  Medal,
+  Notebook,
+  Odometer,
+  Reading,
+  School,
+  User,
+  Warning
+} from '@element-plus/icons-vue'
 import echarts from '@/utils/echarts'
+import CountUp from '@/components/CountUp.vue'
+import { brandGradient, chartTextColor, watchThemeChange } from '@/utils/chartTheme'
 import { useAuthStore } from '@/stores/auth'
 import { dashboardStats } from '@/api/score'
 import { myWarnings } from '@/api/warn'
@@ -11,9 +28,9 @@ import { typeTag, levelTag, statusTag } from '@/utils/tags'
  * 仪表盘(M7,implement.md M7.3):GET /api/dashboard/stats 按角色裁剪
  * (ADMIN 全库计数+今日审计+任务脉动;TEACHER 任教班计数+待发布;
  * STUDENT 选课数+GPA+未读)——角色口径全在后端,前端只消费 cards/trend7d。
- * - 欢迎头:realName + 角色 tag(角色码取响应 role,回退 auth.user.roles);
- * - 统计卡片行:el-row/el-col 动态渲染 cards,value 数值原样直出(不套精度格式化);
- * - 近 7 日趋势:ECharts 折线(trend7d,utils/echarts.js 按需入口,analysis 页同口径);
+ * - 欢迎横幅(M10):品牌渐变底 + 时段问候 + 装饰圆,角色 tag 白描样式;
+ * - 统计卡片行(M10):图标芯片 + CountUp 数字滚动,卡片交错入场(gb-stagger);
+ * - 近 7 日趋势(M10):品牌渐变面积 + 文字色主题感知(watchThemeChange 重绘);
  * - STUDENT 追加区:我的学业预警(GET /api/my/warnings,el-table 简列,空态文案);
  * - TEACHER/ADMIN 追加区:待处理预警入口按钮(→ /stats/warnings 预警中心)。
  */
@@ -37,6 +54,17 @@ const loadStats = async () => {
   // 卡片区 v-if 渲染后趋势容器才存在:数据返回后再渲染折线(避免 0 尺寸初始化)
   await renderTrend()
 }
+
+/** 时段问候语(M10 欢迎横幅):按本地小时切换 */
+const greeting = computed(() => {
+  const hour = new Date().getHours()
+  if (hour < 6) return '夜深了'
+  if (hour < 9) return '早上好'
+  if (hour < 12) return '上午好'
+  if (hour < 14) return '中午好'
+  if (hour < 18) return '下午好'
+  return '晚上好'
+})
 
 /**
  * 角色码集合:响应 role(后端按 LoginUser 判定,权威)与 me 快照 roles 合并,
@@ -65,6 +93,32 @@ const cardSpan = computed(() => {
 
 const cardText = (card) => (card?.value === null || card?.value === undefined || card?.value === '' ? '-' : card.value)
 
+// ---------- 统计卡图标芯片(M10):label 关键词 → EP 图标,未命中回退仪表盘图标 ----------
+const ICON_RULES = [
+  { match: '用户', icon: User },
+  { match: '教师', icon: Avatar },
+  { match: '学生', icon: User },
+  { match: '班级', icon: School },
+  { match: '课程', icon: Reading },
+  { match: '选课', icon: Notebook },
+  { match: '任务', icon: List },
+  { match: '审计', icon: Document },
+  { match: '通知', icon: Bell },
+  { match: '未读', icon: Bell },
+  { match: '预警', icon: Warning },
+  { match: '绩点', icon: Medal },
+  { match: 'GPA', icon: Medal },
+  { match: '成绩', icon: DataLine }
+]
+const iconFor = (label) => {
+  const text = String(label || '')
+  const hit = ICON_RULES.find((rule) => text.includes(rule.match))
+  return hit ? hit.icon : Odometer
+}
+
+/** 芯片四色轮换:indigo / cyan / emerald / amber(逐卡错开,避免整行同色单调) */
+const chipClassOf = (index) => `chip-${index % 4}`
+
 // ---------- 近 7 日趋势折线(trend7d) ----------
 const trendEl = ref(null)
 let trendChart = null
@@ -77,9 +131,12 @@ const renderTrend = async () => {
   if (!trendEl.value) return
   if (!trendChart) trendChart = echarts.init(trendEl.value)
   const trend = Array.isArray(stats.value?.trend7d) ? stats.value.trend7d : []
-  // 横轴标签:后端 DashboardService 已按 MM-dd 格式化直接下发(TREND_LABEL),
-  // 前端原样使用(M7 整改:旧实现对 'MM-dd' 再 slice(5) 切成空串,横轴全空);
-  // tooltip 内同样直接展示该标签(trend 点仅含 MM-dd 日期与计数)
+  const axisColor = chartTextColor()
+  // M10:横线渐变描线 + 垂直渐变面积(canvas 不解析 CSS 变量,渐变为固定色值)
+  const lineGradient = new echarts.graphic.LinearGradient(0, 0, 1, 0, [
+    { offset: 0, color: '#6d70f3' },
+    { offset: 1, color: '#9d70f8' }
+  ])
   trendChart.setOption(
     {
       tooltip: {
@@ -91,17 +148,28 @@ const renderTrend = async () => {
         }
       },
       grid: { left: 44, right: 20, top: 32, bottom: 28 },
-      xAxis: { type: 'category', boundaryGap: false, data: trend.map((item) => item.date || '') },
-      yAxis: { type: 'value', minInterval: 1 },
+      xAxis: {
+        type: 'category',
+        boundaryGap: false,
+        data: trend.map((item) => item.date || ''),
+        axisLabel: { color: axisColor },
+        axisLine: { lineStyle: { color: 'rgba(148, 163, 184, 0.25)' } }
+      },
+      yAxis: {
+        type: 'value',
+        minInterval: 1,
+        axisLabel: { color: axisColor },
+        splitLine: { lineStyle: { color: 'rgba(148, 163, 184, 0.18)' } }
+      },
       series: [
         {
           name: '数量',
           type: 'line',
           smooth: true,
           symbolSize: 7,
-          itemStyle: { color: '#409eff' },
-          lineStyle: { width: 2, color: '#409eff' },
-          areaStyle: { color: 'rgba(64, 158, 255, 0.12)' },
+          itemStyle: { color: '#6d70f3', shadowBlur: 8, shadowColor: 'rgba(99, 102, 241, 0.55)' },
+          lineStyle: { width: 3, color: lineGradient },
+          areaStyle: { color: brandGradient(0.26, 0.02) },
           data: trend.map((item) => Number(item.count) || 0)
         }
       ]
@@ -109,6 +177,9 @@ const renderTrend = async () => {
     true
   )
 }
+
+// 主题切换重绘:文字色取的是 EP 变量计算值,不随 html.dark 自动刷新(analysis 页同口径)
+let unwatchTheme = null
 
 // ---------- STUDENT:我的学业预警(GET /api/my/warnings 不分页) ----------
 const myWarnList = ref([])
@@ -154,12 +225,14 @@ onMounted(() => {
   loadStats()
   ensureMyWarnings()
   window.addEventListener('resize', handleResize)
+  unwatchTheme = watchThemeChange(() => renderTrend())
 })
 
 watch(stats, ensureMyWarnings)
 
 onUnmounted(() => {
   window.removeEventListener('resize', handleResize)
+  if (unwatchTheme) unwatchTheme()
   trendChart?.dispose()
   trendChart = null
 })
@@ -167,26 +240,33 @@ onUnmounted(() => {
 
 <template>
   <div class="dashboard-page" v-loading="statsLoading">
-    <!-- 欢迎头:realName + 角色 tag -->
-    <el-card shadow="never" class="welcome-card">
-      <h2 class="welcome-title">
-        欢迎回来，{{ auth.user?.realName || auth.user?.username || '同学' }}
-      </h2>
-      <div class="welcome-meta">
-        <el-tag v-for="role in roleTags" :key="role" size="small" type="primary" effect="dark">
-          {{ role }}
-        </el-tag>
-        <span class="welcome-tip">数据看板按角色由服务端裁剪展示</span>
+    <!-- 欢迎横幅(M10):品牌渐变底 + 时段问候 + 装饰圆 -->
+    <el-card shadow="never" class="welcome-banner">
+      <div class="welcome-body">
+        <h2 class="welcome-title">
+          {{ greeting }}，{{ auth.user?.realName || auth.user?.username || '同学' }}
+        </h2>
+        <div class="welcome-meta">
+          <el-tag v-for="role in roleTags" :key="role" size="small" class="role-tag">
+            {{ role }}
+          </el-tag>
+          <span class="welcome-tip">数据看板按角色由服务端裁剪展示</span>
+        </div>
       </div>
     </el-card>
 
-    <!-- 统计卡片行:cards 动态渲染,value 数值原样直出 -->
-    <el-row v-if="cards.length" :gutter="16" class="stat-cards">
-      <el-col v-for="card in cards" :key="card.key" :span="cardSpan" :xs="12" :sm="12" :md="cardSpan">
+    <!-- 统计卡片行:图标芯片 + 数字滚动,交错入场 -->
+    <el-row v-if="cards.length" :gutter="16" class="stat-cards gb-stagger">
+      <el-col v-for="(card, index) in cards" :key="card.key" :span="cardSpan" :xs="12" :sm="12" :md="cardSpan">
         <el-card shadow="hover" class="stat-card">
           <div class="stat-item">
-            <span class="stat-label">{{ card.label }}</span>
-            <span class="stat-value">{{ cardText(card) }}</span>
+            <span class="stat-chip" :class="chipClassOf(index)">
+              <el-icon :size="18"><component :is="iconFor(card.label)" /></el-icon>
+            </span>
+            <div class="stat-texts">
+              <span class="stat-label">{{ card.label }}</span>
+              <span class="stat-value"><CountUp :value="cardText(card)" /></span>
+            </div>
           </div>
         </el-card>
       </el-col>
@@ -203,7 +283,10 @@ onUnmounted(() => {
     <el-card v-if="showWarnEntry" shadow="never" class="panel-card entry-card">
       <div class="warn-entry">
         <div class="warn-entry-text">
-          <div class="warn-entry-title">学业预警</div>
+          <div class="warn-entry-title">
+            <el-icon class="warn-entry-icon" :size="18"><Warning /></el-icon>
+            学业预警
+          </div>
           <div class="warn-entry-tip">成绩发布触发的不及格 / 绩点预警,支持按级别、类型、状态筛选与流转处理</div>
         </div>
         <el-button type="warning" plain @click="gotoWarnings">进入预警中心</el-button>
@@ -242,14 +325,54 @@ onUnmounted(() => {
 </template>
 
 <style scoped>
-.welcome-card {
+/* 欢迎横幅(M10):品牌渐变底 + 双装饰圆(右上大圆/左下小圆,超出裁切) */
+.welcome-banner {
   margin-bottom: 16px;
+  background: var(--gb-grad-brand);
+  border: none;
+  overflow: hidden;
+}
+
+.welcome-banner :deep(.el-card__body) {
+  position: relative;
+  padding: 26px 28px;
+}
+
+.welcome-banner::before,
+.welcome-banner::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  pointer-events: none;
+}
+
+.welcome-banner::before {
+  width: 220px;
+  height: 220px;
+  right: -60px;
+  top: -90px;
+}
+
+.welcome-banner::after {
+  width: 120px;
+  height: 120px;
+  right: 150px;
+  bottom: -70px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.welcome-body {
+  position: relative;
+  z-index: 1;
 }
 
 .welcome-title {
-  margin: 0 0 8px;
-  font-size: 20px;
-  color: var(--el-text-color-primary);
+  margin: 0 0 10px;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: #ffffff;
 }
 
 .welcome-meta {
@@ -259,19 +382,66 @@ onUnmounted(() => {
   flex-wrap: wrap;
 }
 
+/* 角色 tag:白描玻璃样式(覆盖 EP 默认配色,融入渐变底) */
+.welcome-banner :deep(.role-tag) {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.4);
+  color: #ffffff;
+}
+
 .welcome-tip {
   font-size: 13px;
-  color: var(--el-text-color-secondary);
+  color: rgba(255, 255, 255, 0.78);
 }
 
 .stat-cards {
   margin-bottom: 16px;
 }
 
+/* 统计卡(M10):图标芯片 + 数值列 */
 .stat-item {
   display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.stat-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 13px;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+/* 四色轮换芯片 */
+.chip-0 {
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  box-shadow: 0 6px 16px -6px rgba(99, 102, 241, 0.6);
+}
+
+.chip-1 {
+  background: linear-gradient(135deg, #22d3ee, #3b82f6);
+  box-shadow: 0 6px 16px -6px rgba(34, 211, 238, 0.55);
+}
+
+.chip-2 {
+  background: linear-gradient(135deg, #10b981, #34d399);
+  box-shadow: 0 6px 16px -6px rgba(16, 185, 129, 0.55);
+}
+
+.chip-3 {
+  background: linear-gradient(135deg, #f59e0b, #fbbf24);
+  box-shadow: 0 6px 16px -6px rgba(245, 158, 11, 0.55);
+}
+
+.stat-texts {
+  display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 4px;
+  min-width: 0;
 }
 
 .stat-label {
@@ -281,7 +451,8 @@ onUnmounted(() => {
 
 .stat-value {
   font-size: 28px;
-  font-weight: 600;
+  font-weight: 700;
+  line-height: 1.1;
   color: var(--el-text-color-primary);
 }
 
@@ -293,7 +464,22 @@ onUnmounted(() => {
   height: 320px;
 }
 
-/* 待处理预警入口卡 */
+/* 待处理预警入口卡:左侧琥珀色渐变条提示(M10) */
+.entry-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.entry-card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: linear-gradient(180deg, #f59e0b, #fbbf24);
+}
+
 .warn-entry {
   display: flex;
   align-items: center;
@@ -303,9 +489,16 @@ onUnmounted(() => {
 }
 
 .warn-entry-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   font-size: 15px;
   font-weight: 600;
   color: var(--el-text-color-primary);
+}
+
+.warn-entry-icon {
+  color: var(--el-color-warning);
 }
 
 .warn-entry-tip {
