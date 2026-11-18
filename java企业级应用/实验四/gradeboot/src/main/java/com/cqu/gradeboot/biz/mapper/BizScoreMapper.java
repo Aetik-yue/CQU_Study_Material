@@ -88,9 +88,21 @@ public interface BizScoreMapper extends BaseMapper<BizScore> {
     /**
      * 学生本人成绩单（含草稿行；rank/totalCount 仅 status=1 时计算——隐私口径）。
      *
-     * <p>窗口分区 PARTITION BY class_id, status：已发布行在"班 x 已发布"分区内
-     * 取 RANK()（等价于仅已发布行的班内名次）；外层 CASE WHEN status=1 把
-     * 草稿行的窗口值置 NULL——MySQL 8 允许窗口函数出现在 CASE 表达式内。</p>
+     * <p><strong>修复（截图实测缺陷 1：名次恒"第1名/共1人"）</strong>：原实现把
+     * RANK()/COUNT(*) OVER 窗口函数与 {@code WHERE student_id=本人} 写在同层，
+     * 而 SQL 语义是 WHERE 先于窗口求值——窗口只看到"本人"的极少行，
+     * PARTITION BY class_id, status 退化为"本人单条行的分区"，名次恒 1、
+     * 总人数恒 1。</p>
+     *
+     * <p>现改为<strong>派生表先按全班算窗口、外层再过滤本人</strong>：子查询对
+     * 全部 status=1 且 total 非空行计算
+     * {@code RANK() OVER (PARTITION BY class_id ORDER BY total DESC)} 与
+     * {@code COUNT(*) OVER (PARTITION BY class_id)}（口径与
+     * {@link #selectClassRank} 教师端班级排名逐字一致：并列同名次、后跳号），
+     * 外层 LEFT JOIN 回本人成绩行（join 键 class_id + student_id）。</p>
+     *
+     * <p>隐私口径不变：派生表只含 status=1 行，LEFT JOIN 天然使草稿行
+     * rank/totalCount 为 NULL（无需 CASE WHEN 置空）——学生看不到未发布名次。</p>
      *
      * @param studentId 本人学生档案 id（DataScopeResolver 解析，不信任请求参数）
      * @return 本人全部选课成绩行（按班级升序）
@@ -99,14 +111,19 @@ public interface BizScoreMapper extends BaseMapper<BizScore> {
             + "co.credit AS credit, te.name AS teacherName, "
             + "sc.ordinary, sc.mid_term AS midTerm, sc.experiment, sc.final_exam AS finalExam, "
             + "sc.total, sc.grade, sc.status, sc.published_at AS publishedAt, "
-            + "CASE WHEN sc.status = 1 THEN "
-            + "RANK() OVER (PARTITION BY sc.class_id, sc.status ORDER BY sc.total DESC) END AS `rank`, "
-            + "CASE WHEN sc.status = 1 THEN "
-            + "COUNT(*) OVER (PARTITION BY sc.class_id, sc.status) END AS totalCount "
+            + "ranked.`rank` AS `rank`, ranked.totalCount AS totalCount "
             + "FROM biz_score sc "
             + "JOIN biz_class cl ON cl.id = sc.class_id "
             + "JOIN biz_course co ON co.id = cl.course_id "
             + "JOIN biz_teacher te ON te.id = cl.teacher_id "
+            // 派生表：全班已发布行的名次/总人数（WHERE 前置于窗口导致恒 1/1 的修复）
+            + "LEFT JOIN ( "
+            + "SELECT class_id, student_id, "
+            + "RANK() OVER (PARTITION BY class_id ORDER BY total DESC) AS `rank`, "
+            + "COUNT(*) OVER (PARTITION BY class_id) AS totalCount "
+            + "FROM biz_score "
+            + "WHERE status = 1 AND total IS NOT NULL "
+            + ") ranked ON ranked.class_id = sc.class_id AND ranked.student_id = sc.student_id "
             + "WHERE sc.student_id = #{studentId} "
             + "ORDER BY sc.class_id")
     List<MyScoreVO> selectMyScores(@Param("studentId") Long studentId);

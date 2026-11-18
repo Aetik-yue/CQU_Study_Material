@@ -3,6 +3,7 @@ import { onMounted, reactive, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import { useAuthStore } from '@/stores/auth'
+import { usePermissionStore } from '@/stores/permission'
 import { captcha as captchaApi } from '@/api/auth'
 
 const route = useRoute()
@@ -57,6 +58,12 @@ const handleLogin = async () => {
       payload.code = form.code
     }
     const meData = await auth.login(payload)
+    // 截图实测缺陷 2 防御层:login 动作内已同步拉取 me(菜单水合完成),
+    // 此处先确保动态路由生成(ensureRoutes 幂等且同步,返回即就绪)再 push——
+    // 登录主路径不依赖守卫的"生成路由→重定向"补偿,redirect 回跳直达真实页面。
+    // (auth store 内不静态引用 router:auth store <-> router 循环依赖,
+    //  见 stores/auth.js 跨标签同步的惰性 import 说明;登录页本就用 router,故收在此)
+    usePermissionStore().ensureRoutes(router)
     ElMessage.success('欢迎回来，' + (meData?.user?.realName || payload.username))
     // 登录后首屏:携带 redirect 回跳;否则走 '/' 的角色差异化重定向
     // (有 /dashboard 菜单进仪表盘,否则进用户第一个菜单)

@@ -65,11 +65,19 @@ const loadClasses = async () => {
   }
 }
 
-/** classes 页"查看"跳转携带 ?classId= 预选;不在任教班列表内的非法 ID 忽略 */
+/**
+ * classes 页"查看"跳转携带 ?classId= 预选;不在任教班列表内的非法 ID 忽略。
+ *
+ * 截图实测缺陷 5 修复:URL ?classId=6 时下拉显示裸 "6"。根因是类型口径不一致——
+ * el-option 的 value 取 item.id,后端 Long→String 全局序列化(坑 25)使其为字符串 "6",
+ * 而原实现把 Number(queryId) 直接赋给 v-model:number 6 与字符串 "6" 不匹配,
+ * el-select 找不到对应 option 只能回显模型原值(裸 id)。
+ * 现统一转 String(与默认选中 classOptions[0].id 的口径一致),选中项正确显示班名。
+ */
 const applyQueryClassId = () => {
   const queryId = Number(route.query.classId)
   if (queryId && classOptions.value.some((item) => Number(item.id) === queryId)) {
-    classId.value = queryId
+    classId.value = String(queryId)
   }
 }
 watch(() => route.query.classId, applyQueryClassId)

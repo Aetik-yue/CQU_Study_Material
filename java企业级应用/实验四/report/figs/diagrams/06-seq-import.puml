@@ -1,0 +1,51 @@
+@startuml
+!include style.puml
+skinparam backgroundColor #FFFFFF
+
+title Excel 批量导入异步任务时序图（协作式取消）
+
+actor "教师" as T
+participant "ScoreController" as SC
+participant "ScoreImportSubmitService" as SUB
+participant "biz_task" as TASK
+participant "ScoreImportAsyncRunner\ntaskExecutor" as RUN
+participant "ScoreService\napplyImportRow" as SVC
+participant "TaskCompletedListener\nnotifyExecutor" as L
+database "MySQL" as DB
+participant "前端进度面板\n1.5s 轮询" as FE
+
+T -> SC: POST /api/scores/import\n(multipart: xlsx + classId)
+SC -> SUB: submit(classId, file)
+SUB -> SUB: assertClassReadable\n（教师仅任教班）
+SUB -> RUN: 代理投递（防自调用不走代理）
+SUB -> TASK: INSERT QUEUED
+SUB --> FE: {taskNo, totalRows}（即返）
+
+FE -> FE: 轮询 GET /api/tasks/{taskNo}
+
+RUN -> DB: start: QUEUED→RUNNING
+RUN -> DB: parse xlsx（DataFormatter）
+loop 逐行（每 10 行 flush progress）
+    RUN -> SVC: applyImportRow(sno, 分项)
+    SVC -> DB: 学号存在？已发布？范围？
+    alt 草稿行
+        SVC -> DB: 字段级 CAS 更新 + recalc
+    else 无效行
+        SVC --> RUN: 失败原因（隔离继续）
+    end
+    RUN -> TASK: progress = 已处理/总数
+    RUN -> RUN: isCancelled?（协作式检查）
+end
+RUN -> TASK: SUCCESS + resultSummary\n（成功 N / 失败 M + 前 5 条明细）
+RUN -> DB: 审计 task.import.done
+RUN --> L: TaskCompletedEvent（AFTER_COMMIT）
+L -> DB: INSERT sys_notification(TASK)
+L --> FE: SSE 推送（若在线）
+
+alt 教师点击取消
+    T -> SC: POST /api/tasks/{taskNo}/cancel
+    SC -> TASK: CAS: QUEUED/RUNNING→CANCELLED
+    RUN -> TASK: finishCancelled（冻结进度）
+end
+
+@enduml

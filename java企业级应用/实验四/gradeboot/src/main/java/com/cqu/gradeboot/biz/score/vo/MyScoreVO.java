@@ -15,8 +15,9 @@ import java.time.LocalDateTime;
  *
  * <p><strong>隐私口径（契约钉死）</strong>：rank / totalCount 仅在 status=1
  * （已发布）时计算返回，草稿行恒为 null——学生看不到未发布课程的名次。
- * SQL 侧用 CASE WHEN status=1 THEN 窗口函数 END 实现（PARTITION BY
- * class_id, status 保证名次只在已发布分区内计算）。</p>
+ * SQL 侧由派生表（全班 status=1 行的 RANK()/COUNT(*) OVER 分区窗口）
+ * LEFT JOIN 回本人行实现：派生表本就不含草稿行，故草稿天然得 null
+ * （BizScoreMapper#selectMyScores，修复"WHERE 先于窗口致名次恒 1/1"缺陷）。</p>
  *
  * <p>序列化口径（坑 25）：rank/totalCount 名次/计数字段豁免全局 Long→字符串；
  * classId 主键保持全局字符串口径；credit BigDecimal 数值。</p>

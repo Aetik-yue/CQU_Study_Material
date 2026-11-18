@@ -1,0 +1,42 @@
+@startuml
+!include style.puml
+skinparam backgroundColor #FFFFFF
+
+title 成绩发布事件扇出时序图（AFTER_COMMIT · 无环 DAG）
+
+actor "教师" as T
+participant "ScoreController" as SC
+participant "ScoreService\n@publish" as SS
+participant "Spring 事件总线" as BUS
+participant "ScorePublishedListener\nnotifyExecutor" as L1
+participant "WarningEvaluator\nwarnExecutor" as L2
+participant "SsePushService" as SSE
+database "MySQL" as DB
+actor "学生浏览器" as STU
+
+T -> SC: POST /api/scores/publish {classId}
+SC -> SS: publish(classId)
+SS -> DB: SELECT ... FOR UPDATE（行锁串行化）
+SS -> SS: 全已发布？→ 幂等短路\n（不重算/不发事件/不通知）
+SS -> DB: 草稿行：status 0→1\n+ 总分/等级重算（字段级 CAS）
+SS -> DB: sys_audit_log（score:publish）
+SS --> BUS: publishEvent(ScorePublishedEvent)\n【事务提交后】
+BUS --> L1: @TransactionalEventListener\n(AFTER_COMMIT) + @Async
+BUS --> L2: @TransactionalEventListener\n(AFTER_COMMIT) + @Async
+
+L1 -> DB: 逐生 INSERT sys_notification\n(SCORE 类型)
+L1 -> SSE: push(accountId, 成绩发布)
+SSE --> STU: event:notify（红点 +1 + toast）
+
+L2 -> DB: 查全班已发布成绩
+L2 -> L2: total<60 → COURSE_FAIL(HIGH)\nGPA<2.0 → GPA_LOW(MID)
+L2 -> DB: upsert biz_warning（幂等键）
+L2 -> DB: INSERT sys_notification\n(仅新建/级别变化才推 WARN)
+
+note right of BUS
+  事件在事务提交后才投递：
+  commit 失败/回滚 → 通知与预警都不会发生
+  （通知是业务承诺，与审计的"可吞旁路"语义不同）
+end note
+
+@enduml

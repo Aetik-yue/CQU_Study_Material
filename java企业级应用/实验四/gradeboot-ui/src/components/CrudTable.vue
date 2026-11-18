@@ -1,5 +1,5 @@
 <script setup>
-import { reactive, ref } from 'vue'
+import { onMounted, reactive, ref } from 'vue'
 import { RefreshLeft, Search } from '@element-plus/icons-vue'
 
 /**
@@ -17,6 +17,10 @@ import { RefreshLeft, Search } from '@element-plus/icons-vue'
  *
  * 暴露:refresh()(重载当前页,写操作成功后调用)、search()(回第 1 页重载,
  * 快捷筛选变更后调用)、query(搜索响应式对象,页面可直改后调 search())。
+ *
+ * 初始加载口径(截图实测缺陷 4 修复):进列表页即自动加载一次(lazy=false 默认)——
+ * 原实现只等用户手点"查询",任何列表页首屏都是"暂无数据"。
+ * lazy=true 供个别确需"手动触发才请求"的页面显式关闭(当前全仓无页面依赖)。
  */
 const props = defineProps({
   /** 列配置:[{prop,label,width?,minWidth?,align?,showOverflowTooltip?,slot?}],slot=true 用 #col-<prop> 插槽渲染 */
@@ -46,7 +50,9 @@ const props = defineProps({
   /** 每页条数默认值 */
   pageSize: { type: Number, default: 10 },
   /** 分页器可选每页条数 */
-  pageSizes: { type: Array, default: () => [10, 20, 50] }
+  pageSizes: { type: Array, default: () => [10, 20, 50] },
+  /** 延迟初始加载:true 时挂载不自动请求,由页面显式调 search();默认 false(进页即加载) */
+  lazy: { type: Boolean, default: false }
 })
 
 // ---------- 搜索/分页状态 ----------
@@ -115,6 +121,12 @@ const onSizeChange = () => {
   page.value = 1
   load()
 }
+
+// 初始加载(缺陷 4 修复):进页即拉一次,与"查询"同一入口(search 回第 1 页);
+// lazy=true 的页面(确需手动触发)跳过。挂载时机在 DOM 就绪后,el-table 可直接消费。
+onMounted(() => {
+  if (!props.lazy) search()
+})
 
 // 空值统一显示占位符(0/false 等合法值不受影响)
 const formatCell = (row, prop) => {

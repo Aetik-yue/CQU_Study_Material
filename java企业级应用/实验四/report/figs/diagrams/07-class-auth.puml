@@ -1,0 +1,119 @@
+@startuml
+!include style.puml
+skinparam backgroundColor #FFFFFF
+skinparam class {
+    BackgroundColor #F2F7FF
+    BorderColor #4A6FA5
+}
+skinparam interface {
+    BackgroundColor #EEF4FF
+    BorderColor #4A6FA5
+}
+
+title 鉴权体系类图（三级鉴权 + 双 token + 数据权限）
+
+interface ScorePolicy {
+    + BigDecimal total(BizScore)
+    + BigDecimal[] weights()
+}
+
+class AbstractScorePolicy {
+    + {final} BigDecimal total(BizScore)
+    # {abstract} BigDecimal[] weights()
+}
+
+class DefaultScorePolicy {
+    - WEIGHTS = 20/20/20/40
+}
+class ExperimentScorePolicy {
+    - WEIGHTS = 15/15/30/40
+}
+class ScorePolicyFactory {
+    + BigDecimal recalc(BizScore)
+    + BigDecimal[] weightsOf(courseType)
+}
+class GpaPolicy {
+    + BigDecimal computeGpa(List~Pair~)
+}
+
+ScorePolicy <|.. AbstractScorePolicy
+AbstractScorePolicy <|-- DefaultScorePolicy
+AbstractScorePolicy <|-- ExperimentScorePolicy
+ScorePolicyFactory ..> ScorePolicy : 按课程类型选择
+ScorePolicyFactory ..> GpaPolicy
+
+class JwtTokenProvider {
+    + String createAccess(uid, name, roles, ttlMin)
+    + TokenPayload parse(String jwt)
+}
+class RefreshTokenService {
+    - recentRotations: Caffeine(60s)
+    + TokenResponse rotate(oldRaw)
+    + void revokeAllByUser(uid)
+}
+class LoginUser {
+    - Long userId
+    - Set~String~ roles
+    - Set~String~ permissions
+    - DataScope dataScope
+    + boolean hasPermission(String)
+}
+enum DataScope {
+    ALL(3)
+    SELF(2)
+    NONE(1)
+    + boolean widerThan(DataScope)
+}
+
+class UserContext {
+    - ThreadLocal~LoginUser~
+    + {static} void set(LoginUser)
+    + {static} LoginUser getRequired()
+    + {static} void clear()
+}
+
+class JwtAuthInterceptor {
+    + boolean preHandle(request, response, handler)
+}
+class PermissionInterceptor {
+    - RULES: List~Rule~
+    + boolean preHandle(request, response, handler)
+}
+class PermissionAspect {
+    + Object around(ProceedingJoinPoint)
+}
+class AuthorizationFacade {
+    + @Cacheable LoginUser loadLoginUser(uid)
+    + @CacheEvict void evictUser(uid)
+    + @CacheEvict(allEntries) void evictAllUsers()
+    + List~MenuNode~ menuTree(uid)
+}
+class DataScopeResolver {
+    + Long findStudentIdByUserId(uid)
+    + List~Long~ findTaughtClassIdsByUserId(uid)
+    + void assertClassReadable(LoginUser, classId)
+    + void assertStudentSelf(LoginUser, studentId)
+}
+
+JwtAuthInterceptor ..> JwtTokenProvider : 验签
+JwtAuthInterceptor ..> UserContext : 注入
+JwtAuthInterceptor ..> AuthorizationFacade : 聚合权限
+PermissionInterceptor ..> UserContext : 取权限集
+PermissionAspect ..> UserContext : 取权限集
+AuthorizationFacade ..> DataScope : 解析
+AuthorizationFacade ..> LoginUser : 构建
+RefreshTokenService ..> LoginUser
+DataScopeResolver ..> LoginUser
+DataScopeResolver ..> DataScope
+
+note bottom of PermissionAspect
+  @RequiresPermission 注解 + Spring AOP
+  对位实验二的 JDK 动态代理
+end note
+
+note bottom of AuthorizationFacade
+  缓存失效收口：evictUser / evictUsers /
+  evictAllUsers 三档（Caffeine 5min 兜底）
+end note
+
+@enduml

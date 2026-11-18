@@ -1,0 +1,97 @@
+@startuml
+!include style.puml
+skinparam backgroundColor #FFFFFF
+skinparam component {
+    BackgroundColor #F2F7FF
+    BorderColor #4A6FA5
+    FontColor #1F3864
+}
+skinparam rectangle {
+    BackgroundColor #EEF4FF
+    BorderColor #4A6FA5
+}
+skinparam database {
+    BackgroundColor #FFF3E0
+    BorderColor #B8860B
+}
+skinparam nodesep 10
+skinparam ranksep 24
+
+title 软件架构图（前后端分离 · SpringBoot 分层）
+
+package "浏览器 SPA（gradeboot-ui · Vite 构建）" {
+    [Vue 3 + Element Plus] as SPA_UI
+    [Vue Router\n动态路由（按 MENU 权限）] as SPA_ROUTER
+    [Pinia\nauth / permission / notify] as SPA_STORE
+    [Axios 请求层\nBearer 注入 · 401 单飞刷新] as SPA_HTTP
+    [ECharts\n直方图/雷达/大屏] as SPA_CHART
+}
+
+package "SpringBoot 后端（gradeboot · :8080）" {
+    rectangle "接入层" {
+        [JwtAuthInterceptor\n登录态（Bearer / SSE token）] as L1
+        [PermissionInterceptor\nURL 级鉴权（RULES 规则表）] as L2
+        [PermissionAspect\n@RequiresPermission 操作级] as L3
+    }
+    rectangle "控制层 @RestController" {
+        [AuthController] as C1
+        [ScoreController\nRankController] as C2
+        [StatsController] as C3
+        [WarningController] as C4
+        [Rbac 6 Controller] as C5
+        [TaskController] as C6
+        [NotificationController\n（SSE 端点）] as C7
+        [DashboardController\nProfileController] as C8
+    }
+    rectangle "业务层 Service" {
+        [ScoreService\n字段级 CAS + FOR UPDATE] as S1
+        [RankService\n窗口函数排名 / GPA] as S2
+        [StatsService] as S3
+        [WarningEvaluator\n发布事件扇出] as S4
+        [AuthorizationFacade\n权限聚合（Caffeine 缓存）] as S5
+        [DataScopeResolver\n数据权限判定] as S6
+        [TaskService（写侧状态机）] as S7
+    }
+    rectangle "横切" {
+        [Spring Event\n审计 / 发布 / 任务完成\n（AFTER_COMMIT）] as X1
+        [@Async 四线程池\naudit / task / notify / warn] as X2
+        [SsePushService\n注册表 + 30s 心跳] as X3
+    }
+    rectangle "持久层 MyBatis-Plus" {
+        [BaseMapper + 注解 SQL\nRANK / FOR UPDATE] as M1
+        [分页插件 / 字段自动填充] as M2
+    }
+}
+
+database "MySQL 8.4\ngradeboot_db（16 表）" as DB
+
+SPA_UI --> SPA_ROUTER
+SPA_UI --> SPA_STORE
+SPA_STORE --> SPA_HTTP
+SPA_HTTP --> SPA_CHART
+SPA_HTTP --> L1 : HTTP/JSON\n（/api/**）
+
+L1 --> L2
+L2 --> L3
+L3 --> C1
+L3 --> C2
+L3 --> C5
+C2 --> S1
+C2 --> S2
+C3 --> S3
+C4 --> S4
+C5 --> S5
+C6 --> S7
+C7 --> X3
+C8 --> S5
+S1 --> S6
+S4 --> S6
+S5 --> X1
+S1 --> X1
+S7 --> X1
+X1 --> X2
+S1 --> M1
+S2 --> M1
+S5 --> M1
+M1 --> DB
+@enduml

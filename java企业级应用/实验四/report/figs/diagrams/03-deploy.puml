@@ -1,0 +1,58 @@
+@startuml
+!include style.puml
+skinparam backgroundColor #FFFFFF
+skinparam node {
+    BackgroundColor #F2F7FF
+    BorderColor #4A6FA5
+    FontColor #1F3864
+}
+skinparam database {
+    BackgroundColor #FFF3E0
+    BorderColor #B8860B
+}
+skinparam cloud {
+    BackgroundColor #EEF4FF
+    BorderColor #4A6FA5
+}
+
+title 部署架构图（开发期 + 生产双形态）
+
+node "开发者机器" as DEV {
+    node "Vite Dev Server\n:5173" as VITE
+    node "SpringBoot\n:8080" as BOOT_DEV
+}
+
+cloud "生产形态 A：单 jar 同源部署（课程演示）" as PROD_A {
+    node "浏览器" as BR_A
+    node "gradeboot.jar\n内嵌 Tomcat + SPA 静态资源\n（同源 · 无 CORS）" as JAR_A
+}
+
+cloud "生产形态 B：Nginx 分离部署（企业形态）" as PROD_B {
+    node "浏览器" as BR_B
+    node "Nginx\n静态托管 dist\n/api 反向代理" as NGINX
+    node "SpringBoot 集群\n（可水平扩展）" as BOOT_B
+}
+
+database "MySQL 8.4\n:3306\ngradeboot_db" as DB
+
+VITE --> BOOT_DEV : /api 代理（开发期跨域）
+BOOT_DEV --> DB : JDBC
+
+BR_A --> JAR_A : HTTP\nSPA + API 同源
+JAR_A --> DB : JDBC
+
+BR_B --> NGINX : HTTP
+NGINX --> BOOT_B : /api 反向代理
+BOOT_B --> DB : JDBC
+
+note right of JAR_A
+  history 路由 404 → forward /index.html
+  （排除 /api、/actuator、/v3、/swagger-ui）
+end note
+
+note bottom of NGINX
+  静态资源与 API 分离 · 前后端可独立伸缩
+  生产 profile：关 Swagger / 关 CORS
+end note
+
+@enduml

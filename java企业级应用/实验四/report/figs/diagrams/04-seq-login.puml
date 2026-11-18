@@ -1,0 +1,55 @@
+@startuml
+!include style.puml
+skinparam backgroundColor #FFFFFF
+
+title 登录与 401 静默续期时序图
+
+actor "用户" as U
+participant "SPA\n(Vue3)" as SPA
+participant "Axios 请求层" as AX
+participant "AuthController" as AC
+participant "LoginGuard" as LG
+participant "PasswordEncoder\n(PBKDF2)" as PE
+participant "JwtTokenProvider" as JT
+participant "RefreshTokenService" as RT
+database "MySQL" as DB
+
+== 登录（验证码 + PBKDF2 + 双 token） ==
+U -> SPA: 输入用户名/密码/验证码
+SPA -> AC: POST /api/auth/login
+AC -> LG: checkLocked(username)
+LG --> AC: 未锁定（≥5 次失败锁 10 分钟）
+AC -> PE: matches(raw, hash)
+PE --> AC: 恒定时间比对通过
+AC -> JT: createAccess(uid, roles, 120min)
+JT --> AC: accessToken（HS256）
+AC -> RT: issue(refresh, 7d)
+RT -> DB: INSERT sys_login_token\n(仅存 SHA-256 哈希)
+RT --> AC: refreshToken
+AC --> SPA: {accessToken, refreshToken}
+SPA -> SPA: Pinia 持久化 → 拉取 /me\n生成动态路由
+
+== access 过期 → 单飞刷新（并发 401 只发一次） ==
+U -> SPA: 点击页面
+SPA -> AX: GET /api/my/scores
+AX -> DB: （拦截链校验通过）业务请求
+AX --> SPA: 401 access 已过期
+AX -> AX: 进入单飞队列\n（refreshPromise 共享）
+AX -> AC: POST /api/auth/refresh\n{refreshToken}
+AC -> RT: rotate(old)
+RT -> DB: CAS: revoked 0→1\n（60s 幂等窗口）
+RT --> AC: 新 token 对
+AC --> AX: {新 accessToken, 新 refreshToken}
+AX -> AX: 更新 Pinia + 重放原请求
+AX -> DB: GET /api/my/scores（新 token）
+AX --> SPA: 200 成绩数据
+
+== 旧 refresh 重放（真重放检测） ==
+AX -> AC: POST /api/auth/refresh（旧 token）
+AC -> RT: rotate(old)
+RT -> DB: 旧行已 revoked → 幂等窗口未命中
+RT -> DB: revokeAllByUser（吊销全部会话）
+RT --> AC: 423 + 安全审计
+AC --> AX: 423 重放拒绝
+
+@enduml

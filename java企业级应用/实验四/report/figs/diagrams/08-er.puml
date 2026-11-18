@@ -1,0 +1,162 @@
+@startuml
+!include style.puml
+skinparam backgroundColor #FFFFFF
+skinparam class {
+    BackgroundColor #F2F7FF
+    BorderColor #4A6FA5
+}
+skinparam entity {
+    BackgroundColor #F2F7FF
+    BorderColor #4A6FA5
+}
+
+title ER 图（gradeboot_db · 16 张表 · 逻辑外键不建物理 FK）
+
+entity "sys_user 系统用户" as sys_user {
+    * id : BIGINT PK
+    --
+    * username : VARCHAR(50) UK
+    * password : VARCHAR(100)\n(PBKDF2 哈希)
+    * real_name / email / phone
+    * status : TINYINT
+    * last_login_at / created_at / updated_at
+}
+entity "sys_role 角色" as sys_role {
+    * id : BIGINT PK
+    --
+    * code : VARCHAR(30) UK
+    * name
+    * parent_id : BIGINT（角色继承链）
+    * data_scope : ALL/SELF/NONE
+    * status
+}
+entity "sys_permission 权限" as sys_permission {
+    * id : BIGINT PK
+    --
+    * code : VARCHAR(50) UK
+    * name
+    * type : MENU/OP
+    * parent_id（权限树）
+    * path（菜单路由）
+    * icon / sort / status
+}
+entity "sys_resource 资源" as sys_resource {
+    * id : BIGINT PK
+    --
+    * code / name / url / method
+    * status
+}
+entity "sys_user_role 用户-角色" as sys_user_role {
+    * user_id + role_id : 复合 PK
+}
+entity "sys_role_permission 角色-权限" as sys_role_permission {
+    * role_id + permission_id : 复合 PK
+}
+entity "sys_audit_log 审计日志" as sys_audit_log {
+    * id : BIGINT PK
+    --
+    * user_id / username / module / operation
+    * target / result / error_msg / ip
+    * duration_ms / created_at
+}
+entity "sys_login_token 刷新令牌" as sys_login_token {
+    * id : BIGINT PK
+    --
+    * user_id
+    * token_hash : CHAR(64) UK\n(SHA-256)
+    * expires_at / revoked / created_at
+}
+entity "sys_notification 站内通知" as sys_notification {
+    * id : BIGINT PK
+    --
+    * user_id / title / content / type
+    * is_read / read_at / created_at
+}
+
+entity "biz_student 学生" as biz_student {
+    * id : BIGINT PK
+    --
+    * sno : VARCHAR(20) UK
+    * name / gender / major
+    * admin_class（行政班）
+    * phone / status
+    * user_id → sys_user（可空）
+}
+entity "biz_teacher 教师" as biz_teacher {
+    * id : BIGINT PK
+    --
+    * tno : VARCHAR(20) UK
+    * name / title / dept
+    * user_id → sys_user（可空）
+}
+entity "biz_course 课程" as biz_course {
+    * id : BIGINT PK
+    --
+    * cno : VARCHAR(20) UK
+    * name / credit / hours
+    * course_type : 必修/选修/实验
+}
+entity "biz_class 教学班" as biz_class {
+    * id : BIGINT PK
+    --
+    * class_no : VARCHAR(20) UK
+    * name / term / capacity / status
+    * course_id → biz_course
+    * teacher_id → biz_teacher
+}
+entity "biz_score 成绩（选课行）" as biz_score {
+    * id : BIGINT PK
+    --
+    * student_id → biz_student
+    * class_id → biz_class
+    * ordinary / mid_term / experiment\n/final_exam : DECIMAL(5,1)
+    * total : DECIMAL(5,1)
+    * grade : A/B/C/D/F
+    * status : 0 草稿 / 1 已发布
+    * published_at
+    * UNIQUE(student_id, class_id)
+}
+entity "biz_task 异步任务" as biz_task {
+    * id : BIGINT PK
+    --
+    * task_no : VARCHAR(32) UK
+    * task_type : SCORE_IMPORT
+    * status : QUEUED/RUNNING/\nSUCCESS/FAILED/CANCELLED
+    * progress / total\n/success_count / failed_count
+    * result_summary
+    * operator_id → sys_user
+}
+entity "biz_warning 学业预警" as biz_warning {
+    * id : BIGINT PK
+    --
+    * student_id → biz_student
+    * class_id / course_id（可空）
+    * warning_type : COURSE_FAIL/GPA_LOW
+    * level : HIGH/MID
+    * content / status
+    * handled_at
+}
+
+sys_user ||--o{ sys_user_role
+sys_role ||--o{ sys_user_role
+sys_role ||--o{ sys_role_permission
+sys_permission ||--o{ sys_role_permission
+sys_user ||--o{ sys_audit_log
+sys_user ||--o{ sys_login_token
+sys_user ||--o{ sys_notification
+sys_user ||--o| biz_student
+sys_user ||--o| biz_teacher
+biz_student ||--o{ biz_score
+biz_class ||--o{ biz_score
+biz_course ||--o{ biz_class
+biz_teacher ||--o{ biz_class
+sys_user ||--o{ biz_task
+biz_student ||--o{ biz_warning
+
+note right of biz_score
+  选课即建草稿行（四项 NULL）
+  upsert 自然键 (student_id, class_id)
+  排名窗口函数仅统计 status=1
+end note
+
+@enduml

@@ -69,8 +69,10 @@ const router = createRouter({
  * 最新权限在 MainLayout 挂载后静默刷新,见 MainLayout.vue):
  * 1) 已登录访问 /login → 回首屏(Layout redirect 按角色差异化);
  * 2) 未登录访问受保护页 → /login(携带 redirect,登录后回跳);
- * 3) 已登录且动态路由未生成 → ensureRoutes 生成后以 {...to, replace:true} 重进一次,
- *    否则 matched 为空、刷新白屏(附录A 坑 15)。
+ * 3) 已登录且动态路由未生成 → ensureRoutes 生成后按原始 URL(fullPath)重进一次,
+ *    否则 matched 为空、刷新白屏(附录A 坑 15)。注意必须按 path 重解析:
+ *    守卫收到的 to 携带旧路由表的 name/matched,原样回传会按旧 name 再匹配到
+ *    404 兜底页(截图实测缺陷 2)。
  */
 router.beforeEach((to) => {
   const auth = useAuthStore()
@@ -87,7 +89,17 @@ router.beforeEach((to) => {
   // 动态路由未生成:生成后重进一次,使新注册路由参与匹配(坑 15)
   if (!permission.routesReady) {
     permission.ensureRoutes(router)
-    return { ...to, replace: true }
+    // 截图实测缺陷 2(登录 redirect 6/6 落 404)根因修复:
+    // 不能把守卫收到的 to 对象原样 {...to, replace:true} 回传——该 to 是按
+    // "旧路由表"(尚未 addRoute 动态路由)解析出来的,携带 name='NotFound'、
+    // matched=[404 记录]、params.pathMatch 等残留;而 vue-router 的
+    // matcher.resolve 以 name 优先(vue-router.mjs:709),重定向会按旧 name
+    // 再匹配一次,稳定落 404 占位页。
+    // 改用原始 URL(fullPath)按"路径"重新解析:此时动态路由已注册,
+    // /score/center、/rbac/users 等命中 Layout children 真实页面;
+    // query/hash 显式携带(对象 location 的 path 串内嵌查询串会被 parseURL 剥掉,
+    // 必须单独传 query 字段),replace:true 保持不留历史冗余条目。
+    return { path: to.fullPath, query: to.query, hash: to.hash, replace: true }
   }
   return true
 })

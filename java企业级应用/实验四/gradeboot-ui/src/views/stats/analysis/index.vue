@@ -59,9 +59,10 @@ const loadStats = async () => {
   } finally {
     statsLoading.value = false
   }
-  // stats 卡片区 v-if 渲染后雷达容器才存在:若学生雷达先于 stats 返回,此处补渲染
+  // stats 卡片区 v-if 渲染后雷达/直方图容器才存在:若学生雷达先于 stats 返回,此处补渲染
   await nextTick()
   renderRadar(radarEl, radarVo.value)
+  renderBarChart()
 }
 
 const fmtRate = (value) => {
@@ -78,16 +79,49 @@ const binsTotal = computed(() =>
 const barEl = ref(null)
 let barChart = null
 
+/**
+ * ECharts 文字色跟随 Element Plus 深浅主题(截图实测缺陷 3 整改):
+ * canvas 的 fillStyle 不解析 CSS var(),必须取 html 上 EP 变量的计算值;
+ * 变量缺失(极端场景)退回中性灰 #909399——深浅卡片底均可读。
+ */
+const chartTextColor = () => {
+  const value = getComputedStyle(document.documentElement)
+    .getPropertyValue('--el-text-color-secondary')
+    .trim()
+  return value || '#909399'
+}
+
+/**
+ * 渲染分数段直方图。
+ *
+ * <p>缺陷 3 修复:本函数原已定义但 loadStats 从未调用(构建期被 tree-shake 消除),
+ * 页面直方图区域恒空白。现由 loadStats 拿到 bins 后(与雷达同点)调用。</p>
+ *
+ * <p>实例纪律:① 复用同一实例 + setOption(_, true) notMerge 全量替换(切班次不留旧系列);
+ * ② 容器在 v-if="stats" 下可能重新挂载(stats 置 null 再恢复),旧实例绑定已分离节点,
+ * 按 getDom() 比对不符先 dispose 再 init——与 utils/radar.js 的 WeakMap 惰性 init 同口径;
+ * ③ onUnmounted dispose + resize 监听成对清理。</p>
+ */
 const renderBarChart = () => {
   if (!barEl.value) return
+  // 容器重新挂载:旧实例画在已分离节点上,先回收再按新 DOM init
+  if (barChart && barChart.getDom() !== barEl.value) {
+    barChart.dispose()
+    barChart = null
+  }
   if (!barChart) barChart = echarts.init(barEl.value)
   const bins = stats.value?.bins || []
+  const axisColor = chartTextColor()
   barChart.setOption(
     {
       tooltip: { trigger: 'axis' },
       grid: { left: 44, right: 20, top: 32, bottom: 28 },
-      xAxis: { type: 'category', data: bins.map((bin) => bin.label) },
-      yAxis: { type: 'value', minInterval: 1 },
+      xAxis: {
+        type: 'category',
+        data: bins.map((bin) => bin.label),
+        axisLabel: { color: axisColor, interval: 0 }
+      },
+      yAxis: { type: 'value', minInterval: 1, axisLabel: { color: axisColor } },
       series: [
         {
           name: '人数',
@@ -166,12 +200,21 @@ const handleResize = () => {
   resizeRadar(radarEl)
 }
 
+// 主题切换(html.dark class)后重绘直方图:ECharts 文字色取的是 EP CSS 变量计算值,
+// 不会随 class 切换自动刷新;监听 class 变化按新主题重设(雷达无文字色诉求,不重绘)
+const themeObserver = new MutationObserver(() => renderBarChart())
+
 onMounted(() => {
   window.addEventListener('resize', handleResize)
+  themeObserver.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ['class']
+  })
 })
 
 onUnmounted(() => {
   window.removeEventListener('resize', handleResize)
+  themeObserver.disconnect()
   barChart?.dispose()
   barChart = null
   disposeRadar(radarEl)
