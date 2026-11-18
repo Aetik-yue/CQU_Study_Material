@@ -195,3 +195,15 @@ export const classStats = (classId) => request.get(`/stats/class/${classId}`)
  *          excellentRate,top10:Array<{studentName,total}>}>> ClassCompareVO list
  */
 export const bigscreenStats = () => request.get('/stats/bigscreen')
+
+/**
+ * 仪表盘统计(GET /api/dashboard/stats,M7):按登录角色由后端裁剪返回,
+ * 前端不自行按角色拼口径,只消费 cards/trend7d。
+ * @returns Promise<{role:string,cards:Array<{key,label,value}>,trend7d:Array<{date,count}>}>
+ *          role: ADMIN/TEACHER/STUDENT(服务端按 LoginUser 判定);
+ *          cards: 角色裁剪后的指标卡(ADMIN 全库计数+今日审计+任务脉动;
+ *                 TEACHER 任教班计数+待发布;STUDENT 选课数+GPA+未读);
+ *          trend7d: 近 7 日审计折线(date 'MM-dd'——后端 DashboardService
+ *                   TREND_LABEL 已格式化,前端原样渲染横轴;count 数值)
+ */
+export const dashboardStats = () => request.get('/dashboard/stats')

@@ -1,10 +1,12 @@
 <script setup>
-import { computed, onMounted, ref } from 'vue'
+import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import * as ElementPlusIconsVue from '@element-plus/icons-vue'
 import { useAuthStore } from '@/stores/auth'
 import { usePermissionStore } from '@/stores/permission'
+import { useNotifyStore } from '@/stores/notify'
 import { me as meApi } from '@/api/auth'
+import { formatShort } from '@/utils/datetime'
 // gb_theme 属非 JSON 裸字符串场景,写偏好走 raw 系(评审整改第 2 轮 #4:不再裸调 localStorage)
 import { writeRaw } from '@/utils/storage'
 
@@ -12,6 +14,10 @@ const route = useRoute()
 const router = useRouter()
 const auth = useAuthStore()
 const permission = usePermissionStore()
+const notify = useNotifyStore()
+
+// 铃铛下拉最多展示的最近未读条数(store 的 recent 已滤未读,此处截断展示量)
+const RECENT_MAX = 5
 
 // 侧边栏折叠态(el-menu :collapse 支持)
 const isCollapse = ref(false)
@@ -86,10 +92,13 @@ const currentMenuName = computed(() => {
 const avatarText = computed(() => (auth.user?.realName || auth.user?.username || '?').slice(0, 1))
 
 /**
- * 挂载后静默刷新最新用户/权限/菜单(fire-and-forget)。
- * 说明:登录流程内已拉取过一次 me;此处再拉用于覆盖"刷新页面/长期驻留"场景。
- * 口径:权限集合若变化,侧边菜单(响应式)立即更新;动态路由表在下次重新登录
- * (或刷新页面重建路由)时全量生效——会话中不做路由热替换,权限变更重新登录全生效。
+ * 挂载后:
+ * 1) 静默刷新最新用户/权限/菜单(fire-and-forget)。登录流程内已拉取过一次 me;
+ *    此处再拉用于覆盖"刷新页面/长期驻留"场景。口径:权限集合若变化,侧边菜单
+ *    (响应式)立即更新;动态路由表在下次重新登录(或刷新页面重建路由)时全量
+ *    生效——会话中不做路由热替换,权限变更重新登录全生效。
+ * 2) 通知三件套接线(M7):拉一次未读数 + 建 SSE 流。connectSse 内部已判登录态,
+ *    并同时启动 60s 未读兜底轮询(SSE 断开时红点不冻结,见 store 注释)。
  */
 onMounted(() => {
   meApi()
@@ -100,17 +109,27 @@ onMounted(() => {
     .catch(() => {
       // 静默:401 已由请求层统一处理(单飞续期或强制重登)
     })
+  if (auth.isLoggedIn) {
+    notify.fetchUnread()
+    notify.connectSse()
+  }
+})
+
+// 组件卸载(登出跳转 /login 会卸载本布局):SSE 必须成对关闭(坑 16)
+onUnmounted(() => {
+  notify.closeSse()
 })
 
 /**
- * 退出登录:吊销 refresh + 清本地 → 移除动态路由并复位标志 → 回登录页。
- * 顺序即坑 16 口径:登出必须吊销 refresh + 清 store + 关通知流,缺一不可。
+ * 退出登录:先关 SSE(吊销/清 token 期间不再收推送,坑 16)→ 吊销 refresh +
+ * 清本地 → 移除动态路由并复位标志 → 回登录页。顺序即坑 16 口径:
+ * 登出必须吊销 refresh + 清 store + 关通知流,缺一不可。
  */
 const handleLogout = async () => {
+  notify.closeSse()
   await auth.logout()
   permission.resetRoutes()
   router.push('/login')
-  // TODO(M7): SSE 接入后必须在此 EventSource.close(),否则"退出后通知还推"(附录A 坑 16)
 }
 
 /** 用户下拉命令分发 */
@@ -120,6 +139,20 @@ const handleUserCommand = (command) => {
   } else if (command === 'logout') {
     handleLogout()
   }
+}
+
+// ---------- 通知铃铛(M7):Badge 未读数 + 下拉最近未读 ----------
+const bellVisible = ref(false)
+
+// 下拉开合驱动 store 拉取/停拉"最近未读"快照(recent 与通知中心 list 隔离)
+watch(bellVisible, (visible) => {
+  notify.setRecentOpen(visible)
+})
+
+/** 查看全部:关下拉 → 通知中心页 */
+const gotoNotifyCenter = () => {
+  bellVisible.value = false
+  router.push('/notify/center')
 }
 </script>
 
@@ -163,12 +196,39 @@ const handleUserCommand = (command) => {
           </el-breadcrumb>
         </div>
         <div class="header-right">
-          <!-- TODO(M7): SSE 接入后绑定 notify store 未读数并实时 +1(附录A 坑 16),当前为占位 0 -->
-          <span class="notify-bell" title="通知中心(M7 上线)">
-            <el-badge :value="0">
-              <el-icon :size="18"><Bell /></el-icon>
-            </el-badge>
-          </span>
+          <!-- 通知铃铛(M7):el-badge 未读数(0 时隐藏)+ 点击下拉最近 RECENT_MAX 条未读 -->
+          <el-popover
+            v-model:visible="bellVisible"
+            placement="bottom-end"
+            :width="320"
+            trigger="click"
+            :offset="8"
+          >
+            <template #reference>
+              <span class="notify-bell" title="通知中心">
+                <el-badge :value="notify.unread" :hidden="notify.unread <= 0">
+                  <el-icon :size="18"><Bell /></el-icon>
+                </el-badge>
+              </span>
+            </template>
+            <!-- 下拉面板:最近未读(标题 + 紧凑时间)+ 查看全部入口 -->
+            <div class="bell-panel">
+              <div class="bell-panel-header">未读通知</div>
+              <div v-if="notify.recent.length" class="bell-list">
+                <div v-for="item in notify.recent.slice(0, RECENT_MAX)" :key="item.id" class="bell-item">
+                  <span class="bell-item-dot" />
+                  <div class="bell-item-body">
+                    <div class="bell-item-title">{{ item.title || '新通知' }}</div>
+                    <div class="bell-item-time">{{ formatShort(item.createdAt) }}</div>
+                  </div>
+                </div>
+              </div>
+              <el-empty v-else description="暂无未读通知" :image-size="60" />
+              <div class="bell-panel-footer">
+                <el-button link type="primary" @click="gotoNotifyCenter">查看全部</el-button>
+              </div>
+            </div>
+          </el-popover>
           <!-- 深浅主题切换(M2.2 头部"深浅切换",R12 回归依赖):Sun/Moon 图标互斥 -->
           <el-tooltip :content="isDark ? '切换为浅色主题' : '切换为深色主题'" placement="bottom">
             <span class="theme-toggle" @click="toggleTheme">
@@ -287,6 +347,75 @@ const handleUserCommand = (command) => {
   display: inline-flex;
   cursor: pointer;
   color: #606266;
+}
+
+/* 铃铛下拉面板(M7):标题行 + 最近未读列表 + 查看全部页脚 */
+.bell-panel {
+  display: flex;
+  flex-direction: column;
+}
+
+.bell-panel-header {
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--el-border-color-lighter);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--el-text-color-primary);
+}
+
+.bell-list {
+  display: flex;
+  flex-direction: column;
+  max-height: 280px;
+  overflow-y: auto;
+}
+
+.bell-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--el-border-color-lighter);
+}
+
+.bell-item:last-child {
+  border-bottom: none;
+}
+
+/* 未读左点:与通知中心列表同口径(服务端未读语义色) */
+.bell-item-dot {
+  width: 7px;
+  height: 7px;
+  margin-top: 6px;
+  border-radius: 50%;
+  background-color: var(--el-color-danger);
+  flex-shrink: 0;
+}
+
+.bell-item-body {
+  min-width: 0;
+  flex: 1;
+}
+
+.bell-item-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--el-text-color-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bell-item-time {
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--el-text-color-secondary);
+}
+
+.bell-panel-footer {
+  padding-top: 8px;
+  border-top: 1px solid var(--el-border-color-lighter);
+  text-align: center;
 }
 
 .theme-toggle {

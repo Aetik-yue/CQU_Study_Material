@@ -8,6 +8,7 @@ import com.cqu.gradeboot.biz.mapper.BizStudentMapper;
 import com.cqu.gradeboot.biz.service.DataScopeResolver;
 import com.cqu.gradeboot.common.BizException;
 import com.cqu.gradeboot.common.ErrorCode;
+import com.cqu.gradeboot.common.RoleCode;
 import com.cqu.gradeboot.security.DataScope;
 import com.cqu.gradeboot.security.LoginUser;
 import com.cqu.gradeboot.security.UserContext;
@@ -183,12 +184,12 @@ public class StatsService {
         if (user.getDataScope() == DataScope.ALL) {
             return; // ADMIN 放行
         }
-        if (user.getRoles().contains("STUDENT")) {
+        if (user.getRoles().contains(RoleCode.STUDENT)) {
             // 学生仅本人（stats:view 码 STUDENT 未授，纵深防御保留）
             dataScopeResolver.assertStudentSelf(user, studentId);
             return;
         }
-        if (user.getRoles().contains("TEACHER")) {
+        if (user.getRoles().contains(RoleCode.TEACHER)) {
             // 教师：目标学生须在本人任教班中有成绩行（复用任教班解析，不复制档案反查）
             Set<Long> taught = dataScopeResolver.findTaughtClassIdsByUserId(user.getUserId())
                     .stream().collect(Collectors.toSet());

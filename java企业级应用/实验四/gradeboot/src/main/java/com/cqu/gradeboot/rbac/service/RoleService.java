@@ -5,6 +5,7 @@ import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.cqu.gradeboot.common.BizException;
 import com.cqu.gradeboot.common.ErrorCode;
+import com.cqu.gradeboot.common.RoleCode;
 import com.cqu.gradeboot.common.PageResult;
 import com.cqu.gradeboot.event.AuditPublisher;
 import com.cqu.gradeboot.rbac.dto.RolePageQuery;
@@ -57,7 +58,7 @@ import java.util.stream.Collectors;
 public class RoleService {
 
     /** 内置角色码集合（禁改禁删，按 code 判定） */
-    private static final Set<String> BUILTIN_CODES = Set.of("ADMIN", "TEACHER", "STUDENT");
+    private static final Set<String> BUILTIN_CODES = Set.of(RoleCode.ADMIN, RoleCode.TEACHER, RoleCode.STUDENT);
 
     /** 角色 Mapper */
     private final SysRoleMapper sysRoleMapper;

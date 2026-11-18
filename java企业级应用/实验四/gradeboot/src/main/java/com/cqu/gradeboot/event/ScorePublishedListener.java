@@ -60,10 +60,13 @@ import java.util.stream.Collectors;
  * （不设 fallbackExecution）——发布端 ScoreService.publish 恒为 @Transactional，
  * 事件必在事务内发布，"无事务即无通知"正是本类想要的时序保证。</p>
  *
- * <p><strong>M7 SSE 接入点</strong>：通知落库循环之后（下方标注 TODO 位置）
- * 追加 SsePushService.pushToStudents(accountIds, title)——发布后学生 3 秒内
- * 收到实时推送（implement.md M7.2 事件链：发布 → 落库 + emitter.send）。
- * M5 仅落库，SSE 通道随 M7 通知中心实现。</p>
+ * <p><strong>M7 SSE 接入（M7.2 实现）</strong>：通知落库循环之后调
+ * {@link com.cqu.gradeboot.notify.SsePushService#pushToAccounts}（accountIds,
+ * TITLE, content, TYPE_SCORE）——发布后在线学生 3 秒内收到实时推送
+ * （implement.md M7.2 事件链：发布 → 落库 + emitter.send(Event:"notify",
+ * payload:{title, content, type})，前端 EventSource onmessage 后红点 +1
+ * 并按 type=SCORE 映射 ElNotification toast 语义色）。
+ * 推送失败不外抛（断线用户刷新通知中心仍见已落库通知，见 push 失败语义）。</p>
  *
  * @author 20240395严浩睿
  */
@@ -88,16 +91,22 @@ public class ScorePublishedListener {
     /** 学生 Mapper（档案 id -> 登录账号 id 换算） */
     private final BizStudentMapper bizStudentMapper;
 
+    /** SSE 推送服务（M7.2：通知落库后实时推送在线学生） */
+    private final com.cqu.gradeboot.notify.SsePushService ssePushService;
+
     /**
      * 构造注入。
      *
      * @param sysNotificationMapper 通知 Mapper
      * @param bizStudentMapper      学生 Mapper
+     * @param ssePushService        SSE 推送服务（M7.2 实时推送）
      */
     public ScorePublishedListener(SysNotificationMapper sysNotificationMapper,
-                                  BizStudentMapper bizStudentMapper) {
+                                  BizStudentMapper bizStudentMapper,
+                                  com.cqu.gradeboot.notify.SsePushService ssePushService) {
         this.sysNotificationMapper = sysNotificationMapper;
         this.bizStudentMapper = bizStudentMapper;
+        this.ssePushService = ssePushService;
     }
 
     /**
@@ -125,6 +134,8 @@ public class ScorePublishedListener {
                             .stream()
                             .collect(Collectors.toMap(BizStudent::getId, Function.identity(), (a, b) -> a));
             int written = 0;
+            // M7.2：落库成功的账号 id 收集（推送接收者；未绑定账号学生不入列）
+            List<Long> accountIds = new java.util.ArrayList<>();
             for (Long studentId : studentIds) {
                 BizStudent student = studentById.get(studentId);
                 // 无档案或未绑定登录账号：sys_notification.user_id 无合法接收者，跳过
@@ -139,13 +150,15 @@ public class ScorePublishedListener {
                 row.setIsRead(UNREAD);
                 // createdAt/updatedAt 由 MetaObjectHandler strict 填充（null 才填）
                 sysNotificationMapper.insert(row);
+                accountIds.add(student.getUserId());
                 written++;
             }
             log.info("[score-publish] notifications written: classId={} students={} rows={}",
                     event.getClassId(), studentIds.size(), written);
-            // TODO(M7 SSE 接入点): ssePushService.pushToStudents(accountIds, TITLE)
-            //   —— implement.md M7.2：发布 → 落库 + emitter.send(Event:"notify", payload:title)，
-            //   前端 EventSource onmessage 后红点 +1 并 ElNotification toast（3 秒内可达）。
+            // M7.2 SSE 实时推送（落库之后）：在线学生秒级收到"成绩发布"事件推送；
+            // 不在线（无注册连接）时静默跳过——通知已落库，前端刷新/进页面可见。
+            // type=SCORE 与落库行同字典（前端 store 按 type 映射 toast 语义色）
+            ssePushService.pushToAccounts(accountIds, TITLE, content, TYPE_SCORE);
         } catch (Exception e) {
             // 通知失败不阻断发布主流程，但必须 error 级暴露（与审计 warn 语义区分）
             log.error("[score-publish] failed to persist notifications: classId={}",

@@ -10,6 +10,7 @@ import com.cqu.gradeboot.common.ErrorCode;
 import com.cqu.gradeboot.common.Result;
 import com.cqu.gradeboot.event.AuditEvent;
 import com.cqu.gradeboot.event.AuditPublisher;
+import com.cqu.gradeboot.notify.SsePushService;
 import com.cqu.gradeboot.rbac.entity.SysUser;
 import com.cqu.gradeboot.rbac.mapper.SysUserMapper;
 import com.cqu.gradeboot.security.CaptchaService;
@@ -41,8 +42,9 @@ import java.util.Map;
 /**
  * 认证接口（/api/auth/**，M2.1）。
  *
- * <p>五个端点：验证码获取、登录（双 token 签发）、刷新（轮换 + 重放检测）、
- * 登出（吊销 refresh）、当前用户信息（权限快照 + 菜单树）。
+ * <p>六个端点：验证码获取、登录（双 token 签发）、刷新（轮换 + 重放检测）、
+ * 登出（吊销 refresh + 驱逐该账号全部 SSE 连接）、SSE 短时 token 签发
+ * （M7 SSE 通道鉴权专用）、当前用户信息（权限快照 + 菜单树）。
  * 登录安全闭环：LoginGuard 锁定检查 &rarr; 验证码校验（可开关）&rarr;
  * PBKDF2 比对 &rarr; 账号启用校验 &rarr; 签发双 token &rarr; 成败均审计。</p>
  *
@@ -54,6 +56,17 @@ public class AuthController {
 
     /** 日志记录器 */
     private static final Logger log = LoggerFactory.getLogger(AuthController.class);
+
+    /**
+     * SSE 短时 token 有效期（分钟，M7 SSE 专用）。
+     *
+     * <p>口径（implement.md M2.1 JwtTokenProvider 四参重载 + 附录A 坑 11）：
+     * SSE 端点 EventSource 无法携带 Authorization 头，token 只能走
+     * {@code ?access_token=} query——进入 URL 就有被访问日志/代理日志留痕的
+     * 风险，故该通道专用 token 的暴露面从常规 access 的 2 小时收敛到
+     * <strong>5 分钟</strong>（即使留痕也仅在极短窗口内有效，且只读通知流）。</p>
+     */
+    private static final long SSE_TOKEN_TTL_MINUTES = 5L;
 
     /**
      * 预置 dummy 口令哈希（评审整改 A5：登录时序侧信道消除）。
@@ -94,6 +107,17 @@ public class AuthController {
     private final AuditPublisher auditPublisher;
 
     /**
+     * SSE 推送服务（登出时驱逐该账号全部在线连接）。
+     *
+     * <p>依赖方向说明：auth &rarr; notify（上层认证模块调用通知模块的数据面
+     * 清理），notify 自身只依赖 security（UserContext），不构成包级环；
+     * 反向把 SsePushService 注入 security 包的 RefreshTokenService 会让底层
+     * 安全组件依赖上层通知模块（security &harr; notify 双向依赖），故驱逐动作
+     * 放在调用点（本类 logout / ProfileService 改密）显式执行。</p>
+     */
+    private final SsePushService ssePushService;
+
+    /**
      * 构造注入全部依赖。
      *
      * @param sysUserMapper        用户 Mapper
@@ -105,6 +129,7 @@ public class AuthController {
      * @param captchaService       验证码服务
      * @param loginGuard           登录失败防护
      * @param auditPublisher       审计事件发布器
+     * @param ssePushService       SSE 推送服务（登出驱逐连接）
      */
     public AuthController(SysUserMapper sysUserMapper,
                           PasswordEncoder passwordEncoder,
@@ -114,7 +139,8 @@ public class AuthController {
                           AuthorizationFacade authorizationFacade,
                           CaptchaService captchaService,
                           LoginGuard loginGuard,
-                          AuditPublisher auditPublisher) {
+                          AuditPublisher auditPublisher,
+                          SsePushService ssePushService) {
         this.sysUserMapper = sysUserMapper;
         this.passwordEncoder = passwordEncoder;
         this.jwtTokenProvider = jwtTokenProvider;
@@ -124,6 +150,7 @@ public class AuthController {
         this.captchaService = captchaService;
         this.loginGuard = loginGuard;
         this.auditPublisher = auditPublisher;
+        this.ssePushService = ssePushService;
     }
 
     /**
@@ -224,10 +251,16 @@ public class AuthController {
     }
 
     /**
-     * 登出：吊销提交的 refreshToken（幂等）+ LOGOUT 审计。
+     * 登出：吊销提交的 refreshToken（幂等）+ 驱逐该账号全部 SSE 连接 + LOGOUT 审计。
      *
      * <p>需要登录态（不在白名单）：userId 取 UserContext；即使 refreshToken 无效
      * 也返回成功（不暴露 token 有效性，前端本地态照常清理）。</p>
+     *
+     * <p><strong>SSE 驱逐（M7 评审整改）</strong>：refresh 吊销只终结"续期"能力，
+     * 已建立的 SSE 长连接是无状态的（JWT 验签通过即持续推送），若不显式驱逐，
+     * 登出后旧连接仍会收到实时通知（坑 16"退出后通知还推"的服务端半边）。
+     * {@link SsePushService#removeByUser} 关闭该账号全部 emitter 并清理注册表，
+     * 与前端 closeSse 成对构成完整闭环。</p>
      *
      * @param request 登出请求体（@Valid）
      * @return 恒成功
@@ -236,10 +269,46 @@ public class AuthController {
     public Result<Void> logout(@Valid @RequestBody LogoutRequest request) {
         LoginUser current = UserContext.getRequired();
         refreshTokenService.revokeByRawToken(request.getRefreshToken());
+        // 登出即会话终结：驱逐该账号全部 SSE 连接（多标签页多连接一并关闭）
+        ssePushService.removeByUser(current.getUserId());
         auditPublisher.publish(AuditEvent.success(current.getUserId(), current.getUsername(),
                 "auth", "logout", "userId=" + current.getUserId(), auditPublisher.currentIp(), 0L));
         log.info("[auth] logout: {}", current.getUsername());
         return Result.ok();
+    }
+
+    /**
+     * 签发 SSE 专用短时 access token（M7 SSE 通道鉴权，登录即可）。
+     *
+     * <p>口径：{@code GET /api/auth/sse-token} 需登录态（不在匿名白名单、
+     * PermissionInterceptor 无对应规则 = 登录即可，细粒度无必要——token 只用于
+     * 建立本人通知流），用 {@link JwtTokenProvider#createAccess(long, String, Set, long)}
+     * 四参重载按当前登录身份签发 <strong>5 分钟短 TTL</strong> 的 access token，
+     * 返回 {@code {token, expiresInMinutes}}。</p>
+     *
+     * <p><strong>为什么 SSE 要专用短 token（附录A 坑 11 + M2.1 文档口径）</strong>：
+     * EventSource 不能携带自定义 header，token 只能走
+     * {@code /api/notifications/stream?access_token=} query——进 URL 就有被
+     * 访问日志/代理日志留痕的风险。常规 access 是 2 小时，留痕窗口过大；本端点
+     * 把 URL 暴露面收敛到 5 分钟，且该 token 只读（仅能建通知流）。实现落地后
+     * JwtAuthInterceptor 的 SSE query 特判原样验签通过（同一把 HS256 密钥、
+     * 同一 claims 结构，仅 exp 不同）。</p>
+     *
+     * @return {token, expiresInMinutes} 短时 access token
+     * @throws BizException 未登录 401
+     */
+    @GetMapping("/sse-token")
+    public Result<Map<String, Object>> sseToken() {
+        LoginUser current = UserContext.getRequired();
+        String token = jwtTokenProvider.createAccess(
+                current.getUserId(), current.getUsername(), current.getRoles(),
+                SSE_TOKEN_TTL_MINUTES);
+        Map<String, Object> data = new LinkedHashMap<>();
+        data.put("token", token);
+        data.put("expiresInMinutes", SSE_TOKEN_TTL_MINUTES);
+        log.debug("[auth] sse-token issued: userId={} ttlMinutes={}",
+                current.getUserId(), SSE_TOKEN_TTL_MINUTES);
+        return Result.ok(data);
     }
 
     /**

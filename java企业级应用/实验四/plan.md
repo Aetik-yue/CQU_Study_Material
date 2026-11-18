@@ -205,6 +205,7 @@ REST 约定：`GET /api/<模块>` 分页列表（query 参数）、`POST /api/<�
 | /api/warnings | GET/PUT | warn:view/:handle | TEACHER/ADMIN |
 | /api/my/scores · /api/my/rank | GET | my:score | STUDENT |
 | /api/notifications · /api/notifications/stream(SSE) | GET/SSE | notify:view（只看本人） | 全部 |
+| /api/auth/sse-token | GET | 登录即可（SSE 专用 5 分钟短时 token） | 全部 |
 | /api/profile · /api/profile/password | GET/PUT | profile:view（实现口径：登录级码，三角色全授） | 全部 |
 | /api/rbac/users · roles · permissions · resources | CRUD | rbac:user/:role/:perm/:res | ADMIN |
 | /api/rbac/audits · /api/rbac/tasks | GET | rbac:audit/:task | ADMIN |

@@ -11,6 +11,7 @@ import com.cqu.gradeboot.biz.mapper.BizStudentMapper;
 import com.cqu.gradeboot.biz.mapper.BizTeacherMapper;
 import com.cqu.gradeboot.common.BizException;
 import com.cqu.gradeboot.common.ErrorCode;
+import com.cqu.gradeboot.common.RoleCode;
 import com.cqu.gradeboot.security.DataScope;
 import com.cqu.gradeboot.security.LoginUser;
 import org.springframework.stereotype.Service;
@@ -128,7 +129,7 @@ public class DataScopeResolver {
         if (user.getDataScope() == DataScope.ALL) {
             return; // ADMIN：全部可见
         }
-        if (user.getRoles().contains("TEACHER")) {
+        if (user.getRoles().contains(RoleCode.TEACHER)) {
             Long teacherId = findTeacherIdByUserId(user.getUserId());
             if (teacherId != null) {
                 long taught = bizClassMapper.selectCount(new LambdaQueryWrapper<BizClass>()
@@ -140,7 +141,7 @@ public class DataScopeResolver {
             }
             throw new BizException(ErrorCode.FORBIDDEN, "只能查看本人任教的教学班");
         }
-        if (user.getRoles().contains("STUDENT")) {
+        if (user.getRoles().contains(RoleCode.STUDENT)) {
             Long studentId = findStudentIdByUserId(user.getUserId());
             if (studentId != null) {
                 long selected = bizScoreMapper.selectCount(new LambdaQueryWrapper<BizScore>()
@@ -168,7 +169,7 @@ public class DataScopeResolver {
         if (user.getDataScope() == DataScope.ALL) {
             return; // ADMIN：放行
         }
-        if (user.getRoles().contains("STUDENT")) {
+        if (user.getRoles().contains(RoleCode.STUDENT)) {
             Long selfId = findStudentIdByUserId(user.getUserId());
             if (selfId != null && selfId.equals(studentId)) {
                 return;

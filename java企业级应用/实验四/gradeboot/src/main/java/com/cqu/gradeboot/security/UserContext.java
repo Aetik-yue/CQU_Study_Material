@@ -16,6 +16,13 @@ import com.cqu.gradeboot.common.ErrorCode;
  * ——例如匿名请求拿到上一个已登录用户的权限。清理动作已固定写在
  * JwtAuthInterceptor.afterCompletion，任何后续改造不得移除该调用。</p>
  *
+ * <p><strong>SSE 异步路径的清理变体（坑 4 的长连接形态，M7）</strong>：
+ * SSE 流是异步长连接，{@code afterCompletion} 会延迟到连接关闭才执行
+ * （Spring 异步语义），等不起——故 {@code NotificationController.stream}
+ * 在注册进 SsePushService 后<strong>立即显式</strong>调用 {@link #clear()}，
+ * 防 ThreadLocal 在工作线程归还 Tomcat 池后长期滞留造成身份串用。该调用
+ * 与 afterCompletion 的清理并存不冲突（clear 幂等，remove 未设置值也安全）。</p>
+ *
  * @author 20240395严浩睿
  */
 public final class UserContext {

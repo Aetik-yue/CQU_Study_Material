@@ -47,12 +47,12 @@ import org.springframework.transaction.event.TransactionalEventListener;
  * CANCELLED→「导入已取消」（取消也是终态，发起人同样需要结论）；
  * 未知状态兜底「任务完成」。</p>
  *
- * <p><strong>M7 SSE 接入点</strong>：通知落库之后（下方标注 TODO 位置）追加
- * SsePushService.pushToUser(operatorId, title, content)——implement.md M6
- * 事件链"导入完成"→ M7.2：落库 + emitter.send(Event:"notify", payload:title)，
- * 教师上传导入文件后即可实时收到导入结论（3 秒内可达）。
- * M6 仅落库，SSE 通道随 M7 通知中心实现（与 {@link ScorePublishedListener}
- * 同款接入点，两处对称）。</p>
+ * <p><strong>M7 SSE 接入（M7.2 实现）</strong>：通知落库之后调
+ * {@link com.cqu.gradeboot.notify.SsePushService#push}（operatorId, title,
+ * content, TYPE_TASK）——implement.md M6 事件链"导入完成"→ M7.2：落库 +
+ * emitter.send(Event:"notify", payload:{title, content, type})，教师上传
+ * 导入文件后即可实时收到导入结论（3 秒内可达，type=TASK 映射 toast 语义色）。
+ * 推送失败不外抛（断线用户刷新通知中心仍见已落库通知）。</p>
  *
  * @author 20240395严浩睿
  */
@@ -71,13 +71,19 @@ public class TaskCompletedListener {
     /** 通知 Mapper */
     private final SysNotificationMapper sysNotificationMapper;
 
+    /** SSE 推送服务（M7.2：通知落库后实时推送发起人） */
+    private final com.cqu.gradeboot.notify.SsePushService ssePushService;
+
     /**
      * 构造注入。
      *
      * @param sysNotificationMapper 通知 Mapper
+     * @param ssePushService        SSE 推送服务（M7.2 实时推送）
      */
-    public TaskCompletedListener(SysNotificationMapper sysNotificationMapper) {
+    public TaskCompletedListener(SysNotificationMapper sysNotificationMapper,
+                                 com.cqu.gradeboot.notify.SsePushService ssePushService) {
         this.sysNotificationMapper = sysNotificationMapper;
+        this.ssePushService = ssePushService;
     }
 
     /**
@@ -113,10 +119,10 @@ public class TaskCompletedListener {
             sysNotificationMapper.insert(row);
             log.info("[task] completion notification written: taskNo={} status={} operatorId={}",
                     event.getTaskNo(), event.getStatus(), event.getOperatorId());
-            // TODO(M7 SSE 接入点): ssePushService.pushToUser(operatorId, title, content)
-            //   —— implement.md M6 事件链"导入完成"→ M7.2：落库 + emitter.send(Event:"notify",
-            //   payload:title)，前端 EventSource onmessage 后红点 +1 并 ElNotification toast
-            //   （3 秒内可达）。M6 仅落库，SSE 通道随 M7 通知中心实现（与 ScorePublishedListener 对称）。
+            // M7.2 SSE 实时推送（落库之后）：发起人在线则秒级收到导入结论；
+            // 不在线（无注册连接）时静默跳过——通知已落库，前端刷新/进页面可见。
+            // type=TASK 与落库行同字典（前端 store 按 type 映射 toast 语义色）
+            ssePushService.push(event.getOperatorId(), title, content, TYPE_TASK);
         } catch (Exception e) {
             // 通知失败不阻断主流程，但必须 error 级暴露（与审计 warn 语义区分）
             log.error("[task] failed to persist completion notification: taskNo={}",

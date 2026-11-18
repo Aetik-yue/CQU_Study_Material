@@ -376,7 +376,7 @@ Controller×5（`biz/controller/`）：StudentController、TeacherController、C
 ### M7.1 学业预警中心（biz/ + views/stats/warnings.vue）
 
 - 生成时机：**成绩发布事件**触发 `WarningEvaluator`（@Async 监听）：单科 total<60 → COURSE_FAIL(HIGH)；行政班 GPA<2.0 → GPA_LOW(MID)；快照 upsert biz_warning（同人同类型未解决则更新）+ 推送通知；
-- `GET /api/warnings`（教师看任教班/ADMIN 全部；筛选：级别/类型/处理状态）；`PUT /api/warnings/{id}` 处理（状态 NEW→READ→RESOLVED）；
+- `GET /api/warnings`（教师看任教班/ADMIN 全部；筛选：级别/类型/处理状态）；`PUT /api/warnings/{id}/handle` 处理（状态 NEW→READ→RESOLVED；越权：教师仅任教班）；
 - 学生端：`GET /api/my/warnings` 只看本人（P1）。
 
 ### M7.2 通知中心（notify/ + views/notify/center.vue）

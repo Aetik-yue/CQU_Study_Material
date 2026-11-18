@@ -19,6 +19,7 @@ import com.cqu.gradeboot.biz.vo.AvailableClassVO;
 import com.cqu.gradeboot.biz.vo.SelectVO;
 import com.cqu.gradeboot.common.BizException;
 import com.cqu.gradeboot.common.ErrorCode;
+import com.cqu.gradeboot.common.RoleCode;
 import com.cqu.gradeboot.common.PageResult;
 import com.cqu.gradeboot.event.AuditPublisher;
 import com.cqu.gradeboot.security.DataScope;
@@ -345,7 +346,7 @@ public class SelectService {
         if (user.getDataScope() == DataScope.ALL) {
             return; // ADMIN：全部可见
         }
-        if (user.getRoles().contains("TEACHER")) {
+        if (user.getRoles().contains(RoleCode.TEACHER)) {
             Set<Long> taughtClassIds =
                     dataScopeResolver.findTaughtClassIdsByUserId(user.getUserId())
                             .stream().collect(Collectors.toSet());
@@ -357,7 +358,7 @@ public class SelectService {
             }
             return;
         }
-        if (user.getRoles().contains("STUDENT")) {
+        if (user.getRoles().contains(RoleCode.STUDENT)) {
             Long selfId = dataScopeResolver.findStudentIdByUserId(user.getUserId());
             wrapper.eq(BizScore::getStudentId, selfId == null ? -1L : selfId);
             return;
@@ -374,7 +375,7 @@ public class SelectService {
      */
     private BizStudent requireCurrentStudent() {
         LoginUser user = UserContext.getRequired();
-        if (!user.getRoles().contains("STUDENT")) {
+        if (!user.getRoles().contains(RoleCode.STUDENT)) {
             throw new BizException(ErrorCode.FORBIDDEN, "仅学生可选课/退课");
         }
         Long selfId = dataScopeResolver.findStudentIdByUserId(user.getUserId());

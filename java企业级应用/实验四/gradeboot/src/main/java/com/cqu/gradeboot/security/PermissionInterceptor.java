@@ -31,8 +31,12 @@ import java.util.regex.Pattern;
  * <p>规则表覆盖范围含 /api/**、/actuator/** 与 Swagger/OpenAPI 文档
  * （/v3/api-docs*、/swagger-ui* → rbac:metrics，仅 ADMIN，plan §5.1，
  * 评审整改 A4）；特例规则（/api/rank/gpa → my:score、M5 契约补齐的
- * /api/my/radar → my:score）必须排在对应泛规则之前（顺序敏感：
- * 先匹配者生效），WebMvcConfig 以相同模式注册本拦截器。</p>
+ * /api/my/radar → my:score、M7.1 的 /api/warnings/{id}/handle → warn:handle）
+ * 必须排在对应泛规则之前（顺序敏感：先匹配者生效），WebMvcConfig 以相同模式
+ * 注册本拦截器。M7 新增端点的双登记核对：warnings（view/handle）、
+ * notifications（GET 全子路径含 SSE /stream 与 /unread-count → notify:view；
+ * PUT read/read-all 无规则 = 登录即可）、my/warnings（复用 my 泛规则 my:score）、
+ * dashboard/stats（dashboard:view）、profile 三端点（profile:view 方法不限）。</p>
  *
  * @author 20240395严浩睿
  */
@@ -101,6 +105,10 @@ public class PermissionInterceptor implements HandlerInterceptor {
             // 学生 GPA 排名走 my:score（STUDENT 全量授码），rank:view 仅 TEACHER/ADMIN
             new Rule("^/api/rank/gpa$", "GET", "my:score"),
             new Rule("^/api/rank(/.*)?$", "GET", "rank:view"),
+            // ---- 学业预警（M7.1：handle 具体子路径规则必须排在泛 warnings 规则之前，
+            //      坑 30 双登记纪律——虽然与泛 PUT 规则同码 warn:handle，显式登记防未来
+            //      泛规则改码时漏覆盖；WarningController.handle 同码注解双登记）----
+            new Rule("^/api/warnings/[^/]+/handle$", "PUT", "warn:handle"),
             new Rule("^/api/warnings(/.*)?$", "GET", "warn:view"),
             new Rule("^/api/warnings(/.*)?$", "PUT", "warn:handle"),
             // M5 契约补齐特例（坑 30 双登记纪律；特例顺序注释：必须排在其下
@@ -111,7 +119,18 @@ public class PermissionInterceptor implements HandlerInterceptor {
             // 改码时漏覆盖学生雷达
             new Rule("^/api/my/radar$", "GET", "my:score"),
             new Rule("^/api/my(/.*)?$", "GET", "my:score"),
+            // ---- 通知中心（M7.2）----
+            // GET 宽规则覆盖 /notifications 列表、/unread-count 未读数、/stream SSE 流
+            // （坑 11：SSE 的 ?access_token= 口子在 JwtAuthInterceptor 特判，权限码
+            // 与列表同码 notify:view；NotificationController 三个 GET 方法同码双登记）。
+            // PUT /{id}/read 与 /read-all <strong>无规则</strong> = 登录即可（契约钉死：
+            // 已读是个人轻量操作，本人强制由 NotificationService 内 user_id 保证；
+            // 不挂 @RequiresPermission——挂任何码都与"登录即可"冲突）
             new Rule("^/api/notifications(/.*)?$", "GET", "notify:view"),
+            // ---- 个人中心 / 仪表盘（M7.3）----
+            // profile 方法不限（"*"）：GET 查询 / PUT 资料 / PUT 改密三端点同码
+            // profile:view（三角色种子均授，等同登录即可 + Service 本人强制）；
+            // dashboard 仅 GET（stats），三角色同授 dashboard:view（卡片按角色裁剪）
             new Rule("^/api/profile(/.*)?$", "*", "profile:view"),
             new Rule("^/api/dashboard(/.*)?$", "GET", "dashboard:view"),
             // ---- RBAC 管理 / 任务 / actuator ----

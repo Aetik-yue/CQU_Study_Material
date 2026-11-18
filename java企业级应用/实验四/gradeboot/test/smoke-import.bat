@@ -42,7 +42,7 @@ rem             -> sleep ~2s (ping -n 3) -> POST cancel -> poll until
 rem             status=CANCELLED with progress<100 (collaborative cancel
 rem             caught the task mid-run, NOT the terminal 400 of check 8)
 rem    check 12) operator cancel notification +1: poll the TASK
-rem             notification count whose content contains "已取消"
+rem             notification count whose content contains "CANCELLED"
 rem             (matched via HEX(content) LIKE the UTF-8 bytes
 rem             E5B7B2E58F96E6B688 - a Chinese literal cannot survive
 rem             this GBK code page; TaskCompletedListener wrote it)
@@ -55,11 +55,11 @@ rem             code 403 (owner/permission boundary; the outermost guard
 rem             rejects s001 before the Service owner check)
 rem  pre-cleanup) purge residue from a previous FAILED run: biz_task
 rem             SCORE_IMPORT rows + TASK notifications matched on ASCII
-rem             sno 2024999999 (sample) and on the "已取消" UTF-8 hex
+rem             sno 2024999999 (sample) and on the "CANCELLED" UTF-8 hex
 rem             (a cancelled task's notice carries no ASCII sno)
 rem  cleanup) purge the dynamic biz_task rows (task_type='SCORE_IMPORT')
 rem             and the TASK notifications of both fixtures (ASCII sno
-rem             2024999999 + the "已取消" UTF-8 hex); REPLAY the %TEMP%
+rem             2024999999 + the "CANCELLED" UTF-8 hex); REPLAY the %TEMP%
 rem             restore script to revert the 5 CL240203 draft rows to
 rem             their pre-bulk-import values (the sample-imported steady
 rem             state asserted by check 9); kill jar
@@ -73,7 +73,7 @@ rem      cleanup replays the pre-bulk snapshot so the steady state holds.
 rem    - the bat must stay pure ASCII (cmd GBK(936) parse pitfall):
 rem      all assertions use ASCII tokens (status names, numbers,
 rem      ASCII sno inside SQL LIKE) - never a Chinese literal. The one
-rem      exception is the "已取消" notice, matched by its UTF-8 hex
+rem      exception is the "CANCELLED" notice, matched by its UTF-8 hex
 rem      E5B7B2E58F96E6B688 (ASCII hex digits, no Chinese bytes in bat).
 rem ============================================================
 setlocal
@@ -174,8 +174,9 @@ rem ---- pre-cleanup: purge import residue from a previous FAILED run ----
 rem (biz_task rows of SCORE_IMPORT; the TASK notification is matched on the
 rem  ASCII fixture sno 2024999999 inside the content - Chinese literals
 rem  cannot survive this GBK code page and would match 0 rows. The cancel
-rem  notice of a CANCELLED task carries the Chinese "已取消" with NO ASCII
-rem  sno, so it is matched by its UTF-8 hex E5B7B2E58F96E6B688 via HEX().)
+rem  notice of a CANCELLED task carries the Chinese cancel word (2 chars,
+rem  UTF-8 hex E5B7B2E58F96E6B688) with NO ASCII sno in the content, so it
+rem  is matched by its UTF-8 hex via HEX() - never as a bat literal.)
 echo [smoke-import] step g) mysql pre-cleanup of import residue ...
 "%MYSQL_EXE%" -u root -proot gradeboot_db -e "DELETE FROM biz_task WHERE task_type='SCORE_IMPORT'"
 if errorlevel 1 (
@@ -480,8 +481,9 @@ if %BPG% GEQ 100 (
 echo [smoke-import] check 11 OK (collaborative cancel: status=%BST% successCount=%BSC% progress=%BPG%/100 total=%BTOT%).
 
 rem ---- check 12: operator cancel notification +1 ----
-rem A CANCELLED task's notice content is the Chinese "已取消" (no ASCII sno),
-rem matched by its UTF-8 hex E5B7B2E58F96E6B688 (GBK-safe: hex digits only).
+rem A CANCELLED task's notice content is the Chinese cancel word (2 chars,
+rem UTF-8 hex E5B7B2E58F96E6B688) with no ASCII sno, matched by its hex
+rem (GBK-safe: hex digits only).
 rem CANCEL_BEFORE was snapshotted before check 11 (see above); poll for +1.
 echo [smoke-import] check 12) poll the operator cancel TASK notification (+1, max 15s) ...
 set /a TRIES=15
@@ -502,7 +504,7 @@ echo [smoke-import] check 12 OK (operator cancel TASK notification %CANCEL_BEFOR
 
 rem ---- check 13: partial processing (successCount>0) ----
 if %BSC% LEQ 0 (
-    echo [smoke-import] FAILED. check 13 successCount=%BSC% - expected >0: the 5 valid draft rows processed before cancel - line: %BULK_LINE%
+    echo [smoke-import] FAILED. check 13 successCount=%BSC% - expected a positive count: the 5 valid draft rows processed before cancel - line: %BULK_LINE%
     goto cleanup
 )
 echo [smoke-import] check 13 OK (partial processing: successCount=%BSC% before cancel, progress frozen at %BPG%%).
@@ -511,7 +513,7 @@ rem ---- check 14: cross-owner cancel -> 403 ----
 rem admin submits a SMALL task (sample re-upload), then s001 (STUDENT, no
 rem rbac:task, not the owner) tries to cancel it -> 403 (the outermost
 rem permission guard rejects s001 before the Service owner/dataScope check).
-echo [smoke-import] check 14) admin submits a small task, s001 cancels it -> expect 403 ...
+echo [smoke-import] check 14) admin submits a small task, s001 cancels it, expect 403 ...
 curl -s -X POST -H "Authorization: Bearer %ADMIN_TOKEN%" -F "file=@test\fixtures\score-import-sample.xlsx" -F "classId=6" http://localhost:8080/api/scores/import > "%RESP%" 2>nul
 call :extract "%RESP%" "taskNo" SMALL_NO
 if "%SMALL_NO%"=="" (
