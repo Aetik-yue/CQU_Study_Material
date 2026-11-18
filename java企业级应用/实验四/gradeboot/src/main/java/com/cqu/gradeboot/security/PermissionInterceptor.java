@@ -123,6 +123,10 @@ public class PermissionInterceptor implements HandlerInterceptor {
             // M34 收尾清理：删除原 ^/api/rbac/tasks(/.*)? 死规则——前端任务页已改走
             // /api/tasks（下方现役规则），且 rbac 包内从未有 /api/rbac/tasks 控制器
             // 路由（TaskController 映射 /api/tasks），该规则永不命中，徒增维护噪音
+            // M6 新增：任务取消（具体子路径排在宽规则之前——双登记纪律坑 30；
+            // 下方 GET 宽规则不匹配 POST，但显式登记防未来 method 放宽成 "*" 时
+            // 子路径被吞；TaskController.cancel 同码 @RequiresPermission 双登记）
+            new Rule("^/api/tasks/[^/]+/cancel$", "POST", "rbac:task"),
             new Rule("^/api/tasks(/.*)?$", "GET", "rbac:task"),
             new Rule("^/actuator(/.*)?$", "*", "rbac:metrics"),
             // ---- Swagger/OpenAPI 文档（评审整改 A4，对齐 plan §5.1：仅 ADMIN，权限码 rbac:metrics）----

@@ -28,6 +28,12 @@ spring:
     time-zone: Asia/Shanghai
     generator:
       write-bigdecimal-as-plain: true
+  # ---- 文件上传（M6 Excel 导入）：单文件 10MB / 整请求 20MB——默认 1MB 对
+  #      多行成绩模板偏小（xlsx 每行约百字节量级，千行文件仍在 10MB 内）----
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 20MB
 mybatis-plus:
   configuration:
     map-underscore-to-camel-case: true

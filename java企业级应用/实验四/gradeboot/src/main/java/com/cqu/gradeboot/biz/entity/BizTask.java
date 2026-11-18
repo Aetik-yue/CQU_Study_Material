@@ -12,9 +12,10 @@ import java.time.LocalDateTime;
  * 异步任务实体（对应表 biz_task）。
  *
  * <p>Excel 成绩导入等异步任务的状态机记录：QUEUED 排队 → RUNNING 执行中
- * → SUCCESS/FAILED 终态（异常捕获后落 FAILED）；progress 每 10 行刷新一次，
- * 完成后写 result_summary（含失败明细前 5 条）。该表只有创建时间与完成时间，
- * 无 updated_at。</p>
+ * → SUCCESS/FAILED/CANCELLED 终态（异常捕获落 FAILED，operator 主动取消落
+ * CANCELLED，M6 协作式取消启用）；progress 为<strong>完成百分比 0-100</strong>，
+ * 每 10 行刷新一次，协作式取消时冻结在取消点，完成后写 result_summary
+ * （含失败明细前 5 条）。该表只有创建时间与完成时间，无 updated_at。</p>
  *
  * @author 20240395严浩睿
  */
@@ -31,10 +32,10 @@ public class BizTask {
     /** 任务类型，如 SCORE_IMPORT 成绩导入 */
     private String taskType;
 
-    /** 状态机：QUEUED 排队 / RUNNING 执行中 / SUCCESS 成功 / FAILED 失败 */
+    /** 状态机：QUEUED 排队 / RUNNING 执行中 / SUCCESS 成功 / FAILED 失败 / CANCELLED 已取消（协作式取消终态，M6 启用） */
     private String status;
 
-    /** 已处理行数 */
+    /** 完成百分比 0-100（每 10 行刷新，协作式取消时冻结在取消点） */
     private Integer progress;
 
     /** 总行数 */
@@ -116,7 +117,7 @@ public class BizTask {
     /**
      * 获取任务状态。
      *
-     * @return QUEUED / RUNNING / SUCCESS / FAILED
+     * @return QUEUED / RUNNING / SUCCESS / FAILED / CANCELLED
      */
     public String getStatus() {
         return status;
@@ -125,25 +126,25 @@ public class BizTask {
     /**
      * 设置任务状态。
      *
-     * @param status QUEUED / RUNNING / SUCCESS / FAILED
+     * @param status QUEUED / RUNNING / SUCCESS / FAILED / CANCELLED
      */
     public void setStatus(String status) {
         this.status = status;
     }
 
     /**
-     * 获取已处理行数。
+     * 获取完成百分比。
      *
-     * @return 已处理行数
+     * @return 完成百分比（0-100）
      */
     public Integer getProgress() {
         return progress;
     }
 
     /**
-     * 设置已处理行数。
+     * 设置完成百分比。
      *
-     * @param progress 已处理行数
+     * @param progress 完成百分比（0-100）
      */
     public void setProgress(Integer progress) {
         this.progress = progress;

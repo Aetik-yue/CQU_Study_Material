@@ -5,9 +5,12 @@ import com.cqu.gradeboot.biz.score.dto.PublishResult;
 import com.cqu.gradeboot.biz.score.dto.ScoreUpdateDTO;
 import com.cqu.gradeboot.biz.score.dto.SimulateDTO;
 import com.cqu.gradeboot.biz.score.service.ScoreService;
+import com.cqu.gradeboot.biz.score.vo.ImportStartVO;
 import com.cqu.gradeboot.biz.score.vo.ScoreEntryVO;
 import com.cqu.gradeboot.common.Result;
+import com.cqu.gradeboot.excel.ScoreTemplateExporter;
 import com.cqu.gradeboot.security.RequiresPermission;
+import com.cqu.gradeboot.task.ScoreImportSubmitService;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -17,6 +20,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
 import java.util.List;
@@ -28,12 +32,15 @@ import java.util.List;
  * {@code PermissionInterceptor.RULES} 有 URL 级规则（如
  * ^/api/scores/[^/]+$ PUT → score:edit），同时本类方法以同码
  * {@code @RequiresPermission} 双登记（URL 规则特例 /api/scores/export →
- * score:list 与本类 export 方法注解一致——导出为只读操作复用查询码）。</p>
+ * score:list 与本类 export 方法注解一致——导出为只读操作复用查询码；
+ * M6 新增 /api/scores/template 与 /api/scores/import 两端点同为
+ * score:import 双登记）。</p>
  *
  * <p>数据权限：班级维度操作在 Service 内统一走
  * {@code DataScopeResolver.assertClassReadable}（TEACHER 仅任教班 / ADMIN 放行），
  * 越权 403。审计口径：三个写操作（录入/生成/发布）在 Service 内
- * publishSuccess 埋点；查询/导出不审计。</p>
+ * publishSuccess 埋点；查询/导出/模板下载不审计；导入提交埋点在
+ * {@code ScoreImportSubmitService}（score:import）。</p>
  *
  * @author 20240395严浩睿
  */
@@ -46,16 +53,28 @@ public class ScoreController {
     /** Excel 导出 Service（SXSSF 带样式，坑 12） */
     private final com.cqu.gradeboot.excel.ScoreExportService scoreExportService;
 
+    /** Excel 导入模板导出 Service（XSSF，M6） */
+    private final ScoreTemplateExporter scoreTemplateExporter;
+
+    /** 导入提交编排 Service（建 QUEUED 任务 + 异步投递，M6） */
+    private final ScoreImportSubmitService scoreImportSubmitService;
+
     /**
      * 构造注入。
      *
-     * @param scoreService        成绩中心 Service
-     * @param scoreExportService  导出 Service
+     * @param scoreService            成绩中心 Service
+     * @param scoreExportService      导出 Service
+     * @param scoreTemplateExporter   导入模板导出 Service（M6）
+     * @param scoreImportSubmitService 导入提交编排 Service（M6）
      */
     public ScoreController(ScoreService scoreService,
-                           com.cqu.gradeboot.excel.ScoreExportService scoreExportService) {
+                           com.cqu.gradeboot.excel.ScoreExportService scoreExportService,
+                           ScoreTemplateExporter scoreTemplateExporter,
+                           ScoreImportSubmitService scoreImportSubmitService) {
         this.scoreService = scoreService;
         this.scoreExportService = scoreExportService;
+        this.scoreTemplateExporter = scoreTemplateExporter;
+        this.scoreImportSubmitService = scoreImportSubmitService;
     }
 
     /**
@@ -150,5 +169,45 @@ public class ScoreController {
     public void export(@RequestParam("classId") Long classId,
                        HttpServletResponse response) throws IOException {
         scoreExportService.export(classId, response);
+    }
+
+    /**
+     * 成绩导入模板下载（XSSF，两个 sheet：填写说明 + 成绩录入模板；M6）。
+     *
+     * <p>契约：{@code GET /api/scores/template}（权限码 score:import）返回
+     * xlsx 二进制，教师据模板填数后走 {@link #importScores} 上传。
+     * 模板与班级/数据无关（通用模板），无数据权限判定、不审计（下载动作）。</p>
+     *
+     * @param response Servlet 响应（二进制流直写，不走 Result 包装）
+     * @throws IOException 响应写出失败
+     */
+    @GetMapping("/api/scores/template")
+    @RequiresPermission("score:import")
+    public void template(HttpServletResponse response) throws IOException {
+        scoreTemplateExporter.write(response);
+    }
+
+    /**
+     * 成绩导入提交（multipart/form-data：file + classId；M6）。
+     *
+     * <p>契约：先落 QUEUED 任务行<strong>立即返回</strong>
+     * {@code Result<ImportStartVO>}{taskNo, totalRows}，解析/落库在异步线程
+     * （taskExecutor）；前端凭 taskNo 轮询 {@code GET /api/tasks/{taskNo}}
+     * 看进度，完成后经通知中心收结论。</p>
+     *
+     * <p>数据权限：Service 内 {@code assertClassReadable}（TEACHER 仅本人
+     * 任教班 / ADMIN 放行，越权 403）；提交审计埋点（score:import）在
+     * Service 内完成。逐行 upsert/重算/取消/通知语义见
+     * {@code ScoreImportAsyncRunner} 与 {@code task/TaskService}。</p>
+     *
+     * @param file    上传的 xlsx 文件（file 段）
+     * @param classId 目标教学班 id（classId 段）
+     * @return 任务编号与总行数
+     */
+    @PostMapping("/api/scores/import")
+    @RequiresPermission("score:import")
+    public Result<ImportStartVO> importScores(@RequestParam("file") MultipartFile file,
+                                              @RequestParam("classId") Long classId) {
+        return Result.ok(scoreImportSubmitService.submit(file, classId));
     }
 }

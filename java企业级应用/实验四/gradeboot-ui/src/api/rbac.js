@@ -11,7 +11,8 @@ import request from '@/api/request'
  *   rbac:perm   /api/rbac/permissions 列表/新增/修改/删除
  *   rbac:res    /api/rbac/resources  列表/新增/修改/删除
  *   rbac:audit  /api/rbac/audits     审计查询(只读)
- *   rbac:task   /api/tasks           任务列表/详情(只读,本人 or 全部按权限;注意非 /rbac/tasks)
+ *   rbac:task   /api/tasks           任务列表/详情/取消(详情只读;M6 增加取消动作,
+ *                                     注意非 /rbac/tasks;查询/取消均挂 rbac:task)
  * v-permission 按钮级指令与上述码一一对应(双登记纪律前端侧,M8 反射断言兜底)。
  */
 
@@ -136,18 +137,28 @@ export const deleteResource = (id) => request.delete(`/rbac/resources/${id}`)
  */
 export const listAudits = (params) => request.get('/rbac/audits', { params })
 
-// ==================== 任务(/api/tasks,只读;评审整改 A3:后端 TaskController
-// 基路径为 /api/tasks,原 /rbac/tasks 路径不存在) ====================
+// ==================== 任务(/api/tasks;评审整改 A3:后端 TaskController
+// 基路径为 /api/tasks,原 /rbac/tasks 路径不存在;M6 增加取消动作) ====================
 
 /**
- * 任务分页列表(M6 异步任务:Excel 导入等;状态机 QUEUED→RUNNING→SUCCESS/FAILED)
+ * 任务分页列表(M6 异步任务:Excel 导入等;状态机 QUEUED→RUNNING→SUCCESS/FAILED,
+ * M6 增加人工取消终态 CANCELLED)
  * @param {{page:number,size:number,keyword?:string,status?:string}} params
  */
 export const listTasks = (params) => request.get('/tasks', { params })
 
 /**
  * 任务详情(implement.md M6 轮询口径:按任务号查询 GET /api/tasks/{no};
- * plan §5.1 表写作 {id},以后端实际路由为准——若后端按 id 出参,调用方仅需换实参)
+ * plan §5.1 表写作 {id},以后端实际路由为准——若后端按 id 出参,调用方仅需换实参)。
+ * 消费方:rbac/tasks 页详情抽屉与列表轮询、score/center 导入进度面板(1.5s)。
  * @param {string|number} taskNo 任务号(biz_task.task_no)
  */
 export const getTask = (taskNo) => request.get(`/tasks/${taskNo}`)
+
+/**
+ * 取消任务(POST /api/tasks/{taskNo}/cancel,rbac:task,M6):
+ * 仅 QUEUED/RUNNING 可取消,终态后端 400(message 由请求层统一展示);
+ * 取消成功后任务转 CANCELLED(终态),轮询自然停止。
+ * @param {string|number} taskNo 任务号(biz_task.task_no)
+ */
+export const cancelTask = (taskNo) => request.post(`/tasks/${taskNo}/cancel`)

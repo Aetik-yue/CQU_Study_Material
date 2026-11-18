@@ -21,10 +21,10 @@ public class TaskVO {
     /** 任务类型（如 SCORE_IMPORT） */
     private String taskType;
 
-    /** 状态机：QUEUED / RUNNING / SUCCESS / FAILED */
+    /** 状态机：QUEUED / RUNNING / SUCCESS / FAILED / CANCELLED（协作式取消终态，M6 启用） */
     private String status;
 
-    /** 已处理行数 */
+    /** 完成百分比（0-100，task/TaskService#progress 口径；协作式取消时冻结在取消点） */
     private Integer progress;
 
     /** 总行数 */
@@ -108,7 +108,7 @@ public class TaskVO {
     /**
      * 获取任务状态。
      *
-     * @return QUEUED/RUNNING/SUCCESS/FAILED
+     * @return QUEUED/RUNNING/SUCCESS/FAILED/CANCELLED
      */
     public String getStatus() {
         return status;
@@ -124,9 +124,9 @@ public class TaskVO {
     }
 
     /**
-     * 获取已处理行数。
+     * 获取完成百分比。
      *
-     * @return 已处理行数
+     * @return 完成百分比（0-100）
      */
     public Integer getProgress() {
         return progress;

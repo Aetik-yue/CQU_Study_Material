@@ -12,6 +12,19 @@ package com.cqu.gradeboot.biz;
  *       biz_task.status 字面量为唯一事实源，两处不得各自发明状态字符串。</li>
  * </ul>
  *
+ * <p><strong>状态机全貌</strong>（条件更新 CAS，终态不可逆）：</p>
+ * <pre>
+ *   create()        -&gt; QUEUED
+ *   start()         -&gt; QUEUED  --CAS--&gt; RUNNING
+ *   progress()      -&gt; RUNNING 行刷新进度（progress = 完成百分比 0-100）
+ *   succeed()       -&gt; RUNNING --CAS--&gt; SUCCESS
+ *   fail()          -&gt; QUEUED|RUNNING --CAS--&gt; FAILED
+ *   cancel()        -&gt; QUEUED|RUNNING --CAS--&gt; CANCELLED（协作式取消，M6 启用）
+ *   finishCancelled()-&gt; CANCELLED 行补写计数/摘要（不翻状态）
+ * </pre>
+ * <p>SUCCESS / FAILED / <strong>CANCELLED</strong> 均为终态：不可再流转，
+ * cancel 对终态行 CAS 影响 0 行（调用方转 400）。</p>
+ *
  * @author 20240395严浩睿
  */
 public enum TaskStatus {
@@ -28,7 +41,7 @@ public enum TaskStatus {
     /** 失败终态：异常捕获落 FAILED，result_summary 带失败明细 */
     FAILED,
 
-    /** 已取消：预留终态（M6 未启用，枚举先行保证字典完整） */
+    /** 协作式取消终态（M6 启用）：operator 主动取消，runner 观察即停、剩余行跳过 */
     CANCELLED;
 
     /**

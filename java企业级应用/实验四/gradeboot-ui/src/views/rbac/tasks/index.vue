@@ -1,17 +1,27 @@
 <script setup>
-import { reactive, ref } from 'vue'
+import { onUnmounted, reactive, ref } from 'vue'
+import { ElMessage } from 'element-plus'
+import { RefreshLeft } from '@element-plus/icons-vue'
 import CrudTable from '@/components/CrudTable.vue'
-import { listTasks, getTask } from '@/api/rbac'
+import { listTasks, getTask, cancelTask } from '@/api/rbac'
 
 /**
- * RBAC 异步任务页(M3,只读):M6 Excel 导入等异步任务列表 + 详情抽屉。
- * 状态机 QUEUED→RUNNING→SUCCESS/FAILED;进度 el-progress;
- * 操作人显示 operatorName(VO 未定字段时回退 operatorId)。
- * 按钮级权限码:rbac:task(plan §5.1,页面访问由菜单级+URL 级控制)。
+ * RBAC 异步任务页(M3 只读 + M6 轮询增强):M6 Excel 导入等异步任务列表 + 详情抽屉。
+ * 状态机 QUEUED→RUNNING→SUCCESS/FAILED,M6 增加人工取消终态 CANCELLED;
+ * 进度列 el-progress 细条 + 百分比文字;操作人显示 operatorName(回退 operatorId)。
+ * 按钮级权限码:rbac:task(页面访问由菜单级+URL 级控制)。
  *
- * TODO(M6): 进行中任务(RUNNING/QUEUED)接入 1.5s 轮询——
- *   定时器对可见页的进行中任务逐个调 getTask(taskNo) 更新行,
- *   终态(SUCCESS/FAILED)停轮询并 refresh;组件卸载 clearInterval 防泄漏。
+ * M6 增强(替换原 TODO(M6) 占位):
+ *   1) 列表自动刷新——当前页存在 QUEUED/RUNNING 行时每 5s 刷新列表,
+ *      无进行中任务即停(与 score/center 导入对话框的 1.5s 单任务轮询互补:
+ *      那里盯单个导入任务进度,这里盯全量任务态);手动"刷新"按钮保留;
+ *   2) 操作列"取消任务"(QUEUED/RUNNING + v-permission rbac:task,popconfirm 二次确认);
+ *   3) 进度列百分比文字(细进度条,与 score/center 进度面板同口径:progress 即百分数)。
+ *   4) 列表轮询失败熔断:连续刷新失败 3 次停轮询并提示(与 score/center 单任务轮询对称)。
+ * 定时器纪律:setInterval 在轮询启停与 onUnmounted 成对 clearInterval(坑 15 同类)。
+ *
+ * TODO(M7): 通知中心 SSE 上线后,导入完成等事件可由服务端推送触发刷新,
+ * 轮询降级为兜底通道(SSE 断线时启用)。
  */
 
 // ---------- 表格列与搜索项 ----------
@@ -36,20 +46,79 @@ const searches = [
       { value: 'QUEUED', label: '排队中' },
       { value: 'RUNNING', label: '执行中' },
       { value: 'SUCCESS', label: '成功' },
-      { value: 'FAILED', label: '失败' }
+      { value: 'FAILED', label: '失败' },
+      { value: 'CANCELLED', label: '已取消' }
     ]
   }
 ]
 
 const tableRef = ref(null)
-const fetchPage = (params) => listTasks(params)
 
-// 任务状态 tag:排队 info / 执行中 primary / 成功 success / 失败 danger
+/**
+ * 列表请求:包一层探测"当前页是否存在进行中任务",据此决定列表轮询启停。
+ * CrudTable 每次加载(首屏/查询/重置/分页/refresh)都会经由此处,状态判定不漏。
+ */
+const runningInPage = ref(false)
+
+const fetchPage = async (params) => {
+  let data
+  try {
+    data = await listTasks(params)
+  } catch (e) {
+    // 单次失败不中断(瞬时网络抖动/会话刷新);提示由请求层负责,此处只做熔断:
+    // 连续失败超上限停轮询并提示(与 score/center 导入轮询对称),异常交还 CrudTable
+    // (其 load 内已 catch,保持原列表);下次手动刷新成功即自动复位并重启轮询
+    listPollFailCount += 1
+    if (listPollFailCount >= LIST_POLL_MAX_FAIL) {
+      stopListPolling()
+      ElMessage.warning('任务列表刷新失败，请稍后手动刷新重试')
+    }
+    throw e
+  }
+  listPollFailCount = 0
+  const records = Array.isArray(data?.records) ? data.records : []
+  runningInPage.value = records.some((row) => row?.status === 'QUEUED' || row?.status === 'RUNNING')
+  syncListPolling()
+  return data
+}
+
+// ---------- 列表自动轮询(M6:5s,仅当前页有进行中任务时启用) ----------
+const LIST_POLL_INTERVAL_MS = 5000
+// 连续刷新失败熔断上限(与 score/center 导入对话框的单任务轮询对称):瞬时抖动
+// 不中断,连续失败超上限则停轮询并提示,避免后端异常时仍无脑重打列表接口
+const LIST_POLL_MAX_FAIL = 3
+let listPollTimer = null
+let listPollFailCount = 0
+
+const stopListPolling = () => {
+  if (listPollTimer) {
+    window.clearInterval(listPollTimer)
+    listPollTimer = null
+  }
+  listPollFailCount = 0
+}
+
+const syncListPolling = () => {
+  if (runningInPage.value) {
+    // 幂等:已在轮询则不重复建定时器
+    if (!listPollTimer) {
+      listPollTimer = window.setInterval(() => tableRef.value?.refresh(), LIST_POLL_INTERVAL_MS)
+    }
+  } else {
+    stopListPolling()
+  }
+}
+
+// 组件卸载(路由切换等)必须清理:离开页面后不得继续打列表接口(坑 15 同类)
+onUnmounted(stopListPolling)
+
+// 任务状态 tag:排队 info / 执行中 primary / 成功 success / 失败 danger / 已取消 warning
 const STATUS_TAG = {
   QUEUED: { text: '排队中', type: 'info' },
   RUNNING: { text: '执行中', type: 'primary' },
   SUCCESS: { text: '成功', type: 'success' },
-  FAILED: { text: '失败', type: 'danger' }
+  FAILED: { text: '失败', type: 'danger' },
+  CANCELLED: { text: '已取消', type: 'warning' }
 }
 const statusTag = (row) => STATUS_TAG[row?.status] || { text: row?.status || '-', type: 'info' }
 
@@ -62,16 +131,38 @@ const countText = (value) => {
   return Number.isNaN(num) ? '-' : String(num)
 }
 
-// 进度条百分比防御:0-100 裁剪,非法值回退状态推断(失败 100,未知 0)
+/**
+ * 进度百分比(与 score/center 导入进度面板同口径):后端口径即百分数
+ * (task/TaskService#progress:progress = processed*100/total,收尾 flush 到 100;
+ * 协作式取消时冻结在取消点),直接裁剪 0-100 消费;非法值回退状态推断(成功 100,其余 0)。
+ */
 const progressOf = (row) => {
   const num = Number(row?.progress)
   if (Number.isNaN(num)) return row?.status === 'SUCCESS' ? 100 : 0
-  return Math.min(100, Math.max(0, num))
+  return Math.min(100, Math.max(0, Math.round(num)))
 }
+
+// el-progress status 枚举仅 ''/success/exception/warning(EP 2.x 校验值);RUNNING 不传即蓝色活动条
 const progressStatus = (row) => {
   if (row?.status === 'FAILED') return 'exception'
   if (row?.status === 'SUCCESS') return 'success'
+  if (row?.status === 'CANCELLED') return 'warning'
   return undefined
+}
+
+// ---------- 取消任务(M6:QUEUED/RUNNING 可取消,rbac:task) ----------
+const canCancel = (row) => row?.status === 'QUEUED' || row?.status === 'RUNNING'
+
+const handleCancelTask = async (row) => {
+  const taskNo = row?.taskNo ?? row?.id
+  try {
+    await cancelTask(taskNo)
+    ElMessage.success('任务已取消')
+  } catch (e) {
+    // 提示由请求层统一处理(如任务已结束 400,后端 message 直出)
+  }
+  // 刷新列表:取消后状态转 CANCELLED;若已无进行中任务,轮询随之自动停止
+  await tableRef.value?.refresh()
 }
 
 // ---------- 详情抽屉 ----------
@@ -111,8 +202,16 @@ const openDetail = async (row) => {
       :columns="columns"
       :searches="searches"
       :fetch="fetchPage"
-      action-width="90"
+      action-width="150"
     >
+      <!-- 工具条:手动刷新 + 自动刷新状态提示(有进行中任务时 5s 轮询) -->
+      <template #toolbar>
+        <el-button :icon="RefreshLeft" @click="tableRef?.refresh()">刷新</el-button>
+        <el-tag v-if="runningInPage" type="warning" size="small" effect="plain" class="auto-refresh-tag">
+          自动刷新中（5s）
+        </el-tag>
+      </template>
+
       <template #col-taskType="{ row }">
         <el-tag size="small" effect="plain">{{ typeText(row) }}</el-tag>
       </template>
@@ -125,7 +224,7 @@ const openDetail = async (row) => {
         <el-progress
           :percentage="progressOf(row)"
           :status="progressStatus(row)"
-          :stroke-width="10"
+          :stroke-width="8"
           class="task-progress"
         />
       </template>
@@ -138,6 +237,18 @@ const openDetail = async (row) => {
 
       <template #actions="{ row }">
         <el-button link type="primary" @click="openDetail(row)">详情</el-button>
+        <!-- 取消任务:仅 QUEUED/RUNNING 显示;无 rbac:task 权限时指令移除按钮 -->
+        <el-popconfirm
+          v-if="canCancel(row)"
+          title="取消后任务将停止处理，确认取消该任务？"
+          confirm-button-text="取消任务"
+          confirm-button-type="danger"
+          @confirm="handleCancelTask(row)"
+        >
+          <template #reference>
+            <el-button v-permission="'rbac:task'" link type="danger">取消任务</el-button>
+          </template>
+        </el-popconfirm>
       </template>
     </CrudTable>
 
@@ -170,6 +281,10 @@ const openDetail = async (row) => {
 <style scoped>
 .task-progress {
   width: 110px;
+}
+
+.auto-refresh-tag {
+  margin-left: 10px;
 }
 
 .summary-text {

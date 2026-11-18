@@ -1,7 +1,8 @@
 <script setup>
-import { computed, onMounted, ref, watch } from 'vue'
+import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { ElMessage } from 'element-plus'
+import { Document } from '@element-plus/icons-vue'
 import { usePermissionStore } from '@/stores/permission'
 import { listClasses } from '@/api/biz'
 import {
@@ -9,8 +10,11 @@ import {
   updateScoreItem,
   generateScores,
   publishScores,
-  exportScores
+  exportScores,
+  downloadTemplate,
+  importScores
 } from '@/api/score'
+import { getTask, cancelTask } from '@/api/rbac'
 
 /**
  * 成绩中心(M5):教师按教学班录入/模拟生成/发布/导出成绩。
@@ -30,7 +34,7 @@ import {
  *   透传(不再谎报"发布成功"),常规发布 message 为通用占位则回退默认文案
  *   (publishScores 走 _keepEnvelope 信封通道,见 api/score.js);
  * 工具条按钮权限码:score:generate / score:publish / score:list(导出) /
- * score:import(导入占位,M6 上线,当前 disabled)。
+ * score:import(导入,M6:el-upload 手动上传 + 异步任务进度面板,见文件末尾)。
  */
 
 const route = useRoute()
@@ -227,6 +231,256 @@ const handleExport = async () => {
     exporting.value = false
   }
 }
+
+// ---------- M6 Excel 模板导入(对话框:上传态 → 进度面板态) ----------
+// 契约(与 M6 后端工程师钉死):
+//   GET  /api/scores/template        score:import → xlsx blob(坑 12:filename*=UTF-8'')
+//   POST /api/scores/import          score:import → multipart(file+classId) → {taskNo,totalRows}
+//   GET  /api/tasks/{taskNo}         rbac:task    → 任务详情(进度轮询源,1.5s)
+//   POST /api/tasks/{taskNo}/cancel  rbac:task    → 取消(QUEUED/RUNNING)
+// 任务查询/取消封装在 api/rbac.js(/api/tasks 归属 rbac 模块,见 api/score.js 文件头备注)。
+//
+// TODO(M7): 后端已完成导入即发布 TaskCompletedEvent(task/TaskService.publishCompletion),
+// 通知中心 SSE 上线后,进度面板可改由服务端推送接收终态结论,轮询降级为兜底通道。
+
+/** 轮询间隔(ms)与终态集合:终态一到立即 clearInterval(定时器必须成对清理,坑 15 同类) */
+const TASK_POLL_INTERVAL_MS = 1500
+const TASK_TERMINAL_STATUS = ['SUCCESS', 'FAILED', 'CANCELLED']
+/** 连续轮询失败熔断上限:超过则停轮询并提示,避免网络故障时定时器空转 */
+const TASK_POLL_MAX_FAIL = 3
+
+const importVisible = ref(false)
+/** 对话框内两态:select=上传态 / progress=进度面板态 */
+const importStage = ref('select')
+const selectedFile = ref(null)
+const importing = ref(false)
+const cancelling = ref(false)
+const templateLoading = ref(false)
+const uploadRef = ref(null)
+const taskNo = ref(null)
+const task = ref({})
+let taskPollTimer = null
+let taskPollFailCount = 0
+
+const isTaskTerminal = (status) => TASK_TERMINAL_STATUS.includes(status)
+const isTaskRunning = (status) => status === 'QUEUED' || status === 'RUNNING'
+
+/**
+ * 任务状态呈现映射。注意 el-progress 的 status 枚举只有
+ * ''/success/exception/warning(EP 2.x 校验值),不存在 'active'——
+ * RUNNING 传 '' 即默认蓝色活动条,与任务口径一致。
+ */
+const TASK_STATUS_MAP = {
+  QUEUED: { text: '排队中', tag: 'info', progress: '' },
+  RUNNING: { text: '执行中', tag: 'primary', progress: '' },
+  SUCCESS: { text: '成功', tag: 'success', progress: 'success' },
+  FAILED: { text: '失败', tag: 'danger', progress: 'exception' },
+  CANCELLED: { text: '已取消', tag: 'warning', progress: 'warning' }
+}
+const taskStatusMeta = (status) =>
+  TASK_STATUS_MAP[status] || { text: status || '-', tag: 'info', progress: '' }
+
+/**
+ * 进度百分比:后端口径即百分数(task/TaskService#progress:
+ * progress = processed*100/total,收尾 flush 到 100;协作式取消时冻结在取消点),
+ * 前端直接裁剪 0-100 消费,不做二次折算。防御:SUCCESS 终态兜底 100
+ * (极端时序下 progress 可能未随终态落库),非法值按 0 处理。
+ */
+const taskPercent = (row) => {
+  if (row?.status === 'SUCCESS') return 100
+  const num = Number(row?.progress)
+  if (!Number.isFinite(num)) return 0
+  return Math.min(100, Math.max(0, Math.round(num)))
+}
+
+/** 任务统计数字防御渲染:null/非法值显示 0(导入首帧后端可能未回填计数) */
+const taskCount = (value) => {
+  const num = Number(value)
+  return Number.isFinite(num) ? num : 0
+}
+
+/** 文件大小人类可读(B/KB/MB),用于已选文件提示 */
+const formatFileSize = (bytes) => {
+  const size = Number(bytes)
+  if (!Number.isFinite(size) || size <= 0) return '0 B'
+  if (size < 1024) return `${size} B`
+  if (size < 1024 * 1024) return `${(size / 1024).toFixed(1)} KB`
+  return `${(size / 1024 / 1024).toFixed(2)} MB`
+}
+
+/**
+ * 接管 el-upload 给出的文件:单选口径只保留最新一个。
+ * el-upload 内部文件列表已隐藏(:show-file-list=false),展示与状态由本组件自管,
+ * 避免 limit 替换时内部列表与自管状态不同步。
+ */
+const adoptFile = (file) => {
+  // change 事件给的是 UploadFile(带 .raw),exceed 事件给的是裸 File,两者都兼容
+  const raw = file?.raw || file
+  if (!raw) {
+    selectedFile.value = null
+    return
+  }
+  if (!/\.xlsx$/i.test(raw.name || '')) {
+    ElMessage.warning('仅支持 .xlsx 文件，请先下载模板填写后上传')
+    selectedFile.value = null
+    uploadRef.value?.clearFiles()
+    return
+  }
+  selectedFile.value = raw
+}
+
+const handleUploadChange = (file) => adoptFile(file)
+
+/** limit=1 再次选择:EP 走 exceed 且不自动入列,手动接管新文件实现"替换" */
+const handleUploadExceed = (files) => adoptFile(Array.isArray(files) ? files[0] : files)
+
+const clearSelectedFile = () => {
+  selectedFile.value = null
+  uploadRef.value?.clearFiles()
+}
+
+const openImportDialog = () => {
+  if (!classId.value) return // 无班次时按钮已禁用,双保险
+  resetImportState()
+  importVisible.value = true
+}
+
+/** 复位上传态与进度态(打开对话框前 / 关闭动画结束后共用) */
+const resetImportState = () => {
+  importStage.value = 'select'
+  clearSelectedFile()
+  taskNo.value = null
+  task.value = {}
+  importing.value = false
+  cancelling.value = false
+  taskPollFailCount = 0
+}
+
+/**
+ * 对话框关闭(含 ESC/遮罩点击/@closed 动画结束):必须停轮询并复位,
+ * 否则定时器会跨对话框存活持续打接口(坑 15 同类:setInterval 全清理)。
+ */
+const handleImportClosed = () => {
+  stopTaskPolling()
+  // 任务仍在后台执行时给出指引(终态或未开始则不必打扰)
+  if (taskNo.value && isTaskRunning(task.value?.status)) {
+    ElMessage.info('导入任务仍在后台执行，可在任务管理页查看进度')
+  }
+  resetImportState()
+}
+
+const stopTaskPolling = () => {
+  if (taskPollTimer) {
+    window.clearInterval(taskPollTimer)
+    taskPollTimer = null
+  }
+  taskPollFailCount = 0
+}
+
+/** 单次轮询:拉任务详情 → 终态停轮询;连续失败超上限熔断停并提示 */
+const refreshTaskOnce = async () => {
+  if (!taskNo.value) return
+  try {
+    const data = await getTask(taskNo.value)
+    taskPollFailCount = 0
+    if (data) task.value = data
+    if (isTaskTerminal(task.value?.status)) stopTaskPolling()
+  } catch (e) {
+    // 单次失败不中断(瞬时网络抖动);提示由请求层负责,此处只做熔断
+    taskPollFailCount += 1
+    if (taskPollFailCount >= TASK_POLL_MAX_FAIL) {
+      stopTaskPolling()
+      ElMessage.warning('任务进度刷新失败，请关闭后前往任务管理页查看')
+    }
+  }
+}
+
+const startTaskPolling = () => {
+  stopTaskPolling()
+  refreshTaskOnce() // 立即拉一次真实状态,不必等一个间隔
+  taskPollTimer = window.setInterval(refreshTaskOnce, TASK_POLL_INTERVAL_MS)
+}
+
+// 组件卸载(路由切换等):定时器必须清理,防止离开页面后仍在轮询
+onUnmounted(stopTaskPolling)
+
+const handleDownloadTemplate = async () => {
+  templateLoading.value = true
+  try {
+    const filename = await downloadTemplate()
+    ElMessage.success(`模板已下载：${filename}`)
+  } catch (e) {
+    // 失败提示由请求层统一处理
+  } finally {
+    templateLoading.value = false
+  }
+}
+
+const handleStartImport = async () => {
+  if (!classId.value) {
+    ElMessage.warning('请先选择教学班')
+    return
+  }
+  if (!selectedFile.value) {
+    ElMessage.warning('请先选择 .xlsx 文件')
+    return
+  }
+  importing.value = true
+  try {
+    // FormData 交给 axios 自动设置 multipart boundary(importScores 内不手设 Content-Type)
+    const data = await importScores(classId.value, selectedFile.value)
+    // 请求在途期间用户可能已关闭对话框(ESC/遮罩):状态已复位,不再切入进度态起轮询,
+    // 仅提示任务已在后台创建(任务页可见)
+    if (!importVisible.value) {
+      ElMessage.info('导入任务已创建，可在任务管理页查看进度')
+      return
+    }
+    taskNo.value = data?.taskNo ?? null
+    // 首帧用接口返回的 taskNo/totalRows 兜底渲染,真实状态由随后的首次轮询覆盖
+    task.value = {
+      taskNo: taskNo.value,
+      total: data?.totalRows,
+      progress: 0,
+      successCount: 0,
+      failedCount: 0,
+      status: 'QUEUED'
+    }
+    importStage.value = 'progress'
+    startTaskPolling()
+  } catch (e) {
+    // 4xx(非 xlsx/班级无学生等):请求层已统一展示后端 message,不重复弹;
+    // 5xx/网络异常:补一条可操作提示(重试)
+    const code = Number(e?.code)
+    if (code >= 500 || code === -1) {
+      ElMessage.error('导入任务创建失败，请稍后重试')
+    }
+  } finally {
+    importing.value = false
+  }
+}
+
+const handleCancelTask = async () => {
+  if (!taskNo.value) return
+  cancelling.value = true
+  try {
+    await cancelTask(taskNo.value)
+    ElMessage.success('任务已取消')
+  } catch (e) {
+    // 提示由请求层统一处理(如任务已结束 400,message 直出)
+  } finally {
+    cancelling.value = false
+  }
+  // 取消后同步一次真实状态:CANCELLED 为终态,轮询随之停止;
+  // 若取消失败(任务已自行结束),本次同步也会把终态带回来
+  await refreshTaskOnce()
+}
+
+/** 完成:关闭对话框并刷新成绩表(导入 upsert 的是草稿行,可能改变 published/draft 分布) */
+const finishImport = () => {
+  stopTaskPolling()
+  importVisible.value = false
+  loadScores()
+}
 </script>
 
 <template>
@@ -291,14 +545,17 @@ const handleExport = async () => {
             导出 Excel
           </el-button>
 
-          <!-- 导入 Excel(score:import):M6 模板导入上线前占位禁用 -->
-          <el-tooltip content="Excel 模板导入将于 M6 上线" placement="top">
-            <span class="import-holder">
-              <el-button v-permission="'score:import'" type="primary" plain disabled>
-                导入 Excel
-              </el-button>
-            </span>
-          </el-tooltip>
+          <!-- 导入 Excel(score:import):M6 模板导入,对话框内上传 + 异步任务进度面板 -->
+          <el-button
+            v-permission="'score:import'"
+            class="import-btn"
+            type="primary"
+            plain
+            :disabled="!classId"
+            @click="openImportDialog"
+          >
+            导入 Excel
+          </el-button>
         </div>
       </div>
 
@@ -367,6 +624,114 @@ const handleExport = async () => {
         </template>
       </el-table>
     </el-card>
+
+    <!-- M6 导入对话框:上传态(模板提示 + 拖拽单选 .xlsx)与进度面板态(1.5s 轮询)同屏切换 -->
+    <el-dialog
+      v-model="importVisible"
+      title="导入 Excel 成绩"
+      width="560px"
+      @closed="handleImportClosed"
+    >
+      <!-- 上传态:格式提示 + 下载模板 + 拖拽选文件 + 手动开始导入 -->
+      <template v-if="importStage === 'select'">
+        <el-alert type="info" :closable="false" show-icon class="import-tip">
+          <template #title>
+            <span>请先下载模板按格式填写（学号|平时|期中|实验|期末）</span>
+            <el-button
+              link
+              type="primary"
+              size="small"
+              :loading="templateLoading"
+              @click="handleDownloadTemplate"
+            >
+              下载模板
+            </el-button>
+          </template>
+        </el-alert>
+
+        <!-- drag 单文件:auto-upload=false 手动触发;limit=1 重复选择走 exceed 替换 -->
+        <el-upload
+          ref="uploadRef"
+          drag
+          class="import-uploader"
+          accept=".xlsx"
+          :limit="1"
+          :auto-upload="false"
+          :show-file-list="false"
+          @change="handleUploadChange"
+          @exceed="handleUploadExceed"
+        >
+          <div class="uploader-inner">
+            <el-icon class="uploader-icon"><Document /></el-icon>
+            <div class="uploader-text">将 .xlsx 文件拖到此处，或 <em>点击选择</em></div>
+          </div>
+        </el-upload>
+
+        <!-- 已选文件:文件名 + 大小(可移除重选) -->
+        <div v-if="selectedFile" class="selected-file">
+          <el-icon class="selected-icon"><Document /></el-icon>
+          <span class="selected-name" :title="selectedFile.name">{{ selectedFile.name }}</span>
+          <span class="selected-size">（{{ formatFileSize(selectedFile.size) }}）</span>
+          <el-button link type="danger" size="small" @click="clearSelectedFile">移除</el-button>
+        </div>
+      </template>
+
+      <!-- 进度面板态:进度条 + 状态 + 成功/失败/总数 + 结果摘要 + 取消/完成 -->
+      <div v-else class="progress-panel">
+        <el-progress
+          :percentage="taskPercent(task)"
+          :status="taskStatusMeta(task.status).progress"
+          :stroke-width="16"
+        />
+        <div class="progress-meta">
+          <el-tag :type="taskStatusMeta(task.status).tag" size="small">
+            {{ taskStatusMeta(task.status).text }}
+          </el-tag>
+          <span class="task-no">任务号：{{ task.taskNo || '-' }}</span>
+        </div>
+        <div class="progress-counts">
+          <span>成功 <b>{{ taskCount(task.successCount) }}</b></span>
+          <span>失败 <b>{{ taskCount(task.failedCount) }}</b></span>
+          <span>总数 <b>{{ taskCount(task.total) }}</b></span>
+        </div>
+        <el-alert
+          v-if="task.resultSummary"
+          :type="task.status === 'FAILED' ? 'warning' : 'info'"
+          :closable="false"
+          show-icon
+          class="summary-alert"
+        >
+          <span class="summary-text">{{ task.resultSummary }}</span>
+        </el-alert>
+      </div>
+
+      <template #footer>
+        <template v-if="importStage === 'select'">
+          <el-button @click="importVisible = false">取消</el-button>
+          <el-button type="primary" :loading="importing" :disabled="!selectedFile" @click="handleStartImport">
+            开始导入
+          </el-button>
+        </template>
+        <template v-else>
+          <!-- 取消任务:仅 QUEUED/RUNNING 可取消,popconfirm 二次确认 -->
+          <el-popconfirm
+            v-if="isTaskRunning(task.status)"
+            title="取消后任务将停止处理，确认取消该导入任务？"
+            confirm-button-text="取消任务"
+            confirm-button-type="danger"
+            @confirm="handleCancelTask"
+          >
+            <template #reference>
+              <el-button :loading="cancelling">取消任务</el-button>
+            </template>
+          </el-popconfirm>
+          <!-- 完成:终态(SUCCESS/FAILED/CANCELLED)关闭对话框并刷新成绩表 -->
+          <el-button v-if="isTaskTerminal(task.status)" type="primary" @click="finishImport">
+            完成
+          </el-button>
+        </template>
+      </template>
+    </el-dialog>
   </div>
 </template>
 
@@ -390,10 +755,97 @@ const handleExport = async () => {
   gap: 0;
 }
 
-/* el-tooltip 包裹禁用按钮:disabled 元素不触发事件,需套一层 span 承载 tooltip */
-.import-holder {
-  display: inline-flex;
+/* 导入按钮与左侧工具按钮保持同一左侧间距(M6 前由 el-tooltip 包裹层承担) */
+.import-btn {
   margin-left: 12px;
+}
+
+/* ---------- M6 导入对话框 ---------- */
+.import-tip :deep(.el-alert__title) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.import-uploader {
+  width: 100%;
+  margin-top: 14px;
+}
+
+.uploader-inner {
+  padding: 12px 0;
+}
+
+.uploader-icon {
+  font-size: 42px;
+  color: var(--el-color-primary);
+}
+
+.uploader-text {
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--el-text-color-regular);
+}
+
+.selected-file {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  padding: 8px 12px;
+  border: 1px solid var(--el-border-color-lighter);
+  border-radius: 4px;
+  background: var(--el-fill-color-light);
+}
+
+.selected-icon {
+  color: var(--el-color-primary);
+}
+
+.selected-name {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.selected-size {
+  color: var(--el-text-color-secondary);
+  font-size: 13px;
+}
+
+.progress-panel {
+  padding: 4px 0;
+}
+
+.progress-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.task-no {
+  font-size: 13px;
+  color: var(--el-text-color-secondary);
+}
+
+.progress-counts {
+  display: flex;
+  gap: 24px;
+  margin-top: 10px;
+  font-size: 14px;
+  color: var(--el-text-color-regular);
+}
+
+.summary-alert {
+  margin-top: 14px;
+}
+
+.summary-text {
+  white-space: pre-wrap;
+  word-break: break-all;
 }
 
 .score-table {

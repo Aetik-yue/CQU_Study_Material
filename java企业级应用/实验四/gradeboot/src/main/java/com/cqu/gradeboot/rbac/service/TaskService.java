@@ -11,6 +11,7 @@ import com.cqu.gradeboot.biz.mapper.BizTaskMapper;
 import com.cqu.gradeboot.rbac.dto.TaskPageQuery;
 import com.cqu.gradeboot.rbac.entity.SysUser;
 import com.cqu.gradeboot.rbac.mapper.SysUserMapper;
+import com.cqu.gradeboot.rbac.vo.TaskDetailVO;
 import com.cqu.gradeboot.rbac.vo.TaskVO;
 import com.cqu.gradeboot.security.DataScope;
 import com.cqu.gradeboot.security.LoginUser;
@@ -104,11 +105,15 @@ public class TaskService {
     /**
      * 按任务编号查详情（本人或 ADMIN，越权 403）。
      *
+     * <p>返回类型 {@link TaskDetailVO}（M6 契约钉死的详情端点签名）——
+     * 与 {@link TaskVO} 字段完全一致（前者继承后者，无新增字段），
+     * 字段事实源唯一，见 TaskDetailVO 类 Javadoc 的兼容性决策。</p>
+     *
      * @param taskNo 任务编号
      * @return 任务详情 VO
      * @throws BizException 任务不存在 404 / 越权 403
      */
-    public TaskVO detail(String taskNo) {
+    public TaskDetailVO detail(String taskNo) {
         LoginUser user = UserContext.getRequired();
         BizTask task = bizTaskMapper.selectOne(
                 new LambdaQueryWrapper<BizTask>().eq(BizTask::getTaskNo, taskNo));
@@ -148,12 +153,16 @@ public class TaskService {
     /**
      * 实体转 VO（operatorName 由调用方批量解析后传入）。
      *
+     * <p>产出 {@link TaskDetailVO}（继承 {@link TaskVO} 无新增字段）——
+     * page 的 {@code List<TaskVO>} 与 detail 的 {@code TaskDetailVO}
+     * 共用同一组装实现，列表/详情字段口径永不漂移（M6 兼容性决策）。</p>
+     *
      * @param task         任务实体
      * @param operatorName 发起人姓名（realName 兜底 username，可为 null）
-     * @return 任务 VO
+     * @return 任务详情 VO（IS-A TaskVO）
      */
-    private TaskVO toVO(BizTask task, String operatorName) {
-        TaskVO vo = new TaskVO();
+    private TaskDetailVO toVO(BizTask task, String operatorName) {
+        TaskDetailVO vo = new TaskDetailVO();
         vo.setId(task.getId());
         vo.setTaskNo(task.getTaskNo());
         vo.setTaskType(task.getTaskType());

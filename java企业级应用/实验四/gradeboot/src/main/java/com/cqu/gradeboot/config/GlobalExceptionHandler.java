@@ -20,6 +20,8 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.context.request.RequestContextHolder;
 import org.springframework.web.context.request.ServletRequestAttributes;
+import org.springframework.web.multipart.MaxUploadSizeExceededException;
+import org.springframework.web.multipart.MultipartException;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
 
 import java.util.LinkedHashMap;
@@ -185,6 +187,27 @@ public class GlobalExceptionHandler {
         log.warn("请求体格式错误: {}", e.getMessage());
         return ResponseEntity.badRequest()
                 .body(Result.fail(ErrorCode.BAD_REQUEST, "请求体格式错误"));
+    }
+
+    /**
+     * 上传文件超限 / 表单格式错误（M6 导入等 multipart 端点）：Spring 在文件超过
+     * {@code spring.servlet.multipart.max-file-size}（application.yml 配 10MB）或
+     * multipart 解析失败时抛 {@link MaxUploadSizeExceededException}（后者之子类），
+     * 一律转 400 + 友好文案，而非兜底 500。
+     *
+     * <p>方法入参声明为父类 {@link MultipartException}：既能接住超限子类，也能接住
+     * "表单格式错误"（缺少 boundary / 非 multipart Content-Type 等）——两类都是客户端
+     * 请求问题，语义统一为 400。审计口径：与 400 校验失败一致不单独落审计
+     * （客户端输入问题，非高危业务操作）。</p>
+     *
+     * @param e 上传/表单异常（MaxUploadSizeExceededException 或其父类 MultipartException）
+     * @return HTTP 400，响应体为 Result 形状
+     */
+    @ExceptionHandler({MaxUploadSizeExceededException.class, MultipartException.class})
+    public ResponseEntity<Result<Void>> handleMultipart(MultipartException e) {
+        log.warn("文件上传异常: {}", e.getMessage());
+        return ResponseEntity.badRequest()
+                .body(Result.fail(ErrorCode.BAD_REQUEST, "文件大小超出限制（最大 10MB）或表单格式错误"));
     }
 
     /**

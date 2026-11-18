@@ -197,6 +197,7 @@ REST 约定：`GET /api/<模块>` 分页列表（query 参数）、`POST /api/<�
 | /api/scores/template · /import | GET/POST | score:import | TEACHER |
 | /api/scores/export | GET | score:list（实现口径：导出只读复用查询码） | TEACHER |
 | /api/tasks/{id} · /api/tasks | GET | rbac:task（本人任务可查） | TEACHER/ADMIN |
+| POST /api/tasks/{taskNo}/cancel | POST | rbac:task（本人/ADMIN） | TEACHER/ADMIN |
 | /api/stats/class/{id} · /api/stats/radar/{sid} | GET | stats:view | TEACHER/ADMIN |
 | /api/stats/bigscreen | GET | stats:view | TEACHER/ADMIN |
 | /api/rank/class/{id} | GET | rank:view | TEACHER/ADMIN |

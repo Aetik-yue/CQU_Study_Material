@@ -73,6 +73,11 @@ import java.util.stream.Collectors;
  * <strong>提交后</strong>才写（回滚则丢弃），因此载荷快照同时规避
  * "事务未提交就读库"的竞态。</p>
  *
+ * <p><strong>M6 扩展（Excel 导入写入口）</strong>：{@link #applyImportRow} 面向
+ * taskExecutor 异步线程（UserContext 为空、不做逐行审计），按
+ * {@code (studentId, classId)} 定位行后复用 {@link #writeDraftComponents}
+ * 写内核——与 {@link #update} 同一 CAS/重算实现，杜绝两处复制漂移。</p>
+ *
  * @author 20240395严浩睿
  */
 @Service
@@ -198,35 +203,118 @@ public class ScoreService {
         // 行所属班必须是本人任教班（TEACHER）或 ADMIN（STUDENT 无 score:edit 码不可达）
         dataScopeResolver.assertClassReadable(user, score.getClassId());
 
+        // 字段级条件更新 + 重算（写内核抽为私有方法，M6 导入行复用同一实现，
+        // 保证"PUT 录入"与"Excel 导入"的 CAS/重算口径永不漂移）
+        writeDraftComponents(scoreId,
+                dto.getOrdinary(), dto.getMidTerm(), dto.getExperiment(), dto.getFinalExam(),
+                "成绩行不存在：id=" + scoreId, "已发布成绩不可修改");
+        auditPublisher.publishSuccess("score", "score.edit",
+                "scoreId=" + scoreId + ",classId=" + score.getClassId(), begin);
+        return bizScoreMapper.selectScoreEntryById(scoreId);
+    }
+
+    /**
+     * 导入行落库（M6 Excel 导入专用写入口，异步线程经代理调用）。
+     *
+     * <p>按 {@code (studentId, classId)} 定位 biz_score 行（uk_sc 唯一键语义），
+     * 复用 {@link #writeDraftComponents} 完成<strong>字段级条件更新 + 重算</strong>
+     * ——与 {@link #update}（PUT 录入）同一写内核，禁止复制重算逻辑：</p>
+     * <ul>
+     *   <li>行不存在（学生存在但未选本班）→ 400"该学生未选本班课程"；</li>
+     *   <li>行已发布（status=1）→ CAS 影响 0 行 → 400"已发布不可导入"；</li>
+     *   <li>草稿行 → 只 SET 非空分项 → FOR UPDATE 当前读回读 →
+     *       {@code ScorePolicyFactory.recalc} 重算 total/grade（单一入口）。</li>
+     * </ul>
+     *
+     * <p><strong>为什么不走 {@link #update}</strong>：update 依赖
+     * {@code UserContext.getRequired()} + {@code assertClassReadable} +
+     * 审计埋点，均绑定<strong>请求线程</strong>；导入行处理在 taskExecutor
+     * 异步线程（UserContext 为空），且逐行审计会制造审计噪音——故本方法只保留
+     * "写内核"，身份/权限/审计由提交端（请求线程）与任务级审计承担。</p>
+     *
+     * <p>本方法自带短事务（{@code @Transactional}）：单行独立提交，单行异常
+     * 只回滚该行（失败隔离），已成功行不因尾部异常丢失。</p>
+     *
+     * @param studentId   学生档案 id（biz_student.id，学号已由调用方解析）
+     * @param classId     教学班 id
+     * @param ordinary    平时成绩（null = 不修改）
+     * @param midTerm     期中成绩（null = 不修改）
+     * @param experiment  实验成绩（null = 不修改）
+     * @param finalExam   期末成绩（null = 不修改）
+     * @throws BizException 400 学生未选本班课程 / 已发布不可导入
+     */
+    @Transactional
+    public void applyImportRow(Long studentId, Long classId,
+                               java.math.BigDecimal ordinary, java.math.BigDecimal midTerm,
+                               java.math.BigDecimal experiment, java.math.BigDecimal finalExam) {
+        BizScore row = bizScoreMapper.selectOne(new LambdaQueryWrapper<BizScore>()
+                .eq(BizScore::getStudentId, studentId)
+                .eq(BizScore::getClassId, classId));
+        if (row == null) {
+            throw new BizException(ErrorCode.BAD_REQUEST, "该学生未选本班课程");
+        }
+        writeDraftComponents(row.getId(), ordinary, midTerm, experiment, finalExam,
+                "成绩行不存在：studentId=" + studentId + ",classId=" + classId,
+                "已发布不可导入");
+    }
+
+    /**
+     * 草稿行分项<strong>字段级条件更新 + 重算</strong>写内核（PUT 录入与 M6
+     * 导入行共用，M6 评审整改：消除两处复制的 CAS/重算逻辑）。
+     *
+     * <p>口径（与 M5.2 评审整改后的 update 完全一致）：</p>
+     * <ul>
+     *   <li>UPDATE 自带 {@code status=0} 条件（CAS，禁改已发布行），且<strong>只
+     *       SET 非 null 的分项字段</strong>（绝不整行回写）；</li>
+     *   <li>影响行数 0 = 行不存在或已被发布，重新 {@code selectById} 区分
+     *       （消除 TOCTOU：禁改判定落到数据库行上）；</li>
+     *   <li>重算前 {@code SELECT ... FOR UPDATE} 当前读回读最新行，保证
+     *       total/grade 基于最新分项组合；重算结果同样走 {@code status=0}
+     *       条件更新落库（期间被发布则不覆盖已发布口径）。</li>
+     * </ul>
+     *
+     * @param scoreId         成绩行 id
+     * @param ordinary        平时（null = 不改）
+     * @param midTerm         期中（null = 不改）
+     * @param experiment      实验（null = 不改）
+     * @param finalExam       期末（null = 不改）
+     * @param notFoundMessage 行不存在时的消息（PUT/导入两种业务语境）
+     * @param publishedMessage 已发布时的消息（PUT/导入两种业务语境）
+     * @throws BizException 404 行不存在 / 400 已发布
+     */
+    private void writeDraftComponents(Long scoreId,
+                                      java.math.BigDecimal ordinary, java.math.BigDecimal midTerm,
+                                      java.math.BigDecimal experiment, java.math.BigDecimal finalExam,
+                                      String notFoundMessage, String publishedMessage) {
         // 字段级条件更新：WHERE id=? AND status=0（CAS，禁改已发布行），
-        // 只 set 请求里非空的分项——未传字段不进 SQL，天然"每个 PUT 只动自己字段"
+        // 只 set 非 null 的分项——未传字段不进 SQL，天然"每次只动自己字段"
         // （LambdaUpdateWrapper：列名走 lambda 解析，与全工程的 LambdaQueryWrapper 同风格）
         LambdaUpdateWrapper<BizScore> fields = new LambdaUpdateWrapper<>();
         fields.eq(BizScore::getId, scoreId)
                 .eq(BizScore::getStatus, ScoreStatus.DRAFT.getCode());
-        if (dto.getOrdinary() != null) {
-            fields.set(BizScore::getOrdinary, dto.getOrdinary());
+        if (ordinary != null) {
+            fields.set(BizScore::getOrdinary, ordinary);
         }
-        if (dto.getMidTerm() != null) {
-            fields.set(BizScore::getMidTerm, dto.getMidTerm());
+        if (midTerm != null) {
+            fields.set(BizScore::getMidTerm, midTerm);
         }
-        if (dto.getExperiment() != null) {
-            fields.set(BizScore::getExperiment, dto.getExperiment());
+        if (experiment != null) {
+            fields.set(BizScore::getExperiment, experiment);
         }
-        if (dto.getFinalExam() != null) {
-            fields.set(BizScore::getFinalExam, dto.getFinalExam());
+        if (finalExam != null) {
+            fields.set(BizScore::getFinalExam, finalExam);
         }
         // wrapper 更新不经实体（entity 传 null），MP 的自动填充对 Map 参数对象
         // 不生效，显式刷新 updated_at 保持更新时间语义不退化
         fields.set(BizScore::getUpdatedAt, LocalDateTime.now());
         int changed = bizScoreMapper.update(null, fields);
         if (changed == 0) {
-            // CAS 失败：行不存在（404）或已被发布（400）——重新读一次区分
+            // CAS 失败：行不存在或已被发布——重新读一次区分
             BizScore current = bizScoreMapper.selectById(scoreId);
             if (current == null) {
-                throw new BizException(ErrorCode.NOT_FOUND, "成绩行不存在：id=" + scoreId);
+                throw new BizException(ErrorCode.NOT_FOUND, notFoundMessage);
             }
-            throw new BizException(ErrorCode.BAD_REQUEST, "已发布成绩不可修改");
+            throw new BizException(ErrorCode.BAD_REQUEST, publishedMessage);
         }
 
         // 回读最新行（FOR UPDATE 当前读）：本事务已持有该行锁，这里既看到自己刚
@@ -235,7 +323,7 @@ public class ScoreService {
                 .eq(BizScore::getId, scoreId)
                 .last("FOR UPDATE"));
         if (locked.isEmpty()) {
-            throw new BizException(ErrorCode.NOT_FOUND, "成绩行不存在：id=" + scoreId);
+            throw new BizException(ErrorCode.NOT_FOUND, notFoundMessage);
         }
         BizScore fresh = locked.get(0);
         // 按课程类型策略重算 total + grade（收口在工厂，禁止散落）
@@ -248,9 +336,6 @@ public class ScoreService {
                 .set(BizScore::getGrade, fresh.getGrade())
                 .set(BizScore::getUpdatedAt, LocalDateTime.now());
         bizScoreMapper.update(null, recalc);
-        auditPublisher.publishSuccess("score", "score.edit",
-                "scoreId=" + scoreId + ",classId=" + score.getClassId(), begin);
-        return bizScoreMapper.selectScoreEntryById(scoreId);
     }
 
     /**

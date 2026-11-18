@@ -365,7 +365,7 @@ Controller×5（`biz/controller/`）：StudentController、TeacherController、C
 
 `excel/ScoreTemplateExporter`、`excel/ScoreExcelImporter`（POI；DataFormatter 读单元格防科学计数法）；`task/TaskService` 状态机 QUEUED→RUNNING→SUCCESS/FAILED（异常捕获落 FAILED）。**定界口径**：biz_task 查询 API 在 `rbac/service/TaskService`（权限 rbac:task），M6 写侧状态机放 `task/` 包并复用 `biz/TaskStatus` 枚举——同名双 Service 按读写分属两包，状态常量单一来源。
 
-页面：`views/score/import.vue`（el-upload 手动上传 + 进度 el-progress + 失败明细表格）。
+页面：导入交互内嵌 `views/score/center` 对话框（两态：上传态→进度面板态；el-upload 手动上传 + 进度 el-progress + 失败明细表格）；任务管理在 `views/rbac/tasks` 页（列表 5s 轮询 + 详情抽屉 + 取消任务）。
 
 **验收**：下载模板→改 30 行→导入→进度走完→数据正确→失败行明细可见；任务页状态一致。
 

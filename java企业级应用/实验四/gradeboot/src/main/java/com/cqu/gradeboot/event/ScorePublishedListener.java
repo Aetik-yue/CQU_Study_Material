@@ -31,9 +31,14 @@ import java.util.stream.Collectors;
  * 未绑定登录账号的学生（种子 30 人中仅学生 1 绑定 s001）没有通知接收者，跳过。</p>
  *
  * <p><strong>为什么独立于审计事件</strong>（implement.md M5.2 明确要求）：
- * 审计是旁路、允许静默失败（AuditEventListener 只 log.warn）；而发布通知是
- * 对学生的业务承诺，失败必须 log.error 暴露（不外抛不阻断发布主流程，
- * 但不能无声无息地丢）。</p>
+ * <strong>二者失败都 log.error 留痕且都 try-catch 不外抛，区别在时序与语义、
+ * 不在日志级别</strong>（旧版"审计只 log.warn"叙事有误——log.warn 仅见于
+ * {@link AuditPublisher#publish} 的发布动作兜底，落库失败一律 log.error）。
+ * 审计（{@link AuditEventListener}）经 {@code @EventListener} 在业务事务内
+ * 同步触发（落库再经 {@code @Async} 旁路），不绑定提交点，是<strong>可吞</strong>
+ * 的旁路——审计丢一条不影响业务结论；而发布通知是对学生的<strong>不可吞</strong>
+ * 业务承诺，必须 {@code @TransactionalEventListener(AFTER_COMMIT)} 挂在发布
+ * 事务提交之后（回滚则丢弃，绝不"成绩没发布成、学生却收到已发布通知"）。</p>
  *
  * <p><strong>时序口径（M5.2 评审整改）</strong>：本监听用
  * {@link TransactionalEventListener#phase() = AFTER_COMMIT}——通知只在

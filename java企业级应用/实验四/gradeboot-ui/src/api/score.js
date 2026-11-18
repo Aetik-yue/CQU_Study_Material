@@ -11,6 +11,8 @@ import { saveBlobResponse } from '@/utils/download'
  *   POST /api/scores/generate        score:generate                 → 模拟生成全班分项(保持草稿)
  *   POST /api/scores/publish         score:publish                  → 发布(缺分项 400:还有 N 名学生成绩未录完)
  *   GET  /api/scores/export          score:list                     → xlsx 二进制(blob 下载)
+ *   GET  /api/scores/template        score:import(M6)               → xlsx 模板二进制(blob 下载)
+ *   POST /api/scores/import          score:import(M6)               → multipart(file+classId)→{taskNo,totalRows}
  *   GET  /api/rank/class/{id}        rank:view(教师/ADMIN)         → List<RankVO>
  *   GET  /api/my/scores              my:score(STUDENT;URL 规则特例,坑 30) → List<MyScoreVO>
  *   GET  /api/rank/gpa               my:score(学生本人 GPA 排名;rank:view 仅教师/ADMIN 查班级排名,
@@ -32,6 +34,13 @@ import { saveBlobResponse } from '@/utils/download'
  *    按登录态回填本人档案 id,全局 Long→字符串序列化);学生端"我的雷达"已改走
  *    GET /api/my/radar(M5 契约补齐,studentId 由后端解析,不依赖前端拼路径),
  *    GET /api/stats/radar/{studentId} 仅教师/ADMIN analysis 页使用(stats:view)。
+ *
+ * ===== M6 模板导入链路(与 M6 后端工程师钉死) =====
+ *   下载模板 GET /api/scores/template → 上传 POST /api/scores/import(multipart)
+ *   → 立即建 biz_task(QUEUED) 返回 taskNo → 前端轮询 GET /api/tasks/{taskNo}
+ *   → 终态(SUCCESS/FAILED/CANCELLED)停轮询。任务查询/取消端点(/api/tasks)按
+ *   implement.md 定界口径归属 rbac 模块,封装在 api/rbac.js(getTask/cancelTask),
+ *   本文件不重复封装(避免双处维护,见文件头班级下拉同例)。
  */
 
 // ==================== 成绩录入(/api/classes/{id}/scores、/api/scores) ====================
@@ -83,6 +92,45 @@ export async function exportScores(classId, fallbackName) {
     _rawResponse: true
   })
   return saveBlobResponse(response, fallbackName || `scores-class-${classId}.xlsx`)
+}
+
+// ==================== Excel 模板导入(M6,/api/scores/template、/api/scores/import) ====================
+
+/**
+ * 下载成绩导入模板(GET /api/scores/template,score:import):
+ * XSSF 模板(表头 学号|平时|期中|实验|期末 + 示例行 + 填写说明 sheet)。
+ * 坑 12 口径:后端响应头 Content-Disposition: attachment; filename*=UTF-8''<urlencoded>
+ * (支持中文文件名),由 utils/download.js saveBlobResponse 解析;解析失败兜底
+ * "成绩导入模板.xlsx"。blob 走 _rawResponse 原始响应通道,与 exportScores 同一口径。
+ * @returns Promise<string> 实际保存的文件名
+ */
+export async function downloadTemplate() {
+  const response = await request.get('/scores/template', {
+    responseType: 'blob',
+    _rawResponse: true
+  })
+  return saveBlobResponse(response, '成绩导入模板.xlsx')
+}
+
+/**
+ * 上传成绩 Excel(POST /api/scores/import,score:import):
+ * multipart(file + classId)。后端落 biz_task(QUEUED) 后立即返回任务号,
+ * 解析/逐行校验/upsert 草稿在 taskExecutor 异步执行,前端凭 taskNo 轮询
+ * GET /api/tasks/{taskNo}(api/rbac.js getTask)跟踪进度,终态停轮询。
+ *
+ * <p><strong>FormData 边界口径</strong>:axios 检测到 data 为 FormData 时会自动设置
+ * multipart/form-data 并带上 boundary,故此处<strong>严禁手设 Content-Type</strong>
+ * (手设会丢 boundary,后端 MultipartFile 直接取不到 file)。</p>
+ *
+ * @param {number|string} classId 目标教学班 ID
+ * @param {File} file .xlsx 文件(调用方已校验扩展名)
+ * @returns Promise<{taskNo:string,totalRows:number}> Result.data:任务号与总行数
+ */
+export const importScores = (classId, file) => {
+  const form = new FormData()
+  form.append('file', file)
+  form.append('classId', classId)
+  return request.post('/scores/import', form)
 }
 
 // ==================== 排名查询(/api/rank、/api/my) ====================
