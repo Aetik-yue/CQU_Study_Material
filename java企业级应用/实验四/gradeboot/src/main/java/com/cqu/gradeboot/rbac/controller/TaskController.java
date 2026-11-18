@@ -15,6 +15,8 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
@@ -44,6 +46,7 @@ import org.springframework.web.bind.annotation.RestController;
  *
  * @author 20240395严浩睿
  */
+@Tag(name = "task", description = "异步任务：列表/详情/取消")
 @RestController
 @RequestMapping("/api/tasks")
 public class TaskController {
@@ -78,6 +81,7 @@ public class TaskController {
      * @param query 分页查询参数
      * @return 任务分页
      */
+    @Operation(summary = "异步任务分页（ADMIN 全部 / 其余仅本人）")
     @GetMapping
     @RequiresPermission("rbac:task")
     public Result<PageResult<TaskVO>> page(TaskPageQuery query) {
@@ -93,6 +97,7 @@ public class TaskController {
      * @param taskNo 任务编号
      * @return 任务详情
      */
+    @Operation(summary = "任务详情（按 taskNo；越权 403）")
     @GetMapping("/{taskNo}")
     @RequiresPermission("rbac:task")
     public Result<TaskDetailVO> detail(@PathVariable String taskNo) {
@@ -116,6 +121,7 @@ public class TaskController {
      * @return 空载荷成功响应
      * @throws BizException 404 任务不存在 / 403 越权 / 400 已终态无法取消
      */
+    @Operation(summary = "取消任务（QUEUED/RUNNING→CANCELLED；终态 400）")
     @PostMapping("/{taskNo}/cancel")
     @RequiresPermission("rbac:task")
     public Result<Void> cancel(@PathVariable String taskNo) {

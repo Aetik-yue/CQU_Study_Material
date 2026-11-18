@@ -2,6 +2,7 @@ package com.cqu.gradeboot.config;
 
 import com.cqu.gradeboot.common.ErrorCode;
 import com.cqu.gradeboot.common.Result;
+import io.swagger.v3.oas.annotations.Hidden;
 import jakarta.servlet.http.HttpServletRequest;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -24,6 +25,7 @@ import org.springframework.web.bind.annotation.RestController;
  *
  * @author 20240395严浩睿
  */
+@Hidden
 @RestController
 public class ApiNotFoundController {
 

@@ -10,6 +10,8 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
 
@@ -51,6 +53,7 @@ import java.util.Map;
  *
  * @author 20240395严浩睿
  */
+@Tag(name = "notify", description = "通知中心：列表/未读数/已读/SSE 流")
 @RestController
 @RequestMapping("/api/notifications")
 public class NotificationController {
@@ -94,6 +97,7 @@ public class NotificationController {
      * @param query 分页参数
      * @return 通知分页
      */
+    @Operation(summary = "本人通知分页（created_at/id 倒序）")
     @GetMapping
     @RequiresPermission("notify:view")
     public Result<PageResult<NotificationVO>> page(NotificationPageQuery query) {
@@ -111,6 +115,7 @@ public class NotificationController {
      *
      * @return 未读条数
      */
+    @Operation(summary = "本人未读数（红点 badge 数据源）")
     @GetMapping("/unread-count")
     @RequiresPermission("notify:view")
     public Result<Integer> unreadCount() {
@@ -123,6 +128,7 @@ public class NotificationController {
      * @param id 通知 id
      * @return 空载荷成功响应
      */
+    @Operation(summary = "单条通知置已读（本人强制；非本人 403）")
     @PutMapping("/{id}/read")
     public Result<Void> markRead(@PathVariable Long id) {
         notificationService.markRead(id);
@@ -134,6 +140,7 @@ public class NotificationController {
      *
      * @return 空载荷成功响应
      */
+    @Operation(summary = "本人全部通知一键已读")
     @PutMapping("/read-all")
     public Result<Void> markAllRead() {
         notificationService.markAllRead();
@@ -162,6 +169,7 @@ public class NotificationController {
      *
      * @return 已注册的 SseEmitter（Spring 负责异步写出）
      */
+    @Operation(summary = "SSE 通知流（?access_token= 短时 token 鉴权）")
     @GetMapping(value = "/stream", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
     @RequiresPermission("notify:view")
     public SseEmitter stream() throws Exception {

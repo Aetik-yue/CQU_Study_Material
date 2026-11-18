@@ -14,6 +14,8 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
@@ -25,6 +27,7 @@ import org.springframework.web.bind.annotation.RestController;
  *
  * @author 20240395严浩睿
  */
+@Tag(name = "rbac", description = "RBAC 管理：资源管理")
 @RestController
 @RequestMapping("/api/rbac/resources")
 public class ResourceController {
@@ -47,6 +50,7 @@ public class ResourceController {
      * @param query 分页查询参数
      * @return 资源分页
      */
+    @Operation(summary = "资源分页查询")
     @GetMapping
     public Result<PageResult<ResourceVO>> page(PageQuery query) {
         return Result.ok(resourceService.page(query));
@@ -58,6 +62,7 @@ public class ResourceController {
      * @param dto 新增请求体
      * @return 新资源 VO
      */
+    @Operation(summary = "新增资源")
     @PostMapping
     public Result<ResourceVO> create(@Valid @RequestBody ResourceSaveDTO dto) {
         return Result.ok(resourceService.create(dto));
@@ -70,6 +75,7 @@ public class ResourceController {
      * @param dto 修改请求体
      * @return 修改后的资源 VO
      */
+    @Operation(summary = "修改资源")
     @PutMapping("/{id}")
     public Result<ResourceVO> update(@PathVariable Long id, @Valid @RequestBody ResourceSaveDTO dto) {
         return Result.ok(resourceService.update(id, dto));
@@ -81,6 +87,7 @@ public class ResourceController {
      * @param id 资源 id
      * @return 恒成功
      */
+    @Operation(summary = "删除资源")
     @DeleteMapping("/{id}")
     public Result<Void> delete(@PathVariable Long id) {
         resourceService.delete(id);

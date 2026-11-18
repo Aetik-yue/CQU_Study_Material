@@ -1,0 +1,29 @@
+# ============================================================
+# prod profile 覆盖配置（附录A 坑 17：dev/prod 差异分文件管理）
+# 激活方式：--spring.profiles.active=prod 或 SPRING_PROFILES_ACTIVE=prod
+# 用途：生产部署口径——单 jar 同源服务 SPA + API（生产形态 A），
+#       关接口文档、关 CORS、日志 info 级；
+#       课堂演示/验收用默认 profile（文档开启，见 application.yml 注释）。
+# ============================================================
+gradeboot:
+  cors:
+    # 生产形态 A 单 jar 同源：浏览器与 API 同源，无跨域需求，显式关闭
+    # （与 application.yml 默认值一致，此处显式钉死，防基线被误改后 prod 静默跟随）
+    enabled: false
+
+# ---- 接口文档（生产关闭）：/v3/api-docs 与 /swagger-ui 是攻击面完整地图，
+#      文档路径虽受 rbac:metrics 保护（仅 ADMIN），生产环境仍按最小暴露原则
+#      整体关闭——关闭后连 ADMIN 也不再暴露接口地图（与 application.yml
+#      "生产可关"注释口径一致；演示 jar 保持开启，见 T7 取舍登记）----
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
+
+# ---- 日志（生产 info 级）：与 application.yml 基线一致，此处显式声明，
+#      防 dev profile 的 debug 设置被误带到生产；mapper 级 SQL  debug
+#      仅限 application-dev.yml 本地排障使用 ----
+logging:
+  level:
+    com.cqu.gradeboot: info

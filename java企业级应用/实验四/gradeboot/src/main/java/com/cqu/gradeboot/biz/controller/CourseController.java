@@ -14,6 +14,8 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
@@ -26,6 +28,7 @@ import org.springframework.web.bind.annotation.RestController;
  *
  * @author 20240395严浩睿
  */
+@Tag(name = "biz", description = "业务名册：课程管理")
 @RestController
 @RequestMapping("/api/courses")
 public class CourseController {
@@ -48,6 +51,7 @@ public class CourseController {
      * @param query 分页参数
      * @return 课程分页
      */
+    @Operation(summary = "课程分页查询（类型/学分过滤）")
     @GetMapping
     public Result<PageResult<CourseVO>> page(PageQuery query) {
         return Result.ok(courseService.page(query));
@@ -59,6 +63,7 @@ public class CourseController {
      * @param dto 新增请求体
      * @return 新课程 VO
      */
+    @Operation(summary = "新增课程（cno 唯一 409）")
     @PostMapping
     public Result<CourseVO> create(@Valid @RequestBody CourseSaveDTO dto) {
         return Result.ok(courseService.create(dto));
@@ -71,6 +76,7 @@ public class CourseController {
      * @param dto 修改请求体
      * @return 修改后的课程 VO
      */
+    @Operation(summary = "修改课程")
     @PutMapping("/{id}")
     public Result<CourseVO> update(@PathVariable Long id, @Valid @RequestBody CourseSaveDTO dto) {
         return Result.ok(courseService.update(id, dto));
@@ -82,6 +88,7 @@ public class CourseController {
      * @param id 课程 id
      * @return 恒成功
      */
+    @Operation(summary = "删除课程（被教学班引用禁删 409）")
     @DeleteMapping("/{id}")
     public Result<Void> delete(@PathVariable Long id) {
         courseService.delete(id);

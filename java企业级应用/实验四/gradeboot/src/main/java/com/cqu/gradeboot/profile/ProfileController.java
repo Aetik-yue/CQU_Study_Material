@@ -6,6 +6,8 @@ import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
@@ -23,6 +25,7 @@ import org.springframework.web.bind.annotation.RestController;
  *
  * @author 20240395严浩睿
  */
+@Tag(name = "profile", description = "个人中心：资料修改/改密")
 @RestController
 public class ProfileController {
 
@@ -43,6 +46,7 @@ public class ProfileController {
      *
      * @return 个人资料 VO
      */
+    @Operation(summary = "查询个人资料")
     @GetMapping("/api/profile")
     @RequiresPermission("profile:view")
     public Result<ProfileVO> get() {
@@ -55,6 +59,7 @@ public class ProfileController {
      * @param dto 资料修改请求体（空字段 = 不改）
      * @return 修改后的资料 VO（回显）
      */
+    @Operation(summary = "修改个人资料")
     @PutMapping("/api/profile")
     @RequiresPermission("profile:view")
     public Result<ProfileVO> update(@Valid @RequestBody ProfileUpdateDTO dto) {
@@ -69,6 +74,7 @@ public class ProfileController {
      * @param dto 改密请求体（oldPassword + newPassword）
      * @return 空载荷成功响应
      */
+    @Operation(summary = "修改密码（旧密码校验；改后吊销全部 refresh）")
     @PutMapping("/api/profile/password")
     @RequiresPermission("profile:view")
     public Result<Void> changePassword(@Valid @RequestBody PasswordChangeDTO dto) {

@@ -35,6 +35,9 @@ if errorlevel 1 (
 )
 
 rem ---- step 3: run jar in foreground with UTF-8 console ----
+rem NOTE: production deployment add --spring.profiles.active=prod
+rem       (application-prod.yml: swagger/api-docs OFF, CORS OFF,
+rem        log level info; demo runs use the default profile).
 chcp 65001 >nul
 set "JAVA_EXE=java"
 if defined JAVA_HOME if exist "%JAVA_HOME%\bin\java.exe" set "JAVA_EXE=%JAVA_HOME%\bin\java.exe"

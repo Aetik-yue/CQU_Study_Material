@@ -19,6 +19,8 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -44,6 +46,7 @@ import java.util.List;
  *
  * @author 20240395严浩睿
  */
+@Tag(name = "score", description = "成绩中心：录入/生成/发布/导出/导入")
 @RestController
 public class ScoreController {
 
@@ -83,6 +86,7 @@ public class ScoreController {
      * @param id 教学班 id
      * @return 成绩行列表（按学号升序）
      */
+    @Operation(summary = "班级成绩表（含草稿行/总分/等级/状态）")
     @GetMapping("/api/classes/{id}/scores")
     @RequiresPermission("score:list")
     public Result<List<ScoreEntryVO>> classScores(@PathVariable Long id) {
@@ -97,6 +101,7 @@ public class ScoreController {
      * @param dto     分项更新请求体
      * @return 更新后的成绩行 VO
      */
+    @Operation(summary = "分项录入（字段级 CAS；已发布禁改 400）")
     @PutMapping("/api/scores/{scoreId}")
     @RequiresPermission("score:edit")
     public Result<ScoreEntryVO> update(@PathVariable Long scoreId,
@@ -111,6 +116,7 @@ public class ScoreController {
      * @param dto 目标班级请求体
      * @return 生成的草稿行数
      */
+    @Operation(summary = "模拟生成全班分项（正态 mu=75；仅草稿行）")
     @PostMapping("/api/scores/generate")
     @RequiresPermission("score:generate")
     public Result<Integer> generate(@Valid @RequestBody SimulateDTO dto) {
@@ -142,6 +148,7 @@ public class ScoreController {
      * @param dto 目标班级请求体
      * @return 发布的成绩行数；全发布班为"无变更"提示
      */
+    @Operation(summary = "成绩发布（四项齐全校验；幂等短路）")
     @PostMapping("/api/scores/publish")
     @RequiresPermission("score:publish")
     public Result<Integer> publish(@Valid @RequestBody PublishDTO dto) {
@@ -164,6 +171,7 @@ public class ScoreController {
      * @param response Servlet 响应（二进制流直写，不走 Result 包装）
      * @throws IOException 响应写出失败
      */
+    @Operation(summary = "班级成绩 Excel 导出（SXSSF 带样式）")
     @GetMapping("/api/scores/export")
     @RequiresPermission("score:list")
     public void export(@RequestParam("classId") Long classId,
@@ -181,6 +189,7 @@ public class ScoreController {
      * @param response Servlet 响应（二进制流直写，不走 Result 包装）
      * @throws IOException 响应写出失败
      */
+    @Operation(summary = "成绩导入模板下载（xlsx 双 sheet）")
     @GetMapping("/api/scores/template")
     @RequiresPermission("score:import")
     public void template(HttpServletResponse response) throws IOException {
@@ -204,6 +213,7 @@ public class ScoreController {
      * @param classId 目标教学班 id（classId 段）
      * @return 任务编号与总行数
      */
+    @Operation(summary = "成绩导入提交（建 QUEUED 任务，异步处理）")
     @PostMapping("/api/scores/import")
     @RequiresPermission("score:import")
     public Result<ImportStartVO> importScores(@RequestParam("file") MultipartFile file,

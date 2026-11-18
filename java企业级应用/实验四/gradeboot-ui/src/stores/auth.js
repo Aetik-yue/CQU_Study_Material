@@ -124,11 +124,16 @@ export const useAuthStore = defineStore('auth', {
  * 典型场景:A 页登录/登出/续期后,B 页无需刷新页面即可获得最新 token 对与权限;
  * B 页此前持有的旧 token 也不再被误用(doRefresh 已重读 localStorage 双保险)。
  *
+ * 登出同步(终审必修):仅同步 state 不够——本标签页若正停留在业务页,已注册的
+ * 动态路由与页面渲染都会残留,出现"侧边菜单已空但页面还在"的半登出态。故确认
+ * 进入未登录态时,额外执行 permission.resetRoutes()(移除动态路由并复位
+ * routesReady,下次登录按新账号重建)并在非 /login 页时跳回登录页。
+ *
  * 说明:auth store 为 Pinia 全局单例(应用生命周期内只创建一次),
  * 监听器随之常驻,无需卸载——若未来改为按路由动态加载 store,再补 removeEventListener。
  * key 为 null(整页 clear())或命中持久化 key 之一才处理,忽略无关键变化。
  */
-window.addEventListener('storage', (event) => {
+window.addEventListener('storage', async (event) => {
   const key = event.key
   if (key !== null && key !== TOKEN_PAIR_KEY && key !== USER_KEY
       && key !== PERMS_KEY && key !== MENUS_KEY) {
@@ -152,5 +157,20 @@ window.addEventListener('storage', (event) => {
   if (key === null || key === MENUS_KEY) {
     const menus = key === null ? [] : readJson(MENUS_KEY)
     permission.menus = Array.isArray(menus) ? menus : []
+  }
+  // ===== 跨标签登出的 UI 同步(终审必修 5) =====
+  // 触发面:另一标签页登出(removeJson gb_token_pair/gb_user)或整页 clear()
+  // ——上述同步后本标签页已进入未登录态;登录/续期事件(写回新 token 对)不满足
+  // 该条件,自动跳过,不会误跳登录页。
+  // 依赖方式说明:router/index.js 静态引用本 store(全局守卫要用两个 store),
+  // 此处若静态 import('@/router') 会构成 auth store <-> router 循环依赖;
+  // 故在事件回调内动态 import 惰性获取(事件触发时模块早已求值完毕,无初始化
+  // 时序坑),逻辑与其余 storage 同步口径同收在本文件,不分散到 App.vue。
+  if (!auth.isLoggedIn) {
+    permission.resetRoutes()
+    const router = (await import('@/router')).default
+    if (router.currentRoute.value.path !== '/login') {
+      router.replace('/login')
+    }
   }
 })

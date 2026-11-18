@@ -12,7 +12,10 @@ import org.slf4j.LoggerFactory;
 import org.springframework.web.servlet.HandlerInterceptor;
 
 import java.io.IOException;
+import java.util.Collections;
 import java.util.List;
+import java.util.Set;
+import java.util.TreeSet;
 import java.util.regex.Pattern;
 
 /**
@@ -164,6 +167,30 @@ public class PermissionInterceptor implements HandlerInterceptor {
         this.objectMapper = objectMapper;
         this.auditPublisher = auditPublisher;
         this.whitelist = whitelist;
+    }
+
+    /**
+     * 规则表权限码集合（包可见，M8 坑 30 机制化守卫专用读取口）。
+     *
+     * <p><strong>为什么存在这个方法</strong>：附录A 坑 30 的"双登记"纪律
+     * （URL 规则表与 {@code @RequiresPermission} 注解两处同步）此前只能靠
+     * 人工 review 保证；M8 以 {@code PermissionRulesConsistencyTest} 把它
+     * <strong>机制化</strong>——反射扫描全部 Controller 方法的注解码集合，
+     * 逐个断言能在本方法返回的规则码集合中找到对应 URL 规则（或显式豁免），
+     * 新端点漏登记 URL 规则时测试即红，纪律不再依赖人的记性。</p>
+     *
+     * <p>口径说明：只暴露<strong>码集合</strong>这一最小必要信息（不暴露
+     * {@link Rule} 内部结构与匹配逻辑，规则表本身仍私有不可变）；生产运行
+     * 期无任何调用方（仅测试同包访问），对运行行为零影响。</p>
+     *
+     * @return RULES 中出现的全部权限码（去重，不可变集合）
+     */
+    static Set<String> ruleCodesForConsistencyGuard() {
+        Set<String> codes = new TreeSet<>();
+        for (Rule rule : RULES) {
+            codes.add(rule.code());
+        }
+        return Collections.unmodifiableSet(codes);
     }
 
     /**

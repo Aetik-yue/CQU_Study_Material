@@ -7,6 +7,8 @@ import com.cqu.gradeboot.common.Result;
 import com.cqu.gradeboot.security.RequiresPermission;
 import com.cqu.gradeboot.stats.vo.RadarVO;
 import org.springframework.web.bind.annotation.GetMapping;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
@@ -26,6 +28,7 @@ import java.util.List;
  *
  * @author 20240395严浩睿
  */
+@Tag(name = "profile", description = "学生端我的数据：我的成绩/GPA 名次/本人雷达")
 @RestController
 public class MyScoreController {
 
@@ -47,6 +50,7 @@ public class MyScoreController {
      *
      * @return 本人全部选课成绩行
      */
+    @Operation(summary = "本人成绩单（草稿 rank 恒 null；隐私口径）")
     @GetMapping("/api/my/scores")
     @RequiresPermission("my:score")
     public Result<List<MyScoreVO>> myScores() {
@@ -59,6 +63,7 @@ public class MyScoreController {
      *
      * @return GPA 排名 VO
      */
+    @Operation(summary = "本人行政班 GPA 排名（邻居姓名脱敏）")
     @GetMapping("/api/rank/gpa")
     @RequiresPermission("my:score")
     public Result<GpaRankVO> gpaRank() {
@@ -75,6 +80,7 @@ public class MyScoreController {
      *
      * @return 本人雷达数据 VO
      */
+    @Operation(summary = "本人四分项雷达（studentId 取登录态，不信任参数）")
     @GetMapping("/api/my/radar")
     @RequiresPermission("my:score")
     public Result<RadarVO> myRadar() {

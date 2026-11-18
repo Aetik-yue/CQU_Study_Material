@@ -8,6 +8,8 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
@@ -32,6 +34,7 @@ import java.util.List;
  *
  * @author 20240395严浩睿
  */
+@Tag(name = "warn", description = "学业预警：管理端列表/处理 + 学生本人预警")
 @RestController
 public class WarningController {
 
@@ -53,6 +56,7 @@ public class WarningController {
      * @param query 分页 + 过滤参数
      * @return 预警分页
      */
+    @Operation(summary = "预警分页（ADMIN 全部 / TEACHER 任教班）")
     @GetMapping("/api/warnings")
     @RequiresPermission("warn:view")
     public Result<PageResult<WarningVO>> page(WarningPageQuery query) {
@@ -66,6 +70,7 @@ public class WarningController {
      * @param dto 处理请求（status = READ / RESOLVED）
      * @return 空载荷成功响应
      */
+    @Operation(summary = "处理预警（NEW→READ→RESOLVED；终态不回退）")
     @PutMapping("/api/warnings/{id}/handle")
     @RequiresPermission("warn:handle")
     public Result<Void> handle(@PathVariable Long id,
@@ -79,6 +84,7 @@ public class WarningController {
      *
      * @return 本人全部预警（最新在前）
      */
+    @Operation(summary = "学生本人预警列表（my:score，只读本人）")
     @GetMapping("/api/my/warnings")
     @RequiresPermission("my:score")
     public Result<List<WarningVO>> myWarnings() {

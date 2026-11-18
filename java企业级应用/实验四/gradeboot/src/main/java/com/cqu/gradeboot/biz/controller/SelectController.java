@@ -11,6 +11,8 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
@@ -28,6 +30,7 @@ import java.util.List;
  *
  * @author 20240395严浩睿
  */
+@Tag(name = "biz", description = "业务名册：选课管理")
 @RestController
 @RequestMapping("/api/selects")
 public class SelectController {
@@ -51,6 +54,7 @@ public class SelectController {
      * @param query 查询参数
      * @return 选课记录分页
      */
+    @Operation(summary = "选课记录分页查询（ADMIN/TEACHER 视角）")
     @GetMapping
     public Result<PageResult<SelectVO>> page(SelectPageQuery query) {
         return Result.ok(selectService.page(query));
@@ -62,6 +66,7 @@ public class SelectController {
      *
      * @return 本人已选列表
      */
+    @Operation(summary = "我的选课列表（学生本人）")
     @GetMapping("/mine")
     public Result<List<SelectVO>> mine() {
         return Result.ok(selectService.listMine());
@@ -73,6 +78,7 @@ public class SelectController {
      *
      * @return 可选教学班卡片列表
      */
+    @Operation(summary = "可选教学班列表（剔除已选，含余量）")
     @GetMapping("/available")
     public Result<List<AvailableClassVO>> available() {
         return Result.ok(selectService.listAvailable());
@@ -86,6 +92,7 @@ public class SelectController {
      * @param classId 目标教学班 id
      * @return 恒成功
      */
+    @Operation(summary = "学生选课（建草稿成绩行；容量校验 400）")
     @PostMapping("/{classId}")
     public Result<Void> select(@PathVariable Long classId) {
         selectService.select(classId);
@@ -99,6 +106,7 @@ public class SelectController {
      * @param classId 目标教学班 id
      * @return 恒成功
      */
+    @Operation(summary = "学生退课")
     @DeleteMapping("/{classId}")
     public Result<Void> drop(@PathVariable Long classId) {
         selectService.drop(classId);

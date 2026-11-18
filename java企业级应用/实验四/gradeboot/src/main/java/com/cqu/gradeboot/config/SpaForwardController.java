@@ -2,6 +2,7 @@ package com.cqu.gradeboot.config;
 
 import com.cqu.gradeboot.common.ErrorCode;
 import com.cqu.gradeboot.common.Result;
+import io.swagger.v3.oas.annotations.Hidden;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
@@ -30,6 +31,7 @@ import java.util.List;
  *
  * @author 20240395严浩睿
  */
+@Hidden
 @Controller
 public class SpaForwardController {
 

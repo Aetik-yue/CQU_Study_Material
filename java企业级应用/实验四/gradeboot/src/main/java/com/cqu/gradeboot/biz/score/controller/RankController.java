@@ -6,6 +6,8 @@ import com.cqu.gradeboot.common.Result;
 import com.cqu.gradeboot.security.RequiresPermission;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
@@ -24,6 +26,7 @@ import java.util.List;
  *
  * @author 20240395严浩睿
  */
+@Tag(name = "score", description = "成绩中心：教师端班级排名")
 @RestController
 public class RankController {
 
@@ -46,6 +49,7 @@ public class RankController {
      * @param id 教学班 id
      * @return 排名列表 {studentId, studentName, sno, total, rank, totalCount}
      */
+    @Operation(summary = "班级排名（RANK() 窗口；并列同名次后跳号）")
     @GetMapping("/api/rank/class/{id}")
     @RequiresPermission("rank:view")
     public Result<List<RankVO>> classRank(@PathVariable Long id) {

@@ -15,6 +15,8 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
@@ -31,6 +33,7 @@ import java.util.List;
  *
  * @author 20240395严浩睿
  */
+@Tag(name = "rbac", description = "RBAC 管理：角色管理")
 @RestController
 @RequestMapping("/api/rbac/roles")
 public class RoleController {
@@ -53,6 +56,7 @@ public class RoleController {
      * @param query 分页查询参数
      * @return 角色分页（VO 带绑定用户数与权限码数）
      */
+    @Operation(summary = "角色分页查询")
     @GetMapping
     public Result<PageResult<RoleVO>> page(RolePageQuery query) {
         return Result.ok(roleService.page(query));
@@ -64,6 +68,7 @@ public class RoleController {
      * @param dto 新增请求体
      * @return 新角色 VO
      */
+    @Operation(summary = "新增角色（code 唯一 409）")
     @PostMapping
     public Result<RoleVO> create(@Valid @RequestBody RoleSaveDTO dto) {
         return Result.ok(roleService.create(dto));
@@ -76,6 +81,7 @@ public class RoleController {
      * @param dto 修改请求体
      * @return 修改后的角色 VO
      */
+    @Operation(summary = "修改角色")
     @PutMapping("/{id}")
     public Result<RoleVO> update(@PathVariable Long id, @Valid @RequestBody RoleSaveDTO dto) {
         return Result.ok(roleService.update(id, dto));
@@ -87,6 +93,7 @@ public class RoleController {
      * @param id 角色 id
      * @return 恒成功
      */
+    @Operation(summary = "删除角色（内置角色/已绑定用户禁删）")
     @DeleteMapping("/{id}")
     public Result<Void> delete(@PathVariable Long id) {
         roleService.delete(id);
@@ -100,6 +107,7 @@ public class RoleController {
      * @param dto 目标权限 id 全集
      * @return 恒成功
      */
+    @Operation(summary = "分配角色权限（授权缓存即时失效，R4 闭环）")
     @PutMapping("/{id}/permissions")
     public Result<Void> assignPermissions(@PathVariable Long id,
                                           @Valid @RequestBody RolePermissionAssignDTO dto) {
@@ -113,6 +121,7 @@ public class RoleController {
      * @param id 角色 id
      * @return 已授权限 id 列表（升序去重）
      */
+    @Operation(summary = "查询角色已授权限码")
     @GetMapping("/{id}/permissions")
     public Result<List<Long>> listPermissions(@PathVariable Long id) {
         return Result.ok(roleService.listPermissions(id));

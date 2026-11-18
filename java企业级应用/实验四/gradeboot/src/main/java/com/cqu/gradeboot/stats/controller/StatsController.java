@@ -8,6 +8,8 @@ import com.cqu.gradeboot.stats.vo.ClassStatsVO;
 import com.cqu.gradeboot.stats.vo.RadarVO;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
@@ -27,6 +29,7 @@ import java.util.List;
  *
  * @author 20240395严浩睿
  */
+@Tag(name = "stats", description = "成绩分析统计：班级统计/雷达/大屏")
 @RestController
 public class StatsController {
 
@@ -48,6 +51,7 @@ public class StatsController {
      * @param studentId 学生档案 id（TEACHER 限任教班学生 / ADMIN 放行）
      * @return 雷达数据 VO
      */
+    @Operation(summary = "指定学生四分项雷达（教师端，stats:view）")
     @GetMapping("/api/stats/radar/{studentId}")
     @RequiresPermission("stats:view")
     public Result<RadarVO> radar(@PathVariable Long studentId) {
@@ -61,6 +65,7 @@ public class StatsController {
      * @param id 教学班 id
      * @return 班级统计 VO
      */
+    @Operation(summary = "班级成绩统计（avg/max/min/及格率/优秀率）")
     @GetMapping("/api/stats/class/{id}")
     @RequiresPermission("stats:view")
     public Result<ClassStatsVO> classStats(@PathVariable Long id) {
@@ -72,6 +77,7 @@ public class StatsController {
      *
      * @return 班级对比列表
      */
+    @Operation(summary = "大屏对比聚合（全部教学班 + 每班 Top10）")
     @GetMapping("/api/stats/bigscreen")
     @RequiresPermission("stats:view")
     public Result<List<ClassCompareVO>> bigscreen() {

@@ -14,6 +14,8 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
@@ -30,6 +32,7 @@ import java.util.List;
  *
  * @author 20240395严浩睿
  */
+@Tag(name = "rbac", description = "RBAC 管理：权限管理")
 @RestController
 @RequestMapping("/api/rbac/permissions")
 public class PermissionController {
@@ -51,6 +54,7 @@ public class PermissionController {
      *
      * @return 权限树（sort 升序）
      */
+    @Operation(summary = "权限树（菜单 + 操作两级）")
     @GetMapping("/tree")
     public Result<List<PermissionVO>> tree() {
         return Result.ok(permissionService.tree());
@@ -62,6 +66,7 @@ public class PermissionController {
      * @param query 分页查询参数
      * @return 权限分页（平铺）
      */
+    @Operation(summary = "权限分页查询")
     @GetMapping
     public Result<PageResult<PermissionVO>> page(PermissionPageQuery query) {
         return Result.ok(permissionService.page(query));
@@ -73,6 +78,7 @@ public class PermissionController {
      * @param dto 新增请求体
      * @return 新权限 VO
      */
+    @Operation(summary = "新增权限（code 唯一 409）")
     @PostMapping
     public Result<PermissionVO> create(@Valid @RequestBody PermissionSaveDTO dto) {
         return Result.ok(permissionService.create(dto));
@@ -85,6 +91,7 @@ public class PermissionController {
      * @param dto 修改请求体
      * @return 修改后的权限 VO
      */
+    @Operation(summary = "修改权限")
     @PutMapping("/{id}")
     public Result<PermissionVO> update(@PathVariable Long id, @Valid @RequestBody PermissionSaveDTO dto) {
         return Result.ok(permissionService.update(id, dto));
@@ -96,6 +103,7 @@ public class PermissionController {
      * @param id 权限 id
      * @return 恒成功
      */
+    @Operation(summary = "删除权限（被角色绑定禁删）")
     @DeleteMapping("/{id}")
     public Result<Void> delete(@PathVariable Long id) {
         permissionService.delete(id);

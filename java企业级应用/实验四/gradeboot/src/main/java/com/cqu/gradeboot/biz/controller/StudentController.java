@@ -8,6 +8,8 @@ import com.cqu.gradeboot.biz.service.StudentService;
 import com.cqu.gradeboot.biz.vo.StudentVO;
 import com.cqu.gradeboot.common.PageResult;
 import com.cqu.gradeboot.common.Result;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -31,6 +33,7 @@ import org.springframework.web.bind.annotation.RestController;
  *
  * @author 20240395严浩睿
  */
+@Tag(name = "biz", description = "业务名册：学生/教师/课程/教学班/选课管理")
 @RestController
 @RequestMapping("/api/students")
 public class StudentController {
@@ -53,6 +56,7 @@ public class StudentController {
      * @param query 查询参数
      * @return 学生分页（VO 带绑定账号名）
      */
+    @Operation(summary = "学生分页查询", description = "keyword 学号/姓名模糊 + 行政班/状态精确过滤")
     @GetMapping
     public Result<PageResult<StudentVO>> page(StudentPageQuery query) {
         return Result.ok(studentService.page(query));
@@ -64,6 +68,7 @@ public class StudentController {
      * @param dto 新增请求体
      * @return 新学生 VO
      */
+    @Operation(summary = "新增学生", description = "sno 唯一（409）；可选同时绑定新 STUDENT 账号")
     @PostMapping
     public Result<StudentVO> create(@Valid @RequestBody StudentSaveDTO dto) {
         return Result.ok(studentService.create(dto));
@@ -76,6 +81,7 @@ public class StudentController {
      * @param dto 修改请求体
      * @return 修改后的学生 VO
      */
+    @Operation(summary = "修改学生档案", description = "sno 唯一性校验排除自身")
     @PutMapping("/{id}")
     public Result<StudentVO> update(@PathVariable Long id, @Valid @RequestBody StudentUpdateDTO dto) {
         return Result.ok(studentService.update(id, dto));
@@ -87,6 +93,7 @@ public class StudentController {
      * @param id 学生 id
      * @return 恒成功
      */
+    @Operation(summary = "删除学生", description = "有成绩/选课引用禁删（409）；绑定账号一并删除")
     @DeleteMapping("/{id}")
     public Result<Void> delete(@PathVariable Long id) {
         studentService.delete(id);
@@ -100,6 +107,7 @@ public class StudentController {
      * @param dto 新密码
      * @return 恒成功
      */
+    @Operation(summary = "重置学生绑定账号密码", description = "未绑定账号 400；改后解锁 + 吊销全部 refresh 强制下线")
     @PutMapping("/{id}/password")
     public Result<Void> resetPassword(@PathVariable Long id, @Valid @RequestBody ResetPasswordDTO dto) {
         studentService.resetPassword(id, dto);

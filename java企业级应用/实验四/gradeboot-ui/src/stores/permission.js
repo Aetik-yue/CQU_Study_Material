@@ -12,7 +12,9 @@ const MENUS_KEY = 'gb_menus'
  * M3/M4 已替换 11 项为真实管理页(/biz/* 五页 + /rbac/* 六页);
  * M5 已替换 4 项:/score/center、/stats/analysis、/rank/gpa、/mine/scores;
  * M7 已替换 2 项:/stats/warnings(预警中心,warn:view)、/notify/center(通知中心,notify:view);
- * 其余 1 项(/mine/select)仍指向 Placeholder,后续里程碑逐项替换即可,权限/菜单链路无需改动。
+ * M8 学生选课旅程打通:/mine/select(我要选课,STUDENT 专属菜单)复用选课管理组件
+ * views/biz/selects/index.vue 的学生视图分支——一组件两路由注册,至此 20 个 MENU
+ * 全部指向真实页面,权限/菜单链路无需改动。
  * 注:/stats/bigscreen 为 M5 新增静态路由(router/index.js),不入 MENU,不进本表。
  */
 const Placeholder = () => import('@/views/Placeholder.vue')
@@ -29,7 +31,9 @@ const ROUTE_MAP = {
   '/rank/gpa': () => import('@/views/rank/gpa/index.vue'),
   '/notify/center': () => import('@/views/notify/center/index.vue'),
   '/mine/scores': () => import('@/views/mine/scores/index.vue'),
-  '/mine/select': Placeholder,
+  // 学生选课菜单复用选课管理组件的学生视图分支(ROUTE_MAP 一组件两路由注册:
+  // 组件按 LoginUser 角色渲染——纯 STUDENT 走可选班级卡片+已选+选/退课,ADMIN/TEACHER 走记录表格)
+  '/mine/select': () => import('@/views/biz/selects/index.vue'),
   '/profile': () => import('@/views/profile/index.vue'),
   '/rbac/users': () => import('@/views/rbac/users/index.vue'),
   '/rbac/roles': () => import('@/views/rbac/roles/index.vue'),

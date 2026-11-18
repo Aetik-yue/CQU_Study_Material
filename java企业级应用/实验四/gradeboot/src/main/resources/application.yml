@@ -73,3 +73,30 @@ logging:
   file.name: logs/gradeboot.log
   level:
     com.cqu.gradeboot: info
+# ---- Actuator（M8 收口：仅暴露 health,info,metrics 三端点）----
+# health show-details=when-authorized：Boot 级"授权才见明细"口径——匿名只报
+# UP/DOWN 总状态。本工程鉴权收口在拦截器层（PermissionInterceptor.RULES 对
+# /actuator/** 登记 rbac:metrics，仅 ADMIN 可达，评审整改 A4 同文档路径口径），
+# 未引入 Spring Security，故 Boot 的授权判定无 Authentication 可依：
+# 当前实际表现 = 匿名与 ADMIN 均只见 UP/DOWN 总状态（明细的二次门控待生产
+# 引入 Spring Security 后自动生效）——注释与实现能力保持一致（坑 31 纪律）
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: when-authorized
+# ---- springdoc/OpenAPI（M8 收口）----
+# 演示 jar 保持开启：Swagger UI（/swagger-ui.html）+ OpenAPI JSON
+# （/v3/api-docs）是报告"接口设计"素材与联调入口，Bearer JWT 安全方案
+# 见 config/OpenApiConfig（admin 登录后可带 token 直接调受保护接口）。
+# 生产可关：部署时加 --springdoc.api-docs.enabled=false（或 prod profile
+# 覆盖）——文档路径受 rbac:metrics 保护，关闭后连 ADMIN 也不再暴露接口地图
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true
+    path: /swagger-ui.html

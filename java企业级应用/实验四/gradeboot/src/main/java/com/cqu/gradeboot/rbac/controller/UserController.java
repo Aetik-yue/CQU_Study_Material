@@ -18,6 +18,8 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
@@ -34,6 +36,7 @@ import org.springframework.web.bind.annotation.RestController;
  *
  * @author 20240395严浩睿
  */
+@Tag(name = "rbac", description = "RBAC 管理：用户管理")
 @RestController
 @RequestMapping("/api/rbac/users")
 public class UserController {
@@ -56,6 +59,7 @@ public class UserController {
      * @param query 分页查询参数
      * @return 用户分页（VO 带角色名列表、最后登录时间，不含密码哈希）
      */
+    @Operation(summary = "用户分页查询")
     @GetMapping
     public Result<PageResult<UserVO>> page(UserPageQuery query) {
         return Result.ok(userService.page(query));
@@ -67,6 +71,7 @@ public class UserController {
      * @param dto 新增请求体
      * @return 新用户 VO
      */
+    @Operation(summary = "新增用户（username 唯一 409）")
     @PostMapping
     public Result<UserVO> create(@Valid @RequestBody UserCreateDTO dto) {
         return Result.ok(userService.create(dto));
@@ -79,6 +84,7 @@ public class UserController {
      * @param dto 修改请求体
      * @return 修改后的用户 VO
      */
+    @Operation(summary = "修改用户资料")
     @PutMapping("/{id}")
     public Result<UserVO> update(@PathVariable Long id, @Valid @RequestBody UserUpdateDTO dto) {
         return Result.ok(userService.update(id, dto));
@@ -90,6 +96,7 @@ public class UserController {
      * @param id 用户 id
      * @return 恒成功
      */
+    @Operation(summary = "删除用户（禁删 admin/本人）")
     @DeleteMapping("/{id}")
     public Result<Void> delete(@PathVariable Long id) {
         userService.delete(id);
@@ -103,6 +110,7 @@ public class UserController {
      * @param dto 目标状态
      * @return 恒成功
      */
+    @Operation(summary = "启用/禁用用户（禁用后驱逐缓存 + 吊销会话）")
     @PutMapping("/{id}/status")
     public Result<Void> changeStatus(@PathVariable Long id, @Valid @RequestBody UserStatusDTO dto) {
         userService.changeStatus(id, dto);
@@ -116,6 +124,7 @@ public class UserController {
      * @param dto 新密码
      * @return 恒成功
      */
+    @Operation(summary = "管理员重置用户密码（解锁 + 吊销 refresh）")
     @PutMapping("/{id}/password")
     public Result<Void> resetPassword(@PathVariable Long id, @Valid @RequestBody UserResetPasswordDTO dto) {
         userService.resetPassword(id, dto);
@@ -129,6 +138,7 @@ public class UserController {
      * @param dto 目标角色 id 全集
      * @return 恒成功
      */
+    @Operation(summary = "分配用户角色（授权缓存即时失效，R4 闭环）")
     @PutMapping("/{id}/roles")
     public Result<Void> assignRoles(@PathVariable Long id, @Valid @RequestBody UserRoleAssignDTO dto) {
         userService.assignRoles(id, dto);

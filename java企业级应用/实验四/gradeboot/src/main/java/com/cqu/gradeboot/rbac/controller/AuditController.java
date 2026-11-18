@@ -7,6 +7,8 @@ import com.cqu.gradeboot.rbac.service.AuditService;
 import com.cqu.gradeboot.rbac.vo.AuditVO;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
@@ -18,6 +20,7 @@ import org.springframework.web.bind.annotation.RestController;
  *
  * @author 20240395严浩睿
  */
+@Tag(name = "rbac", description = "RBAC 管理：审计日志")
 @RestController
 @RequestMapping("/api/rbac/audits")
 public class AuditController {
@@ -40,6 +43,7 @@ public class AuditController {
      * @param query 查询参数
      * @return 审计分页
      */
+    @Operation(summary = "审计日志分页（模块/结果/账号过滤）")
     @GetMapping
     public Result<PageResult<AuditVO>> page(AuditPageQuery query) {
         return Result.ok(auditService.page(query));

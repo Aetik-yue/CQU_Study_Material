@@ -3,6 +3,8 @@ package com.cqu.gradeboot.dashboard;
 import com.cqu.gradeboot.common.Result;
 import com.cqu.gradeboot.security.RequiresPermission;
 import org.springframework.web.bind.annotation.GetMapping;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
@@ -17,6 +19,7 @@ import org.springframework.web.bind.annotation.RestController;
  *
  * @author 20240395严浩睿
  */
+@Tag(name = "dashboard", description = "仪表盘：按角色裁剪的统计卡片")
 @RestController
 public class DashboardController {
 
@@ -37,6 +40,7 @@ public class DashboardController {
      *
      * @return 仪表盘 VO
      */
+    @Operation(summary = "仪表盘统计卡片（按角色裁剪：ADMIN/TEACHER/STUDENT）")
     @GetMapping("/api/dashboard/stats")
     @RequiresPermission("dashboard:view")
     public Result<DashboardVO> stats() {

@@ -14,6 +14,8 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
@@ -30,6 +32,7 @@ import org.springframework.web.bind.annotation.RestController;
  *
  * @author 20240395严浩睿
  */
+@Tag(name = "biz", description = "业务名册：教学班管理")
 @RestController
 @RequestMapping("/api/classes")
 public class ClassController {
@@ -53,6 +56,7 @@ public class ClassController {
      * @param query 查询参数
      * @return 教学班分页（VO 带课程名/教师名/已选人数）
      */
+    @Operation(summary = "教学班分页查询（学期/课程/教师过滤）")
     @GetMapping
     public Result<PageResult<ClassVO>> page(ClassPageQuery query) {
         return Result.ok(classService.page(query));
@@ -64,6 +68,7 @@ public class ClassController {
      * @param id 教学班 id
      * @return 教学班详情 VO
      */
+    @Operation(summary = "教学班详情")
     @GetMapping("/{id}")
     public Result<ClassVO> get(@PathVariable Long id) {
         return Result.ok(classService.get(id));
@@ -75,6 +80,7 @@ public class ClassController {
      * @param dto 新增请求体
      * @return 新教学班 VO
      */
+    @Operation(summary = "新增教学班（classNo 唯一 409）")
     @PostMapping
     public Result<ClassVO> create(@Valid @RequestBody ClassSaveDTO dto) {
         return Result.ok(classService.create(dto));
@@ -87,6 +93,7 @@ public class ClassController {
      * @param dto 修改请求体
      * @return 修改后的教学班 VO
      */
+    @Operation(summary = "修改教学班")
     @PutMapping("/{id}")
     public Result<ClassVO> update(@PathVariable Long id, @Valid @RequestBody ClassSaveDTO dto) {
         return Result.ok(classService.update(id, dto));
@@ -98,6 +105,7 @@ public class ClassController {
      * @param id 教学班 id
      * @return 恒成功
      */
+    @Operation(summary = "删除教学班（有选课/成绩引用禁删 409）")
     @DeleteMapping("/{id}")
     public Result<Void> delete(@PathVariable Long id) {
         classService.delete(id);

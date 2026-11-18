@@ -24,6 +24,8 @@ import com.cqu.gradeboot.security.UserContext;
 import com.cqu.gradeboot.security.PasswordEncoder;
 import com.cqu.gradeboot.support.AuthorizationFacade;
 import com.cqu.gradeboot.support.MenuNode;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -50,6 +52,7 @@ import java.util.Map;
  *
  * @author 20240395严浩睿
  */
+@Tag(name = "auth", description = "认证授权：验证码/登录/刷新/登出/SSE 短 token/当前用户")
 @RestController
 @RequestMapping("/api/auth")
 public class AuthController {
@@ -161,6 +164,7 @@ public class AuthController {
      *
      * @return enabled + 验证码批次 id + base64 图片地址
      */
+    @Operation(summary = "获取图形验证码", description = "返回 {enabled, cid, image}；开关关闭时 enabled=false")
     @GetMapping("/captcha")
     public Result<Map<String, Object>> captcha() {
         Map<String, Object> data = new LinkedHashMap<>();
@@ -185,6 +189,7 @@ public class AuthController {
      * @return 双 token 响应
      * @throws BizException 锁定 423 / 凭证无效 401 / 参数非法 400
      */
+    @Operation(summary = "登录（双 token 签发）", description = "锁定检查→验证码→PBKDF2 比对→签发 access+refresh；失败 401/锁定 423")
     @PostMapping("/login")
     public Result<TokenResponse> login(@Valid @RequestBody LoginRequest request) {
         String username = request.getUsername();
@@ -245,6 +250,7 @@ public class AuthController {
      * @return 新的双 token 对
      * @throws BizException 无效/过期 401；真重放 423
      */
+    @Operation(summary = "刷新（refresh 轮换 + 重放检测）", description = "旧 refresh 换新对；60s 幂等窗口内良性复用返回同一对；真重放 423 并吊销全部会话")
     @PostMapping("/refresh")
     public Result<TokenResponse> refresh(@Valid @RequestBody RefreshRequest request) {
         return Result.ok(refreshTokenService.rotate(request.getRefreshToken()));
@@ -265,6 +271,7 @@ public class AuthController {
      * @param request 登出请求体（@Valid）
      * @return 恒成功
      */
+    @Operation(summary = "登出（吊销 refresh + 驱逐 SSE 连接）", description = "需登录态；幂等——refreshToken 无效也返回成功，不暴露 token 有效性")
     @PostMapping("/logout")
     public Result<Void> logout(@Valid @RequestBody LogoutRequest request) {
         LoginUser current = UserContext.getRequired();
@@ -297,6 +304,7 @@ public class AuthController {
      * @return {token, expiresInMinutes} 短时 access token
      * @throws BizException 未登录 401
      */
+    @Operation(summary = "签发 SSE 专用短时 token", description = "5 分钟短 TTL access token，供 EventSource ?access_token= 建立通知流（收敛 URL 暴露面）")
     @GetMapping("/sse-token")
     public Result<Map<String, Object>> sseToken() {
         LoginUser current = UserContext.getRequired();
@@ -321,6 +329,7 @@ public class AuthController {
      * @return 用户信息 + 权限码列表 + 菜单树
      * @throws BizException 未登录 401
      */
+    @Operation(summary = "当前用户信息（权限快照 + 菜单树）", description = "返回 user/permissions/menus；前端动态路由与按钮级权限的数据源")
     @GetMapping("/me")
     public Result<Map<String, Object>> me() {
         LoginUser user = UserContext.getRequired();
