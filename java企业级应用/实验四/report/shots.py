@@ -17,7 +17,9 @@
   （非 SPA 路由）仍用 driver.get。
 
 运行环境：Windows + Python 3.11 + selenium 4.53 + Edge 157。
-窗口 1366x850；每张截图失败自动重试一次，仍失败记 FAILURES 继续。
+窗口 1366 宽；MainLayout 内页面用 fit_full 把窗口高度撑到内容高实现"全页截图"
+（修复视口截图页尾被切），登录页/大屏为 100vh 视口页保持 850 高；
+每张截图失败自动重试一次，仍失败记 FAILURES 继续。
 用法：python shots.py
 """
 
@@ -156,8 +158,29 @@ def shot(d, name, settle=1.2):
     return path
 
 
-def capture(d, name, fn, settle=1.2, retries=1, element=False):
+def fit_full(d, max_h=1900):
+    """全页截图辅助（重拍轮新增）：用 CDP Emulation.setDeviceMetricsOverride 把
+    渲染视口高度撑到 .layout-main 的内容高（+头部/内边距余量），使内部滚动容器
+    不出现滚动条、整页入镜——修复"视口截图页尾被切"（仪表盘趋势图/统计分析
+    雷达/成绩小结行均曾被截）。不用 set_window_size：headed 模式下窗口高度会被
+    物理屏幕截住（实测请求 1360 只得到 921），CDP 视口模拟不受屏幕限制。
+    超出 max_h 截断保护版面；登录页/大屏为 100vh 视口页不调用。
+    视口变高会触发 window resize，ECharts 随之重绘。"""
+    try:
+        h = d.execute_script(
+            "const m=document.querySelector('.layout-main');"
+            "return m ? Math.ceil(m.scrollHeight) : document.documentElement.scrollHeight;")
+    except Exception:
+        h = 850
+    h = min(max(int(h) + 110, 850), max_h)
+    d.execute_cdp_cmd('Emulation.setDeviceMetricsOverride',
+                      {'width': 1366, 'height': h, 'deviceScaleFactor': 1, 'mobile': False})
+    time.sleep(0.6)
+
+
+def capture(d, name, fn, settle=1.2, retries=1, element=False, fit=False):
     """执行 fn（导航+交互）后截图；失败重试一次，仍失败记 FAILURES。
+    fit=True：fn 完成后先 fit_full 撑满内容高再截（全页截图）。
     element=True 时 fn 自行完成元素截图并落盘（capture 不再补视口截图，避免覆盖）。"""
     for attempt in range(retries + 1):
         try:
@@ -170,6 +193,8 @@ def capture(d, name, fn, settle=1.2, retries=1, element=False):
                 RESULTS.append((name, True, size, '元素截图'))
                 print('[SHOT] %-28s %8.1f KB (元素截图)' % (name, size / 1024.0))
                 return True
+            if fit:
+                fit_full(d)
             shot(d, name, settle)
             return True
         except Exception as exc:  # noqa: BLE001
@@ -356,7 +381,8 @@ def act_import_progress(d):
     time.sleep(0.4)
     click_text(d, '开始导入')
     wait_css(d, '.progress-panel', 25)     # 进度面板出现
-    time.sleep(1.5)                        # 让进度条/计数渲染一帧
+    time.sleep(3.4)                        # 让进度条/计数渲染完，且等任务完成
+    # toast（约 3s 自动消失）退场后再拍，避免消息弹层残留在截图角落
 
 
 # ---------- admin：异步任务 ----------
@@ -520,35 +546,35 @@ def phase_login_page():
 
 
 def phase_admin():
-    """Phase B：admin（8080）。"""
+    """Phase B：admin（8080）。全部 fit=True 全页截图（重拍轮）。"""
     d2 = new_driver()
     try:
         login(d2, 'admin', 'Admin@123')
-        capture(d2, 's03_dashboard.png', lambda: act_dashboard(d2), settle=2.5)
-        capture(d2, 's04_users.png', lambda: act_users(d2))
-        capture(d2, 's05_roles.png', lambda: act_roles_perm_dialog(d2), settle=1.5)
-        capture(d2, 's06_permissions.png', lambda: act_permissions(d2))
-        capture(d2, 's07_audits.png', lambda: act_audits_today(d2))
+        capture(d2, 's03_dashboard.png', lambda: act_dashboard(d2), settle=2.5, fit=True)
+        capture(d2, 's04_users.png', lambda: act_users(d2), fit=True)
+        capture(d2, 's05_roles.png', lambda: act_roles_perm_dialog(d2), settle=1.5, fit=True)
+        capture(d2, 's06_permissions.png', lambda: act_permissions(d2), fit=True)
+        capture(d2, 's07_audits.png', lambda: act_audits_today(d2), fit=True)
         # CL240203（classId=6）草稿录入/编辑/导入：该班任教教师李芳无登录账号，改由 admin 操作
-        capture(d2, 's13_score_center.png', lambda: act_score_center_class6(d2), settle=1.5)
-        capture(d2, 's14_score_editing.png', lambda: act_score_edit(d2), settle=1.5)
-        capture(d2, 's19_import_progress.png', lambda: act_import_progress(d2), settle=1.5)
-        capture(d2, 's08_tasks.png', lambda: act_tasks(d2))       # 导入后任务列表有真实任务行
-        capture(d2, 's11_dark_dashboard.png', lambda: act_dark_dashboard(d2), settle=2.0)
-        capture(d2, 's09_swagger.png', lambda: act_swagger(d2), settle=2.0)
-        capture(d2, 's10_actuator.png', lambda: act_actuator(d2), settle=1.0)
+        capture(d2, 's13_score_center.png', lambda: act_score_center_class6(d2), settle=1.5, fit=True)
+        capture(d2, 's14_score_editing.png', lambda: act_score_edit(d2), settle=1.5, fit=True)
+        capture(d2, 's19_import_progress.png', lambda: act_import_progress(d2), settle=1.5, fit=True)
+        capture(d2, 's08_tasks.png', lambda: act_tasks(d2), fit=True)   # 导入后任务列表有真实任务行
+        capture(d2, 's11_dark_dashboard.png', lambda: act_dark_dashboard(d2), settle=2.0, fit=True)
+        capture(d2, 's09_swagger.png', lambda: act_swagger(d2), settle=2.0, fit=True)
+        capture(d2, 's10_actuator.png', lambda: act_actuator(d2), settle=1.0, fit=True)
     finally:
         d2.quit()
 
 
 def phase_teacher():
-    """Phase C：t001（8080）。"""
+    """Phase C：t001（8080）。大屏为 100vh 视口页不 fit（fit 只对文档流/MainLayout 页）。"""
     d3 = new_driver()
     try:
         login(d3, 't001', 'Teacher@123')
-        capture(d3, 's12_classes.png', lambda: act_classes_teacher(d3))
-        capture(d3, 's13t_score_center_t001.png', lambda: act_score_center_teacher(d3), settle=1.5)
-        capture(d3, 's15_stats.png', lambda: act_stats(d3), settle=2.5)
+        capture(d3, 's12_classes.png', lambda: act_classes_teacher(d3), fit=True)
+        capture(d3, 's13t_score_center_t001.png', lambda: act_score_center_teacher(d3), settle=1.5, fit=True)
+        capture(d3, 's15_stats.png', lambda: act_stats(d3), settle=2.5, fit=True)
 
         def _radar(d=d3):
             act_radar(d)
@@ -558,25 +584,22 @@ def phase_teacher():
 
         capture(d3, 's16_radar.png', _radar, element=True)
         capture(d3, 's17_bigscreen.png', lambda: act_bigscreen(d3), settle=2.5)
-        capture(d3, 's18_warnings.png', lambda: act_warnings(d3))
+        capture(d3, 's18_warnings.png', lambda: act_warnings(d3), fit=True)
     finally:
         d3.quit()
 
 
 def phase_student():
-    """Phase D：s001（8080）。"""
+    """Phase D：s001（8080）。全部 fit=True 全页截图；旧版 s20 手工加高 1080 的做法由 fit_full 取代。"""
     d4 = new_driver()
     try:
         login(d4, 's001', 'Student@123')
-        # s20 需同屏呈现「4 卡 + 趋势图 + 我的学业预警区」：临时加高窗口，拍完还原
-        d4.set_window_size(1366, 1080)
-        capture(d4, 's20_student_dashboard.png', lambda: act_student_dashboard(d4), settle=2.0)
-        d4.set_window_size(1366, 850)
-        capture(d4, 's21_mine_scores.png', lambda: act_mine_scores(d4))
-        capture(d4, 's22_rank_gpa.png', lambda: act_gpa(d4))
-        capture(d4, 's23_select_cards.png', lambda: act_select_cards(d4))
-        capture(d4, 's24_notify_center.png', lambda: act_notify(d4))
-        capture(d4, 's25_profile.png', lambda: act_profile(d4))
+        capture(d4, 's20_student_dashboard.png', lambda: act_student_dashboard(d4), settle=2.0, fit=True)
+        capture(d4, 's21_mine_scores.png', lambda: act_mine_scores(d4), fit=True)
+        capture(d4, 's22_rank_gpa.png', lambda: act_gpa(d4), fit=True)
+        capture(d4, 's23_select_cards.png', lambda: act_select_cards(d4), fit=True)
+        capture(d4, 's24_notify_center.png', lambda: act_notify(d4), fit=True)
+        capture(d4, 's25_profile.png', lambda: act_profile(d4), fit=True)
     finally:
         d4.quit()
 

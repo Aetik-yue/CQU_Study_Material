@@ -10,7 +10,8 @@ import re
 import sys
 
 from docx import Document
-from docx.enum.text import WD_ALIGN_PARAGRAPH
+from docx.enum.table import WD_TABLE_ALIGNMENT
+from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_BREAK
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Cm, Pt
@@ -209,26 +210,58 @@ def add_table(container, header, rows, widths=None, cap=None):
 
 def add_figure(container, png, cap, width_cm):
     path = os.path.join(FIG_D if png in DIAGRAMS else FIG_S, png)
-    # 超宽图片等比缩放，规避 4096px 裁切
+    MAX_FIG_H_CM = 19.5  # 嵌入高度上限（A4 版心内，防跨页截断）
     try:
         from PIL import Image
         im = Image.open(path)
+        # 超宽图片等比缩放，规避 4096px 裁切
         if im.size[0] > MAX_FIG_PX:
             import tempfile
             scale = MAX_FIG_PX / im.size[0]
             tmp = os.path.join(tempfile.gettempdir(), 'r4_' + png)
             im.resize((MAX_FIG_PX, int(im.size[1] * scale))).save(tmp)
             path = tmp
+        # 高度自适应：全页截图偏高，按纵横比收窄宽度，保证嵌入高度不超版心
+        w_px, h_px = Image.open(path).size
+        est_h = width_cm * h_px / w_px
+        if est_h > MAX_FIG_H_CM:
+            width_cm = min(MAX_FIG_H_CM * w_px / h_px, 14.5)
     except Exception as e:
-        print('[warn] figure resize skipped:', png, e)
-    p = container.add_paragraph()
+        print('[warn] figure sizing skipped:', png, e)
+    # 图片与图注装入 1×1 无边框嵌套表格，行设 cantSplit——模板把三/四部分
+    # 全部内容放在一个巨型单元格中，Word 对跨页单元格内段落的 keepNext/
+    # keepLines 支持不可靠（实测两次出现"图压页底、注被挤到下页"）；
+    # 表格行级 cantSplit 是硬保证：整行放不下剩余空间时整体移入下一页。
+    frame = container.add_table(rows=1, cols=1)
+    frame.alignment = WD_TABLE_ALIGNMENT.CENTER
+    frame.autofit = False
+    tr_pr = frame.rows[0]._tr.get_or_add_trPr()
+    tr_pr.append(OxmlElement('w:cantSplit'))
+    frame.columns[0].width = Cm(min(width_cm + 1.0, MAX_TABLE_W))
+    fcell = frame.cell(0, 0)
+    fcell.width = Cm(min(width_cm + 1.0, MAX_TABLE_W))
+    p = fcell.paragraphs[0]
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
     pf = p.paragraph_format
     pf.space_before = Pt(6)
     pf.space_after = Pt(2)
-    pf.keep_with_next = True
-    p.add_run().add_picture(path, width=Cm(width_cm))
-    caption(container, cap)
+    # 关键：嵌套单元格段落继承模板 Normal 的固定行距会把行内大图裁成一行高
+    # （实测时序图/Swagger 图只剩残片）——显式单倍行距让行高随图片扩展
+    pf.line_spacing = 1.0
+    pic_run = p.add_run()
+    pic_run.add_picture(path, width=Cm(width_cm))
+    pic_run.add_break(WD_BREAK.LINE)
+    set_run(p.add_run(cap), size=10.5, ea=EA_KAI)
+    # OOXML 要求单元格以段落结尾：图段落之外必须再补一个空段（压到 2pt 行距
+    # 避免图组下缘留大空隙）。注意 paragraphs[-1] 在只有图段落时就是图段落
+    # 本身——直接覆盖会把图行距改成 4pt 固定值、图片被裁成残片（已实测踩坑）
+    if len(fcell.paragraphs) == 1:
+        tail = fcell.add_paragraph()
+    else:
+        tail = fcell.paragraphs[-1]
+    tail.paragraph_format.line_spacing = Pt(2)
+    for r in tail.runs:
+        r.font.size = Pt(2)
 
 
 # ---------------------------------------------------------------- 源码提取
@@ -346,9 +379,11 @@ def add_page_number(section):
 
 
 def fill_cover(tbl):
-    """封面行：年级专业班级 / 姓名 / 学号。"""
+    """封面行 0（模板结构，dump 实测）：标签在格 0/4/7（年级、专业、班级 / 姓名 / 学号），
+    值格在 2/6/8（0-1、2-3、4-5 为水平合并区）。原实现写 1/3/5 会覆盖标签列、
+    且样例占位 XXX/XXXX 残留在真正的值格里——两者都属封面硬伤。"""
     row = tbl.rows[0]
-    vals = {1: '2024级 计算机科学与技术03班', 3: '严浩睿', 5: '20240395'}
+    vals = {2: '2024级 计算机科学与技术03班', 6: '严浩睿', 8: '20240395'}
     for idx, val in vals.items():
         cell = row.cells[idx]
         for p in list(cell.paragraphs)[1:]:
