@@ -13,6 +13,16 @@ const routes = [
     component: () => import('@/views/login/index.vue')
   },
   {
+    // 班级对比大屏(M5):静态路由,不入 MENU(种子 MENU 无此 path,不进 ROUTE_MAP);
+    // 守卫仅校验登录态,数据权限由 GET /api/stats/bigscreen 的 stats:view 后端裁剪
+    // (无权账号直进为空态)。独立全屏页不经 MainLayout,页面自带深色背景与
+    // "退出大屏"按钮返回 /stats/analysis。
+    path: '/stats/bigscreen',
+    name: 'StatsBigscreen',
+    component: () => import('@/views/stats/bigscreen/index.vue'),
+    meta: { title: '班级对比大屏' }
+  },
+  {
     path: '/',
     name: 'Layout',
     component: () => import('@/layout/MainLayout.vue'),

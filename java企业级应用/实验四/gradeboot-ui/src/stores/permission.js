@@ -10,8 +10,10 @@ const MENUS_KEY = 'gb_menus'
  * 构建期静态映射表(implement.md M2.2 动态路由映射约定,禁止运行时拼接 import 路径),
  * key 集合与后端 MENU path 集合(20 个)一一对应。
  * M3/M4 已替换 11 项为真实管理页(/biz/* 五页 + /rbac/* 六页);
- * 其余 7 项(score/stats/rank/notify/mine)仍指向 Placeholder 建设中页,
- * 后续里程碑(M5-M7)逐项替换即可,权限/菜单链路无需改动。
+ * M5 已替换 4 项:/score/center、/stats/analysis、/rank/gpa、/mine/scores;
+ * 其余 3 项(/stats/warnings、/notify/center、/mine/select)仍指向 Placeholder,
+ * 后续里程碑(M6/M7)逐项替换即可,权限/菜单链路无需改动。
+ * 注:/stats/bigscreen 为 M5 新增静态路由(router/index.js),不入 MENU,不进本表。
  */
 const Placeholder = () => import('@/views/Placeholder.vue')
 const ROUTE_MAP = {
@@ -21,12 +23,12 @@ const ROUTE_MAP = {
   '/biz/courses': () => import('@/views/biz/courses/index.vue'),
   '/biz/classes': () => import('@/views/biz/classes/index.vue'),
   '/biz/selects': () => import('@/views/biz/selects/index.vue'),
-  '/score/center': Placeholder,
-  '/stats/analysis': Placeholder,
+  '/score/center': () => import('@/views/score/center/index.vue'),
+  '/stats/analysis': () => import('@/views/stats/analysis/index.vue'),
   '/stats/warnings': Placeholder,
-  '/rank/gpa': Placeholder,
+  '/rank/gpa': () => import('@/views/rank/gpa/index.vue'),
   '/notify/center': Placeholder,
-  '/mine/scores': Placeholder,
+  '/mine/scores': () => import('@/views/mine/scores/index.vue'),
   '/mine/select': Placeholder,
   '/profile': () => import('@/views/profile/index.vue'),
   '/rbac/users': () => import('@/views/rbac/users/index.vue'),

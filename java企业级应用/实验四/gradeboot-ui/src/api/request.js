@@ -112,7 +112,7 @@ request.interceptors.response.use(
     const body = response.data
 
     // 调用方要求原始响应 / 非 Result 统一返回体(文件流等二进制响应):原样透传完整 response
-    // TODO(M5/M6): 成绩导出、模板下载等二进制接口以 config._rawResponse=true 走此通道
+    // 已落地:成绩导出(api/score.js exportScores,M5)走此通道;M6 模板下载沿用
     if (config._rawResponse) return response
     if (!body || typeof body !== 'object' || typeof body.code === 'undefined') return response
 
@@ -120,7 +120,12 @@ request.interceptors.response.use(
     const message = body.message
 
     // 成功:统一解包,调用方直接拿到 Result.data
-    if (code === 0) return body.data
+    // _keepEnvelope:调用方需要完整信封{code,message,data}——如成绩发布接口
+    // (api/score.js publishScores,M5.2 第 2 轮评审整改):全已发布班幂等短路的
+    // message="成绩已全部发布，无变更"必须让前端原样展示,而默认解包只给 data,
+    // 该结论随解包丢失,故发布接口走信封通道(仅成功时保留信封,失败仍走
+    // 下方统一错误提示 + reject 分支,不得旁路)
+    if (code === 0) return config._keepEnvelope ? body : body.data
 
     // 401 未登录/过期 → 单飞刷新后重放(坑 8)
     if (code === 401) {

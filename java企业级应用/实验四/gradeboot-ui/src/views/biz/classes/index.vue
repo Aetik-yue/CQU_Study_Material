@@ -9,7 +9,8 @@ import { listClasses, createClass, updateClass, deleteClass, listCourses, listTe
  * 业务管理-教学班页(M4):列表 VO 含课程/教师/已选人数关联列(Service 层组装,
  * 禁止前端循环请求——implement.md M4)。编辑表单的课程/教师下拉选项来自
  * courses/teachers 列表接口(一次拉取缓存复用)。
- * "查看"跳转成绩中心详情页占位:TODO(M5) 成绩录入按班级维度在 /score/center 展开。
+ * "查看"跳转成绩中心(M5 已落地):成绩录入按班级维度在 /score/center 展开,
+ * 携带 ?classId= 供成绩中心预选班次。
  * 按钮级权限码:class:create/:update/:delete(plan §5.1,双登记见 api/biz.js 清单)。
  */
 

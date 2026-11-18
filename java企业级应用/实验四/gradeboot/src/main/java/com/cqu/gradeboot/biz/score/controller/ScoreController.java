@@ -1,0 +1,154 @@
+package com.cqu.gradeboot.biz.score.controller;
+
+import com.cqu.gradeboot.biz.score.dto.PublishDTO;
+import com.cqu.gradeboot.biz.score.dto.PublishResult;
+import com.cqu.gradeboot.biz.score.dto.ScoreUpdateDTO;
+import com.cqu.gradeboot.biz.score.dto.SimulateDTO;
+import com.cqu.gradeboot.biz.score.service.ScoreService;
+import com.cqu.gradeboot.biz.score.vo.ScoreEntryVO;
+import com.cqu.gradeboot.common.Result;
+import com.cqu.gradeboot.security.RequiresPermission;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.validation.Valid;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.io.IOException;
+import java.util.List;
+
+/**
+ * 成绩中心接口（M5.2，权限码 score:*）。
+ *
+ * <p>三级鉴权"双登记"纪律（附录A 坑 30）：每个端点在
+ * {@code PermissionInterceptor.RULES} 有 URL 级规则（如
+ * ^/api/scores/[^/]+$ PUT → score:edit），同时本类方法以同码
+ * {@code @RequiresPermission} 双登记（URL 规则特例 /api/scores/export →
+ * score:list 与本类 export 方法注解一致——导出为只读操作复用查询码）。</p>
+ *
+ * <p>数据权限：班级维度操作在 Service 内统一走
+ * {@code DataScopeResolver.assertClassReadable}（TEACHER 仅任教班 / ADMIN 放行），
+ * 越权 403。审计口径：三个写操作（录入/生成/发布）在 Service 内
+ * publishSuccess 埋点；查询/导出不审计。</p>
+ *
+ * @author 20240395严浩睿
+ */
+@RestController
+public class ScoreController {
+
+    /** 成绩中心 Service */
+    private final ScoreService scoreService;
+
+    /** Excel 导出 Service（SXSSF 带样式，坑 12） */
+    private final com.cqu.gradeboot.excel.ScoreExportService scoreExportService;
+
+    /**
+     * 构造注入。
+     *
+     * @param scoreService        成绩中心 Service
+     * @param scoreExportService  导出 Service
+     */
+    public ScoreController(ScoreService scoreService,
+                           com.cqu.gradeboot.excel.ScoreExportService scoreExportService) {
+        this.scoreService = scoreService;
+        this.scoreExportService = scoreExportService;
+    }
+
+    /**
+     * 班级成绩表（含分项/总分/等级/状态；草稿行四项 null）。
+     *
+     * @param id 教学班 id
+     * @return 成绩行列表（按学号升序）
+     */
+    @GetMapping("/api/classes/{id}/scores")
+    @RequiresPermission("score:list")
+    public Result<List<ScoreEntryVO>> classScores(@PathVariable Long id) {
+        return Result.ok(scoreService.listEntries(id));
+    }
+
+    /**
+     * 分项录入（部分更新，可空字段不改；自动按课程类型策略重算 total/grade；
+     * 已发布成绩禁改 400）。
+     *
+     * @param scoreId 成绩行 id
+     * @param dto     分项更新请求体
+     * @return 更新后的成绩行 VO
+     */
+    @PutMapping("/api/scores/{scoreId}")
+    @RequiresPermission("score:edit")
+    public Result<ScoreEntryVO> update(@PathVariable Long scoreId,
+                                       @Valid @RequestBody ScoreUpdateDTO dto) {
+        return Result.ok(scoreService.update(scoreId, dto));
+    }
+
+    /**
+     * 模拟生成全班分项（正态 mu=75 sigma=12 截断 40-98；仅草稿行，
+     * 已发布行跳过；status 保持 0）。
+     *
+     * @param dto 目标班级请求体
+     * @return 生成的草稿行数
+     */
+    @PostMapping("/api/scores/generate")
+    @RequiresPermission("score:generate")
+    public Result<Integer> generate(@Valid @RequestBody SimulateDTO dto) {
+        return Result.ok(scoreService.generate(dto.getClassId()));
+    }
+
+    /**
+     * 成绩发布（校验四项齐全 → 全部重算 → status=1 + published_at →
+     * 审计 + ScorePublishedEvent 触发学生通知）。
+     *
+     * <p>幂等（M5.2 评审整改）：全班已全部发布时 Service 返回
+     * changed=false 的领域结果，本方法映射为
+     * message="成绩已全部发布，无变更" 的成功响应（code=0），不重算、
+     * 不发事件、不写通知。</p>
+     *
+     * <p><strong>分层映射（M5 架构评审整改：Result 不再泄漏进 Service 层）</strong>：
+     * Service 只返回领域结果 {@link PublishResult}（publishedRows + changed），
+     * "成绩发布成功，共发布 N 条" / "成绩已全部发布，无变更"的 message
+     * 映射收口在本 Controller（表现层职责）——前端消费口径不变：
+     * 原样展示后端 message，全发布班幂等短路仍显示"无变更"。</p>
+     *
+     * <p>并发口径（第 2 轮评审整改）：guard 读取为事务内
+     * {@code SELECT ... FOR UPDATE} 行级锁读——并发双发布串行化，
+     * 第二个请求看到 status=1 走同一短路；发布循环为字段级条件更新
+     * （草稿行 SET status/published_at/total/grade，已发布行只重算
+     * total/grade 且不碰 published_at，绝不整行回写四分项），
+     * 不与并发分项录入互相覆盖。</p>
+     *
+     * @param dto 目标班级请求体
+     * @return 发布的成绩行数；全发布班为"无变更"提示
+     */
+    @PostMapping("/api/scores/publish")
+    @RequiresPermission("score:publish")
+    public Result<Integer> publish(@Valid @RequestBody PublishDTO dto) {
+        // 领域结果 → 统一响应包装（M5 架构评审整改：message 映射收口在表现层，
+        // Service 不感知 Result）。全发布班幂等短路 changed=false → "无变更"；
+        // 常规发布 changed=true → "共发布 N 条"，data 仍为发布行数（口径不变）
+        PublishResult result = scoreService.publish(dto.getClassId());
+        if (!result.changed()) {
+            return Result.ok("成绩已全部发布，无变更", null);
+        }
+        return Result.ok("成绩发布成功，共发布 " + result.publishedRows() + " 条",
+                result.publishedRows());
+    }
+
+    /**
+     * 班级成绩 Excel 导出（SXSSF 带样式；权限复用 score:list——导出是只读操作，
+     * 契约钉死口径；导出为查询动作，不审计）。
+     *
+     * @param classId  教学班 id（查询参数）
+     * @param response Servlet 响应（二进制流直写，不走 Result 包装）
+     * @throws IOException 响应写出失败
+     */
+    @GetMapping("/api/scores/export")
+    @RequiresPermission("score:list")
+    public void export(@RequestParam("classId") Long classId,
+                       HttpServletResponse response) throws IOException {
+        scoreExportService.export(classId, response);
+    }
+}

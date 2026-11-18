@@ -64,6 +64,23 @@ public class Result<T> {
     }
 
     /**
+     * 成功响应（自定义提示消息 + 数据载荷，M5.2 评审整改：重复发布幂等短路）。
+     *
+     * <p>适用场景：成功但"无变更"——如对已全部发布的班级重复 POST
+     * /api/scores/publish，需要把幂等结论写进 message 让前端原样展示，
+     * 而不是恒为 success 的通用提示。全工程一律走静态工厂创建响应体，
+     * 不手写 {@code new Result<>(...)}（唯一例外：反序列化）。</p>
+     *
+     * @param message 成功提示消息（如"成绩已全部发布，无变更"）
+     * @param data    业务数据（可为 null）
+     * @param <T>     数据类型
+     * @return code=0、message=入参、data=入参 的成功响应
+     */
+    public static <T> Result<T> ok(String message, T data) {
+        return new Result<>(0, message, data);
+    }
+
+    /**
      * 失败响应（由错误码枚举推导默认提示消息）。
      *
      * @param errorCode 业务错误码枚举

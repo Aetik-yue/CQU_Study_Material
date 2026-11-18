@@ -30,9 +30,9 @@ import java.util.regex.Pattern;
  *
  * <p>规则表覆盖范围含 /api/**、/actuator/** 与 Swagger/OpenAPI 文档
  * （/v3/api-docs*、/swagger-ui* → rbac:metrics，仅 ADMIN，plan §5.1，
- * 评审整改 A4）；特例规则（/api/rank/gpa → my:score）必须排在泛规则
- * ^/api/rank(/.*)?$ 之前（顺序敏感：先匹配者生效），WebMvcConfig 以相同
- * 模式注册本拦截器。</p>
+ * 评审整改 A4）；特例规则（/api/rank/gpa → my:score、M5 契约补齐的
+ * /api/my/radar → my:score）必须排在对应泛规则之前（顺序敏感：
+ * 先匹配者生效），WebMvcConfig 以相同模式注册本拦截器。</p>
  *
  * @author 20240395严浩睿
  */
@@ -65,7 +65,9 @@ public class PermissionInterceptor implements HandlerInterceptor {
             new Rule("^/api/scores/publish$", "POST", "score:publish"),
             new Rule("^/api/scores/template$", "*", "score:import"),
             new Rule("^/api/scores/import$", "POST", "score:import"),
-            new Rule("^/api/scores/export$", "*", "score:import"),
+            // M5 契约钉死：导出是只读操作，权限码复用 score:list（与
+            // ScoreController.export 的 @RequiresPermission 双登记一致）
+            new Rule("^/api/scores/export$", "*", "score:list"),
             new Rule("^/api/scores/[^/]+$", "PUT", "score:edit"),
             new Rule("^/api/scores(/.*)?$", "GET", "score:list"),
             // ---- 业务 CRUD 四模块（students/teachers/courses/classes）----
@@ -101,6 +103,13 @@ public class PermissionInterceptor implements HandlerInterceptor {
             new Rule("^/api/rank(/.*)?$", "GET", "rank:view"),
             new Rule("^/api/warnings(/.*)?$", "GET", "warn:view"),
             new Rule("^/api/warnings(/.*)?$", "PUT", "warn:handle"),
+            // M5 契约补齐特例（坑 30 双登记纪律；特例顺序注释：必须排在其下
+            // ^/api/my(/.*)?$ 泛规则之前——顺序敏感先匹配者生效）。学生本人雷达
+            // GET /api/my/radar → my:score：/api/stats/radar/{id} 挂 stats:view
+            // （仅 TEACHER/ADMIN），STUDENT 查本人雷达被拦 403，故增设本端点同码
+            // my:score；当前 my 泛规则同码、行为等价，显式特例登记防泛规则未来
+            // 改码时漏覆盖学生雷达
+            new Rule("^/api/my/radar$", "GET", "my:score"),
             new Rule("^/api/my(/.*)?$", "GET", "my:score"),
             new Rule("^/api/notifications(/.*)?$", "GET", "notify:view"),
             new Rule("^/api/profile(/.*)?$", "*", "profile:view"),
