@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>概念 A · 纸面学报</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F7F4EC; --ink:#1C1913; --dim:#8A8271;
+    --hair:#D9D2C2; --hair2:#C9C1AE; --accent:#A93B2C;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--paper);color:var(--ink);
+    font-family:"Noto Sans SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.7;-webkit-font-smoothing:antialiased;}
+  .serif{font-family:"Noto Serif SC","SimSun",serif;}
+  .band{max-width:1200px;margin:0 auto;padding:0 48px;}
+  .rule{border:none;border-top:1px solid var(--hair);}
+  .rule-dbl{border:none;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);height:3px;}
+
+  /* ===================== 登录段 ===================== */
+  .login-wrap{min-height:520px;display:flex;align-items:center;justify-content:center;padding:72px 0;}
+  .login{width:400px;}
+  .login .mast{text-align:center;}
+  .login .kicker{font-size:11px;letter-spacing:.42em;color:var(--dim);text-indent:.42em;}
+  .login h1{font-size:30px;font-weight:900;letter-spacing:.12em;margin:14px 0 6px;}
+  .login .sub{font-size:12px;color:var(--dim);letter-spacing:.08em;}
+  .login .fline{margin-top:38px;}
+  .login label{display:block;font-size:12px;color:var(--dim);letter-spacing:.2em;margin-bottom:6px;}
+  .login input{width:100%;border:none;border-bottom:1px solid var(--hair2);background:transparent;
+    padding:8px 2px;font-size:15px;color:var(--ink);font-family:inherit;outline:none;border-radius:0;}
+  .login input:focus{border-bottom-color:var(--ink);}
+  .login .btn{margin-top:36px;width:100%;padding:13px 0;background:var(--ink);color:var(--paper);
+    border:none;font-family:"Noto Serif SC",serif;font-size:15px;letter-spacing:.5em;text-indent:.5em;cursor:pointer;}
+  .login .seal-row{display:flex;justify-content:space-between;align-items:flex-end;margin-top:26px;}
+  .login .hint{font-size:11px;color:var(--dim);}
+  .seal{width:64px;height:64px;border:2px solid var(--accent);color:var(--accent);
+    display:flex;align-items:center;justify-content:center;text-align:center;
+    font-family:"Noto Serif SC",serif;font-size:13px;font-weight:700;line-height:1.35;
+    letter-spacing:.1em;transform:rotate(-4deg);padding:6px;opacity:.85;}
+
+  /* ===================== 应用段 ===================== */
+  .app{border-top:1px solid var(--hair);}
+  .masthead{display:flex;align-items:baseline;justify-content:space-between;padding:20px 0 12px;}
+  .masthead .brand{font-size:19px;font-weight:900;letter-spacing:.14em;}
+  .masthead .brand span{color:var(--accent);}
+  .masthead .date{font-size:12.5px;color:var(--dim);letter-spacing:.12em;}
+  .shell{display:grid;grid-template-columns:210px 1fr;gap:0;align-items:stretch;}
+  .index{border-right:1px solid var(--hair);padding:8px 26px 32px 0;}
+  .index .grp{font-size:11px;color:var(--dim);letter-spacing:.3em;margin:22px 0 8px;}
+  .index a{display:flex;gap:12px;align-items:baseline;padding:7px 0;color:var(--ink);text-decoration:none;font-size:13.5px;}
+  .index a i{font-style:normal;font-family:"Noto Serif SC",serif;font-size:11px;color:var(--dim);width:20px;}
+  .index a.on{color:var(--accent);font-weight:600;}
+  .index a.on i{color:var(--accent);}
+  .main{padding:8px 0 56px 34px;}
+  .headline{display:flex;align-items:baseline;justify-content:space-between;padding:14px 0 6px;}
+  .headline h2{font-size:22px;font-weight:700;letter-spacing:.06em;}
+  .headline .who{font-size:12.5px;color:var(--dim);}
+  .cols{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink);border-bottom:1px solid var(--hair);}
+  .col{padding:18px 20px 16px;border-right:1px solid var(--hair);}
+  .col:last-child{border-right:none;}
+  .col .k{font-size:11.5px;color:var(--dim);letter-spacing:.24em;margin-bottom:10px;}
+  .col .v{font-family:"Noto Serif SC",serif;font-size:40px;font-weight:700;line-height:1;}
+  .col .v small{font-size:14px;font-weight:400;color:var(--dim);margin-left:4px;}
+  .col .d{font-size:11.5px;color:var(--dim);margin-top:8px;}
+  .col .d b{color:var(--accent);font-weight:600;}
+  .panel{margin-top:34px;}
+  .panel .pt{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--ink);padding-bottom:8px;}
+  .panel .pt h3{font-size:15.5px;font-weight:700;letter-spacing:.08em;}
+  .panel .pt .more{font-size:12px;color:var(--dim);}
+  svg.trend{display:block;width:100%;height:150px;margin-top:14px;}
+  table{width:100%;border-collapse:collapse;margin-top:6px;}
+  th{font-weight:500;font-size:12px;color:var(--dim);letter-spacing:.14em;text-align:left;
+    padding:10px 10px;border-bottom:1px solid var(--ink);}
+  td{padding:11px 10px;border-bottom:1px solid var(--hair);font-size:13.5px;}
+  td.num{font-family:"Noto Serif SC",serif;font-variant-numeric:tabular-nums;}
+  tr:hover td{background:rgba(28,25,19,.035);}
+  .pub{display:inline-block;border:1px solid var(--accent);color:var(--accent);
+    font-size:11px;padding:1px 8px;letter-spacing:.15em;}
+  .draft{display:inline-block;border:1px solid var(--hair2);color:var(--dim);
+    font-size:11px;padding:1px 8px;letter-spacing:.15em;}
+  .rk{color:var(--accent);font-weight:700;}
+  .footer{border-top:1px solid var(--hair);margin-top:8px;padding:14px 0 26px;
+    font-size:11.5px;color:var(--dim);display:flex;justify-content:space-between;letter-spacing:.1em;}
+
+  /* 概念标注条 */
+  .tagline{max-width:1200px;margin:0 auto;padding:10px 48px 34px;display:flex;gap:10px;align-items:center;}
+  .chip{width:22px;height:22px;border:1px solid var(--hair2);}
+  .tagline .t{font-size:11.5px;color:var(--dim);letter-spacing:.08em;margin-left:12px;}
+</style>
+</head>
+<body>
+
+<!-- ============ 段一：登录 ============ -->
+<div class="login-wrap band">
+  <div class="login">
+    <div class="rule-dbl"></div>
+    <div style="height:6px"></div>
+    <div class="rule"></div>
+    <div class="mast" style="padding-top:34px;">
+      <div class="kicker">GRADE BOOK · 2026 秋季学期</div>
+      <h1 class="serif">学生成绩管理系统</h1>
+      <div class="sub">基于 SpringBoot 的前后端分离架构 · 三级鉴权</div>
+    </div>
+    <div class="fline">
+      <label>学 号 / 用 户 名</label>
+      <input placeholder="20240395">
+    </div>
+    <div class="fline">
+      <label>密 码</label>
+      <input type="password" placeholder="••••••••">
+    </div>
+    <button class="btn">进 入</button>
+    <div class="seal-row">
+      <div class="hint">验证码将登录后校验 · 忘记密码请联系教务</div>
+      <div class="seal">成绩<br>管理</div>
+    </div>
+    <div style="height:10px"></div>
+    <div class="rule"></div>
+  </div>
+</div>
+
+<!-- ============ 段二：仪表盘 + 表格 ============ -->
+<div class="app band" style="padding-bottom:6px;">
+  <div class="masthead">
+    <div class="brand serif">学生成绩管理系统<span> · </span><span style="color:var(--ink);font-size:14px;font-weight:400;letter-spacing:.2em;color:var(--dim)">GRADE BOOK</span></div>
+    <div class="date serif">二〇二五年十一月十九日 · 星期三</div>
+  </div>
+  <div class="rule"></div>
+  <div class="shell">
+    <nav class="index">
+      <div class="grp">总 览</div>
+      <a class="on" href="#"><i>01</i>仪表盘</a>
+      <a href="#"><i>02</i>个人中心</a>
+      <div class="grp">业 务</div>
+      <a href="#"><i>03</i>学生名册</a>
+      <a href="#"><i>04</i>教师名册</a>
+      <a href="#"><i>05</i>课程开设</a>
+      <a href="#"><i>06</i>教学班</a>
+      <div class="grp">成 绩</div>
+      <a href="#"><i>07</i>成绩录入</a>
+      <div class="grp">统 计</div>
+      <a href="#"><i>08</i>成绩分析</a>
+      <a href="#"><i>09</i>学业预警</a>
+      <div class="grp">学 生 端</div>
+      <a href="#"><i>10</i>我的成绩</a>
+      <a href="#"><i>11</i>GPA 排名</a>
+    </nav>
+    <main class="main">
+      <div class="headline">
+        <h2 class="serif">仪表盘</h2>
+        <div class="who">系统管理员 · 上次登录 11 月 18 日 23:47</div>
+      </div>
+
+      <div class="cols">
+        <div class="col"><div class="k">学生总数</div><div class="v serif">30<small>人</small></div><div class="d">较上学期 <b>+4</b></div></div>
+        <div class="col"><div class="k">教师总数</div><div class="v serif">2<small>人</small></div><div class="d">在岗全勤</div></div>
+        <div class="col"><div class="k">课程开设</div><div class="v serif">8<small>门</small></div><div class="d">本学期执行 6 门</div></div>
+        <div class="col"><div class="k">今日审计</div><div class="v serif">682<small>条</small></div><div class="d">异常操作 <b>0</b></div></div>
+      </div>
+
+      <div class="panel">
+        <div class="pt"><h3 class="serif">近七日审计事件</h3><a class="more" href="#">查看审计台账 →</a></div>
+        <svg class="trend" viewBox="0 0 1040 150" preserveAspectRatio="none">
+          <line x1="0" y1="40" x2="1040" y2="40" stroke="#E4DECF" stroke-width="1"/>
+          <line x1="0" y1="80" x2="1040" y2="80" stroke="#E4DECF" stroke-width="1"/>
+          <line x1="0" y1="120" x2="1040" y2="120" stroke="#E4DECF" stroke-width="1"/>
+          <polyline points="0,138 173,138 346,138 519,138 692,134 866,18 1040,88"
+            fill="none" stroke="#1C1913" stroke-width="1.6"/>
+          <circle cx="866" cy="18" r="3.2" fill="#A93B2C"/>
+          <text x="866" y="40" font-size="11" fill="#A93B2C" text-anchor="middle" font-family="Noto Serif SC,serif">682</text>
+        </svg>
+      </div>
+
+      <div class="panel">
+        <div class="pt"><h3 class="serif">数据结构 · 01 班 成绩台账</h3><span class="more">任课教师 张伟 · 2024-2025-1 学期</span></div>
+        <table>
+          <tr><th style="width:70px">序</th><th>学号</th><th>姓名</th><th>平时</th><th>期中</th><th>实验</th><th>期末</th><th>总分</th><th>等级</th><th>名次</th><th>状态</th></tr>
+          <tr><td>01</td><td class="num">2024039501</td><td>李思涵</td><td class="num">100</td><td class="num">91</td><td class="num">98</td><td class="num">95</td><td class="num"><b>95</b></td><td>A</td><td class="rk serif">1</td><td><span class="pub">已发布</span></td></tr>
+          <tr><td>02</td><td class="num">2024039504</td><td>赵启明</td><td class="num">93</td><td class="num">88</td><td class="num">90</td><td class="num">88</td><td class="num"><b>89</b></td><td>B+</td><td class="rk serif">3</td><td><span class="pub">已发布</span></td></tr>
+          <tr><td>03</td><td class="num">2024039522</td><td>谢文博</td><td class="num">85.0</td><td class="num">84.0</td><td class="num">86.0</td><td class="num">88.0</td><td class="num"><b>87.4</b></td><td>B+</td><td class="rk serif">7</td><td><span class="draft">草稿</span></td></tr>
+          <tr><td>04</td><td class="num">2024039514</td><td>郭颖</td><td class="num">74</td><td class="num">77</td><td class="num">73</td><td class="num">74</td><td class="num"><b>74</b></td><td>C</td><td class="rk serif">12</td><td><span class="pub">已发布</span></td></tr>
+          <tr><td>05</td><td class="num">2024039526</td><td>彭一鸣</td><td class="num">78.0</td><td class="num">66.0</td><td class="num">50.0</td><td class="num">48.0</td><td class="num"><b>58.2</b></td><td>F</td><td class="rk serif">15</td><td><span class="draft">草稿</span></td></tr>
+        </table>
+      </div>
+
+      <div class="footer">
+        <span>重庆大学 · 计算机科学与技术 03 班 · 20240395 严浩睿</span>
+        <span>《Java 企业级应用》实验四</span>
+      </div>
+    </main>
+  </div>
+</div>
+
+<div class="tagline">
+  <span class="chip" style="background:#F7F4EC"></span>
+  <span class="chip" style="background:#1C1913"></span>
+  <span class="chip" style="background:#A93B2C"></span>
+  <span class="chip" style="background:#D9D2C2"></span>
+  <span class="t">概念 A ·「纸面学报」— 米白纸面 / 思源宋体标题 / 朱砂印 / 仅横细线的学术表格 / 零阴影零渐变零圆角</span>
+</div>
+
+</body>
+</html>

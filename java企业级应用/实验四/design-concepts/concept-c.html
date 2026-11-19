@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>概念 C · 学籍公文</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700;900&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#16233C; --navy2:#1D2E4F; --parch:#F8F4E9; --card:#FFFDF7;
+    --ink:#22262E; --dim:#7C7A6E; --gold:#A98B2F; --gold2:#C8AE67; --seal:#A2352C;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--parch);color:var(--ink);font-family:"Noto Sans SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.7;-webkit-font-smoothing:antialiased;}
+  .serif{font-family:"Noto Serif SC","SimSun",serif;}
+
+  /* ---------- 登录：公文证书 ---------- */
+  .gate{background:var(--navy);min-height:560px;position:relative;padding:22px;}
+  .gate .inner{border:1px solid rgba(200,174,103,.55);min-height:516px;position:relative;
+    display:flex;align-items:center;justify-content:center;}
+  .gate .inner::before{content:'';position:absolute;inset:6px;border:1px solid rgba(200,174,103,.28);pointer-events:none;}
+  .gate .corner{position:absolute;font-family:"Noto Serif SC",serif;font-size:11px;color:var(--gold2);letter-spacing:.3em;}
+  .gate .c1{top:16px;left:20px;} .gate .c2{top:16px;right:20px;}
+  .gate .c3{bottom:14px;left:20px;} .gate .c4{bottom:14px;right:20px;}
+  .card{width:460px;background:var(--card);padding:38px 44px 34px;text-align:center;
+    box-shadow:0 24px 60px -20px rgba(0,0,0,.55);position:relative;}
+  .card::before{content:'';position:absolute;inset:8px;border:1px solid #E4DCC4;pointer-events:none;}
+  .emblem{width:74px;height:74px;margin:0 auto 14px;border-radius:50%;
+    border:2px solid var(--navy);display:flex;align-items:center;justify-content:center;position:relative;}
+  .emblem::before{content:'';position:absolute;inset:4px;border-radius:50%;border:1px solid var(--gold);}
+  .emblem span{font-family:"Noto Serif SC",serif;font-size:26px;font-weight:900;color:var(--navy);}
+  .card .uni{font-size:12px;letter-spacing:.5em;text-indent:.5em;color:var(--gold);font-weight:700;}
+  .card h1{font-size:24px;font-weight:900;letter-spacing:.14em;color:var(--navy);margin:8px 0 4px;}
+  .card .sub{font-size:11.5px;color:var(--dim);letter-spacing:.18em;margin-bottom:26px;}
+  .card .frow{display:flex;gap:14px;text-align:left;margin-bottom:16px;}
+  .card .frow>div{flex:1;}
+  .card label{display:block;font-size:11px;color:var(--dim);letter-spacing:.24em;margin-bottom:5px;}
+  .card input{width:100%;border:none;border-bottom:1px solid #D8D0B8;background:transparent;
+    padding:7px 2px;font-size:14px;color:var(--ink);outline:none;font-family:inherit;}
+  .card input:focus{border-bottom-color:var(--gold);}
+  .card .btn{margin-top:22px;width:100%;padding:13px 0;background:var(--navy);color:#EFE3BC;
+    border:none;font-family:"Noto Serif SC",serif;font-size:15px;letter-spacing:.42em;text-indent:.42em;cursor:pointer;}
+  .card .note{margin-top:16px;font-size:11px;color:var(--dim);}
+  .card .note b{color:var(--seal);font-weight:600;}
+
+  /* ---------- 顶带 ---------- */
+  .band{background:var(--navy);color:#F2ECDA;padding:20px 34px;display:flex;align-items:center;justify-content:space-between;}
+  .band .em{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--gold2);display:flex;align-items:center;justify-content:center;
+    font-family:"Noto Serif SC",serif;font-weight:900;font-size:15px;color:var(--gold2);}
+  .band .tt{display:flex;align-items:center;gap:14px;}
+  .band h2{font-size:17px;font-weight:700;letter-spacing:.14em;}
+  .band .en{font-size:10.5px;letter-spacing:.3em;color:rgba(242,236,218,.55);margin-top:2px;}
+  .band .who{font-size:12.5px;color:rgba(242,236,218,.75);letter-spacing:.1em;}
+
+  /* ---------- 主体 ---------- */
+  .shell{display:grid;grid-template-columns:220px 1fr;min-height:620px;}
+  .side{background:#F2ECD9;border-right:1px solid #E2D9BC;padding:18px 0 30px;}
+  .side .grp{font-size:11px;color:var(--gold);letter-spacing:.32em;padding:16px 26px 8px;font-weight:700;}
+  .side a{display:block;padding:9px 26px;color:var(--ink);text-decoration:none;font-size:13.5px;
+    border-left:3px solid transparent;}
+  .side a.on{background:var(--card);border-left-color:var(--seal);color:var(--navy);font-weight:700;}
+  .main{padding:26px 36px 48px;}
+  .main .head{display:flex;justify-content:space-between;align-items:baseline;
+    border-bottom:2px solid var(--navy);padding-bottom:10px;margin-bottom:20px;}
+  .main h1{font-size:21px;font-weight:900;letter-spacing:.1em;color:var(--navy);}
+  .main .who{font-size:12px;color:var(--dim);letter-spacing:.1em;}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+  .st{background:var(--card);border:1px solid #E2D9BC;border-top:3px solid var(--gold);padding:16px 18px 14px;}
+  .st .k{font-size:11.5px;color:var(--dim);letter-spacing:.22em;}
+  .st .v{font-family:"Noto Serif SC",serif;font-size:36px;font-weight:700;color:var(--navy);margin-top:8px;line-height:1;}
+  .st .v small{font-size:13px;color:var(--dim);font-weight:400;}
+  .st .d{font-size:11.5px;color:var(--dim);margin-top:8px;}
+  .st .d b{color:var(--seal);font-weight:600;}
+  .panel{background:var(--card);border:1px solid #E2D9BC;margin-top:22px;}
+  .panel .ph{display:flex;justify-content:space-between;align-items:baseline;padding:13px 20px;border-bottom:1px solid #E2D9BC;}
+  .panel .ph b{font-size:14.5px;font-weight:700;color:var(--navy);letter-spacing:.06em;}
+  .panel .ph span{font-size:12px;color:var(--dim);}
+  svg.trend{display:block;width:100%;height:150px;}
+  table{width:100%;border-collapse:collapse;}
+  th{background:#EFE8D2;font-family:"Noto Sans SC",sans-serif;font-size:12px;font-weight:700;color:var(--navy);
+    letter-spacing:.1em;text-align:left;padding:10px 14px;border-bottom:1px solid #E2D9BC;}
+  td{padding:10.5px 14px;border-bottom:1px solid #F0EADA;font-size:13.5px;}
+  td.num{font-family:"Noto Serif SC",serif;font-variant-numeric:tabular-nums;}
+  .pub{display:inline-block;border:1.5px solid var(--seal);color:var(--seal);font-size:11px;
+    padding:2px 10px;letter-spacing:.2em;font-weight:600;}
+  .draft{display:inline-block;border:1px dashed var(--gold);color:var(--gold);font-size:11px;
+    padding:2px 10px;letter-spacing:.2em;}
+  .rk{display:inline-flex;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--gold);
+    color:var(--navy);align-items:center;justify-content:center;font-family:"Noto Serif SC",serif;font-weight:700;font-size:12.5px;}
+  .rk.top{background:var(--seal);border-color:var(--seal);color:#F8F4E9;}
+  .foot{border-top:1px solid #E2D9BC;margin-top:6px;padding:13px 20px 2px;display:flex;justify-content:space-between;
+    font-size:11px;color:var(--dim);letter-spacing:.1em;}
+  .tagline{display:flex;gap:10px;align-items:center;padding:14px 34px 30px;background:var(--parch);}
+  .chip{width:22px;height:22px;border:1px solid #E2D9BC;}
+  .tagline .t{font-size:11.5px;color:var(--dim);margin-left:12px;}
+</style>
+</head>
+<body>
+
+<!-- ============ 登录 ============ -->
+<section class="gate">
+  <div class="inner">
+    <span class="corner c1">REGISTRAR</span><span class="corner c2">EST. 1929</span>
+    <span class="corner c3">学生学籍 · 成绩档案</span><span class="corner c4">二〇二五</span>
+    <div class="card">
+      <div class="emblem"><span>成</span></div>
+      <div class="uni">重 庆 大 学</div>
+      <h1 class="serif">学生成绩管理系统</h1>
+      <div class="sub">STUDENT GRADE REGISTRY · 2026 秋</div>
+      <div class="frow">
+        <div><label>账号 / 学号</label><input value="20240395"></div>
+        <div><label>密码</label><input type="password" value="........"></div>
+      </div>
+      <div class="frow">
+        <div><label>验证码</label><input placeholder="4 位字符"></div>
+      </div>
+      <button class="btn">登 录</button>
+      <div class="note">成绩数据经 <b>三级鉴权</b> 保护 · 越权访问将被审计留痕</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 顶带 ============ -->
+<div class="band">
+  <div class="tt">
+    <div class="em serif">成</div>
+    <div>
+      <h2 class="serif">重庆大学 · 学生成绩管理系统</h2>
+      <div class="en">CHONGQING UNIVERSITY · GRADE REGISTRY</div>
+    </div>
+  </div>
+  <div class="who">系统管理员 · admin · 2025-11-19 星期三</div>
+</div>
+
+<!-- ============ 主体 ============ -->
+<div class="shell">
+  <nav class="side">
+    <div class="grp">总 览</div>
+    <a class="on" href="#">仪表盘</a>
+    <a href="#">个人中心</a>
+    <div class="grp">学 籍</div>
+    <a href="#">学生名册</a>
+    <a href="#">教师名册</a>
+    <a href="#">教学班</a>
+    <div class="grp">成 绩</div>
+    <a href="#">成绩录入</a>
+    <div class="grp">统 计</div>
+    <a href="#">成绩分析</a>
+    <a href="#">学业预警</a>
+    <div class="grp">学 生 端</div>
+    <a href="#">我的成绩</a>
+    <a href="#">GPA 排名</a>
+  </nav>
+  <main class="main">
+    <div class="head">
+      <h1 class="serif">仪表盘 · 总览</h1>
+      <div class="who">数据看板按角色由服务端裁剪展示</div>
+    </div>
+
+    <div class="stats">
+      <div class="st"><div class="k">学生总数</div><div class="v">30<small> 人</small></div><div class="d">较上学期 <b>+4</b></div></div>
+      <div class="st"><div class="k">教师总数</div><div class="v">2<small> 人</small></div><div class="d">在岗全勤</div></div>
+      <div class="st"><div class="k">课程开设</div><div class="v">8<small> 门</small></div><div class="d">本学期执行 6 门</div></div>
+      <div class="st"><div class="k">今日审计</div><div class="v">682<small> 条</small></div><div class="d">异常操作 <b>0</b></div></div>
+    </div>
+
+    <div class="panel">
+      <div class="ph"><b class="serif">近七日审计事件</b><span>audit · trend 7d</span></div>
+      <svg class="trend" viewBox="0 0 1040 150" preserveAspectRatio="none">
+        <g stroke="#EDE5CC" stroke-width="1">
+          <line x1="0" y1="38" x2="1040" y2="38"/><line x1="0" y1="76" x2="1040" y2="76"/><line x1="0" y1="114" x2="1040" y2="114"/>
+        </g>
+        <polyline points="0,138 173,138 346,138 519,138 692,134 866,16 1040,90"
+          fill="none" stroke="#16233C" stroke-width="1.8"/>
+        <polyline points="0,138 173,138 346,138 519,138 692,134 866,16 1040,90 L1040,150 0,150 Z"
+          fill="rgba(22,35,60,.06)"/>
+        <circle cx="866" cy="16" r="3.4" fill="#A2352C"/>
+        <text x="866" y="40" font-size="11.5" fill="#A2352C" text-anchor="middle" font-family="Noto Serif SC,serif">682</text>
+      </svg>
+    </div>
+
+    <div class="panel">
+      <div class="ph"><b class="serif">数据结构 · 01 班 成绩册</b><span>任课教师 张伟 · 2024-2025-1 学期</span></div>
+      <table>
+        <tr><th style="width:56px">序</th><th>学号</th><th>姓名</th><th>平时</th><th>期中</th><th>实验</th><th>期末</th><th>总分</th><th>名次</th><th>状态</th></tr>
+        <tr><td>一</td><td class="num">2024039501</td><td>李思涵</td><td class="num">100</td><td class="num">91</td><td class="num">98</td><td class="num">95</td><td class="num"><b>95</b></td><td><span class="rk top">1</span></td><td><span class="pub">已发布</span></td></tr>
+        <tr><td>二</td><td class="num">2024039504</td><td>赵启明</td><td class="num">93</td><td class="num">88</td><td class="num">90</td><td class="num">88</td><td class="num"><b>89</b></td><td><span class="rk">3</span></td><td><span class="pub">已发布</span></td></tr>
+        <tr><td>三</td><td class="num">2024039522</td><td>谢文博</td><td class="num">85.0</td><td class="num">84.0</td><td class="num">86.0</td><td class="num">88.0</td><td class="num"><b>87.4</b></td><td><span class="rk">7</span></td><td><span class="draft">草稿</span></td></tr>
+        <tr><td>四</td><td class="num">2024039514</td><td>郭颖</td><td class="num">74</td><td class="num">77</td><td class="num">73</td><td class="num">74</td><td class="num"><b>74</b></td><td><span class="rk">12</span></td><td><span class="pub">已发布</span></td></tr>
+        <tr><td>五</td><td class="num">2024039526</td><td>彭一鸣</td><td class="num">78.0</td><td class="num">66.0</td><td class="num">50.0</td><td class="num">48.0</td><td class="num"><b>58.2</b></td><td><span class="rk">15</span></td><td><span class="draft">草稿</span></td></tr>
+      </table>
+      <div class="foot"><span>重庆大学 · 计算机科学与技术 03 班 · 20240395 严浩睿</span><span>《Java 企业级应用》实验四</span></div>
+    </div>
+  </main>
+</div>
+
+<div class="tagline">
+  <span class="chip" style="background:#16233C"></span>
+  <span class="chip" style="background:#F8F4E9"></span>
+  <span class="chip" style="background:#A98B2F"></span>
+  <span class="chip" style="background:#A2352C"></span>
+  <span class="t">概念 C ·「学籍公文」— 藏青金线证书感 / 校徽圆章 / 米色学籍卡 / 朱砂双线"已发布"印章 / 衬线公文标题</span>
+</div>
+
+</body>
+</html>
