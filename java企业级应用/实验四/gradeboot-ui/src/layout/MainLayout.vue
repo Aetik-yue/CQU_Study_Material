@@ -179,7 +179,7 @@ const gotoNotifyCenter = () => {
   <el-container class="main-layout">
     <el-aside :width="isCollapse ? '64px' : '220px'" class="layout-aside">
       <div class="aside-brand" :class="{ 'is-collapse': isCollapse }">
-        <span class="brand-mark">🎓</span>
+        <span class="brand-mark"><span>成</span></span>
         <span v-show="!isCollapse" class="brand-title">成绩管理系统</span>
       </div>
       <el-scrollbar class="aside-scroll">
@@ -290,8 +290,9 @@ const gotoNotifyCenter = () => {
 .layout-aside {
   display: flex;
   flex-direction: column;
-  /* 常暗侧边栏(M10):渐变深海军蓝,浅色主题下同样成立(soybean 风格) */
-  background: linear-gradient(180deg, #101731 0%, #0b1120 100%);
+  /* 学籍公文(M11):米色索引栏(目录纸),右缘金线;深色为夜航蓝纸 */
+  background: var(--gb-parch-2);
+  border-right: 1px solid var(--gb-line);
   transition: width 0.28s var(--gb-ease);
   overflow: hidden;
 }
@@ -302,8 +303,12 @@ const gotoNotifyCenter = () => {
   justify-content: center;
   gap: 10px;
   height: 60px;
-  color: #ffffff;
+  color: var(--gb-navy);
   flex-shrink: 0;
+}
+
+html.dark .aside-brand {
+  color: var(--gb-ink);
 }
 
 .aside-brand.is-collapse {
@@ -311,25 +316,53 @@ const gotoNotifyCenter = () => {
   gap: 2px;
 }
 
+/* 校徽圆章:双圈"成"字(与登录页同源) */
 .brand-mark {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
-  font-size: 18px;
-  background: var(--gb-grad-brand);
-  box-shadow: 0 6px 16px -4px rgba(99, 102, 241, 0.55);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid var(--gb-navy);
+  position: relative;
   flex-shrink: 0;
 }
 
+.brand-mark::before {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  border: 1px solid var(--gb-gold);
+}
+
+.brand-mark span {
+  font-family: var(--gb-serif);
+  font-size: 17px;
+  font-weight: 900;
+  color: var(--gb-navy);
+}
+
+html.dark .brand-mark {
+  border-color: var(--gb-gold);
+}
+
+html.dark .brand-mark span {
+  color: var(--gb-gold);
+}
+
 .brand-title {
-  font-size: 15px;
+  font-family: var(--gb-serif);
+  font-size: 14.5px;
   font-weight: 700;
-  letter-spacing: 1px;
+  letter-spacing: 2px;
   white-space: nowrap;
-  color: #f1f5f9;
+  color: var(--gb-navy);
+}
+
+html.dark .brand-title {
+  color: var(--gb-ink);
 }
 
 .aside-scroll {
@@ -340,47 +373,49 @@ const gotoNotifyCenter = () => {
   border-right: none;
   background: transparent;
   --el-menu-bg-color: transparent;
-  --el-menu-text-color: rgba(226, 232, 240, 0.68);
-  --el-menu-active-color: #ffffff;
-  --el-menu-hover-bg-color: rgba(148, 163, 184, 0.1);
+  --el-menu-text-color: var(--gb-ink);
+  --el-menu-active-color: var(--gb-navy);
+  --el-menu-hover-bg-color: rgba(169, 139, 47, 0.08);
 }
 
-/* 菜单项 pill 化(M10):内边距留白、圆角、active 品牌渐变+辉光 */
+/* 菜单项:公文目录口径——活动项白纸卡 + 朱砂左条,无圆角海无渐变 */
 .layout-menu :deep(.el-menu-item) {
-  height: 44px;
-  margin: 4px 10px;
-  border-radius: 10px;
+  height: 42px;
+  margin: 3px 12px;
+  border-radius: 0;
+  border-left: 3px solid transparent;
   transition:
-    background-color 0.22s var(--gb-ease),
-    transform 0.22s var(--gb-ease),
-    box-shadow 0.22s var(--gb-ease);
+    background-color 0.18s var(--gb-ease),
+    border-color 0.18s var(--gb-ease);
 }
 
 .layout-menu :deep(.el-menu-item:hover) {
-  background-color: rgba(148, 163, 184, 0.12);
-  transform: translateX(2px);
+  background-color: rgba(169, 139, 47, 0.09);
 }
 
 .layout-menu :deep(.el-menu-item.is-active) {
-  color: #ffffff;
-  background: var(--gb-grad-brand);
-  box-shadow: 0 6px 16px -4px rgba(99, 102, 241, 0.55);
+  color: var(--gb-navy);
+  font-weight: 700;
+  background: var(--gb-card);
+  border-left-color: var(--gb-seal);
 }
 
-.layout-menu :deep(.el-menu-item.is-active:hover) {
-  transform: translateX(0);
+html.dark .layout-menu :deep(.el-menu-item.is-active) {
+  color: var(--gb-gold);
+  background: var(--gb-card);
 }
 
 /* 折叠态:窄栏内边距收窄,图标居中 */
 .layout-menu.el-menu--collapse :deep(.el-menu-item) {
-  margin: 4px 8px;
+  margin: 3px 8px;
 }
 
 .layout-menu :deep(.el-menu-item-group__title) {
-  color: rgba(148, 163, 184, 0.5);
-  padding: 14px 18px 4px;
-  font-size: 12px;
-  letter-spacing: 2px;
+  color: var(--gb-gold);
+  padding: 14px 20px 4px;
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  font-weight: 700;
 }
 
 /* 折叠态隐藏分组标题,保持窄栏整洁 */
@@ -396,14 +431,23 @@ const gotoNotifyCenter = () => {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  /* R12 全站主题一致:header 用 Element Plus CSS 变量,深色模式自动跟随(评审整改 B3);
-     M10:毛玻璃 header——先写不透明底色兜底(不支持 color-mix 时回退),
-     再用 color-mix 半透明 + blur 透出 body 极光层 */
-  background-color: var(--el-bg-color);
-  background: color-mix(in srgb, var(--el-bg-color) 72%, transparent);
-  backdrop-filter: blur(14px) saturate(150%);
-  -webkit-backdrop-filter: blur(14px) saturate(150%);
-  border-bottom: 1px solid var(--el-border-color-lighter);
+  /* 学籍公文(M11):头部为藏青横带(白/米字),替代 M10 的毛玻璃——
+     R12 全站主题一致口径不变:深色模式下横带用夜航蓝,变量自动跟随(评审整改 B3) */
+  background: var(--gb-navy);
+  border-bottom: 1px solid var(--gb-line);
+}
+
+/* 横带内文字统一米/金色系 */
+.layout-header :deep(.el-breadcrumb__inner),
+.layout-header :deep(.el-breadcrumb__inner a),
+.layout-header :deep(.el-breadcrumb__inner.is-link) {
+  color: rgba(242, 236, 218, 0.75);
+  font-weight: 500;
+}
+
+.layout-header :deep(.el-breadcrumb__inner a:hover),
+.layout-header :deep(.el-breadcrumb__inner.is-link:hover) {
+  color: var(--gb-gold-2);
 }
 
 /* 头部图标钮:统一悬浮芯片反馈(折叠/铃铛/主题) */
@@ -415,20 +459,19 @@ const gotoNotifyCenter = () => {
   justify-content: center;
   width: 34px;
   height: 34px;
-  border-radius: 10px;
+  border-radius: 3px;
   cursor: pointer;
-  color: var(--el-text-color-regular);
+  color: rgba(242, 236, 218, 0.8);
   transition:
     background-color 0.2s var(--gb-ease),
-    color 0.2s var(--gb-ease),
-    transform 0.2s var(--gb-ease);
+    color 0.2s var(--gb-ease);
 }
 
 .collapse-btn:hover,
 .notify-bell:hover,
 .theme-toggle:hover {
-  background: rgba(99, 102, 241, 0.1);
-  color: var(--el-color-primary);
+  background: rgba(200, 174, 103, 0.16);
+  color: var(--gb-gold-2);
 }
 
 /* 铃铛摆动:新通知到达时触发一次(M10) */
@@ -533,43 +576,39 @@ const gotoNotifyCenter = () => {
   outline: none;
 }
 
-/* 深色模式下头部图标色跟随文字变量,保持对比度 */
-html.dark .theme-toggle,
-html.dark .notify-bell,
-html.dark .collapse-btn,
-html.dark .user-entry {
-  color: var(--el-text-color-primary);
-}
-
+/* 横带内用户名/姓名为米白字(浅深主题横带同为藏青系,无需分写) */
 .user-entry {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   cursor: pointer;
-  color: #303133;
+  color: rgba(242, 236, 218, 0.9);
   outline: none;
   padding: 4px 10px;
-  border-radius: 10px;
+  border-radius: 3px;
   transition: background-color 0.2s var(--gb-ease);
 }
 
 .user-entry:hover {
-  background: rgba(99, 102, 241, 0.08);
+  background: rgba(200, 174, 103, 0.14);
 }
 
+/* 头像:金圈圆章(字母) */
 .user-avatar {
-  background: var(--gb-grad-brand);
-  color: #ffffff;
-  font-size: 14px;
-  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.25);
+  background: transparent;
+  border: 1.5px solid var(--gb-gold-2);
+  color: var(--gb-gold-2);
+  font-family: var(--gb-serif);
+  font-weight: 700;
+  font-size: 13px;
 }
 
 .user-name {
-  font-size: 14px;
+  font-size: 13.5px;
 }
 
 .layout-main {
-  /* M10:主区底色置透明,透出 body 的极光渐变层(原为不透明页面底色) */
+  /* M11:主区透出米色纸面(令牌层 body 底色),无极光 */
   background: transparent;
   padding: 18px;
 }

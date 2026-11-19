@@ -60,7 +60,7 @@ export function renderRadar(domRef, radarVo) {
   // 未录分项 null 按 0 占位渲染（仅图形口径；表格/卡片保留 "-" 原值）
   const studentValue = (radarVo.student || []).map((v) => (v == null ? 0 : Number(v)))
   const classAvgValue = (radarVo.classAvg || []).map((v) => Number(v) || 0)
-  // M10:文字色主题感知(canvas 不解析 CSS 变量,取 EP 变量计算值) + 渐变面积
+  // M11:文字色主题感知(canvas 不解析 CSS 变量,取 EP 变量计算值) + 藏青/金双系列
   const textColor = chartTextColor()
   chart.setOption(
     {
@@ -70,8 +70,8 @@ export function renderRadar(domRef, radarVo) {
         indicator: indicators,
         radius: '62%',
         axisName: { color: textColor },
-        splitLine: { lineStyle: { color: 'rgba(148, 163, 184, 0.22)' } },
-        splitArea: { areaStyle: { color: ['rgba(148, 163, 184, 0.04)', 'transparent'] } }
+        splitLine: { lineStyle: { color: 'rgba(169, 139, 47, 0.28)' } },
+        splitArea: { areaStyle: { color: ['rgba(169, 139, 47, 0.05)', 'transparent'] } }
       },
       series: [
         {
@@ -80,17 +80,17 @@ export function renderRadar(domRef, radarVo) {
             {
               name: '本人',
               value: studentValue,
-              lineStyle: { width: 2.5, color: '#6d70f3' },
-              itemStyle: { color: '#6d70f3' },
+              lineStyle: { width: 2.5, color: '#16233c' },
+              itemStyle: { color: '#16233c' },
               symbolSize: 5,
-              areaStyle: { color: brandGradient(0.38, 0.06) }
+              areaStyle: { color: brandGradient(0.34, 0.06) }
             },
             {
               name: '班级均值',
               value: classAvgValue,
-              lineStyle: { width: 2, color: '#10b981', type: 'dashed' },
-              itemStyle: { color: '#10b981' },
-              areaStyle: { color: 'rgba(16, 185, 129, 0.1)' }
+              lineStyle: { width: 2, color: '#a98b2f', type: 'dashed' },
+              itemStyle: { color: '#a98b2f' },
+              areaStyle: { color: 'rgba(169, 139, 47, 0.1)' }
             }
           ]
         }

@@ -123,9 +123,9 @@ const renderBarChart = () => {
           type: 'bar',
           barWidth: '55%',
           itemStyle: {
-            // M10:垂直渐变柱(indigo→violet)+ 顶部圆角
-            color: brandGradient(1, 0.55),
-            borderRadius: [6, 6, 0, 0]
+            // M11:藏青同色系深浅柱(公文图表口径)+ 微圆角
+            color: brandGradient(1, 0.62),
+            borderRadius: [3, 3, 0, 0]
           },
           label: { show: true, position: 'top', color: chartTextColor() },
           data: bins.map((bin) => Number(bin.count) || 0)

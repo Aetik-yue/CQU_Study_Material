@@ -69,12 +69,12 @@ const percentOf = (cls) => {
   return Math.min(100, Math.round((Number(cls?.enrolledCount) / capacity) * 100))
 }
 
-/** 进度条颜色随余量语义:满员红 / 紧张琥珀 / 充足品牌色 */
+/** 进度条颜色随余量语义(M11 公文色):满员朱砂 / 紧张金 / 充足藏青 */
 const progressColorOf = (cls) => {
   const remain = remainOf(cls)
-  if (remain === 0) return '#ef4444'
-  if (remain != null && remain <= 5) return '#f59e0b'
-  return '#6d70f3'
+  if (remain === 0) return '#a2352c'
+  if (remain != null && remain <= 5) return '#a98b2f'
+  return '#16233c'
 }
 
 /** 刷新学生视图两个数据源(选课/退课/冲突后统一走此收口) */
@@ -249,7 +249,7 @@ onMounted(() => {
   overflow: hidden;
 }
 
-/* 卡片顶部品牌渐变条(M10) */
+/* 卡片顶部金色线(M11 学籍公文) */
 .class-card::before {
   content: '';
   position: absolute;
@@ -257,7 +257,7 @@ onMounted(() => {
   top: 0;
   right: 0;
   height: 3px;
-  background: var(--gb-grad-brand);
+  background: var(--gb-gold);
 }
 
 .class-card__title {

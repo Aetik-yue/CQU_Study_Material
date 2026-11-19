@@ -1,24 +1,10 @@
 <script setup>
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
-import {
-  Avatar,
-  Bell,
-  Collection,
-  DataLine,
-  Document,
-  List,
-  Medal,
-  Notebook,
-  Odometer,
-  Reading,
-  School,
-  User,
-  Warning
-} from '@element-plus/icons-vue'
+import { Warning } from '@element-plus/icons-vue'
 import echarts from '@/utils/echarts'
 import CountUp from '@/components/CountUp.vue'
-import { brandGradient, chartTextColor, watchThemeChange } from '@/utils/chartTheme'
+import { chartTextColor, watchThemeChange } from '@/utils/chartTheme'
 import { useAuthStore } from '@/stores/auth'
 import { dashboardStats } from '@/api/score'
 import { myWarnings } from '@/api/warn'
@@ -28,9 +14,10 @@ import { typeTag, levelTag, statusTag } from '@/utils/tags'
  * 仪表盘(M7,implement.md M7.3):GET /api/dashboard/stats 按角色裁剪
  * (ADMIN 全库计数+今日审计+任务脉动;TEACHER 任教班计数+待发布;
  * STUDENT 选课数+GPA+未读)——角色口径全在后端,前端只消费 cards/trend7d。
- * - 欢迎横幅(M10):品牌渐变底 + 时段问候 + 装饰圆,角色 tag 白描样式;
- * - 统计卡片行(M10):图标芯片 + CountUp 数字滚动,卡片交错入场(gb-stagger);
- * - 近 7 日趋势(M10):品牌渐变面积 + 文字色主题感知(watchThemeChange 重绘);
+ * - 公文头卡(M11,概念稿 concept-c):藏青横卡 + 衬线问候 + 金色 EN 行 + 日期,
+ *   替代 M10 的品牌渐变横幅(去 AI 味:零渐变/零芯片/零光晕);
+ * - 统计卡(M11):金顶线学籍卡 + 衬线大数字 + CountUp 滚动,交错入场;
+ * - 近 7 日趋势(M11):藏青描线 + 极淡藏青面积,文字色主题感知重绘;
  * - STUDENT 追加区:我的学业预警(GET /api/my/warnings,el-table 简列,空态文案);
  * - TEACHER/ADMIN 追加区:待处理预警入口按钮(→ /stats/warnings 预警中心)。
  */
@@ -55,7 +42,7 @@ const loadStats = async () => {
   await renderTrend()
 }
 
-/** 时段问候语(M10 欢迎横幅):按本地小时切换 */
+/** 时段问候语:按本地小时切换(公文称谓口径) */
 const greeting = computed(() => {
   const hour = new Date().getHours()
   if (hour < 6) return '夜深了'
@@ -64,6 +51,25 @@ const greeting = computed(() => {
   if (hour < 14) return '中午好'
   if (hour < 18) return '下午好'
   return '晚上好'
+})
+
+/** 公文日期行:二〇二六年十一月二十日 · 星期五(全中文数字) */
+const dateLine = computed(() => {
+  const now = new Date()
+  const digits = '〇一二三四五六七八九'
+  const cn = (n) => String(n).split('').map((d) => digits[Number(d)]).join('')
+  const year = cn(now.getFullYear())
+  const cnMonth = (m) => (m === 10 ? '十' : m === 11 ? '十一' : m === 12 ? '十二' : digits[m])
+  const cnDay = (d) => {
+    if (d <= 10) return d === 10 ? '十' : digits[d]
+    if (d < 20) return '十' + digits[d - 10]
+    if (d === 20) return '二十'
+    if (d < 30) return '二十' + digits[d - 20]
+    if (d === 30) return '三十'
+    return '三十' + digits[d - 30]
+  }
+  const week = '日一二三四五六'[now.getDay()]
+  return `${year}年${cnMonth(now.getMonth() + 1)}月${cnDay(now.getDate())}日 · 星期${week}`
 })
 
 /**
@@ -93,32 +99,6 @@ const cardSpan = computed(() => {
 
 const cardText = (card) => (card?.value === null || card?.value === undefined || card?.value === '' ? '-' : card.value)
 
-// ---------- 统计卡图标芯片(M10):label 关键词 → EP 图标,未命中回退仪表盘图标 ----------
-const ICON_RULES = [
-  { match: '用户', icon: User },
-  { match: '教师', icon: Avatar },
-  { match: '学生', icon: User },
-  { match: '班级', icon: School },
-  { match: '课程', icon: Reading },
-  { match: '选课', icon: Notebook },
-  { match: '任务', icon: List },
-  { match: '审计', icon: Document },
-  { match: '通知', icon: Bell },
-  { match: '未读', icon: Bell },
-  { match: '预警', icon: Warning },
-  { match: '绩点', icon: Medal },
-  { match: 'GPA', icon: Medal },
-  { match: '成绩', icon: DataLine }
-]
-const iconFor = (label) => {
-  const text = String(label || '')
-  const hit = ICON_RULES.find((rule) => text.includes(rule.match))
-  return hit ? hit.icon : Odometer
-}
-
-/** 芯片四色轮换:indigo / cyan / emerald / amber(逐卡错开,避免整行同色单调) */
-const chipClassOf = (index) => `chip-${index % 4}`
-
 // ---------- 近 7 日趋势折线(trend7d) ----------
 const trendEl = ref(null)
 let trendChart = null
@@ -132,11 +112,6 @@ const renderTrend = async () => {
   if (!trendChart) trendChart = echarts.init(trendEl.value)
   const trend = Array.isArray(stats.value?.trend7d) ? stats.value.trend7d : []
   const axisColor = chartTextColor()
-  // M10:横线渐变描线 + 垂直渐变面积(canvas 不解析 CSS 变量,渐变为固定色值)
-  const lineGradient = new echarts.graphic.LinearGradient(0, 0, 1, 0, [
-    { offset: 0, color: '#6d70f3' },
-    { offset: 1, color: '#9d70f8' }
-  ])
   trendChart.setOption(
     {
       tooltip: {
@@ -153,23 +128,23 @@ const renderTrend = async () => {
         boundaryGap: false,
         data: trend.map((item) => item.date || ''),
         axisLabel: { color: axisColor },
-        axisLine: { lineStyle: { color: 'rgba(148, 163, 184, 0.25)' } }
+        axisLine: { lineStyle: { color: 'rgba(169, 139, 47, 0.35)' } }
       },
       yAxis: {
         type: 'value',
         minInterval: 1,
         axisLabel: { color: axisColor },
-        splitLine: { lineStyle: { color: 'rgba(148, 163, 184, 0.18)' } }
+        splitLine: { lineStyle: { color: 'rgba(169, 139, 47, 0.18)' } }
       },
       series: [
         {
           name: '数量',
           type: 'line',
           smooth: true,
-          symbolSize: 7,
-          itemStyle: { color: '#6d70f3', shadowBlur: 8, shadowColor: 'rgba(99, 102, 241, 0.55)' },
-          lineStyle: { width: 3, color: lineGradient },
-          areaStyle: { color: brandGradient(0.26, 0.02) },
+          symbolSize: 6,
+          itemStyle: { color: '#a2352c' },
+          lineStyle: { width: 2, color: '#16233c' },
+          areaStyle: { color: 'rgba(22, 35, 60, 0.07)' },
           data: trend.map((item) => Number(item.count) || 0)
         }
       ]
@@ -240,10 +215,11 @@ onUnmounted(() => {
 
 <template>
   <div class="dashboard-page" v-loading="statsLoading">
-    <!-- 欢迎横幅(M10):品牌渐变底 + 时段问候 + 装饰圆 -->
+    <!-- 公文头卡(M11):藏青横卡 + 衬线问候 + 日期行 -->
     <el-card shadow="never" class="welcome-banner">
       <div class="welcome-body">
-        <h2 class="welcome-title">
+        <div class="welcome-date gb-serif">{{ dateLine }}</div>
+        <h2 class="welcome-title gb-serif">
           {{ greeting }}，{{ auth.user?.realName || auth.user?.username || '同学' }}
         </h2>
         <div class="welcome-meta">
@@ -255,18 +231,13 @@ onUnmounted(() => {
       </div>
     </el-card>
 
-    <!-- 统计卡片行:图标芯片 + 数字滚动,交错入场 -->
-    <el-row v-if="cards.length" :gutter="16" class="stat-cards gb-stagger">
-      <el-col v-for="(card, index) in cards" :key="card.key" :span="cardSpan" :xs="12" :sm="12" :md="cardSpan">
-        <el-card shadow="hover" class="stat-card">
+    <!-- 统计卡:金顶线学籍卡 + 衬线大数字,交错入场 -->
+    <el-row v-if="cards.length" :gutter="14" class="stat-cards gb-stagger">
+      <el-col v-for="card in cards" :key="card.key" :span="cardSpan" :xs="12" :sm="12" :md="cardSpan">
+        <el-card shadow="never" class="stat-card gb-goldtop">
           <div class="stat-item">
-            <span class="stat-chip" :class="chipClassOf(index)">
-              <el-icon :size="18"><component :is="iconFor(card.label)" /></el-icon>
-            </span>
-            <div class="stat-texts">
-              <span class="stat-label">{{ card.label }}</span>
-              <span class="stat-value"><CountUp :value="cardText(card)" /></span>
-            </div>
+            <span class="stat-label">{{ card.label }}</span>
+            <span class="stat-value gb-serif"><CountUp :value="cardText(card)" /></span>
           </div>
         </el-card>
       </el-col>
@@ -274,7 +245,7 @@ onUnmounted(() => {
 
     <!-- 近 7 日趋势折线:stats 就绪后渲染,失败给空态 -->
     <el-card shadow="never" class="panel-card">
-      <template #header>近 7 日趋势</template>
+      <template #header><span class="gb-serif">近 7 日趋势</span></template>
       <div v-if="stats" ref="trendEl" class="chart-box chart-trend"></div>
       <el-empty v-else description="暂无趋势数据" :image-size="80" />
     </el-card>
@@ -283,8 +254,8 @@ onUnmounted(() => {
     <el-card v-if="showWarnEntry" shadow="never" class="panel-card entry-card">
       <div class="warn-entry">
         <div class="warn-entry-text">
-          <div class="warn-entry-title">
-            <el-icon class="warn-entry-icon" :size="18"><Warning /></el-icon>
+          <div class="warn-entry-title gb-serif">
+            <el-icon class="warn-entry-icon" :size="17"><Warning /></el-icon>
             学业预警
           </div>
           <div class="warn-entry-tip">成绩发布触发的不及格 / 绩点预警,支持按级别、类型、状态筛选与流转处理</div>
@@ -295,7 +266,7 @@ onUnmounted(() => {
 
     <!-- STUDENT:我的学业预警简列 -->
     <el-card v-if="isStudent" shadow="never" class="panel-card">
-      <template #header>我的学业预警</template>
+      <template #header><span class="gb-serif">我的学业预警</span></template>
       <el-table v-loading="myWarnLoading" :data="myWarnList" stripe border>
         <el-table-column prop="courseName" label="课程" min-width="150" show-overflow-tooltip>
           <template #default="{ row }">{{ row.courseName || '-' }}</template>
@@ -325,54 +296,40 @@ onUnmounted(() => {
 </template>
 
 <style scoped>
-/* 欢迎横幅(M10):品牌渐变底 + 双装饰圆(右上大圆/左下小圆,超出裁切) */
+/* 公文头卡(M11):藏青底 + 金线下缘,替代 M10 渐变横幅 */
 .welcome-banner {
   margin-bottom: 16px;
-  background: var(--gb-grad-brand);
-  border: none;
-  overflow: hidden;
+  background: var(--gb-navy);
+  border: 1px solid var(--gb-navy);
+}
+
+html.dark .welcome-banner {
+  background: var(--gb-navy-2);
+  border-color: var(--gb-line);
+}
+
+.welcome-banner::before {
+  content: '';
+  display: block;
 }
 
 .welcome-banner :deep(.el-card__body) {
   position: relative;
-  padding: 26px 28px;
+  padding: 22px 28px 20px;
 }
 
-.welcome-banner::before,
-.welcome-banner::after {
-  content: '';
-  position: absolute;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.12);
-  pointer-events: none;
-}
-
-.welcome-banner::before {
-  width: 220px;
-  height: 220px;
-  right: -60px;
-  top: -90px;
-}
-
-.welcome-banner::after {
-  width: 120px;
-  height: 120px;
-  right: 150px;
-  bottom: -70px;
-  background: rgba(255, 255, 255, 0.08);
-}
-
-.welcome-body {
-  position: relative;
-  z-index: 1;
+.welcome-date {
+  font-size: 12px;
+  letter-spacing: 0.24em;
+  color: rgba(200, 174, 103, 0.9);
 }
 
 .welcome-title {
-  margin: 0 0 10px;
-  font-size: 22px;
+  margin: 8px 0 10px;
+  font-size: 21px;
   font-weight: 700;
-  letter-spacing: 0.5px;
-  color: #ffffff;
+  letter-spacing: 0.08em;
+  color: #f2ecda;
 }
 
 .welcome-meta {
@@ -382,78 +339,44 @@ onUnmounted(() => {
   flex-wrap: wrap;
 }
 
-/* 角色 tag:白描玻璃样式(覆盖 EP 默认配色,融入渐变底) */
+/* 角色 tag:白描公文样式 */
 .welcome-banner :deep(.role-tag) {
-  background: rgba(255, 255, 255, 0.16);
-  border-color: rgba(255, 255, 255, 0.4);
-  color: #ffffff;
+  background: rgba(200, 174, 103, 0.14);
+  border-color: rgba(200, 174, 103, 0.5);
+  color: #e6d9ad;
 }
 
 .welcome-tip {
-  font-size: 13px;
-  color: rgba(255, 255, 255, 0.78);
+  font-size: 12.5px;
+  color: rgba(242, 236, 218, 0.55);
 }
 
 .stat-cards {
   margin-bottom: 16px;
 }
 
-/* 统计卡(M10):图标芯片 + 数值列 */
+/* 统计卡(M11):金顶线学籍卡 + 衬线大数字 */
 .stat-item {
   display: flex;
-  align-items: center;
-  gap: 14px;
-}
-
-.stat-chip {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 46px;
-  height: 46px;
-  border-radius: 13px;
-  color: #ffffff;
-  flex-shrink: 0;
-}
-
-/* 四色轮换芯片 */
-.chip-0 {
-  background: linear-gradient(135deg, #6366f1, #8b5cf6);
-  box-shadow: 0 6px 16px -6px rgba(99, 102, 241, 0.6);
-}
-
-.chip-1 {
-  background: linear-gradient(135deg, #22d3ee, #3b82f6);
-  box-shadow: 0 6px 16px -6px rgba(34, 211, 238, 0.55);
-}
-
-.chip-2 {
-  background: linear-gradient(135deg, #10b981, #34d399);
-  box-shadow: 0 6px 16px -6px rgba(16, 185, 129, 0.55);
-}
-
-.chip-3 {
-  background: linear-gradient(135deg, #f59e0b, #fbbf24);
-  box-shadow: 0 6px 16px -6px rgba(245, 158, 11, 0.55);
-}
-
-.stat-texts {
-  display: flex;
   flex-direction: column;
-  gap: 4px;
-  min-width: 0;
+  gap: 8px;
 }
 
 .stat-label {
-  font-size: 13px;
-  color: var(--el-text-color-secondary);
+  font-size: 12px;
+  color: var(--gb-dim);
+  letter-spacing: 0.22em;
 }
 
 .stat-value {
-  font-size: 28px;
+  font-size: 34px;
   font-weight: 700;
   line-height: 1.1;
-  color: var(--el-text-color-primary);
+  color: var(--gb-navy);
+}
+
+html.dark .stat-value {
+  color: var(--gb-ink);
 }
 
 .panel-card {
@@ -464,10 +387,9 @@ onUnmounted(() => {
   height: 320px;
 }
 
-/* 待处理预警入口卡:左侧琥珀色渐变条提示(M10) */
+/* 待处理预警入口卡:朱砂左条(公文批注口径) */
 .entry-card {
   position: relative;
-  overflow: hidden;
 }
 
 .entry-card::before {
@@ -476,8 +398,8 @@ onUnmounted(() => {
   left: 0;
   top: 0;
   bottom: 0;
-  width: 4px;
-  background: linear-gradient(180deg, #f59e0b, #fbbf24);
+  width: 3px;
+  background: var(--gb-seal);
 }
 
 .warn-entry {
@@ -493,17 +415,21 @@ onUnmounted(() => {
   align-items: center;
   gap: 8px;
   font-size: 15px;
-  font-weight: 600;
-  color: var(--el-text-color-primary);
+  font-weight: 700;
+  color: var(--gb-navy);
+}
+
+html.dark .warn-entry-title {
+  color: var(--gb-ink);
 }
 
 .warn-entry-icon {
-  color: var(--el-color-warning);
+  color: var(--gb-seal);
 }
 
 .warn-entry-tip {
   margin-top: 4px;
   font-size: 13px;
-  color: var(--el-text-color-secondary);
+  color: var(--gb-dim);
 }
 </style>

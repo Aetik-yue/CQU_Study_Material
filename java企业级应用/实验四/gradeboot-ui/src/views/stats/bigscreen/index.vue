@@ -33,8 +33,8 @@ const loading = ref(false)
 
 const activeClass = computed(() => classList.value[activeIndex.value] || null)
 
-/** DataV 边框配色(品牌 indigo→青,逐面板一致) */
-const borderColors = ['#5b6cf5', '#2bd6c8']
+/** DataV 边框配色(M11 学籍公文:金线双股) */
+const borderColors = ['#c8ae67', '#a98b2f']
 
 // ---------- 图表实例与轮播定时器(非响应式) ----------
 let avgChart = null
@@ -92,10 +92,10 @@ const buildAvgOption = () => ({
       data: classList.value.map((item, index) => ({
         value: Number(item.avg) || 0,
         itemStyle: {
-          // 高亮班级用金色,其余品牌渐变柱(M10)
-          color: index === activeIndex.value ? '#f5c542' : brandGradient(0.95, 0.4),
+          // 高亮班级用金,其余藏青(M11 公文口径)
+          color: index === activeIndex.value ? '#c8ae67' : brandGradient(0.95, 0.5),
           opacity: index === activeIndex.value ? 1 : 0.85,
-          borderRadius: [4, 4, 0, 0]
+          borderRadius: [3, 3, 0, 0]
         }
       })),
       label: {
@@ -135,7 +135,7 @@ const buildRateOption = () => ({
       name: '及格率',
       type: 'bar',
       barWidth: 10,
-      itemStyle: { color: '#10b981', borderRadius: [0, 5, 5, 0] },
+      itemStyle: { color: '#4c8c6c', borderRadius: [0, 4, 4, 0] },
       label: { show: true, position: 'right', color: '#c9d8f0', formatter: '{c}%' },
       data: classList.value.map((item) => Number(item.passRate) || 0)
     },
@@ -143,7 +143,7 @@ const buildRateOption = () => ({
       name: '优秀率',
       type: 'bar',
       barWidth: 10,
-      itemStyle: { color: '#f59e0b', borderRadius: [0, 5, 5, 0] },
+      itemStyle: { color: '#a98b2f', borderRadius: [0, 4, 4, 0] },
       label: { show: true, position: 'right', color: '#c9d8f0', formatter: '{c}%' },
       data: classList.value.map((item) => Number(item.excellentRate) || 0)
     }
@@ -310,20 +310,20 @@ const top10 = computed(() => activeClass.value?.top10 || [])
   flex-direction: column;
   overflow: hidden;
   background:
-    radial-gradient(1200px 500px at 20% -10%, rgba(99, 102, 241, 0.22), transparent 60%),
-    radial-gradient(900px 420px at 90% 110%, rgba(34, 211, 238, 0.14), transparent 60%),
-    #071026;
-  color: #dfeaff;
+    radial-gradient(1200px 500px at 20% -10%, rgba(200, 174, 103, 0.1), transparent 60%),
+    radial-gradient(900px 420px at 90% 110%, rgba(76, 140, 108, 0.1), transparent 60%),
+    #0a1324;
+  color: #e9e2cc;
 }
 
-/* 全屏扫描线(M10):自上而下匀速扫过,低透明度不干扰阅读 */
+/* 全屏扫描线:自上而下匀速扫过,金色低透明度不干扰阅读 */
 .scan-line {
   position: absolute;
   left: 0;
   right: 0;
   top: 0;
   height: 90px;
-  background: linear-gradient(180deg, transparent, rgba(91, 108, 245, 0.08), transparent);
+  background: linear-gradient(180deg, transparent, rgba(200, 174, 103, 0.07), transparent);
   pointer-events: none;
   animation: gb-scan-vh 8s linear infinite;
 }
@@ -353,13 +353,14 @@ const top10 = computed(() => activeClass.value?.top10 || [])
 }
 
 .title-main {
+  font-family: var(--gb-serif);
   font-size: 24px;
   font-weight: 700;
-  letter-spacing: 3px;
-  color: #ffffff;
+  letter-spacing: 4px;
+  color: #f2ecda;
   text-shadow:
-    0 0 18px rgba(91, 108, 245, 0.65),
-    0 0 42px rgba(91, 108, 245, 0.35);
+    0 0 18px rgba(200, 174, 103, 0.4),
+    0 0 42px rgba(200, 174, 103, 0.2);
 }
 
 .title-sub {
@@ -382,8 +383,8 @@ const top10 = computed(() => activeClass.value?.top10 || [])
 }
 
 .exit-btn:hover {
-  border-color: #f5c542;
-  color: #f5c542;
+  border-color: #c8ae67;
+  color: #c8ae67;
 }
 
 .screen-body {
@@ -473,7 +474,7 @@ const top10 = computed(() => activeClass.value?.top10 || [])
 }
 
 .top10-table tbody tr:hover {
-  background: rgba(91, 108, 245, 0.14);
+  background: rgba(200, 174, 103, 0.12);
 }
 
 .col-rank {
@@ -484,7 +485,7 @@ const top10 = computed(() => activeClass.value?.top10 || [])
 .col-total {
   width: 90px;
   text-align: right;
-  color: #f5c542;
+  color: #c8ae67;
   font-weight: 600;
 }
 
@@ -499,10 +500,9 @@ const top10 = computed(() => activeClass.value?.top10 || [])
 }
 
 .rank-top3 {
-  color: #071026;
-  background: linear-gradient(135deg, #fde047, #f5c542);
+  color: #0a1324;
+  background: #c8ae67;
   font-weight: 700;
-  box-shadow: 0 0 10px rgba(245, 197, 66, 0.45);
 }
 
 /* 轮播过渡:上滑淡入 / 上滑淡出(mode out-in,classId 作 key 触发) */

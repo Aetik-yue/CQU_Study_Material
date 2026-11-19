@@ -228,7 +228,7 @@ const handlePublish = async () => {
         particleCount: 90,
         spread: 72,
         origin: { y: 0.68 },
-        colors: ['#6366F1', '#8B5CF6', '#22D3EE', '#10B981']
+        colors: ['#16233C', '#A98B2F', '#A2352C', '#4C8C6C']
       })
     }
   } catch (e) {

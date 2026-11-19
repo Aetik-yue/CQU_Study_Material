@@ -455,6 +455,18 @@ Controller×5（`biz/controller/`）：StudentController、TeacherController、C
 
 ---
 
+## M11 前端审美重构（学籍公文设计语言，概念稿 design-concepts/）
+
+用户评审 M10 观感"AI 味重"后，按"先调研→出四方向概念稿→用户定夺→施工"流程整体重构：
+
+- **调研**：AI 生成 UI 同质化成因（紫渐变/玻璃拟态/均匀卡片海=模型中位数输出）+ Anthropic frontend-design skill 准则（克制/留白/衬线/拒绝 indigo 与 emoji 图标）；
+- **四方向概念稿**（design-concepts/concept-a~d.html + PNG，git 留档）：纸面学报 / 石墨仪表 / 学籍公文 / 白瓷瑞士，每张含登录+仪表盘+成绩表三段实景，用户选定 C 学籍公文；
+- **施工**：四色令牌（藏青/金/朱砂/米色）+ EP 主色与 danger 全套派生变量浅深成组覆盖 + 思源宋体衬线标题（CDN 回退宋体）+ 零渐变零玻璃圆角 0~3px；登录证书化、侧栏米色目录、头部藏青横带、金顶线统计卡、印章元素（朱砂双线章/金圈名次章）、大屏金线化；功能逻辑与 shots.py DOM 契约零改动；
+- **验收**：26 张全页截图复拍成功 + run-all-tests 全绿（见 M9.1b 记录）+ 报告 v3 重生成；
+- **坑**：GPA 邻位金圈章 24px 装不下"第 N 名"全文字（章内只放数字）；Dashboard 公文日期需全中文数字（十一月20日 → 十一月二十日）。
+
+---
+
 ## 附录A 关键坑清单（开发期贴墙）
 
 1. bat 纯 ASCII + CRLF；`java -jar` 必须带 `-Dstdout.encoding=UTF-8 -Dfile.encoding=UTF-8`。

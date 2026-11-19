@@ -83,7 +83,8 @@ const medalClass = (position) => {
           <el-table :data="neighbors" stripe size="small">
             <el-table-column label="名次" width="110" align="center">
               <template #default="{ row }">
-                <span :class="medalClass(row.position)">第 {{ row.position }} 名</span>
+                <!-- 前三名金圈/朱砂章内只放数字(24px 圆章装不下"第 N 名"全文字) -->
+                <span :class="medalClass(row.position)">{{ row.position }}</span>
               </template>
             </el-table-column>
             <el-table-column prop="nameMasked" label="同学" align="center">
@@ -105,7 +106,7 @@ const medalClass = (position) => {
 </template>
 
 <style scoped>
-/* GPA 主卡(M10):顶部品牌渐变条 + 右上装饰圆 */
+/* GPA 主卡(M11 学籍公文):金色顶线(不再有装饰圆与渐变条) */
 .gpa-card {
   height: 100%;
   position: relative;
@@ -118,20 +119,8 @@ const medalClass = (position) => {
   left: 0;
   top: 0;
   right: 0;
-  height: 4px;
-  background: var(--gb-grad-brand);
-}
-
-.gpa-hero::after {
-  content: '';
-  position: absolute;
-  right: -50px;
-  top: -50px;
-  width: 160px;
-  height: 160px;
-  border-radius: 50%;
-  background: var(--gb-grad-brand-soft);
-  pointer-events: none;
+  height: 3px;
+  background: var(--gb-gold);
 }
 
 .gpa-stat {
@@ -139,18 +128,19 @@ const medalClass = (position) => {
   padding: 18px 0 6px;
 }
 
-/* GPA 渐变大数字:直接作用于 el-statistic 内部 number(契约选择器保持可等待) */
+/* GPA 大数字:藏青衬线(契约选择器 .el-statistic__number 保持可等待) */
 .gpa-stat :deep(.el-statistic__number) {
+  font-family: var(--gb-serif);
   font-size: 48px;
   font-weight: 700;
-  background: var(--gb-grad-brand);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
+  color: var(--gb-navy);
 }
 
-/* 名次行:奖牌徽章(有排名时金琥珀渐变+辉光,无排名中性) */
+html.dark .gpa-stat :deep(.el-statistic__number) {
+  color: var(--gb-gold);
+}
+
+/* 名次行:金线章(有排名时朱砂章 + 奖杯,无排名中性) */
 .gpa-rank {
   position: relative;
   display: inline-flex;
@@ -158,26 +148,26 @@ const medalClass = (position) => {
   gap: 8px;
   margin: 14px 0 10px;
   padding: 7px 16px;
-  border-radius: 999px;
+  border-radius: 0;
   font-size: 16px;
   font-weight: 700;
   color: var(--el-text-color-secondary);
   background: var(--el-fill-color-light);
+  font-family: var(--gb-serif);
 }
 
 .gpa-rank.is-known {
-  color: #92610a;
-  background: linear-gradient(135deg, rgba(251, 191, 36, 0.18), rgba(245, 158, 11, 0.14));
-  border: 1px solid rgba(245, 158, 11, 0.4);
+  color: var(--gb-seal);
+  background: transparent;
+  border: 1.5px solid var(--gb-seal);
 }
 
 html.dark .gpa-rank.is-known {
-  color: #fbbf24;
+  color: var(--gb-seal);
 }
 
 .rank-trophy {
-  color: #f59e0b;
-  filter: drop-shadow(0 0 6px rgba(245, 158, 11, 0.55));
+  color: var(--gb-seal);
 }
 
 .gpa-note {

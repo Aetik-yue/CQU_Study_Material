@@ -429,7 +429,20 @@ set /p "CANCEL_BEFORE="<"%TEMP%\gradeboot_import_cancelcnt.txt"
 echo [smoke-import] cancel-notice baseline BEFORE bulk = %CANCEL_BEFORE%.
 
 rem ---- check 11: cancel SUCCESS path (bulk 1500-row fixture) ----
+rem M11 fix (race): on an idle machine the 1500-row task can finish in ~4s,
+rem so the old "sleep 2s then cancel" raced the task to a terminal state and
+rem the cancel got rejected. Now: submit, poll in short ticks, fire the
+rem cancel as soon as the task is seen ALIVE with progress<90; if the task
+rem already finished before we caught it, resubmit (max 3 attempts).
 echo [smoke-import] check 11) admin POST scores/import (BULK fixture) then cancel mid-run ...
+set /a BULK_ATTEMPT=0
+:bulksubmit
+set "BPOLL_FILE=%TEMP%\gradeboot_import_bulk.json"
+set /a BULK_ATTEMPT+=1
+if %BULK_ATTEMPT% GTR 3 (
+    echo [smoke-import] FAILED. check 11 could not catch the bulk task mid-run after 3 attempts.
+    goto cleanup
+)
 curl -s -X POST -H "Authorization: Bearer %ADMIN_TOKEN%" -F "file=@test\fixtures\score-import-bulk.xlsx" -F "classId=6" http://localhost:8080/api/scores/import > "%RESP%" 2>nul
 findstr /C:"\"code\":0" "%RESP%" >nul
 if errorlevel 1 (
@@ -445,16 +458,38 @@ if "%BULK_NO%"=="" (
     echo.
     goto cleanup
 )
-echo [smoke-import] check 11 bulk taskNo=%BULK_NO% submitted (QUEUED); sleeping ~2s to let it run ...
-ping -n 3 127.0.0.1 >nul
+echo [smoke-import] check 11 attempt %BULK_ATTEMPT% taskNo=%BULK_NO% submitted; watching for a mid-run window ...
+set /a OBS=40
+:bobs
+curl -s -H "Authorization: Bearer %ADMIN_TOKEN%" "http://localhost:8080/api/tasks/%BULK_NO%" > "%BPOLL_FILE%" 2>nul
+powershell -NoProfile -Command "$v=(Get-Content -Raw -Encoding UTF8 -LiteralPath '%BPOLL_FILE%' | ConvertFrom-Json).data; Write-Output ($v.status + ';' + $v.successCount + ';' + $v.progress + ';' + $v.total)" > "%TEMP%\gradeboot_import_bulk.txt" 2>nul
+set "BULK_LINE="
+for /f "usebackq delims=" %%V in ("%TEMP%\gradeboot_import_bulk.txt") do set "BULK_LINE=%%V"
+echo %BULK_LINE% | findstr /C:"SUCCESS;" >nul
+if not errorlevel 1 goto bulkmiss
+echo %BULK_LINE% | findstr /C:"FAILED;" >nul
+if not errorlevel 1 goto bulkmiss
+echo %BULK_LINE% | findstr /C:"CANCELLED;" >nul
+if not errorlevel 1 goto bulkmiss
+rem alive (QUEUED/RUNNING): split the line, cancel only while progress<90
+for /f "tokens=1-4 delims=;" %%A in ("%BULK_LINE%") do (
+    set "BST=%%A" & set "BPG=%%C"
+)
+if %BPG% GEQ 90 goto bulkmiss
+if not defined BPG goto bulkmiss
 curl -s -X POST -H "Authorization: Bearer %ADMIN_TOKEN%" "http://localhost:8080/api/tasks/%BULK_NO%/cancel" > "%RESP%" 2>nul
 echo [smoke-import] check 11 cancel response:
 type "%RESP%"
 echo.
-set "BPOLL_FILE=%TEMP%\gradeboot_import_bulk.json"
+goto bpollwait
+:bulkmiss
+echo [smoke-import] check 11 attempt %BULK_ATTEMPT% task already terminal before cancel: %BULK_LINE% - resubmitting ...
+ping -n 2 127.0.0.1 >nul
+goto bulksubmit
+:bpollwait
 set "BULK_LINE="
 set /a TRIES=30
-:bpollwait
+:bpoll
 curl -s -H "Authorization: Bearer %ADMIN_TOKEN%" "http://localhost:8080/api/tasks/%BULK_NO%" > "%BPOLL_FILE%" 2>nul
 powershell -NoProfile -Command "$v=(Get-Content -Raw -Encoding UTF8 -LiteralPath '%BPOLL_FILE%' | ConvertFrom-Json).data; Write-Output ($v.status + ';' + $v.successCount + ';' + $v.progress + ';' + $v.total)" > "%TEMP%\gradeboot_import_bulk.txt" 2>nul
 set "BULK_LINE="
@@ -469,7 +504,7 @@ if %TRIES% LEQ 0 (
     goto cleanup
 )
 ping -n 2 127.0.0.1 >nul
-goto bpollwait
+goto bpoll
 :bcancelok
 for /f "tokens=1-4 delims=;" %%A in ("%BULK_LINE%") do (
     set "BST=%%A" & set "BSC=%%B" & set "BPG=%%C" & set "BTOT=%%D"

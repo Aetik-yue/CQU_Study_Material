@@ -180,20 +180,22 @@ onUnmounted(() => {
   color: var(--el-color-primary);
 }
 
-/* 名次高亮(M10):琥珀渐变胶囊徽章,呼应 GPA 排名页奖牌口径 */
+/* 名次高亮(M11 学籍公文):朱砂双线章,呼应 GPA 排名页章口径 */
 .rank-highlight {
   display: inline-block;
-  padding: 3px 12px;
-  border-radius: 999px;
-  font-weight: 700;
+  padding: 2px 10px;
+  border-radius: 0;
+  font-weight: 600;
   font-size: 12px;
-  color: #92610a;
-  background: linear-gradient(135deg, rgba(251, 191, 36, 0.18), rgba(245, 158, 11, 0.14));
-  border: 1px solid rgba(245, 158, 11, 0.4);
+  letter-spacing: 0.04em;
+  color: var(--gb-seal);
+  background: transparent;
+  border: 1.5px solid var(--gb-seal);
 }
 
 html.dark .rank-highlight {
-  color: #fbbf24;
+  color: #c26156;
+  border-color: #c26156;
 }
 
 .rank-none {

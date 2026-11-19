@@ -14,7 +14,7 @@ w: 6.6|4.4|2.4
 结合实验 2 成果 | RBAC 七表 + PBKDF2 + 三级鉴权 + 审计 + 数据权限 + 异步任务全量迁移并 Spring 化 | 达成
 使用 SpringBoot 前后端分离 | SpringBoot 3.5.7 只提供 /api REST 接口；Vue 3 SPA 独立工程独立构建 | 达成
 自选前端技术 | Vue 3 + Vite + Element Plus + Pinia + ECharts（选型理由见 plan.md §3.2） | 达成
-扩展功能与特色功能 | 23 条特色（JWT 双 token、排名窗口函数、GPA 脱敏排名、学业预警、SSE 通知、异步导入、OpenAPI、Actuator、Aurora 视觉体系等） | 达成
+扩展功能与特色功能 | 23 条特色（JWT 双 token、排名窗口函数、GPA 脱敏排名、学业预警、SSE 通知、异步导入、OpenAPI、Actuator、学籍公文视觉体系等） | 达成
 ]]
 
 ## 1.2 测试结果

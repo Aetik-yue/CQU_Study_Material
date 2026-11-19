@@ -17,19 +17,19 @@ export function chartTextColor() {
   return value || '#909399'
 }
 
-/** 品牌渐变(垂直,柱状/面积通用):indigo → violet */
+/** 藏青渐变(垂直,柱状/面积通用,公文同色系深浅——非跨色相的 AI 渐变) */
 export function brandGradient(alphaTop = 1, alphaBottom = 1) {
   return new echarts.graphic.LinearGradient(0, 0, 0, 1, [
-    { offset: 0, color: `rgba(109, 112, 243, ${alphaTop})` },
-    { offset: 1, color: `rgba(157, 112, 248, ${alphaBottom})` }
+    { offset: 0, color: `rgba(29, 46, 79, ${alphaTop})` },
+    { offset: 1, color: `rgba(61, 76, 107, ${alphaBottom})` }
   ])
 }
 
-/** 青色渐变(第二系列/横向条形) */
+/** 金色渐变(第二系列/横向条形) */
 export function accentGradient(alphaTop = 1, alphaBottom = 1) {
   return new echarts.graphic.LinearGradient(0, 0, 0, 1, [
-    { offset: 0, color: `rgba(34, 211, 238, ${alphaTop})` },
-    { offset: 1, color: `rgba(59, 130, 246, ${alphaBottom})` }
+    { offset: 0, color: `rgba(169, 139, 47, ${alphaTop})` },
+    { offset: 1, color: `rgba(200, 174, 103, ${alphaBottom})` }
   ])
 }
 
