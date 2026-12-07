@@ -1,0 +1,37 @@
+server:
+  port: 8085
+
+spring:
+  application:
+    name: cqu-newspulse
+  datasource:
+    url: jdbc:h2:file:./data/newspulse_db;AUTO_SERVER=TRUE;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+app:
+  crawler:
+    user-agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+    timeout-ms: 12000
+    max-articles-per-source: 15
+    request-delay-ms: 120
+    allowed-hosts:
+      - news.cqu.edu.cn
+      - www.cqu.edu.cn
+    # 定时自动增量爬取开关与周期（默认每30分钟）
+    schedule-enabled: true
+    schedule-cron: "0 */30 * * * ?"
+  security:
+    admin-token: "CQU-NewsPulse-2026"

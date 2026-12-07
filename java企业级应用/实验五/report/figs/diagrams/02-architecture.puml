@@ -1,0 +1,83 @@
+@startuml
+!include style.puml
+top to bottom direction
+skinparam nodesep 12
+skinparam ranksep 24
+
+title 软件系统分层架构图（前后端分离 · SpringBoot 爬虫引擎）
+
+package "浏览器 SPA（news-crawler-frontend · Vue 3 + Vite 7 · :5175）" as FRONT {
+    [App.vue 刊头与导航\nMastheadContours 等高线] as UI_SHELL
+    [PortalView 资讯门户\nArticleReader 阅读抽屉] as UI_PORTAL
+    [AnalyticsView 数据看板\nECharts 5 环形/柱状图] as UI_CHART
+    [CrawlerConsole 控制台\nToken 管理与任务审计] as UI_CONSOLE
+    [Axios 请求层（api/index.js）\nX-Admin-Token 注入 · 统一解包] as UI_HTTP
+}
+
+package "SpringBoot 3.3.5 后端（news-crawler-backend · :8085）" as BACK {
+    rectangle "接入与安全层（WebConfig / security）" as L_SEC {
+        [AdminTokenInterceptor\n写操作 X-Admin-Token 鉴权（401）] as SEC_AUTH
+        [GlobalExceptionHandler\n@RestControllerAdvice 统一异常] as SEC_EX
+    }
+    rectangle "控制层 @RestController" as L_CTRL {
+        [NewsController\n/api/news/** 检索/详情/互动/统计/导出] as CTRL_NEWS
+        [CrawlerController\n/api/crawler/** 调度/数据源/日志] as CTRL_CRAWL
+    }
+    rectangle "业务与爬虫引擎层（设计模式核心）" as L_SVC {
+        [NewsService\n分页检索 / 互动 / 看板聚合 / CSV] as SVC_NEWS
+        [CquNewsCrawlerService\nAtomicBoolean 互斥锁 · @Scheduled] as SVC_CRAWL
+        [AbstractNewsCrawlerTemplate\n8 步标准抓取模板方法] as TPL_CRAWL
+        [NewsParserFactory + Strategy\nCquNewsV2 / CquMainSite] as STRAT
+    }
+    rectangle "安全工具与横切机制" as L_UTIL {
+        [UrlSecurityValidator\nSSRF 白名单 + 内网 IP 拦截（403）] as UTIL_SSRF
+        [HtmlSanitizer\nJsoup Safelist XSS 清洗 + URL 补全] as UTIL_XSS
+        [KeywordExtractor\nSHA-256 · 120字摘要 · 词频热词] as UTIL_KW
+        [CrawlCompletedEvent\n+ CrawlStatisticsListener（观察者）] as EVT
+        [DataInitializer\nCommandLineRunner 冷启动预置] as INIT
+    }
+    rectangle "持久层 Spring Data JPA" as L_REPO {
+        [NewsArticleRepository\n动态 JPQL 检索 + 聚合统计] as REPO_ART
+        [CrawlSourceRepository\nCrawlTaskLogRepository] as REPO_SRC
+    }
+}
+
+database "H2 嵌入式文件库\n./data/newspulse_db\n（3 张核心表 + 索引）" as DB
+cloud "重庆大学校内目标站点\nnews.cqu.edu.cn\nwww.cqu.edu.cn" as TARGET
+
+UI_SHELL --> UI_PORTAL
+UI_SHELL --> UI_CHART
+UI_SHELL --> UI_CONSOLE
+UI_PORTAL --> UI_HTTP
+UI_CHART --> UI_HTTP
+UI_CONSOLE --> UI_HTTP
+
+UI_HTTP --> SEC_AUTH : HTTP / JSON（/api/**）
+SEC_AUTH --> CTRL_NEWS
+SEC_AUTH --> CTRL_CRAWL
+CTRL_NEWS ..> SEC_EX
+CTRL_CRAWL ..> SEC_EX
+
+CTRL_NEWS --> SVC_NEWS
+CTRL_CRAWL --> SVC_CRAWL
+SVC_CRAWL --|> TPL_CRAWL
+TPL_CRAWL --> STRAT
+
+TPL_CRAWL --> UTIL_SSRF
+TPL_CRAWL --> UTIL_XSS
+TPL_CRAWL --> UTIL_KW
+TPL_CRAWL --> EVT
+INIT ..> SVC_CRAWL
+
+SVC_NEWS -[hidden]down-> UTIL_KW
+UTIL_SSRF -[hidden]down-> REPO_SRC
+UTIL_XSS -[hidden]down-> REPO_ART
+
+SVC_NEWS --> REPO_ART
+TPL_CRAWL --> REPO_ART
+TPL_CRAWL --> REPO_SRC
+
+REPO_ART --> DB : JDBC / Hibernate
+REPO_SRC --> DB
+TPL_CRAWL --> TARGET : Jsoup 1.18 HTTP（120ms 延时）
+@enduml

@@ -1,0 +1,53 @@
+@startuml
+!include style.puml
+
+title 校园新闻检索、阅读交互与数据看板联动时序图
+
+actor "师生用户" as U
+participant "PortalView /\nAnalyticsView" as UI
+participant "ArticleReader\n抽屉组件" as READER
+participant "Axios\napi/index.js" as AX
+participant "NewsController" as CTRL
+participant "NewsService" as SVC
+database "H2 数据库\n(news_article)" as DB
+
+== 1. 多条件分页检索与 CSV 导出 ==
+U -> UI: 选择栏目「重大要闻」+ 输入关键词/日期
+UI -> AX: newsApi.list({category, keyword, startDate, endDate, sortBy, page})
+AX -> CTRL: GET /api/news?...
+CTRL -> SVC: search(...) 构造 Sort 与 PageRequest
+SVC -> DB: JPQL searchArticles（LOWER LIKE 多字段模糊匹配）
+DB --> SVC: Page<NewsArticle>
+SVC --> CTRL: Page<NewsArticle>
+CTRL --> AX: 200 ApiResponse{content, totalElements}
+AX --> UI: 解包 data，渲染头条与日期栏列表
+
+== 2. 沉浸式阅读与点赞/收藏互动 ==
+U -> UI: 点击新闻条目
+UI -> AX: newsApi.detail(id)
+AX -> CTRL: GET /api/news/{id}
+CTRL -> SVC: getDetailAndIncrementView(id) [@Transactional]
+SVC -> DB: SELECT + viewCount++ → SAVE
+DB --> SVC: 更新后的 NewsArticle（含清洗后 contentHtml）
+SVC --> CTRL: NewsArticle
+CTRL --> UI: 200 详情数据
+UI -> READER: 打开阅读抽屉（v-html 安全渲染）
+U -> READER: 点击「点赞」与「收藏」
+READER -> CTRL: POST /api/news/{id}/like · POST /api/news/{id}/star
+CTRL -> SVC: likeArticle(id) / toggleStar(id)
+SVC -> DB: 更新 likedCount / starred 并提交事务
+DB --> UI: 同步刷新列表、阅读榜与抽屉状态
+
+== 3. ECharts 数据看板聚合与热词联动 ==
+U -> UI: 切换至「数据分析」标签页
+UI -> CTRL: GET /api/news/stats
+CTRL -> SVC: getDashboardStats()
+SVC -> DB: countByCategory / countByPublishDate(Top14) / aggregateEngagement
+DB --> SVC: 统计结果集
+SVC -> SVC: 聚合全库 keywords 词频排序取 Top 15
+SVC --> CTRL: DashboardStatsDto
+CTRL --> UI: 200 统计指标
+UI -> UI: ECharts 渲染环形图、近14日柱状图与热词柱状图
+U -> UI: 点击热词柱条（如「十五五」）
+UI -> UI: 切回资讯页并自动带入 keyword 触发检索
+@enduml

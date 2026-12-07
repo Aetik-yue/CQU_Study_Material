@@ -1,0 +1,70 @@
+@startuml
+!include style.puml
+
+title 爬虫调度、安全拦截（401/403）与增量去重时序图
+
+actor "管理员" as U
+participant "CrawlerConsole\n(Vue 3)" as UI
+participant "AdminToken\nInterceptor" as AUTH
+participant "CrawlerController" as CTRL
+participant "UrlSecurity\nValidator" as SSRF
+participant "CquNewsCrawler\nService" as SVC
+participant "NewsParserFactory\n& Strategy" as STRAT
+participant "HtmlSanitizer &\nKeywordExtractor" as CLEAN
+database "H2 数据库" as DB
+participant "news.cqu.edu.cn" as WEB
+
+== 1. 合法全量抓取（X-Admin-Token 放行 + 并发锁 + 幂等去重） ==
+U -> UI: 点击「立即采集全部栏目」
+UI -> AUTH: POST /api/crawler/run\nHeader: X-Admin-Token
+AUTH -> AUTH: 比对配置令牌通过
+AUTH -> CTRL: 放行请求
+CTRL -> SVC: crawlAllEnabledSources("MANUAL")
+SVC -> SVC: running.compareAndSet(false, true)
+SVC -> DB: findByEnabledTrue()
+DB --> SVC: 5 个启用数据源
+loop 遍历每个启用数据源
+    SVC -> SSRF: validateOrThrow(listUrl)
+    SSRF --> SVC: 白名单校验通过
+    SVC -> STRAT: getStrategy(parserType)
+    SVC -> WEB: Jsoup.connect(listUrl).get()
+    WEB --> SVC: 列表页 HTML
+    SVC -> STRAT: extractArticleLinks(listDoc)
+    STRAT --> SVC: 候选详情 URL（≤15 条）
+    loop 遍历候选 URL
+        SVC -> DB: existsByUrlHash(SHA-256(url))
+        alt 已存在（跨栏目/历史已抓）
+            DB --> SVC: true → skippedDuplicate++
+        else 新文章
+            SVC -> WEB: 礼貌延时 120ms → 拉取详情页
+            WEB --> SVC: 详情页 HTML
+            SVC -> STRAT: parseArticleDetail(detailDoc)
+            STRAT --> SVC: 原始 NewsArticle
+            SVC -> CLEAN: XSS Safelist 清洗 + 补全图片 + 摘要/热词
+            CLEAN --> SVC: 安全富文本 + 关键词
+            SVC -> DB: INSERT news_article
+        end
+    end
+    SVC -> DB: UPDATE crawl_source + INSERT crawl_task_log
+    SVC -> SVC: publishEvent(CrawlCompletedEvent)
+end
+SVC -> SVC: finally: running.set(false)
+SVC --> CTRL: List<CrawlTaskLog>
+CTRL --> UI: 200 ApiResponse{logs}
+UI --> U: 提示新增篇数并刷新日志表
+
+== 2. 未携带或错误令牌调用写接口（401 鉴权拦截） ==
+U -> UI: 清空令牌后请求 POST /api/crawler/run
+UI -> AUTH: POST /api/crawler/run（无 X-Admin-Token）
+AUTH --> UI: HTTP 401 {"code":401,"message":"未授权..."}
+UI --> U: 弹出错误提示，阻断调度
+
+== 3. 提交非法内网地址新增数据源（403 SSRF 防护拦截） ==
+U -> UI: 新增数据源 http://127.0.0.1:8080/internal
+UI -> AUTH: POST /api/crawler/sources（带有效 Token）
+AUTH -> CTRL: 鉴权通过
+CTRL -> SSRF: validateOrThrow("http://127.0.0.1:8080/internal")
+SSRF --> CTRL: throw SecurityException（非校园域名/回环IP）
+CTRL --> UI: GlobalExceptionHandler → HTTP 403
+UI --> U: 拒绝入库并提示 SSRF 拦截原因
+@enduml

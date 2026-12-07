@@ -1,0 +1,52 @@
+@startuml
+!include style.puml
+skinparam nodesep 14
+skinparam ranksep 24
+
+title 部署架构图（开发调试形态 + 生产双形态）
+
+node "开发与演示主机（Windows 11 · JDK 21）" as DEV {
+    node "Vite Dev Server\n:5175\n（HMR + /api Proxy）" as VITE
+    node "news-crawler-backend-1.0.0.jar\n内嵌 Tomcat :8085\n（@Scheduled 定时爬虫 + REST）" as BOOT_DEV
+}
+
+cloud "生产形态 A：Nginx 静态托管 + 单机后端（推荐轻量部署）" as PROD_A {
+    node "浏览器客户端" as BR_A
+    node "Nginx :80 / :443\n托管 dist/ 静态包\n/api 反向代理" as NGINX_A
+    node "SpringBoot Fat JAR\n:8085" as JAR_A
+}
+
+cloud "生产形态 B：前后端独立容器化演进形态" as PROD_B {
+    node "CDN / Nginx 静态层" as CDN_B
+    node "API 节点集群\n（读多写少水平扩展）" as API_B
+    node "独立爬虫调度节点\n（避免多节点重复抓取）" as CRAWL_B
+}
+
+database "H2 嵌入式文件库\n./data/newspulse_db.mv.db\n（生产可平滑切换 MySQL）" as DB
+cloud "重庆大学新闻网\nhttps://news.cqu.edu.cn" as CQU
+
+VITE --> BOOT_DEV : /api 代理转发
+BOOT_DEV --> DB : JDBC (AUTO_SERVER=TRUE)
+BOOT_DEV --> CQU : HTTPS / Jsoup
+
+BR_A --> NGINX_A : HTTPS
+NGINX_A --> JAR_A : /api 反向代理
+JAR_A --> DB : JDBC
+JAR_A --> CQU : HTTPS / Jsoup
+
+CDN_B --> API_B : REST API
+API_B --> DB : 读/交互
+CRAWL_B --> CQU : 定时抓取
+CRAWL_B --> DB : 增量写入
+
+note bottom of BOOT_DEV
+  H2 开启 AUTO_SERVER=TRUE 与 /h2-console，
+  零外部数据库依赖，双击或命令行一键复现演示。
+end note
+
+note bottom of CRAWL_B
+  当前单机用 AtomicBoolean 互斥锁；
+  水平扩展为多节点时，将爬虫拆为单实例调度节点
+  或引入分布式锁，即可无缝演进。
+end note
+@enduml

@@ -1,0 +1,53 @@
+@startuml
+!include style.puml
+
+title 网络爬虫核心执行流程图（模板方法 8 步流水线 + 并发互斥）
+
+|调度触发器|
+start
+:触发爬取任务\n(MANUAL / SCHEDULED / STARTUP);
+if (AtomicBoolean.compareAndSet(false, true)\n获取并发互斥锁?) then (失败)
+  :抛出 IllegalStateException\n返回 HTTP 409（防止重复并发抓取）;
+  stop
+else (成功)
+  :加载目标 CrawlSource 配置\n记录 startedAt 初始化 CrawlTaskLog;
+endif
+
+|安全校验与策略引擎|
+:UrlSecurityValidator.validateOrThrow(listUrl)\n校验 HTTP/HTTPS + 校园白名单 + 非内网 IP;
+if (列表页 URL 校验通过?) then (否)
+  :抛出 SecurityException\n记录 FAILED 日志并释放互斥锁;
+  stop
+else (是)
+endif
+:NewsParserFactory.getStrategy(parserType)\n动态路由至 CquNewsV2 / CquMainSite 策略;
+:Jsoup.connect(listUrl) 拉取列表页 DOM;
+:strategy.extractArticleLinks()\n抽取并截断至 maxArticlesPerSource (15);
+
+|增量抓取循环|
+while (遍历候选文章 articleUrl 集合) is (尚有未处理 URL)
+  :SSRF 校验 articleUrl;
+  :计算 urlHash = SHA-256(articleUrl);
+  if (articleRepository.existsByUrlHash(urlHash)?) then (已存在)
+    :skippedDuplicate++\n直接跳过，避免重复网络请求;
+  else (新文章)
+    :politeDelay() 礼貌延时 120ms;
+    :Jsoup 拉取详情页 DOM;
+    :strategy.parseArticleDetail()\n提取标题/日期/部门/作者/正文/首图;
+    if (解析结果非空?) then (是)
+      :HtmlSanitizer.sanitize()\n补全图片绝对 URL + Safelist 清洗 XSS;
+      :KeywordExtractor\n生成 120 字摘要 + Top 5 关键词;
+      :articleRepository.save(article)\nnewlySaved++;
+    else (否)
+      :failedCount++;
+    endif
+  endif
+endwhile (遍历完成)
+
+|审计与收尾|
+:更新 CrawlSource（lastCrawlTime、totalCrawled）;
+:计算 durationMs 与状态（SUCCESS/PARTIAL/FAILED）\n持久化 CrawlTaskLog;
+:发布 CrawlCompletedEvent\nCrawlStatisticsListener 输出结构化审计日志;
+:finally 释放 AtomicBoolean 互斥锁;
+stop
+@enduml

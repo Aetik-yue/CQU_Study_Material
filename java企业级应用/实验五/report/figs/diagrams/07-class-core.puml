@@ -1,0 +1,120 @@
+@startuml
+!include style.puml
+top to bottom direction
+skinparam nodesep 16
+skinparam ranksep 22
+
+title 爬虫引擎与安全防护体系 UML 类图（模板方法 + 策略 + 工厂 + 观察者）
+
+package "模板方法、定时调度与观察者事件（crawler / event）" {
+    abstract class AbstractNewsCrawlerTemplate {
+        # CrawlerProperties properties
+        # UrlSecurityValidator urlValidator
+        # HtmlSanitizer htmlSanitizer
+        # NewsParserFactory parserFactory
+        # ApplicationEventPublisher eventPublisher
+        + {final} CrawlTaskLog executeCrawlSource(CrawlSource, String)
+        # Document fetchDocument(String)
+        # void enrichAndSanitize(NewsArticle, String)
+        # void politeDelay()
+    }
+
+    class CquNewsCrawlerService {
+        - AtomicBoolean running
+        + boolean isRunning()
+        + List<CrawlTaskLog> crawlAllEnabledSources(String)
+        + CrawlTaskLog crawlSingleSource(String, String)
+        + @Scheduled void scheduledIncrementalCrawl()
+    }
+
+    class CrawlCompletedEvent {
+        - CrawlTaskLog taskLog
+        + CrawlTaskLog getTaskLog()
+    }
+
+    class CrawlStatisticsListener {
+        + @EventListener void onCrawlCompleted(CrawlCompletedEvent)
+    }
+}
+
+package "解析策略与工厂（crawler / strategy）" {
+    class NewsParserFactory {
+        - Map<String, NewsParserStrategy> strategyMap
+        + NewsParserFactory(List<NewsParserStrategy>)
+        + NewsParserStrategy getStrategy(String parserType)
+    }
+
+    interface NewsParserStrategy {
+        + String getParserType()
+        + List<String> extractArticleLinks(Document, String)
+        + NewsArticle parseArticleDetail(Document, String, CrawlSource)
+    }
+
+    class CquNewsV2ParserStrategy {
+        - {static} Pattern DATE_PATTERN
+        - {static} Pattern URL_DATE_PATTERN
+        + String getParserType() : "CQU_NEWS_V2"
+        + List<String> extractArticleLinks(Document, String)
+        + NewsArticle parseArticleDetail(Document, String, CrawlSource)
+    }
+
+    class CquMainSiteParserStrategy {
+        - {static} Pattern DATE_PATTERN
+        + String getParserType() : "CQU_MAIN_SITE"
+        + List<String> extractArticleLinks(Document, String)
+        + NewsArticle parseArticleDetail(Document, String, CrawlSource)
+    }
+}
+
+package "安全纵深防护与文本工具（security / util）" {
+    class UrlSecurityValidator {
+        - CrawlerProperties properties
+        + void validateOrThrow(String rawUrl)
+    }
+
+    class HtmlSanitizer {
+        - {static} Safelist NEWS_SAFELIST
+        + String sanitize(String rawHtml, String baseUri)
+    }
+
+    class AdminTokenInterceptor {
+        - CrawlerProperties properties
+        + boolean preHandle(HttpServletRequest, HttpServletResponse, Object)
+    }
+
+    class KeywordExtractor <<utility>> {
+        - {static} Pattern TOKEN_PATTERN
+        - {static} Set<String> STOP_WORDS
+        + {static} String sha256(String)
+        + {static} String buildSummary(String, int)
+        + {static} String extractTopKeywords(String, String, int)
+    }
+}
+
+AbstractNewsCrawlerTemplate <|-- CquNewsCrawlerService
+AbstractNewsCrawlerTemplate ..> CrawlCompletedEvent : 发布事件
+CrawlStatisticsListener ..> CrawlCompletedEvent : 订阅审计
+
+NewsParserStrategy <|.. CquNewsV2ParserStrategy
+NewsParserStrategy <|.. CquMainSiteParserStrategy
+NewsParserFactory o--> NewsParserStrategy : 启动自动注入映射
+
+AbstractNewsCrawlerTemplate --> NewsParserFactory : 按 parserType 路由
+AbstractNewsCrawlerTemplate --> UrlSecurityValidator : SSRF 白名单校验
+AbstractNewsCrawlerTemplate --> HtmlSanitizer : XSS Safelist 清洗
+AbstractNewsCrawlerTemplate ..> KeywordExtractor : SHA-256 / 摘要 / 热词
+
+CquNewsV2ParserStrategy -[hidden]down-> UrlSecurityValidator
+CquMainSiteParserStrategy -[hidden]down-> HtmlSanitizer
+
+note right of AbstractNewsCrawlerTemplate
+  final executeCrawlSource() 固化 8 步流程：
+  SSRF校验 → 抽链 → SHA-256判重 → 礼貌延时 →
+  策略解析 → XSS清洗 → 持久化 → 发布审计事件
+end note
+
+note bottom of AdminTokenInterceptor
+  注册于 WebConfig，仅拦截 /api/crawler/** 写操作
+  与 DELETE /api/news/**，公开阅读免鉴权
+end note
+@enduml

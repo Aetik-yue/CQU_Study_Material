@@ -1,0 +1,158 @@
+/* ==========================================================
+   CQU NewsPulse 设计令牌
+   山城雾色（页面底）· 嘉陵墨（文字/刊头）· 重大蓝（交互）· 银杏黄（高亮）
+   ========================================================== */
+:root {
+  --ink: #13232f;
+  --ink-2: #2b3b47;
+  --ink-3: #5b6b76;
+  --ink-4: #93a0a8;
+  --fog: #edf0f2;
+  --fog-deep: #e2e7ea;
+  --paper: #ffffff;
+  --line: #dce2e6;
+  --line-soft: #e9edf0;
+  --cqu: #1f4fa3;
+  --cqu-soft: #e8eef8;
+  --ginkgo: #e0a21b;
+  --ginkgo-soft: #fbf1d9;
+  --moss: #3f7a62;
+  --rust: #b4432f;
+
+  --serif: 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', 'STSong', serif;
+  --sans: 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', system-ui, sans-serif;
+  --num: 'Barlow Condensed', 'DIN Alternate', 'Arial Narrow', sans-serif;
+  --mono: ui-monospace, 'Cascadia Code', Consolas, monospace;
+
+  --radius: 6px;
+  --shadow-lift: 0 1px 2px rgba(19, 35, 47, 0.04), 0 8px 24px -12px rgba(19, 35, 47, 0.18);
+
+  /* Element Plus 主题覆盖 */
+  --el-color-primary: #1f4fa3;
+  --el-color-primary-light-3: #6284bf;
+  --el-color-primary-light-5: #8fa7d1;
+  --el-color-primary-light-7: #bccae3;
+  --el-color-primary-light-8: #d2dced;
+  --el-color-primary-light-9: #e9edf6;
+  --el-color-primary-dark-2: #193f82;
+  --el-color-warning: #e0a21b;
+  --el-color-success: #3f7a62;
+  --el-color-danger: #b4432f;
+  --el-border-radius-base: 6px;
+  --el-border-color: #dce2e6;
+  --el-border-color-light: #e9edf0;
+  --el-text-color-primary: #13232f;
+  --el-text-color-regular: #2b3b47;
+  --el-font-family: var(--sans);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--fog);
+  color: var(--ink);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button {
+  font-family: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--cqu);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--ginkgo-soft);
+  color: var(--ink);
+}
+
+/* 栏目标签：左侧色条 + 栏目名，颜色来自 --c */
+.cat-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--c, var(--ink-3));
+}
+
+.cat-tag::before {
+  content: '';
+  width: 3px;
+  height: 12px;
+  border-radius: 2px;
+  background: var(--c, var(--ink-3));
+}
+
+/* 正文排版（阅读器内使用，v-html 注入内容需全局样式） */
+.article-body {
+  line-height: 1.95;
+  color: var(--ink-2);
+  font-size: 16px;
+  letter-spacing: 0.01em;
+}
+
+.article-body p {
+  margin: 0 0 1.1em;
+  text-indent: 2em;
+}
+
+.article-body img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 20px auto;
+  border-radius: 4px;
+}
+
+.article-body p:has(> img:only-child) {
+  text-indent: 0;
+}
+
+.article-body a {
+  color: var(--cqu);
+  text-underline-offset: 3px;
+}
+
+/* Element Plus 细节微调 */
+.el-drawer__body {
+  padding: 0 !important;
+}
+
+.el-input__wrapper,
+.el-select__wrapper,
+.el-date-editor.el-input__wrapper {
+  box-shadow: 0 0 0 1px var(--line) inset !important;
+  background: var(--paper);
+}
+
+.el-input__wrapper.is-focus,
+.el-select__wrapper.is-focused {
+  box-shadow: 0 0 0 1px var(--cqu) inset !important;
+}
+
+.el-pagination.is-background .el-pager li.is-active {
+  background: var(--ink) !important;
+}
+
+.el-message {
+  border-radius: var(--radius);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}

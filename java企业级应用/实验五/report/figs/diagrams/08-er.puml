@@ -1,0 +1,68 @@
+@startuml
+!include style.puml
+skinparam nodesep 28
+skinparam ranksep 26
+
+title 数据库实体关系图（ER 图 · H2 newspulse_db · 3 张核心表）
+
+entity "crawl_source 爬虫数据源配置表" as crawl_source {
+    * id : BIGINT <<PK, AUTO_INCREMENT>>
+    --
+    * source_code : VARCHAR(32) <<UK>>
+    * source_name : VARCHAR(64)
+    * category_name : VARCHAR(64)
+    * list_url : VARCHAR(512)
+    * parser_type : VARCHAR(32)
+    * enabled : BOOLEAN (默认 true)
+    last_crawl_time : TIMESTAMP
+    * total_crawled : INT (默认 0)
+}
+
+entity "news_article 校园新闻文章表" as news_article {
+    * id : BIGINT <<PK, AUTO_INCREMENT>>
+    --
+    * url_hash : VARCHAR(64) <<UK, SHA-256>>
+    * source_url : VARCHAR(512)
+    * source_code : VARCHAR(32) <<逻辑 FK>>
+    * category : VARCHAR(64) <<IDX>>
+    * title : VARCHAR(256)
+    source_dept : VARCHAR(128)
+    author : VARCHAR(64)
+    publish_date : DATE <<IDX>>
+    summary : VARCHAR(512)
+    content_html : CLOB (Jsoup 清洗后)
+    content_text : CLOB (全文检索用)
+    cover_image_url : VARCHAR(512)
+    keywords : VARCHAR(256)
+    * view_count : INT (默认 0)
+    * liked_count : INT (默认 0)
+    * starred : BOOLEAN (默认 false)
+    * crawled_at : TIMESTAMP <<IDX>>
+}
+
+entity "crawl_task_log 爬虫任务审计日志表" as crawl_task_log {
+    * id : BIGINT <<PK, AUTO_INCREMENT>>
+    --
+    * source_code : VARCHAR(32) <<逻辑 FK>>
+    * trigger_type : VARCHAR(20)\n(MANUAL / SCHEDULED / STARTUP)
+    * status : VARCHAR(20)\n(SUCCESS / PARTIAL / FAILED)
+    * total_found : INT
+    * newly_saved : INT
+    * skipped_duplicate : INT
+    * failed_count : INT
+    * duration_ms : BIGINT
+    error_message : VARCHAR(512)
+    * started_at : TIMESTAMP <<IDX>>
+    finished_at : TIMESTAMP
+}
+
+crawl_source ||--o{ news_article : "source_code\n(1 : N 新闻)"
+crawl_source ||--o{ crawl_task_log : "source_code\n(1 : N 日志)"
+
+note bottom of news_article
+  设计要点：
+  1. url_hash 存规范化 URL 的 64 位 SHA-256 摘要，建唯一约束实现跨栏目幂等去重；
+  2. 为 category、publish_date、crawled_at 建立二级索引加速筛选与趋势聚合；
+  3. 采用逻辑外键关联 source_code，删除/停用数据源不影响历史归档新闻与审计日志。
+end note
+@enduml
