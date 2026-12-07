@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Java 企业级应用 · 开卷考试知识手册</title>
+<style>
+:root{--bg:#f7f7f5;--panel:#ffffff;--text:#1f2328;--muted:#6b7280;--line:#e5e7eb;--accent:#185fa5;--accent-bg:#e6f1fb;--code-bg:#f3f4f6;--th:#f0f4f8;}
+html[data-theme="dark"]{--bg:#17181a;--panel:#1f2023;--text:#e8e6e3;--muted:#9aa0a6;--line:#33363b;--accent:#85b7eb;--accent-bg:#0c2a45;--code-bg:#26282c;--th:#242a31;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;font-size:14px;line-height:1.75;}
+.layout{display:flex;align-items:flex-start;}
+aside{position:sticky;top:0;width:300px;height:100vh;overflow-y:auto;background:var(--panel);border-right:1px solid var(--line);padding:18px 14px 40px;flex:0 0 300px;}
+aside h1{font-size:15px;margin:0 0 4px;font-weight:600;}
+aside .sub{font-size:12px;color:var(--muted);margin-bottom:12px;}
+#q{width:100%;padding:7px 9px;border:1px solid var(--line);border-radius:7px;background:var(--bg);color:var(--text);font-size:13px;outline:none;}
+#q:focus{border-color:var(--accent);}
+nav{margin-top:12px;display:flex;flex-direction:column;gap:1px;}
+nav a{color:var(--text);text-decoration:none;font-size:12.5px;padding:3px 6px;border-radius:5px;display:block;}
+nav a:hover{background:var(--accent-bg);color:var(--accent);}
+nav a.l1{font-weight:600;margin-top:10px;font-size:13px;}
+nav a.l2{padding-left:14px;color:var(--muted);}
+nav a.l3{padding-left:26px;color:var(--muted);font-size:12px;}
+main{flex:1;min-width:0;padding:40px 48px 80px;max-width:980px;margin:0 auto;}
+main h1{font-size:26px;border-bottom:2px solid var(--accent);padding-bottom:10px;margin-top:48px;}
+main h2{font-size:20px;margin-top:34px;border-left:4px solid var(--accent);padding-left:10px;}
+main h3{font-size:16px;margin-top:24px;}
+main p{margin:10px 0;}
+main ul,main ol{margin:8px 0 8px 22px;padding:0;}
+main li{margin:4px 0;}
+code{background:var(--code-bg);padding:1px 5px;border-radius:4px;font-family:"JetBrains Mono",Consolas,monospace;font-size:12.5px;}
+pre{background:var(--code-bg);padding:14px 16px;border-radius:9px;overflow-x:auto;border:1px solid var(--line);}
+pre code{background:none;padding:0;font-size:12.5px;line-height:1.6;}
+blockquote{margin:14px 0;padding:10px 14px;border-left:4px solid var(--accent);background:var(--accent-bg);border-radius:0 8px 8px 0;}
+.table-wrap{overflow-x:auto;margin:12px 0;}
+table{border-collapse:collapse;width:100%;font-size:13px;}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top;}
+th{background:var(--th);font-weight:600;}
+tr:nth-child(even) td{background:color-mix(in srgb,var(--th) 45%,transparent);}
+hr{border:none;border-top:1px solid var(--line);margin:26px 0;}
+a{color:var(--accent);}
+#toggle{position:fixed;right:18px;bottom:18px;border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:20px;padding:7px 14px;font-size:12px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.12);}
+.hidden{display:none!important;}
+@media print{
+ aside,#toggle{display:none!important;}
+ main{padding:0;max-width:none;}
+ body{font-size:11.5px;background:#fff;color:#000;}
+ main>h1:not(:first-child){page-break-before:always;}
+ table,pre,blockquote{page-break-inside:avoid;}
+}
+@media(max-width:900px){
+ aside{display:none;}
+ main{padding:24px 18px 60px;}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside>
+<h1>Java 开卷手册</h1>
+<div class="sub">第 1～8 章 + JDBC · 约 700 页课件提炼</div>
+<input id="q" placeholder="筛选目录，例如：异常 / 集合 / 六步">
+<nav id="nav">
+<a class="l1" href="#java-企业级应用-开卷考试知识手册">Java 企业级应用 · 开卷考试知识手册</a>
+<a class="l2" href="#使用说明">使用说明</a>
+<a class="l1" href="#第-0-章-速查索引">第 0 章 速查索引</a>
+<a class="l2" href="#01-按关键词定位">0.1 按关键词定位</a>
+<a class="l2" href="#02-全书对比表清单判断选择高频">0.2 全书对比表清单（判断/选择高频）</a>
+<a class="l1" href="#第-1-章-java-概述">第 1 章 Java 概述</a>
+<a class="l2" href="#11-java-的定位与特点">1.1 Java 的定位与特点</a>
+<a class="l2" href="#12-三大平台">1.2 三大平台</a>
+<a class="l2" href="#13-jdk-jre-jvm-三者关系">1.3 JDK / JRE / JVM 三者关系</a>
+<a class="l2" href="#14-编译与运行过程">1.4 编译与运行过程</a>
+<a class="l2" href="#15-程序结构与输入输出">1.5 程序结构与输入输出</a>
+<a class="l2" href="#16-jvm-运行时数据区">1.6 JVM 运行时数据区</a>
+<a class="l2" href="#17-对象的内存布局与访问定位">1.7 对象的内存布局与访问定位</a>
+<a class="l2" href="#18-垃圾回收">1.8 垃圾回收</a>
+<a class="l2" href="#19-类文件与类加载">1.9 类文件与类加载</a>
+<a class="l2" href="#110-本章易错清单">1.10 本章易错清单</a>
+<a class="l1" href="#第-2-章-程序设计基础">第 2 章 程序设计基础</a>
+<a class="l2" href="#21-标识符关键字注释字面量">2.1 标识符、关键字、注释、字面量</a>
+<a class="l2" href="#22-变量与常量">2.2 变量与常量</a>
+<a class="l2" href="#23-八种基本数据类型">2.3 八种基本数据类型</a>
+<a class="l2" href="#24-类型转换">2.4 类型转换</a>
+<a class="l2" href="#25-运算符">2.5 运算符</a>
+<a class="l2" href="#26-控制语句">2.6 控制语句</a>
+<a class="l2" href="#27-本章易错清单">2.7 本章易错清单</a>
+<a class="l1" href="#第-3-章-数组">第 3 章 数组</a>
+<a class="l2" href="#31-概念与内存模型">3.1 概念与内存模型</a>
+<a class="l2" href="#32-声明创建与初始化">3.2 声明、创建与初始化</a>
+<a class="l2" href="#33-遍历与常见异常">3.3 遍历与常见异常</a>
+<a class="l2" href="#34-数组复制">3.4 数组复制</a>
+<a class="l2" href="#35-arrays-工具类">3.5 Arrays 工具类</a>
+<a class="l2" href="#36-二维数组">3.6 二维数组</a>
+<a class="l2" href="#37-数组与方法值传递">3.7 数组与方法：值传递</a>
+<a class="l2" href="#38-本章易错清单">3.8 本章易错清单</a>
+<a class="l1" href="#第-4-章-类和对象设计">第 4 章 类和对象设计</a>
+<a class="l2" href="#41-面向对象四特性">4.1 面向对象四特性</a>
+<a class="l2" href="#42-类与对象">4.2 类与对象</a>
+<a class="l2" href="#43-定义类">4.3 定义类</a>
+<a class="l2" href="#44-recordjdk-16">4.4 record（JDK 16+）</a>
+<a class="l2" href="#45-对象初始化顺序">4.5 对象初始化顺序</a>
+<a class="l2" href="#46-this-与-static">4.6 this 与 static</a>
+<a class="l2" href="#47-与-equalshashcode">4.7 == 与 equals、hashCode</a>
+<a class="l2" href="#48-包与访问控制">4.8 包与访问控制</a>
+<a class="l2" href="#49-类与成员修饰符">4.9 类与成员修饰符</a>
+<a class="l2" href="#410-不可变对象三原则">4.10 不可变对象三原则</a>
+<a class="l2" href="#411-本章易错清单">4.11 本章易错清单</a>
+<a class="l1" href="#第-5-章-继承与多态">第 5 章 继承与多态</a>
+<a class="l2" href="#51-继承">5.1 继承</a>
+<a class="l2" href="#52-重写与重载">5.2 重写与重载</a>
+<a class="l2" href="#53-super-与-this">5.3 super 与 this</a>
+<a class="l2" href="#54-转型与-instanceof">5.4 转型与 instanceof</a>
+<a class="l2" href="#55-多态与动态分派">5.5 多态与动态分派</a>
+<a class="l2" href="#56-抽象类与-sealed">5.6 抽象类与 sealed</a>
+<a class="l2" href="#57-接口">5.7 接口</a>
+<a class="l2" href="#58-内部类与-lambda">5.8 内部类与 Lambda</a>
+<a class="l2" href="#59-泛型">5.9 泛型</a>
+<a class="l2" href="#510-反射">5.10 反射</a>
+<a class="l2" href="#511-注解">5.11 注解</a>
+<a class="l2" href="#512-枚举">5.12 枚举</a>
+<a class="l2" href="#513-模块系统了解">5.13 模块系统（了解）</a>
+<a class="l2" href="#514-atm-案例面向对象设计流程">5.14 ATM 案例：面向对象设计流程</a>
+<a class="l2" href="#515-本章易错清单">5.15 本章易错清单</a>
+<a class="l1" href="#第-6-章-标准类库">第 6 章 标准类库</a>
+<a class="l2" href="#61-常用包">6.1 常用包</a>
+<a class="l2" href="#62-string">6.2 String</a>
+<a class="l2" href="#63-stringbuilder-与-stringbuffer">6.3 StringBuilder 与 StringBuffer</a>
+<a class="l2" href="#64-正则表达式">6.4 正则表达式</a>
+<a class="l2" href="#65-包装类">6.5 包装类</a>
+<a class="l2" href="#66-system-与-runtime">6.6 System 与 Runtime</a>
+<a class="l2" href="#67-math-与-random">6.7 Math 与 Random</a>
+<a class="l2" href="#68-日期时间">6.8 日期时间</a>
+<a class="l2" href="#69-集合框架">6.9 集合框架</a>
+<a class="l2" href="#610-迭代器">6.10 迭代器</a>
+<a class="l2" href="#611-stream">6.11 Stream</a>
+<a class="l2" href="#612-本章易错清单">6.12 本章易错清单</a>
+<a class="l1" href="#第-7-章-异常处理">第 7 章 异常处理</a>
+<a class="l2" href="#71-为什么需要异常">7.1 为什么需要异常</a>
+<a class="l2" href="#72-throwable-体系">7.2 Throwable 体系</a>
+<a class="l2" href="#73-throw-与-throws">7.3 throw 与 throws</a>
+<a class="l2" href="#74-try-catch-finally">7.4 try-catch-finally</a>
+<a class="l2" href="#75-try-with-resources">7.5 try-with-resources</a>
+<a class="l2" href="#76-自定义异常">7.6 自定义异常</a>
+<a class="l2" href="#77-最佳实践与反模式">7.7 最佳实践与反模式</a>
+<a class="l2" href="#78-本章易错清单">7.8 本章易错清单</a>
+<a class="l1" href="#第-8-章-输入输出处理">第 8 章 输入输出处理</a>
+<a class="l2" href="#81-流的概念">8.1 流的概念</a>
+<a class="l2" href="#82-四大家族">8.2 四大家族</a>
+<a class="l2" href="#83-装饰器模式">8.3 装饰器模式</a>
+<a class="l2" href="#84-标准输入输出">8.4 标准输入输出</a>
+<a class="l2" href="#85-file-类">8.5 File 类</a>
+<a class="l2" href="#86-字节流">8.6 字节流</a>
+<a class="l2" href="#87-字符流与编码">8.7 字符流与编码</a>
+<a class="l2" href="#88-序列化">8.8 序列化</a>
+<a class="l2" href="#89-nio2path-与-files">8.9 NIO.2：Path 与 Files</a>
+<a class="l2" href="#810-channel-与-buffer">8.10 Channel 与 Buffer</a>
+<a class="l2" href="#811-日志">8.11 日志</a>
+<a class="l2" href="#812-本章易错清单">8.12 本章易错清单</a>
+<a class="l1" href="#第-9-章-jdbc">第 9 章 JDBC</a>
+<a class="l2" href="#91-jdbc-是什么">9.1 JDBC 是什么</a>
+<a class="l2" href="#92-六步走">9.2 六步走</a>
+<a class="l2" href="#93-三种-statement">9.3 三种 Statement</a>
+<a class="l2" href="#94-事务">9.4 事务</a>
+<a class="l2" href="#95-连接池">9.5 连接池</a>
+<a class="l2" href="#96-与-spring-的关系">9.6 与 Spring 的关系</a>
+<a class="l1" href="#附录-a-关键字与修饰符总表">附录 A 关键字与修饰符总表</a>
+<a class="l2" href="#a1-访问修饰符">A.1 访问修饰符</a>
+<a class="l2" href="#a2-常用修饰符">A.2 常用修饰符</a>
+<a class="l2" href="#a3-java-关键字分类51-个">A.3 Java 关键字分类（51 个）</a>
+<a class="l1" href="#附录-b-常用-api-速查">附录 B 常用 API 速查</a>
+<a class="l2" href="#b1-string">B.1 String</a>
+<a class="l2" href="#b2-集合">B.2 集合</a>
+<a class="l2" href="#b3-异常">B.3 异常</a>
+<a class="l1" href="#附录-c-开卷答题模板">附录 C 开卷答题模板</a>
+<a class="l2" href="#c1-名词解释三句话">C.1 名词解释（三句话）</a>
+<a class="l2" href="#c2-简答题分点写">C.2 简答题（分点写）</a>
+<a class="l2" href="#c3-代码阅读题四步">C.3 代码阅读题（四步）</a>
+<a class="l2" href="#c4-编程题先骨架后细节">C.4 编程题（先骨架后细节）</a>
+<a class="l2" href="#c5-考前-10-分钟只看这些">C.5 考前 10 分钟只看这些</a>
+</nav>
+</aside>
+<main>
+<h1 id="java-企业级应用-开卷考试知识手册">Java 企业级应用 · 开卷考试知识手册</h1>
+<blockquote>覆盖：第 1～8 章 + JDBC 教程（共 9 份课件，约 700 页）<br>用途：开卷考试快速定位、按主题检索、考前速览<br>说明：第 9 章《多线程》见另一份《Java与Spring考前复习要点.md》，本册不重复收录。</blockquote>
+<hr>
+<h2 id="使用说明">使用说明</h2>
+<div class="table-wrap"><table><thead><tr><th>步骤</th><th>做法</th></tr></thead><tbody><tr><td>1</td><td><strong>先看第 0 章索引</strong>：把题目里的关键词，映射到具体小节，直接翻过去</td></tr><tr><td>2</td><td><strong>每章末尾有「易错清单」</strong>：判断、填空、改错题的高发点都在那里</td></tr><tr><td>3</td><td><strong>看标记</strong>：按下表的四种标记快速判断内容性质</td></tr><tr><td>4</td><td><strong>去重原则</strong>：同一知识点只保留最完整的一处，其余位置用「→ §x.x」指向</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>标记</th><th>含义</th></tr></thead><tbody><tr><td>【必背】</td><td>名词解释、简答的高频采分点</td></tr><tr><td>【对比】</td><td>两张表以上容易混的内容</td></tr><tr><td>【坑】</td><td>代码阅读、判断正误的陷阱</td></tr><tr><td>【模板】</td><td>可直接套用的代码结构</td></tr></tbody></table></div>
+<hr>
+<h1 id="第-0-章-速查索引">第 0 章 速查索引</h1>
+<h2 id="01-按关键词定位">0.1 按关键词定位</h2>
+<div class="table-wrap"><table><thead><tr><th>题目里出现这些词</th><th>翻到</th></tr></thead><tbody><tr><td>字节码、跨平台、JDK/JRE/JVM</td><td>§1.3～1.4</td></tr><tr><td>堆、栈、方法区、元空间</td><td>§1.7</td></tr><tr><td>GC、可达性分析、GC Roots、垃圾回收算法</td><td>§1.9</td></tr><tr><td>类加载、双亲委派、0xCAFEBABE</td><td>§1.10</td></tr><tr><td>标识符、关键字、注释、字面量</td><td>§2.1</td></tr><tr><td>基本类型、范围、默认值、溢出</td><td>§2.3</td></tr><tr><td>自动转换、强制转换、类型提升</td><td>§2.4</td></tr><tr><td>运算符、短路、优先级、位运算</td><td>§2.5</td></tr><tr><td>if、switch、for、break、continue</td><td>§2.6</td></tr><tr><td>数组、下标、length、越界</td><td>§3.1～3.4</td></tr><tr><td>数组复制、Arrays.sort、binarySearch</td><td>§3.5～3.6</td></tr><tr><td>二维数组、锯齿数组</td><td>§3.7</td></tr><tr><td>值传递、可变参数</td><td>§3.8</td></tr><tr><td>类、对象、构造方法、重载</td><td>§4.2～4.3</td></tr><tr><td>record、不可变对象</td><td>§4.4、§4.10</td></tr><tr><td>初始化顺序、静态块</td><td>§4.5</td></tr><tr><td>==、equals、hashCode、Integer 缓存</td><td>§4.7</td></tr><tr><td>package、import、访问修饰符</td><td>§4.8</td></tr><tr><td>final、static、abstract</td><td>§4.9</td></tr><tr><td>继承、重写、super、this</td><td>§5.1～5.3</td></tr><tr><td>向上转型、向下转型、instanceof</td><td>§5.4</td></tr><tr><td>多态、动态分派、里氏替换</td><td>§5.5</td></tr><tr><td>抽象类、sealed、final</td><td>§5.6</td></tr><tr><td>接口、default、函数式接口</td><td>§5.7</td></tr><tr><td>内部类、匿名类、Lambda</td><td>§5.8</td></tr><tr><td>泛型、擦除、通配符、PECS</td><td>§5.9</td></tr><tr><td>反射、Class、invoke</td><td>§5.10</td></tr><tr><td>注解、元注解、枚举</td><td>§5.11～5.12</td></tr><tr><td>String、StringBuilder、split</td><td>§6.2～6.3</td></tr><tr><td>正则、Pattern、Matcher、分组</td><td>§6.4</td></tr><tr><td>包装类、装箱、拆箱、parseInt</td><td>§6.5</td></tr><tr><td>System、Runtime、Math、Random</td><td>§6.6～6.7</td></tr><tr><td>Date、Calendar、LocalDate、Duration</td><td>§6.8</td></tr><tr><td>List、Set、Map、ArrayList、HashMap</td><td>§6.9</td></tr><tr><td>迭代器、ConcurrentModificationException</td><td>§6.10</td></tr><tr><td>Stream、filter、map、collect</td><td>§6.11</td></tr><tr><td>异常、Checked、RuntimeException</td><td>§7.1～7.2</td></tr><tr><td>throw、throws、finally、返回值</td><td>§7.3～7.5</td></tr><tr><td>try-with-resources、AutoCloseable</td><td>§7.6</td></tr><tr><td>自定义异常、异常链</td><td>§7.7</td></tr><tr><td>字节流、字符流、缓冲流</td><td>§8.2～8.4、§8.6～8.7</td></tr><tr><td>File、Path、Files、walk</td><td>§8.5、§8.9</td></tr><tr><td>序列化、Serializable、transient</td><td>§8.8</td></tr><tr><td>Channel、Buffer、NIO</td><td>§8.10</td></tr><tr><td>JDBC 六步、DriverManager、ResultSet</td><td>§9.2</td></tr><tr><td>PreparedStatement、SQL 注入</td><td>§9.3</td></tr><tr><td>事务、ACID、隔离级别</td><td>§9.4</td></tr><tr><td>连接池、JdbcTemplate</td><td>§9.5～9.6</td></tr><tr><td>进程/线程、Runnable/Callable、线程池、锁</td><td>另册《Java与Spring考前复习要点.md》§1～2</td></tr></tbody></table></div>
+<h2 id="02-全书对比表清单判断选择高频">0.2 全书对比表清单（判断/选择高频）</h2>
+<div class="table-wrap"><table><thead><tr><th>对比主题</th><th>位置</th></tr></thead><tbody><tr><td>进程 vs 线程</td><td>另册 §2.1</td></tr><tr><td>JDK vs JRE vs JVM</td><td>§1.3</td></tr><tr><td>重载 vs 重写</td><td>§5.2</td></tr><tr><td>抽象类 vs 接口</td><td>§5.7</td></tr><tr><td>成员内部类 vs 静态内部类</td><td>§5.8</td></tr><tr><td>ArrayList vs LinkedList</td><td>§6.9</td></tr><tr><td>HashSet vs TreeSet vs LinkedHashSet</td><td>§6.9</td></tr><tr><td>HashMap vs TreeMap</td><td>§6.9</td></tr><tr><td>String vs StringBuilder vs StringBuffer</td><td>§6.3</td></tr><tr><td>字节流 vs 字符流</td><td>§8.2</td></tr><tr><td>File vs Path/Files</td><td>§8.9</td></tr><tr><td>Statement vs PreparedStatement</td><td>§9.3</td></tr><tr><td>Checked vs Unchecked</td><td>§7.2</td></tr></tbody></table></div>
+<hr>
+<h1 id="第-1-章-java-概述">第 1 章 Java 概述</h1>
+<h2 id="11-java-的定位与特点">1.1 Java 的定位与特点</h2>
+<p>【必背】Java 是一门<strong>面向对象、跨平台、支持并发</strong>的编程语言，1995 年由 Sun 发布，2010 年 Oracle 收购 Sun；2006 年 GPL 开源 OpenJDK。2017 年起每 6 个月发布一个版本，LTS 版本是教学与生产的主线（本课程基线 JDK 25）。</p>
+<p><strong>十大特点（按「设计 / 运行 / 生态」三组记）</strong></p>
+<div class="table-wrap"><table><thead><tr><th>组别</th><th>特点</th><th>一句话解释</th></tr></thead><tbody><tr><td>语言设计</td><td>简单</td><td>去掉指针与多重继承，自动内存管理（GC）</td></tr><tr><td></td><td>面向对象</td><td>封装、继承、多态三支柱</td></tr><tr><td></td><td>健壮</td><td>强类型、异常机制、GC 兜底</td></tr><tr><td></td><td>安全</td><td>字节码校验、沙箱、无指针</td></tr><tr><td>运行机制</td><td>结构中立</td><td>编译产物是字节码，不绑定 CPU/OS</td></tr><tr><td></td><td>可移植</td><td>同一份 .class 换平台照跑</td></tr><tr><td></td><td>解释型 + 编译型</td><td>javac 编译，JVM 解释/JIT 执行</td></tr><tr><td></td><td>高性能</td><td>JIT、逃逸分析、GC 优化</td></tr><tr><td></td><td>多线程</td><td>语言级线程支持</td></tr><tr><td>生态</td><td>动态</td><td>反射、动态代理、热加载</td></tr></tbody></table></div>
+<h2 id="12-三大平台">1.2 三大平台</h2>
+<div class="table-wrap"><table><thead><tr><th>平台</th><th>定位</th><th>典型场景</th></tr></thead><tbody><tr><td>Java SE</td><td>标准版，语言核心 + 基础类库</td><td>桌面、命令行、本课程全部示例</td></tr><tr><td>Java EE（Jakarta EE）</td><td>企业版，Web、事务、消息、分布式</td><td>企业级后端</td></tr><tr><td>Java ME</td><td>微型版，嵌入式与移动设备</td><td>机顶盒、旧式手机</td></tr></tbody></table></div>
+<h2 id="13-jdk-jre-jvm-三者关系">1.3 JDK / JRE / JVM 三者关系</h2>
+<p>【必背】<code>JDK ⊃ JRE ⊃ JVM</code>，装 JDK 就够了。</p>
+<div class="table-wrap"><table><thead><tr><th>名称</th><th>全称</th><th>包含什么</th><th>给谁用</th></tr></thead><tbody><tr><td>JDK</td><td>Java Development Kit</td><td>JRE + javac、jar、javadoc、jdb 等工具</td><td>开发者</td></tr><tr><td>JRE</td><td>Java Runtime Environment</td><td>JVM + 核心类库</td><td>运行 Java 程序的人</td></tr><tr><td>JVM</td><td>Java Virtual Machine</td><td>字节码执行引擎、内存管理、GC</td><td>真正跑代码的虚拟机</td></tr></tbody></table></div>
+<ul><li><strong>javac</strong>：<code>.java</code> → <code>.class</code>（编译期，只做一次）。</li><li><strong>java</strong>：启动 JVM，加载并执行 <code>.class</code>（运行期）。</li><li><strong>jar</strong>：打包；<strong>javadoc</strong>：生成 API 文档。</li></ul>
+<h2 id="14-编译与运行过程">1.4 编译与运行过程</h2>
+<pre><code>Hello.java --javac--&gt; Hello.class（字节码）--JVM--&gt; 机器指令</code></pre>
+<ul><li>Java 是<strong>半编译、半解释</strong>：javac 负责语法与类型检查，JVM 负责解释执行与 JIT 即时编译。</li><li>字节码与平台无关，这是「一次编写，到处运行」的根本。</li><li><strong>类加载</strong>发生在运行期，不是编译期。</li></ul>
+<h2 id="15-程序结构与输入输出">1.5 程序结构与输入输出</h2>
+<p>【模板】</p>
+<pre><code>package ch01;                 // 1. 包：必须是第一条非注释语句
+import java.util.Scanner;     // 2. 导入
+
+public class Hello {          // 3. 类名 = 文件名
+    public static void main(String[] args) {   // 4. 入口
+        System.out.println(&quot;Hello&quot;);
+    }
+}</code></pre>
+<div class="table-wrap"><table><thead><tr><th>输入方式</th><th>写法</th><th>特点</th></tr></thead><tbody><tr><td>命令行参数</td><td><code>main(String[] args)</code></td><td>启动时传入，<code>args[0]</code> 是第一个参数</td></tr><tr><td>Scanner</td><td><code>new Scanner(System.in)</code></td><td>控制台读，<code>nextInt()</code> / <code>nextLine()</code></td></tr><tr><td>JOptionPane</td><td><code>JOptionPane.showInputDialog(...)</code></td><td>图形对话框，返回 String</td></tr><tr><td>Console</td><td><code>System.console().readPassword()</code></td><td>不回显，适合密码</td></tr></tbody></table></div>
+<p>【坑】<code>nextInt()</code> 后紧接 <code>nextLine()</code> 会读到空行，需要多调一次 <code>nextLine()</code> 吃掉换行符。</p>
+<h2 id="16-jvm-运行时数据区">1.6 JVM 运行时数据区</h2>
+<p>【必背】五块内存，按「线程私有 / 共享」分两组。</p>
+<div class="table-wrap"><table><thead><tr><th>区域</th><th>私有/共享</th><th>存什么</th><th>可能抛出的错误</th></tr></thead><tbody><tr><td>程序计数器 PC</td><td>私有</td><td>当前线程下一条字节码指令地址</td><td>唯一不会 OOM 的区域</td></tr><tr><td>虚拟机栈</td><td>私有</td><td>栈帧（局部变量、操作数栈、返回地址）</td><td><code>StackOverflowError</code></td></tr><tr><td>本地方法栈</td><td>私有</td><td>native 方法调用现场</td><td><code>StackOverflowError</code></td></tr><tr><td>堆 Heap</td><td>共享</td><td>对象实例、数组</td><td><code>OutOfMemoryError: Java heap space</code></td></tr><tr><td>方法区</td><td>共享</td><td>类元数据、常量、静态变量、JIT 代码</td><td><code>OutOfMemoryError: Metaspace</code></td></tr></tbody></table></div>
+<p><strong>堆的分代</strong></p>
+<div class="table-wrap"><table><thead><tr><th>区域</th><th>内容</th><th>回收特点</th></tr></thead><tbody><tr><td>新生代 Young</td><td>Eden + 两个 Survivor</td><td>回收频繁，用复制算法</td></tr><tr><td>老年代 Old</td><td>存活久的对象</td><td>回收少，用标记-整理</td></tr><tr><td>元空间 Metaspace</td><td>类元数据</td><td><strong>使用本地内存，不在堆里</strong></td></tr></tbody></table></div>
+<p>【坑】JDK 8 起永久代（PermGen）已被移除，取而代之是元空间（Metaspace）。</p>
+<h2 id="17-对象的内存布局与访问定位">1.7 对象的内存布局与访问定位</h2>
+<div class="table-wrap"><table><thead><tr><th>部分</th><th>内容</th></tr></thead><tbody><tr><td>对象头 Header</td><td>Mark Word（哈希码、GC 分代年龄、锁状态）+ 类型指针</td></tr><tr><td>实例数据 Instance Data</td><td>父类与子类的字段内容</td></tr><tr><td>对齐填充 Padding</td><td>保证对象大小是 8 字节的整数倍</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>访问方式</th><th>优点</th><th>缺点</th></tr></thead><tbody><tr><td>句柄</td><td>reference 稳定，对象移动只改句柄池</td><td>多一次间接寻址</td></tr><tr><td>直接指针</td><td>快，少一次跳转</td><td>对象移动要改 reference</td></tr></tbody></table></div>
+<p>HotSpot 默认使用<strong>直接指针</strong>。</p>
+<h2 id="18-垃圾回收">1.8 垃圾回收</h2>
+<p><strong>判断对象死活</strong></p>
+<div class="table-wrap"><table><thead><tr><th>方法</th><th>原理</th><th>缺陷</th></tr></thead><tbody><tr><td>引用计数法</td><td>有引用 +1，失效 -1，为 0 回收</td><td><strong>无法解决循环引用</strong></td></tr><tr><td>可达性分析</td><td>从 GC Roots 向下遍历，不可达即可回收</td><td>需要 Stop The World 枚举根</td></tr></tbody></table></div>
+<p>【必背】GC Roots 常见来源：<strong>虚拟机栈中的局部变量、方法区的静态变量与常量、本地方法栈中的引用、活跃线程</strong>。</p>
+<p><strong>四种回收算法</strong></p>
+<div class="table-wrap"><table><thead><tr><th>算法</th><th>思路</th><th>优点</th><th>缺点</th></tr></thead><tbody><tr><td>标记-清除</td><td>标记存活，清除其余</td><td>简单</td><td>产生内存碎片</td></tr><tr><td>复制</td><td>存活对象复制到另一半</td><td>无碎片、快</td><td>浪费一半空间</td></tr><tr><td>标记-整理</td><td>标记后把存活对象移向一端</td><td>无碎片</td><td>移动成本高</td></tr><tr><td>分代回收</td><td>按年龄分区，各区用不同算法</td><td>综合方案，现代 JVM 默认</td><td>不是独立算法</td></tr></tbody></table></div>
+<p><strong>常见收集器</strong></p>
+<div class="table-wrap"><table><thead><tr><th>收集器</th><th>特点</th><th>分代</th></tr></thead><tbody><tr><td>Serial</td><td>单线程、简单</td><td>新生代</td></tr><tr><td>ParNew</td><td>Serial 的多线程版</td><td>新生代</td></tr><tr><td>Parallel Scavenge</td><td>并行、吞吐量优先</td><td>新生代</td></tr><tr><td>CMS</td><td>并发标记清除、低停顿</td><td>老年代</td></tr><tr><td>G1</td><td>分区、可预测停顿，JDK 9 起服务端默认</td><td>全堆</td></tr><tr><td>ZGC</td><td>超低停顿、支持大堆</td><td>全堆</td></tr></tbody></table></div>
+<h2 id="19-类文件与类加载">1.9 类文件与类加载</h2>
+<p><strong>Class 文件结构</strong>：魔数 <code>0xCAFEBABE</code>（前 4 字节）+ 版本号 + 常量池 + 访问标志 + 类/父类/接口索引 + 字段表 + 方法表 + 属性表。</p>
+<p><strong>类加载五阶段</strong></p>
+<pre><code>加载 → 验证 → 准备 → 解析 → 初始化</code></pre>
+<div class="table-wrap"><table><thead><tr><th>阶段</th><th>做什么</th></tr></thead><tbody><tr><td>加载</td><td>获取二进制字节流，生成 Class 对象</td></tr><tr><td>验证</td><td>文件格式、元数据、字节码、符号引用验证</td></tr><tr><td>准备</td><td>为静态变量分配内存并赋<strong>零值</strong>（final 常量在此阶段赋值）</td></tr><tr><td>解析</td><td>符号引用 → 直接引用</td></tr><tr><td>初始化</td><td>执行 <code>&lt;clinit&gt;()</code>，即静态变量赋值与静态块</td></tr></tbody></table></div>
+<p><strong>双亲委派模型</strong></p>
+<pre><code>Bootstrap ClassLoader（C++，核心类库）
+        ↑
+Platform ClassLoader（平台类）
+        ↑
+Application ClassLoader（应用类，classpath）</code></pre>
+<ul><li>收到加载请求，先委派给父加载器；父加载器无法完成，才自己加载。</li><li>好处：<strong>避免类被重复加载，防止核心类库被篡改</strong>（如自定义 <code>java.lang.String</code> 不会被加载）。</li></ul>
+<h2 id="110-本章易错清单">1.10 本章易错清单</h2>
+<ul><li>【坑】Java 是「编译型 + 解释型」，不是纯解释型。</li><li>【坑】JVM 不是跨平台的原因；<strong>字节码 + JVM 的组合</strong>才是。</li><li>【坑】方法区是逻辑概念，JDK 8 后由元空间实现，用的是本地内存。</li><li>【坑】<code>StackOverflowError</code> 属于 <code>Error</code>，不是 <code>Exception</code>。</li><li>【坑】准备阶段赋零值，初始化阶段才执行静态赋值语句。</li></ul>
+<hr>
+<h1 id="第-2-章-程序设计基础">第 2 章 程序设计基础</h1>
+<h2 id="21-标识符关键字注释字面量">2.1 标识符、关键字、注释、字面量</h2>
+<p><strong>标识符规则</strong></p>
+<ul><li>首字符：字母、下划线 <code>_</code>、美元符 <code>$</code>、Unicode 字母（可用中文）。</li><li>后续字符：上述 + 数字。</li><li><strong>不能以数字开头</strong>，不能是关键字，不能含运算符。</li><li>大小写敏感，长度不限。</li></ul>
+<p><strong>命名约定</strong></p>
+<div class="table-wrap"><table><thead><tr><th>元素</th><th>规则</th><th>示例</th></tr></thead><tbody><tr><td>类 / 接口</td><td>大驼峰 UpperCamelCase</td><td><code>StudentScore</code></td></tr><tr><td>方法 / 变量</td><td>小驼峰 lowerCamelCase</td><td><code>getScore</code>、<code>studentName</code></td></tr><tr><td>常量</td><td>全大写 + 下划线</td><td><code>MAX_COUNT</code></td></tr><tr><td>包</td><td>全小写，反写域名</td><td><code>cn.edu.cqu.chapter2</code></td></tr></tbody></table></div>
+<p><strong>关键字</strong>：51 个，全部小写。<code>true</code> / <code>false</code> / <code>null</code> 是字面量，不是关键字。</p>
+<p><strong>注释三种</strong></p>
+<pre><code>// 单行
+/* 多行，不能嵌套 */
+/** 文档注释，javadoc 可提取 */</code></pre>
+<p><strong>字面量</strong></p>
+<div class="table-wrap"><table><thead><tr><th>类型</th><th>写法</th><th>注意</th></tr></thead><tbody><tr><td>整数</td><td><code>100</code>、<code>0b1010</code>、<code>0134</code>、<code>0x23FE</code></td><td>默认 int；long 加 <code>L</code></td></tr><tr><td>浮点</td><td><code>3.14</code>、<code>3.14F</code>、<code>3.14E2</code></td><td>默认 double；float 加 <code>F</code></td></tr><tr><td>字符</td><td><code>'a'</code>、<code>'\n'</code>、<code>'\u4E2D'</code></td><td>单引号，只能一个字符</td></tr><tr><td>布尔</td><td><code>true</code> / <code>false</code></td><td>不能与整数互转</td></tr><tr><td>字符串</td><td><code>"abc"</code></td><td>双引号，是对象</td></tr><tr><td>null</td><td><code>null</code></td><td>引用类型的空值</td></tr></tbody></table></div>
+<h2 id="22-变量与常量">2.2 变量与常量</h2>
+<p><strong>变量三要素</strong>：类型、名字、初值。先声明后用；<strong>局部变量必须先赋值</strong>，成员变量有默认值。</p>
+<div class="table-wrap"><table><thead><tr><th>对比</th><th>局部变量</th><th>成员变量</th></tr></thead><tbody><tr><td>声明位置</td><td>方法 / 构造器 / 代码块内</td><td>类体中</td></tr><tr><td>默认值</td><td>无，必须显式初始化</td><td>有默认值</td></tr><tr><td>生命周期</td><td>随方法调用</td><td>随对象</td></tr><tr><td>修饰符</td><td>不能加访问修饰符</td><td>可以</td></tr><tr><td>存储位置</td><td>栈</td><td>堆（对象内）</td></tr></tbody></table></div>
+<p><strong>作用域</strong>：块级作用域，<code>{}</code> 划定；内层可遮蔽外层同名变量。</p>
+<p><strong><code>var</code>（JDK 10+）</strong>：局部变量类型推断，<strong>必须声明时初始化</strong>，类型一旦确定不能改，不能用于成员变量、方法参数、返回值。</p>
+<p><strong><code>final</code> 常量</strong>：只能赋值一次；命名全大写；<code>final</code> 修饰引用只锁引用，对象内容仍可变。</p>
+<h2 id="23-八种基本数据类型">2.3 八种基本数据类型</h2>
+<div class="table-wrap"><table><thead><tr><th>类型</th><th>位宽</th><th>范围</th><th>默认值</th><th>包装类</th></tr></thead><tbody><tr><td>byte</td><td>8</td><td>-128 ~ 127</td><td>0</td><td>Byte</td></tr><tr><td>short</td><td>16</td><td>-32768 ~ 32767</td><td>0</td><td>Short</td></tr><tr><td>int</td><td>32</td><td>-2³¹ ~ 2³¹-1</td><td>0</td><td>Integer</td></tr><tr><td>long</td><td>64</td><td>-2⁶³ ~ 2⁶³-1</td><td>0L</td><td>Long</td></tr><tr><td>float</td><td>32</td><td>IEEE 754 单精度</td><td>0.0F</td><td>Float</td></tr><tr><td>double</td><td>64</td><td>IEEE 754 双精度</td><td>0.0D</td><td>Double</td></tr><tr><td>char</td><td>16</td><td>0 ~ 65535（Unicode）</td><td><code>'\u0000'</code></td><td>Character</td></tr><tr><td>boolean</td><td>1（逻辑）</td><td>true / false</td><td>false</td><td>Boolean</td></tr></tbody></table></div>
+<p>【坑】<strong>整数溢出静默回绕</strong>：<code>int</code> 最大值 + 1 = 最小值，不报错。需要检测用 <code>Math.addExact()</code>。</p>
+<p>【坑】<strong>浮点精度</strong>：<code>0.1 + 0.2 == 0.3</code> 为 <code>false</code>。精确计算用 <code>BigDecimal</code>，且<strong>必须用字符串构造</strong>：<code>new BigDecimal("0.1")</code>。</p>
+<p><strong>char 与 int</strong>：<code>char</code> 参与运算先提升为 int；<code>'a'</code> = 97；<code>(char)(97)</code> = <code>'a'</code>。</p>
+<h2 id="24-类型转换">2.4 类型转换</h2>
+<p><strong>自动类型转换（宽化）</strong></p>
+<pre><code>byte → short → int → long → float → double
+                ↑
+              char</code></pre>
+<ul><li>小容器倒进大容器，安全。</li><li><code>char</code> 可以转 int，但 <code>boolean</code> 不参与任何数值转换。</li></ul>
+<p><strong>强制类型转换（窄化）</strong>：<code>(目标类型) 值</code>，可能截断或溢出；浮点转整数直接砍掉小数位。</p>
+<p><strong>表达式类型提升</strong></p>
+<ol><li><code>byte</code> / <code>short</code> / <code>char</code> 参与算术运算，先各自提升为 <code>int</code>。</li><li>结果类型取操作数中「最高」的类型。</li><li><code>byte x = 10; x += 5;</code> 能编译（扩展赋值隐含强转）；<code>x = x + 5;</code> 编译报错（结果是 int）。</li></ol>
+<h2 id="25-运算符">2.5 运算符</h2>
+<div class="table-wrap"><table><thead><tr><th>类别</th><th>运算符</th><th>注意</th></tr></thead><tbody><tr><td>算术</td><td><code>+ - * / %</code></td><td>整数除法向零取整：<code>-7/2 = -3</code>；<code>%</code> 符号跟被除数</td></tr><tr><td>自增自减</td><td><code>++ --</code></td><td>前缀先加后用，后缀先用后加</td></tr><tr><td>关系</td><td><code>&gt; &gt;= &lt; &lt;= == !=</code></td><td>结果是 boolean</td></tr><tr><td>逻辑</td><td>逻辑与 <code>&amp;&amp;</code>、逻辑或、逻辑非 <code>!</code></td><td><strong>短路</strong>：左边能定结果，右边不执行</td></tr><tr><td>赋值</td><td><code>= += -= *= /= %=</code></td><td>扩展赋值隐含强转</td></tr><tr><td>三元</td><td><code>条件 ? 值1 : 值2</code></td><td>唯一三目运算符，两值类型要兼容</td></tr><tr><td>位运算</td><td><code>&amp;</code> <code>^</code> <code>~</code> <code>&lt;&lt;</code> <code>&gt;&gt;</code> <code>&gt;&gt;&gt;</code>（另有按位或）</td><td><code>&gt;&gt;</code> 符号位补，<code>&gt;&gt;&gt;</code> 无符号补 0</td></tr></tbody></table></div>
+<p>【必背】优先级：<strong>算术 &gt; 关系 &gt; 逻辑 &gt; 赋值</strong>；一元与赋值是右结合。</p>
+<p>【坑】字符串拼接：<code>"1" + 2 + 3</code> = <code>"123"</code>；<code>1 + 2 + "3"</code> = <code>"33"</code>（从左到右）。</p>
+<h2 id="26-控制语句">2.6 控制语句</h2>
+<p><strong>分支</strong></p>
+<div class="table-wrap"><table><thead><tr><th>语句</th><th>要点</th></tr></thead><tbody><tr><td><code>if</code></td><td>条件必须是 boolean，不能写 <code>if (x = 1)</code></td></tr><tr><td><code>if-else</code> / 阶梯 if</td><td>从上到下判断，第一个为真执行，其余跳过；<strong>严格条件放前面</strong></td></tr><tr><td><code>switch</code></td><td>表达式类型：byte/short/int/char/String/枚举；<strong>穿透</strong>：没有 break 会继续执行下一个 case</td></tr><tr><td>switch 表达式（JDK 14+）</td><td><code>case X -&gt; 值</code>；多分支用 <code>yield</code> 返回值；必须穷尽或写 default</td></tr><tr><td>switch 模式匹配（JDK 21+）</td><td><code>case Circle c -&gt; ...</code>，按类型分支，可配 <code>when</code> 守卫</td></tr></tbody></table></div>
+<p><strong>循环</strong></p>
+<div class="table-wrap"><table><thead><tr><th>循环</th><th>特点</th></tr></thead><tbody><tr><td><code>while</code></td><td>先判断后执行，可能一次都不执行</td></tr><tr><td><code>do-while</code></td><td>先执行后判断，<strong>至少执行一次</strong></td></tr><tr><td><code>for</code></td><td>初始化、条件、更新三要素写一行</td></tr><tr><td>增强 for</td><td><code>for (类型 x : 数组/集合)</code>，只能读，不能改结构</td></tr></tbody></table></div>
+<p><strong>跳转</strong></p>
+<ul><li><code>break</code>：终止整个循环（或 switch）。</li><li><code>continue</code>：跳过本轮剩余语句，进入下一轮。</li><li>带标签：<code>outer: for (...) { break outer; }</code>，可跳出多层嵌套。</li></ul>
+<h2 id="27-本章易错清单">2.7 本章易错清单</h2>
+<ul><li>【坑】<code>int</code> 字面量超出范围不加 <code>L</code> 直接编译错误。</li><li>【坑】<code>float f = 3.14;</code> 编译错误，必须写 <code>3.14F</code>。</li><li>【坑】<code>byte b = 10; b = b + 1;</code> 编译错误，<code>b += 1;</code> 正确。</li><li>【坑】<code>switch</code> 忘记 <code>break</code> 会穿透。</li><li>【坑】<code>do-while</code> 至少执行一次，<code>while</code> 可能零次。</li><li>【坑】<code>&amp;&amp;</code> 和 <code>&amp;</code> 的区别：前者短路，后者两边都算。</li></ul>
+<hr>
+<h1 id="第-3-章-数组">第 3 章 数组</h1>
+<h2 id="31-概念与内存模型">3.1 概念与内存模型</h2>
+<p>【必背】数组是<strong>一组相同类型的有序数据集合</strong>，在内存中占一块<strong>连续</strong>空间，通过「数组名 + 下标」访问。</p>
+<p><strong>三条铁律</strong>：定长、同型、下标从 0 开始。</p>
+<ul><li><code>a[i]</code> 的地址 = 首地址 + <code>i × 元素宽度</code>，所以随机访问是 O(1)。</li><li>数组是<strong>对象</strong>，<code>int[] a = new int[3]</code> 在堆上分配；直接打印得到 <code>[I@1b6d3586</code>（<code>[</code> 表示数组，<code>I</code> 表示 int）。</li><li>长度是属性 <code>a.length</code>，<strong>不是方法</strong>，写 <code>a.length()</code> 编译错误。</li></ul>
+<p><strong>元素默认值</strong>：int 0、long 0L、float 0.0F、double 0.0、char <code>'\u0000'</code>、boolean false、引用 null。</p>
+<h2 id="32-声明创建与初始化">3.2 声明、创建与初始化</h2>
+<pre><code>int[] a;                 // 声明：只拿到引用，不分配空间
+a = new int[5];          // 创建：堆上分配 5 个 int，默认 0
+int[] b = new int[3];    // 声明 + 创建
+int[] c = {1, 2, 3};     // 静态初始化：长度由初值个数决定
+int[] d = new int[]{1, 2, 3};  // 静态初始化完整写法</code></pre>
+<div class="table-wrap"><table><thead><tr><th>初始化方式</th><th>写法</th><th>谁赋值</th></tr></thead><tbody><tr><td>默认初始化</td><td><code>new int[3]</code></td><td>JVM 赋零值</td></tr><tr><td>动态初始化</td><td><code>new int[3]</code> 后逐个赋值</td><td>程序员</td></tr><tr><td>静态初始化</td><td><code>{1,2,3}</code></td><td>声明时确定</td></tr></tbody></table></div>
+<h2 id="33-遍历与常见异常">3.3 遍历与常见异常</h2>
+<pre><code>for (int i = 0; i &lt; a.length; i++) { ... }   // 需要下标
+for (int x : a) { ... }                      // 只读遍历</code></pre>
+<div class="table-wrap"><table><thead><tr><th>异常</th><th>触发条件</th></tr></thead><tbody><tr><td><code>ArrayIndexOutOfBoundsException</code></td><td>下标 &lt; 0 或 ≥ length，编译期查不出</td></tr><tr><td><code>NullPointerException</code></td><td>数组引用为 null，还去访问 <code>a.length</code> 或 <code>a[i]</code></td></tr></tbody></table></div>
+<h2 id="34-数组复制">3.4 数组复制</h2>
+<div class="table-wrap"><table><thead><tr><th>方式</th><th>写法</th><th>语义</th></tr></thead><tbody><tr><td>for 循环</td><td>逐个赋值</td><td>灵活，可自定义</td></tr><tr><td><code>System.arraycopy</code></td><td><code>arraycopy(src, srcPos, dest, destPos, len)</code></td><td><strong>native，最快</strong>，可自我复制</td></tr><tr><td><code>Arrays.copyOf</code></td><td><code>copyOf(原数组, 新长度)</code></td><td>返回新数组，可扩容；原数组不变</td></tr><tr><td><code>clone()</code></td><td><code>a.clone()</code></td><td>返回新数组，<strong>浅拷贝</strong></td></tr></tbody></table></div>
+<p>【坑】对象数组的复制是<strong>浅拷贝</strong>：只复制引用，两个数组元素指向同一批对象。</p>
+<h2 id="35-arrays-工具类">3.5 Arrays 工具类</h2>
+<div class="table-wrap"><table><thead><tr><th>方法</th><th>作用</th><th>注意</th></tr></thead><tbody><tr><td><code>toString(a)</code></td><td>数组转字符串</td><td>直接打印数组只有地址</td></tr><tr><td><code>sort(a)</code></td><td>排序</td><td>基本类型双轴快排（不稳定）；对象数组 TimSort（稳定）</td></tr><tr><td><code>sort(a, comparator)</code></td><td>自定义排序</td><td>对象数组可用</td></tr><tr><td><code>binarySearch(a, key)</code></td><td>二分查找</td><td><strong>必须先排序</strong>；找不到返回 <code>-(插入点) - 1</code></td></tr><tr><td><code>fill(a, val)</code></td><td>全部填充</td><td>可指定区间</td></tr><tr><td><code>equals(a, b)</code></td><td>逐元素比较</td><td>不是 <code>==</code></td></tr><tr><td><code>asList(...)</code></td><td>数组转 List</td><td><strong>返回视图，长度固定</strong>，不能 add/remove</td></tr><tr><td><code>stream(a)</code></td><td>转 Stream</td><td>接函数式写法</td></tr></tbody></table></div>
+<p>【坑】<code>Arrays.asList</code> 返回的是 <code>java.util.Arrays$ArrayList</code>，不是 <code>java.util.ArrayList</code>；<code>add()</code> 会抛 <code>UnsupportedOperationException</code>。</p>
+<p>【坑】<code>"a.b.c".split(".")</code> 得到空数组，因为 <code>.</code> 是正则元字符，要写 <code>split("\\.")</code>。</p>
+<p><strong>现代补充</strong></p>
+<div class="table-wrap"><table><thead><tr><th>方法</th><th>作用</th></tr></thead><tbody><tr><td><code>Objects.checkIndex(i, len)</code></td><td>越界抛 <code>IndexOutOfBoundsException</code>，省去手写 if</td></tr><tr><td><code>Arrays.compare(a, b)</code></td><td>按字典序逐元素比较，返回负数/0/正数</td></tr><tr><td><code>Arrays.mismatch(a, b)</code></td><td>返回第一处不同的下标，完全相同返回 -1</td></tr><tr><td><code>Arrays.stream(a)</code></td><td>数组转 Stream</td></tr></tbody></table></div>
+<h2 id="36-二维数组">3.6 二维数组</h2>
+<p>【必背】Java 没有真正的二维数组，只有<strong>数组的数组</strong>：外层数组的每个元素又是一个一维数组。</p>
+<pre><code>int[][] a = new int[2][3];   // 规则数组：2 行 3 列，一次分配完
+int[][] b = new int[3][];    // 不规则数组：只开外层，每行还是 null
+b[0] = new int[2];
+b[1] = new int[4];           // 每行长度可以不同（锯齿数组）</code></pre>
+<ul><li>遍历：外层 <code>a.length</code> 是行数，内层 <code>a[i].length</code> 是第 i 行的列数。</li><li>静态初始化：<code>int[][] c = {{1,2}, {3,4,5}};</code></li><li>转置：<code>b[j][i] = a[i][j]</code>，注意新数组维度是 <code>[列数][行数]</code>。</li></ul>
+<h2 id="37-数组与方法值传递">3.7 数组与方法：值传递</h2>
+<p>【必背】Java <strong>只有值传递</strong>。基本类型传数值副本，引用类型传引用副本（地址副本）。</p>
+<div class="table-wrap"><table><thead><tr><th>操作</th><th>调用方能看到吗</th><th>原因</th></tr></thead><tbody><tr><td>方法内改 <code>a[0]</code></td><td><strong>能</strong></td><td>副本和原引用指向同一个数组对象</td></tr><tr><td>方法内 <code>a = new int[]{...}</code></td><td><strong>不能</strong></td><td>只改了副本的指向，原引用没变</td></tr><tr><td>方法返回数组</td><td>能</td><td>返回的是新数组的引用</td></tr></tbody></table></div>
+<p><strong>可变参数</strong>：<code>void f(int... nums)</code> 本质是 <code>int[]</code>，必须放在参数列表最后，一个方法只能有一个。</p>
+<h2 id="38-本章易错清单">3.8 本章易错清单</h2>
+<ul><li>【坑】<code>a.length</code> 没有括号。</li><li>【坑】数组下标从 0 开始，最后一个元素是 <code>length - 1</code>。</li><li>【坑】<code>Arrays.asList</code> 是视图，长度固定。</li><li>【坑】<code>binarySearch</code> 前必须排序，否则结果不可靠。</li><li>【坑】二维数组 <code>new int[3][]</code> 后直接 <code>a[0][0]</code> 会 NPE。</li><li>【坑】对象数组复制是浅拷贝。</li></ul>
+<hr>
+<h1 id="第-4-章-类和对象设计">第 4 章 类和对象设计</h1>
+<h2 id="41-面向对象四特性">4.1 面向对象四特性</h2>
+<div class="table-wrap"><table><thead><tr><th>特性</th><th>含义</th><th>关键词</th></tr></thead><tbody><tr><td>抽象</td><td>只保留问题需要的特征，丢掉无关细节</td><td><code>abstract</code>、接口</td></tr><tr><td>封装</td><td>数据与行为打包，隐藏实现细节</td><td><code>private</code> + getter/setter</td></tr><tr><td>继承</td><td>子类复用父类的公共特征</td><td><code>extends</code></td></tr><tr><td>多态</td><td>同一接口，多种实现</td><td>重写 + 向上转型</td></tr></tbody></table></div>
+<p>【必背】封装的好处：隐藏实现、保护数据、降低耦合、便于修改。</p>
+<h2 id="42-类与对象">4.2 类与对象</h2>
+<ul><li><strong>类</strong>是模板/原型，定义时不占对象内存；<strong>对象</strong>是实例，每个实例各有一份字段。</li><li>对象的三个要素：属性（字段）、行为（方法）、标识（引用地址）。</li><li><code>new</code> 做三件事：<strong>分配内存 → 调用构造方法初始化 → 返回引用</strong>。</li></ul>
+<h2 id="43-定义类">4.3 定义类</h2>
+<pre><code>[修饰符] class 类名 [extends 父类] [implements 接口] {
+    // 成员变量
+    // 成员方法
+    // 构造方法
+}</code></pre>
+<p><strong>成员变量</strong>：<code>[修饰符] 类型 名字 [= 初值];</code></p>
+<p><strong>成员方法</strong>：<code>[修饰符] 返回值类型 方法名([参数列表]) { }</code>；无返回值写 <code>void</code>。</p>
+<p><strong>构造方法五条规则</strong></p>
+<ol><li>方法名必须与类名相同。</li><li>没有返回值类型（连 void 都不写）。</li><li>只能通过 <code>new</code> 调用。</li><li>可以重载。</li><li>没写任何构造方法时，编译器补一个无参构造；一旦写了有参构造，无参构造就没了。</li></ol>
+<p><strong>方法重载</strong>：同一个类中，方法名相同、<strong>参数列表不同</strong>（个数、类型、顺序）；返回值不同不构成重载。</p>
+<p><strong><code>var</code> 与菱形运算符（两处类型推断）</strong></p>
+<pre><code>var age = 18;                       // 推断为 int
+var list = new ArrayList&lt;String&gt;(); // 推断为 ArrayList&lt;String&gt;
+List&lt;String&gt; names = new ArrayList&lt;&gt;();  // 菱形：右侧类型由左侧推断</code></pre>
+<ul><li><code>var</code> 只能用于<strong>局部变量</strong>，必须声明时初始化，类型确定后不能改。</li><li><code>var</code> 是静态类型推断，不是动态类型；<code>var x;</code> 编译错误。</li></ul>
+<h2 id="44-recordjdk-16">4.4 record（JDK 16+）</h2>
+<pre><code>record Student(int no, String name, int score) { }</code></pre>
+<p>编译器自动生成：<strong>private final 字段、全参构造、访问器 <code>no()</code>、<code>equals()</code>、<code>hashCode()</code>、<code>toString()</code></strong>。</p>
+<ul><li><code>record</code> 隐式 final，不能继承其他类，也不能被继承。</li><li>可以实现接口。</li><li><strong>紧凑构造器</strong>用于校验：</li></ul>
+<pre><code>record Student(int no, String name, int score) {
+    Student {
+        if (score &lt; 0 || score &gt; 100) throw new IllegalArgumentException();
+    }
+}</code></pre>
+<h2 id="45-对象初始化顺序">4.5 对象初始化顺序</h2>
+<p>【必背】完整顺序：</p>
+<pre><code>1 父类静态块 / 静态字段
+2 子类静态块 / 静态字段
+3 父类实例块 / 实例字段
+4 父类构造器
+5 子类实例块 / 实例字段
+6 子类构造器</code></pre>
+<ul><li>静态部分<strong>只执行一次</strong>，在类首次主动使用时。</li><li>实例部分<strong>每次 new 都执行</strong>。</li><li>字段初始化与实例块按<strong>书写顺序</strong>执行，在构造器体之前。</li></ul>
+<p>【坑】父类构造器中调用被子类重写的方法，会执行子类版本，此时子类字段还是默认值（0 / null）。</p>
+<h2 id="46-this-与-static">4.6 this 与 static</h2>
+<div class="table-wrap"><table><thead><tr><th>关键字</th><th>用法</th></tr></thead><tbody><tr><td><code>this</code></td><td>① 区分同名字段与参数；② 调用本类其他构造器 <code>this(...)</code>；③ 返回当前对象</td></tr><tr><td><code>this(...)</code></td><td>必须放在构造方法第一条语句（JDK 25 JEP 513 放宽：不引用实例的语句可写在前面）</td></tr><tr><td><code>static</code> 字段</td><td>属于类，全类共用一份，可用 <code>类名.字段</code> 访问</td></tr><tr><td><code>static</code> 方法</td><td>属于类，不能访问实例成员，没有 <code>this</code></td></tr><tr><td><code>static</code> 块</td><td>类初始化时执行一次</td></tr></tbody></table></div>
+<p>【坑】静态方法里不能直接访问实例变量和实例方法。</p>
+<h2 id="47-与-equalshashcode">4.7 == 与 equals、hashCode</h2>
+<p>【必背】</p>
+<ul><li><code>==</code>：基本类型比值；引用类型比<strong>地址</strong>（是不是同一个对象）。</li><li><code>equals()</code>：<code>Object</code> 默认实现等价于 <code>==</code>；重写后比<strong>内容</strong>。</li><li><strong>契约</strong>：<code>equals</code> 判定相等的两个对象，<code>hashCode</code> 必须相同；反之不要求。</li></ul>
+<div class="table-wrap"><table><thead><tr><th>场景</th><th>结果</th></tr></thead><tbody><tr><td><code>Integer a = 127, b = 127; a == b</code></td><td>true（Integer 缓存 -128～127）</td></tr><tr><td><code>Integer a = 128, b = 128; a == b</code></td><td>false（超出缓存，各自 new）</td></tr><tr><td><code>Double a = 1.0, b = 1.0; a == b</code></td><td>false（浮点包装类无缓存）</td></tr><tr><td><code>"java" == new String("java")</code></td><td>false（一个在常量池，一个在堆）</td></tr><tr><td><code>"java".equals(new String("java"))</code></td><td>true</td></tr></tbody></table></div>
+<p>【必背】只重写 <code>equals</code> 不重写 <code>hashCode</code>，<code>HashSet</code> / <code>HashMap</code> 会找不到「相等」的对象——因为落进了不同的桶。</p>
+<h2 id="48-包与访问控制">4.8 包与访问控制</h2>
+<pre><code>package cn.edu.cqu.chapter4;   // 第一条非注释语句，与目录结构一致
+import java.time.LocalDate;    // 单类导入
+import java.util.*;            // 通配导入
+import static java.lang.Math.PI;  // 静态导入</code></pre>
+<p><strong>四个访问范围</strong></p>
+<div class="table-wrap"><table><thead><tr><th>修饰符</th><th>本类</th><th>同包</th><th>不同包子类</th><th>任何位置</th></tr></thead><tbody><tr><td><code>private</code></td><td>✓</td><td>✗</td><td>✗</td><td>✗</td></tr><tr><td>缺省（不写）</td><td>✓</td><td>✓</td><td>✗</td><td>✗</td></tr><tr><td><code>protected</code></td><td>✓</td><td>✓</td><td>✓</td><td>✗</td></tr><tr><td><code>public</code></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr></tbody></table></div>
+<ul><li>顶层类只能写 <code>public</code> 或缺省。</li><li><code>protected</code> 在子类中只能以子类身份访问，不能用父类引用。</li><li>选修饰符原则：<strong>默认 private，需要才逐级放宽</strong>。</li></ul>
+<h2 id="49-类与成员修饰符">4.9 类与成员修饰符</h2>
+<div class="table-wrap"><table><thead><tr><th>修饰符</th><th>修饰类</th><th>修饰方法</th><th>修饰变量</th></tr></thead><tbody><tr><td><code>final</code></td><td>不能被继承</td><td>不能被重写</td><td>只能赋值一次（常量）</td></tr><tr><td><code>abstract</code></td><td>不能被实例化</td><td>只有签名没有方法体</td><td>—</td></tr><tr><td><code>static</code></td><td>只能修饰内部类</td><td>属于类，无 this</td><td>属于类，全类共享</td></tr><tr><td><code>native</code></td><td>—</td><td>由本地代码实现</td><td>—</td></tr><tr><td><code>synchronized</code></td><td>—</td><td>同步方法</td><td>—</td></tr><tr><td><code>transient</code></td><td>—</td><td>—</td><td>序列化时跳过</td></tr><tr><td><code>volatile</code></td><td>—</td><td>—</td><td>保证可见性、禁止重排</td></tr></tbody></table></div>
+<p>【坑】<code>final</code> 与 <code>abstract</code> 不能同时修饰一个类/方法（语义相反）。 【坑】<code>abstract</code> 方法不能是 <code>private</code>、<code>static</code>、<code>final</code>。</p>
+<h2 id="410-不可变对象三原则">4.10 不可变对象三原则</h2>
+<ol><li>所有字段 <code>private final</code>，构造器中完成赋值。</li><li>不提供任何修改状态的方法（不写 setter）。</li><li>如果字段是可变对象（数组、集合、日期），<strong>进出都做防御性拷贝</strong>。</li></ol>
+<pre><code>public final class Period {
+    private final Date start;
+    public Period(Date start) { this.start = new Date(start.getTime()); }
+    public Date start() { return new Date(start.getTime()); }
+}</code></pre>
+<h2 id="411-本章易错清单">4.11 本章易错清单</h2>
+<ul><li>【坑】构造方法没有返回值类型，写 <code>void</code> 就变成普通方法。</li><li>【坑】写了有参构造，编译器不再补无参构造。</li><li>【坑】<code>static</code> 方法不能访问实例成员。</li><li>【坑】<code>Integer</code> 缓存只在 -128～127。</li><li>【坑】<code>final</code> 数组内容仍可修改。</li><li>【坑】<code>protected</code> 跨包时只能通过子类引用访问。</li></ul>
+<hr>
+<h1 id="第-5-章-继承与多态">第 5 章 继承与多态</h1>
+<h2 id="51-继承">5.1 继承</h2>
+<pre><code>[修饰符] class 子类 extends 父类 { }</code></pre>
+<ul><li>Java 是<strong>单继承</strong>：一个类只能有一个直接父类。</li><li>继承具有<strong>传递性</strong>：A → B → C，C 拥有 A 的非私有成员。</li><li><code>private</code> 成员<strong>不被继承</strong>（不可见），但对象里仍有父类的私有字段。</li><li><strong>构造器不被继承</strong>，只被调用。</li></ul>
+<p><strong>三条边界</strong></p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>是否被继承</th></tr></thead><tbody><tr><td>public / protected 成员</td><td>是</td></tr><tr><td>缺省成员</td><td>同包时是，跨包否</td></tr><tr><td>private 成员</td><td>否（不可见）</td></tr><tr><td>构造方法</td><td>否（只调用）</td></tr></tbody></table></div>
+<h2 id="52-重写与重载">5.2 重写与重载</h2>
+<p><strong>重写六条硬规定</strong></p>
+<div class="table-wrap"><table><thead><tr><th>规定</th><th>说明</th></tr></thead><tbody><tr><td>方法名、参数列表相同</td><td>否则是重载，不是重写</td></tr><tr><td>返回类型相同或<strong>协变</strong></td><td>子类可返回更具体的类型</td></tr><tr><td>访问权限<strong>不能收窄</strong></td><td>父 public，子不能 protected</td></tr><tr><td>不能抛出更宽的受检异常</td><td>父不抛，子一个受检异常都不能抛</td></tr><tr><td><code>final</code> 方法不能重写</td><td>编译报错</td></tr><tr><td><code>static</code> 方法不能重写</td><td>那是「隐藏」，写 <code>@Override</code> 报错</td></tr><tr><td><code>private</code> 方法不参与重写</td><td>子类同名方法只是新方法</td></tr></tbody></table></div>
+<p><strong>重载 vs 重写</strong></p>
+<div class="table-wrap"><table><thead><tr><th>对比项</th><th>重载 overload</th><th>重写 override</th></tr></thead><tbody><tr><td>位置</td><td>同一个类（或父子类）</td><td>子类与父类之间</td></tr><tr><td>方法名</td><td>相同</td><td>相同</td></tr><tr><td>参数列表</td><td><strong>必须不同</strong></td><td><strong>必须相同</strong></td></tr><tr><td>返回类型</td><td>可不同</td><td>相同或协变</td></tr><tr><td>访问权限</td><td>无关</td><td>不能收窄</td></tr><tr><td>异常</td><td>无关</td><td>不能加宽</td></tr><tr><td>绑定时机</td><td>编译期（静态绑定）</td><td>运行期（动态分派）</td></tr><tr><td>多态类型</td><td>编译多态</td><td>运行多态</td></tr></tbody></table></div>
+<p>【坑】<strong>字段隐藏</strong>：子类同名字段不覆盖父类字段，<code>c.i</code> 取的是<strong>声明类型</strong>对应的字段；方法才看实际对象。</p>
+<p><strong>Object 类的五个常用方法</strong></p>
+<div class="table-wrap"><table><thead><tr><th>方法</th><th>默认行为</th><th>是否常重写</th></tr></thead><tbody><tr><td><code>toString()</code></td><td>类名@哈希码</td><td><strong>是</strong>，返回可读信息</td></tr><tr><td><code>equals(Object)</code></td><td>等价于 <code>==</code></td><td><strong>是</strong>，改判逻辑相等</td></tr><tr><td><code>hashCode()</code></td><td>对象地址派生</td><td><strong>是</strong>，与 equals 成对</td></tr><tr><td><code>getClass()</code></td><td>返回运行时 Class 对象</td><td>否（final）</td></tr><tr><td><code>clone()</code></td><td>浅拷贝</td><td>少用，需实现 <code>Cloneable</code></td></tr></tbody></table></div>
+<p>【必背】<code>equals</code> 与 <code>hashCode</code> 契约：equals 相等则 hashCode 必须相等；重写一个就必须重写另一个。</p>
+<h2 id="53-super-与-this">5.3 super 与 this</h2>
+<div class="table-wrap"><table><thead><tr><th>用法</th><th>含义</th></tr></thead><tbody><tr><td><code>super.方法()</code></td><td>调用父类被重写的方法</td></tr><tr><td><code>super.字段</code></td><td>访问父类被隐藏的字段</td></tr><tr><td><code>super(...)</code></td><td>调用父类构造器，必须是构造方法第一条语句</td></tr><tr><td><code>this.方法()</code></td><td>调用本类方法</td></tr><tr><td><code>this(...)</code></td><td>调用本类其他构造器，必须第一条</td></tr></tbody></table></div>
+<ul><li>子类构造器没写 <code>super(...)</code> 时，编译器自动补 <code>super();</code>；父类没有无参构造则编译报错。</li><li><code>super</code> 不是「父类对象」，而是当前对象中父类部分的引用。</li></ul>
+<h2 id="54-转型与-instanceof">5.4 转型与 instanceof</h2>
+<div class="table-wrap"><table><thead><tr><th>转型</th><th>写法</th><th>安全性</th></tr></thead><tbody><tr><td>向上转型（自动）</td><td><code>Person p = new Student();</code></td><td>安全，子类一定「是一个」父类</td></tr><tr><td>向下转型（强制）</td><td><code>Student s = (Student) p;</code></td><td>可能 <code>ClassCastException</code></td></tr></tbody></table></div>
+<pre><code>if (p instanceof Student s) {   // JDK 16 模式匹配：判断 + 绑定
+    s.study();
+}</code></pre>
+<ul><li><code>instanceof</code> 用<strong>实际类型</strong>判断，声明类型不参与。</li><li>模式变量作用域是流敏感的：条件为真后才可见。</li><li>JDK 21 支持 <code>switch</code> 模式匹配，可配 <code>when</code> 守卫。</li></ul>
+<h2 id="55-多态与动态分派">5.5 多态与动态分派</h2>
+<p>【必背】多态 = <strong>同一个父类引用，调用同一个方法，运行时表现出不同子类的行为</strong>。</p>
+<p><strong>三个前提</strong>：继承、重写、向上转型。</p>
+<p><strong>动态分派</strong>：</p>
+<ul><li>编译期：按<strong>声明类型</strong>检查方法是否存在（父类引用只能调父类有的方法）。</li><li>运行期：按<strong>实际类型</strong>选择重写后的方法。</li><li>只有<strong>实例方法</strong>参与动态分派；字段、static 方法、private 方法都看声明类型。</li></ul>
+<pre><code>Animal a = new Dog();
+a.sound();       // 调用 Dog 的 sound()</code></pre>
+<p><strong>设计原则</strong></p>
+<div class="table-wrap"><table><thead><tr><th>原则</th><th>一句话</th></tr></thead><tbody><tr><td>组合优于继承</td><td>继承是强耦合，父类一改子类就可能坏；能持有就别继承</td></tr><tr><td>里氏替换</td><td>子类必须能替换父类而不改变程序正确性；正方形不能继承长方形</td></tr><tr><td>开闭原则</td><td>对扩展开放，对修改关闭；加子类不改调用方代码</td></tr></tbody></table></div>
+<h2 id="56-抽象类与-sealed">5.6 抽象类与 sealed</h2>
+<p><strong>抽象类五条规则</strong></p>
+<ol><li>不能实例化（<code>new</code> 编译报错）。</li><li>抽象方法只有签名，没有方法体。</li><li>含抽象方法的类必须声明为 <code>abstract</code>。</li><li>抽象类<strong>不一定</strong>含抽象方法（作用只是禁止实例化）。</li><li>抽象类可以被继承，子类必须实现所有抽象方法，否则子类也得是抽象类。</li></ol>
+<p>【坑】<code>abstract</code> 不能与 <code>final</code>、<code>private</code>、<code>static</code> 组合。</p>
+<p><strong>sealed（JDK 17+）</strong></p>
+<pre><code>public sealed class Shape permits Circle, Rect, Square { }</code></pre>
+<ul><li>子类必须是 <code>final</code>、<code>sealed</code> 或 <code>non-sealed</code> 三者之一。</li><li>好处：<strong>穷尽性检查</strong>，switch 可以不写 default；限制继承范围，便于维护。</li></ul>
+<p><strong>三档继承控制</strong>：<code>final</code>（禁止继承）→ <code>sealed</code>（限定名单）→ 开放（默认）。</p>
+<h2 id="57-接口">5.7 接口</h2>
+<pre><code>[修饰符] interface 接口名 {
+    double PI = 3.14159;          // 隐含 public static final
+    double area();                // 隐含 public abstract
+    default boolean isEmpty() { return area() == 0; }  // JDK 8
+    static InterfaceName of() { ... }                   // JDK 8
+    private void helper() { ... }                        // JDK 9
+}</code></pre>
+<p><strong>四类方法</strong></p>
+<div class="table-wrap"><table><thead><tr><th>方法</th><th>版本</th><th>作用</th></tr></thead><tbody><tr><td>抽象方法</td><td>一直有</td><td>实现类必须重写</td></tr><tr><td><code>default</code></td><td>JDK 8</td><td>默认实现，让接口可演进</td></tr><tr><td><code>static</code></td><td>JDK 8</td><td>接口自己的工具方法，用接口名调用</td></tr><tr><td><code>private</code></td><td>JDK 9</td><td>供 default 方法复用，不对外暴露</td></tr></tbody></table></div>
+<p><strong>接口特点</strong>：不能有实例字段、不能有构造器、不能被 <code>new</code>、可以多实现、接口可以多继承接口。</p>
+<p><strong>抽象类 vs 接口</strong></p>
+<div class="table-wrap"><table><thead><tr><th>对比项</th><th>抽象类</th><th>接口</th></tr></thead><tbody><tr><td>构造器</td><td>有</td><td>没有</td></tr><tr><td>实例字段</td><td>能有</td><td>不能（字段隐含 public static final）</td></tr><tr><td>方法实现</td><td>普通方法即可</td><td>需 default / static / private</td></tr><tr><td>继承数量</td><td>只能继承一个</td><td>可以实现多个</td></tr><tr><td>访问修饰符</td><td>四种都行</td><td>方法隐含 public</td></tr><tr><td>适用场景</td><td>共享状态 + 复用实现</td><td>定义能力与契约</td></tr></tbody></table></div>
+<p>【坑】两个接口有同名 default 方法，实现类<strong>必须重写</strong>，否则编译报错；可用 <code>InterfaceA.super.hello()</code> 指定。</p>
+<p><strong>函数式接口</strong>：只有一个抽象方法的接口，可用 Lambda 实现。常用：<code>Runnable</code>、<code>Comparator</code>、<code>Function</code>、<code>Consumer</code>、<code>Supplier</code>、<code>Predicate</code>。</p>
+<h2 id="58-内部类与-lambda">5.8 内部类与 Lambda</h2>
+<div class="table-wrap"><table><thead><tr><th>类型</th><th>位置</th><th>特点</th></tr></thead><tbody><tr><td>成员内部类</td><td>类体中，与字段同级</td><td>持有外部类引用，可访问外部 private</td></tr><tr><td>局部内部类</td><td>方法内</td><td>只能在该方法内用，不能有 static 成员</td></tr><tr><td>静态内部类</td><td>类体中，加 static</td><td>不需要外部实例，不能访问外部实例成员</td></tr><tr><td>匿名内部类</td><td><code>new 接口/父类() { ... }</code></td><td>一次性使用，没有名字</td></tr></tbody></table></div>
+<p>【坑】非静态内部类隐式持有外部类引用，长生命周期容器里放内部类实例可能导致外部类无法回收（内存泄漏）。<strong>优先用静态内部类</strong>。</p>
+<p><strong>Lambda</strong>：<code>(参数) -&gt; 表达式</code> 或 <code>(参数) -&gt; { 语句; return 值; }</code></p>
+<ul><li>本质是函数式接口的匿名实现。</li><li>参数类型可省略，由编译器推断。</li><li>捕获的局部变量必须是 <code>final</code> 或<strong>事实 final</strong>。</li><li>Lambda 没有自己的 <code>this</code>，<code>this</code> 指向外部类实例。</li></ul>
+<h2 id="59-泛型">5.9 泛型</h2>
+<pre><code>class Box&lt;T&gt; { private T value; }
+static &lt;T extends Number&gt; double sum(List&lt;T&gt; list) { ... }</code></pre>
+<p><strong>类型擦除</strong>：编译后泛型参数被擦除，只保留原始类型（<code>List&lt;String&gt;</code> → <code>List</code>）。所以：</p>
+<ul><li><code>List&lt;String&gt;</code> 和 <code>List&lt;Integer&gt;</code> 在运行时是同一个类。</li><li>不能 <code>new T[]</code>、不能 <code>instanceof T</code>、不能定义 <code>static T</code> 字段。</li><li>泛型不支持基本类型，必须用包装类。</li></ul>
+<p><strong>通配符与 PECS</strong></p>
+<div class="table-wrap"><table><thead><tr><th>写法</th><th>能读</th><th>能写</th><th>用途</th></tr></thead><tbody><tr><td><code>&lt;? extends T&gt;</code></td><td>能（当作 T 读）</td><td>不能</td><td>生产者 Producer</td></tr><tr><td><code>&lt;? super T&gt;</code></td><td>只能读成 Object</td><td>能</td><td>消费者 Consumer</td></tr></tbody></table></div>
+<p>【必背】PECS：<strong>Producer Extends, Consumer Super</strong>（extends 出、super 进）。</p>
+<p><strong>有界类型参数</strong>：<code>&lt;T extends Number &amp; Comparable&lt;T&gt;&gt;</code>，类在前、接口在后，用 <code>&amp;</code> 连接。</p>
+<h2 id="510-反射">5.10 反射</h2>
+<p>【必背】反射 = 在<strong>运行期</strong>动态获取类的信息并操作对象（创建实例、读写字段、调用方法）。</p>
+<p><strong>获取 Class 对象的三种方式</strong></p>
+<pre><code>Class&lt;?&gt; c1 = Class.forName(&quot;java.lang.String&quot;);  // 全限定名
+Class&lt;?&gt; c2 = &quot;abc&quot;.getClass();                   // 对象.getClass()
+Class&lt;?&gt; c3 = String.class;                       // 类名.class</code></pre>
+<p>三者返回<strong>同一个对象</strong>（一个类在 JVM 中只有一个 Class 对象）。</p>
+<div class="table-wrap"><table><thead><tr><th>操作</th><th>API</th></tr></thead><tbody><tr><td>创建实例</td><td><code>c.getDeclaredConstructor().newInstance()</code>（<code>Class.newInstance()</code> 已废弃）</td></tr><tr><td>获取字段</td><td><code>getField</code> / <code>getDeclaredField</code></td></tr><tr><td>获取方法</td><td><code>getMethod</code> / <code>getDeclaredMethod</code></td></tr><tr><td>调用方法</td><td><code>method.invoke(obj, args)</code>，静态方法 obj 传 null</td></tr><tr><td>访问私有</td><td><code>setAccessible(true)</code>（受模块封装限制）</td></tr></tbody></table></div>
+<p>【坑】JDK 9 模块化后，未 <code>exports</code> / <code>opens</code> 的包，反射访问会被拒绝；JDK 16 起默认强封装。</p>
+<h2 id="511-注解">5.11 注解</h2>
+<p><strong>元注解</strong></p>
+<div class="table-wrap"><table><thead><tr><th>元注解</th><th>作用</th></tr></thead><tbody><tr><td><code>@Retention</code></td><td>保留到什么时候：SOURCE / CLASS / RUNTIME</td></tr><tr><td><code>@Target</code></td><td>能标在哪里：TYPE、METHOD、FIELD、PARAMETER 等</td></tr><tr><td><code>@Documented</code></td><td>是否出现在 javadoc</td></tr><tr><td><code>@Inherited</code></td><td>子类是否继承父类的注解</td></tr><tr><td><code>@Repeatable</code></td><td>是否可重复标注</td></tr></tbody></table></div>
+<pre><code>@Retention(RetentionPolicy.RUNTIME)
+@Target(ElementType.METHOD)
+public @interface Test {
+    String value() default &quot;&quot;;
+}</code></pre>
+<ul><li>注解本身不做事，<strong>由注解处理器/框架通过反射读取</strong>后才生效。</li><li>常见内建注解：<code>@Override</code>、<code>@Deprecated</code>、<code>@SuppressWarnings</code>、<code>@FunctionalInterface</code>。</li></ul>
+<h2 id="512-枚举">5.12 枚举</h2>
+<pre><code>enum Size {
+    SMALL(1), MEDIUM(2), LARGE(3);
+    private final int code;
+    Size(int code) { this.code = code; }   // 构造器隐含 private
+    public int getCode() { return code; }
+}</code></pre>
+<ul><li>枚举隐式继承 <code>java.lang.Enum</code>，不能再继承别的类，但可以实现接口。</li><li>枚举常量是<strong>单例</strong>，用 <code>==</code> 比较即可。</li><li>常用方法：<code>values()</code>、<code>valueOf(String)</code>、<code>name()</code>、<code>ordinal()</code>。</li><li><code>EnumSet</code> / <code>EnumMap</code> 基于位向量/数组，性能优于普通集合。</li></ul>
+<h2 id="513-模块系统了解">5.13 模块系统（了解）</h2>
+<pre><code>module com.example.app {
+    requires java.sql;          // 依赖
+    exports com.example.api;    // 允许 import
+    opens com.example.model;    // 允许反射
+}</code></pre>
+<ul><li><code>exports</code> 管「能不能 import」，<code>opens</code> 管「能不能反射」，两者互不替代。</li><li>没有 <code>module-info</code> 的 jar 在模块路径上成为「自动模块」，导出全部包。</li><li><code>jlink</code> 可按模块裁剪运行时镜像。</li></ul>
+<h2 id="514-atm-案例面向对象设计流程">5.14 ATM 案例：面向对象设计流程</h2>
+<p>【模板】八步法：</p>
+<pre><code>需求文档 → 找名词 → 定类与关系 → 识别属性 → 画活动图 → 识别操作 → 画时序图 → 定可见性 → 编码</code></pre>
+<ul><li>名词不一定是类：用户、账号、密码可能只是属性或参与者。</li><li>关系：组合（零件，实心菱形）、聚合（外部依赖，空心菱形）、关联、继承。</li><li>继承只出现一次（<code>Transaction</code> 抽象父类），其余用组合/关联。</li><li>三类交易：<code>BalanceInquiry</code>、<code>Withdrawal</code>、<code>Deposit</code>，父类引用调用 <code>execute()</code> 体现多态。</li></ul>
+<h2 id="515-本章易错清单">5.15 本章易错清单</h2>
+<ul><li>【坑】重写不能收窄访问权限、不能加宽受检异常。</li><li>【坑】<code>static</code> 方法「隐藏」不是「重写」。</li><li>【坑】字段看声明类型，方法看实际类型。</li><li>【坑】抽象类不能 <code>new</code>，但可以有构造器（供子类调用）。</li><li>【坑】接口字段隐含 <code>public static final</code>。</li><li>【坑】泛型擦除导致 <code>List&lt;String&gt;</code> 与 <code>List&lt;Integer&gt;</code> 运行时同类。</li><li>【坑】<code>&lt;? extends T&gt;</code> 不能写，<code>&lt;? super T&gt;</code> 不能读成 T。</li></ul>
+<hr>
+<h1 id="第-6-章-标准类库">第 6 章 标准类库</h1>
+<h2 id="61-常用包">6.1 常用包</h2>
+<div class="table-wrap"><table><thead><tr><th>包</th><th>内容</th></tr></thead><tbody><tr><td><code>java.lang</code></td><td>String、Math、System、包装类、Object（<strong>自动导入</strong>）</td></tr><tr><td><code>java.util</code></td><td>集合、日期、Scanner、Random</td></tr><tr><td><code>java.io</code></td><td>流、File</td></tr><tr><td><code>java.nio.file</code></td><td>Path、Files</td></tr><tr><td><code>java.time</code></td><td>新日期时间 API</td></tr><tr><td><code>java.util.concurrent</code></td><td>线程池、并发容器</td></tr><tr><td><code>java.util.function</code></td><td>函数式接口</td></tr><tr><td><code>java.util.regex</code></td><td>Pattern、Matcher</td></tr></tbody></table></div>
+<h2 id="62-string">6.2 String</h2>
+<p>【必背】String <strong>不可变</strong>：一旦创建，内容不能修改；所有「修改」方法都返回新对象。</p>
+<pre><code>String s = &quot;abc&quot;;
+s += &quot;d&quot;;          // 不是改原对象，而是新建 &quot;abcd&quot;</code></pre>
+<p><strong>常用方法（按用途记）</strong></p>
+<div class="table-wrap"><table><thead><tr><th>用途</th><th>方法</th></tr></thead><tbody><tr><td>长度与字符</td><td><code>length()</code>、<code>charAt(i)</code>、<code>isEmpty()</code></td></tr><tr><td>比较</td><td><code>equals()</code>、<code>equalsIgnoreCase()</code>、<code>compareTo()</code>、<code>startsWith()</code>、<code>endsWith()</code></td></tr><tr><td>检索</td><td><code>indexOf()</code>、<code>lastIndexOf()</code>、<code>contains()</code>；找不到返回 <strong>-1</strong></td></tr><tr><td>截取替换</td><td><code>substring(begin, end)</code>（左闭右开）、<code>replace()</code>、<code>replaceAll()</code>、<code>trim()</code></td></tr><tr><td>转换拆分</td><td><code>split()</code>、<code>toCharArray()</code>、<code>toUpperCase()</code>、<code>valueOf()</code></td></tr></tbody></table></div>
+<p>【坑】<code>substring(1, 3)</code> 取下标 1、2，不含 3；长度 = 3 - 1 = 2。 【坑】<code>replace</code> 按字面量替换，<code>replaceAll</code> 第一个参数是<strong>正则</strong>。 【坑】<code>split(".")</code> 要写 <code>split("\\.")</code>。</p>
+<p><strong>== 与 equals</strong>：详见 §4.7。字符串比较一律用 <code>equals</code>。</p>
+<h2 id="63-stringbuilder-与-stringbuffer">6.3 StringBuilder 与 StringBuffer</h2>
+<div class="table-wrap"><table><thead><tr><th>类</th><th>可变性</th><th>线程安全</th><th>性能</th></tr></thead><tbody><tr><td>String</td><td>不可变</td><td>安全（不可变天然安全）</td><td>频繁拼接慢</td></tr><tr><td>StringBuilder</td><td>可变</td><td><strong>不安全</strong></td><td>快，单线程首选</td></tr><tr><td>StringBuffer</td><td>可变</td><td>安全（synchronized）</td><td>稍慢，多线程用</td></tr></tbody></table></div>
+<pre><code>StringBuilder sb = new StringBuilder();
+sb.append(&quot;a&quot;).append(1).append(true);   // 链式调用
+String s = sb.toString();</code></pre>
+<p>【必背】循环里大量拼接字符串必须用 <code>StringBuilder</code>，否则每次 <code>+=</code> 都创建新对象并复制内容，复杂度 O(n²)。</p>
+<h2 id="64-正则表达式">6.4 正则表达式</h2>
+<p><strong>元字符速查</strong></p>
+<div class="table-wrap"><table><thead><tr><th>类别</th><th>写法</th><th>含义</th></tr></thead><tbody><tr><td>字符类</td><td><code>[abc]</code></td><td>a、b、c 中任意一个</td></tr><tr><td></td><td><code>[^abc]</code></td><td>不是 a、b、c 的任意字符</td></tr><tr><td></td><td><code>[a-z0-9]</code></td><td>范围，方括号内是并集</td></tr><tr><td></td><td><code>.</code></td><td>任意一个字符（默认不含换行）</td></tr><tr><td>预定义</td><td><code>\d</code> / <code>\D</code></td><td>数字 / 非数字</td></tr><tr><td></td><td><code>\w</code> / <code>\W</code></td><td>字母数字下划线 / 非单词字符</td></tr><tr><td></td><td><code>\s</code> / <code>\S</code></td><td>空白 / 非空白</td></tr><tr><td>量词</td><td><code>*</code> / <code>+</code> / <code>?</code></td><td>0+ 次 / 1+ 次 / 0 或 1 次</td></tr><tr><td></td><td><code>{n}</code> / <code>{n,}</code> / <code>{n,m}</code></td><td>精确 n 次 / 至少 n 次 / n 到 m 次</td></tr><tr><td></td><td><code>*?</code> / <code>+?</code></td><td>非贪婪（懒惰）匹配</td></tr><tr><td>边界</td><td><code>^</code> / <code>$</code></td><td>字符串开头 / 结尾</td></tr><tr><td></td><td><code>\b</code> / <code>\B</code></td><td>单词边界 / 非单词边界</td></tr><tr><td>分组</td><td><code>(...)</code></td><td>捕获组，编号从 1 开始</td></tr><tr><td></td><td><code>(?:...)</code></td><td>非捕获组，不占编号</td></tr><tr><td></td><td>竖线</td><td>表示“或”</td></tr><tr><td>转义</td><td><code>\\</code></td><td>让元字符变普通字符</td></tr></tbody></table></div>
+<p><strong>三类任务模板</strong></p>
+<div class="table-wrap"><table><thead><tr><th>任务</th><th>写法</th></tr></thead><tbody><tr><td>校验</td><td><code>str.matches("^1[3-9]\\d{9}$")</code></td></tr><tr><td>提取</td><td><code>while (m.find()) { m.group(); }</code></td></tr><tr><td>替换</td><td><code>str.replaceAll("(\\d{3})\\d{4}(\\d{4})", "$1****$2")</code></td></tr></tbody></table></div>
+<p><strong>Pattern / Matcher</strong></p>
+<pre><code>Pattern p = Pattern.compile(&quot;\\d+&quot;);
+Matcher m = p.matcher(&quot;a12b345&quot;);
+while (m.find()) {
+    System.out.println(m.group());   // 12, 345
+}</code></pre>
+<div class="table-wrap"><table><thead><tr><th>方法</th><th>匹配范围</th></tr></thead><tbody><tr><td><code>matches()</code></td><td><strong>整个字符串</strong>是否完全匹配</td></tr><tr><td><code>find()</code></td><td>从任意位置找<strong>子串</strong>，可循环</td></tr><tr><td><code>lookingAt()</code></td><td>从<strong>开头</strong>匹配，不要求到结尾</td></tr></tbody></table></div>
+<p>【坑】<code>Pattern.compile</code> 有编译成本，循环里不要重复编译，应提取为常量复用。</p>
+<h2 id="65-包装类">6.5 包装类</h2>
+<div class="table-wrap"><table><thead><tr><th>基本类型</th><th>包装类</th><th>字符串转数字</th></tr></thead><tbody><tr><td>byte</td><td>Byte</td><td><code>Byte.parseByte</code></td></tr><tr><td>short</td><td>Short</td><td><code>Short.parseShort</code></td></tr><tr><td>int</td><td>Integer</td><td><code>Integer.parseInt</code></td></tr><tr><td>long</td><td>Long</td><td><code>Long.parseLong</code></td></tr><tr><td>float</td><td>Float</td><td><code>Float.parseFloat</code></td></tr><tr><td>double</td><td>Double</td><td><code>Double.parseDouble</code></td></tr><tr><td>char</td><td>Character</td><td>—</td></tr><tr><td>boolean</td><td>Boolean</td><td><code>Boolean.parseBoolean</code></td></tr></tbody></table></div>
+<ul><li><strong>装箱</strong>：基本类型 → 包装类（<code>Integer.valueOf(1)</code>）；<strong>拆箱</strong>：包装类 → 基本类型（<code>intValue()</code>）。</li><li>自动装箱/拆箱由编译器完成。</li><li><code>Integer</code> 缓存 <strong>-128～127</strong>；<code>Double</code> 无缓存。</li><li>包装类可以为 <code>null</code>，拆箱时可能抛 <code>NullPointerException</code>。</li></ul>
+<h2 id="66-system-与-runtime">6.6 System 与 Runtime</h2>
+<div class="table-wrap"><table><thead><tr><th>方法</th><th>作用</th></tr></thead><tbody><tr><td><code>System.currentTimeMillis()</code></td><td>1970-01-01 到现在的毫秒数（墙上时间）</td></tr><tr><td><code>System.nanoTime()</code></td><td>纳秒级，<strong>适合测耗时</strong>，不受系统时间调整影响</td></tr><tr><td><code>System.arraycopy(...)</code></td><td>native 数组复制，最快</td></tr><tr><td><code>System.getenv()</code> / <code>getProperty()</code></td><td>环境变量 / 系统属性</td></tr><tr><td><code>System.exit(0)</code></td><td>终止 JVM</td></tr><tr><td><code>Runtime.getRuntime()</code></td><td>获取唯一 Runtime 实例（单例）</td></tr><tr><td><code>rt.freeMemory()</code> / <code>totalMemory()</code></td><td>内存观察</td></tr><tr><td><code>rt.exec(...)</code></td><td>启动外部程序</td></tr></tbody></table></div>
+<h2 id="67-math-与-random">6.7 Math 与 Random</h2>
+<div class="table-wrap"><table><thead><tr><th>Math 方法</th><th>作用</th></tr></thead><tbody><tr><td><code>abs</code> / <code>max</code> / <code>min</code></td><td>绝对值、最值</td></tr><tr><td><code>round</code></td><td>四舍五入（<code>Math.round(-1.5)</code> = -1，向正无穷方向取整）</td></tr><tr><td><code>floor</code> / <code>ceil</code></td><td>向下 / 向上取整</td></tr><tr><td><code>pow</code> / <code>sqrt</code></td><td>幂 / 平方根</td></tr><tr><td><code>random()</code></td><td>[0.0, 1.0) 的 double</td></tr></tbody></table></div>
+<pre><code>Random r = new Random();
+int x = r.nextInt(100);            // [0, 100)
+int y = r.nextInt(90) + 10;        // [10, 99]
+int z = (int)(Math.random() * 100) + 1;  // [1, 100]</code></pre>
+<ul><li><code>nextInt(bound)</code> 返回 <code>[0, bound)</code>；<code>nextInt()</code> 返回整个 int 范围（含负数）。</li><li>指定种子 <code>new Random(7)</code> 可复现随机序列。</li></ul>
+<h2 id="68-日期时间">6.8 日期时间</h2>
+<p><strong>旧 API（了解，能读老代码）</strong></p>
+<div class="table-wrap"><table><thead><tr><th>类</th><th>特点</th><th>坑</th></tr></thead><tbody><tr><td><code>Date</code></td><td>时间点</td><td>可变、线程不安全；年份从 1900 算</td></tr><tr><td><code>Calendar</code></td><td>日历分量</td><td><strong>月份从 0 开始</strong>；可变、线程不安全</td></tr><tr><td><code>SimpleDateFormat</code></td><td>格式化/解析</td><td><strong>线程不安全</strong>，多线程要各自 new</td></tr></tbody></table></div>
+<p><strong>新 API（java.time，JDK 8+，新代码首选）</strong></p>
+<div class="table-wrap"><table><thead><tr><th>类</th><th>用途</th></tr></thead><tbody><tr><td><code>LocalDate</code></td><td>日期（年月日）</td></tr><tr><td><code>LocalTime</code></td><td>时间（时分秒）</td></tr><tr><td><code>LocalDateTime</code></td><td>日期 + 时间</td></tr><tr><td><code>Instant</code></td><td>时间线上的绝对时刻（UTC）</td></tr><tr><td><code>ZonedDateTime</code></td><td>带时区的日期时间</td></tr><tr><td><code>Duration</code></td><td>时间差（秒/纳秒）</td></tr><tr><td><code>Period</code></td><td>日期差（年/月/日）</td></tr><tr><td><code>DateTimeFormatter</code></td><td>格式化/解析，<strong>不可变、线程安全</strong></td></tr></tbody></table></div>
+<pre><code>LocalDate today = LocalDate.now();
+LocalDate next = today.plusDays(1);      // 返回新对象，today 不变
+long days = ChronoUnit.DAYS.between(today, next);
+String s = today.format(DateTimeFormatter.ofPattern(&quot;yyyy-MM-dd&quot;));</code></pre>
+<p>【必背】java.time 所有类<strong>不可变</strong>，所有修改方法都返回新对象，忘记接收返回值等于没改。</p>
+<h2 id="69-集合框架">6.9 集合框架</h2>
+<p><strong>总览</strong></p>
+<pre><code>Iterable
+ └── Collection
+      ├── List：ArrayList、LinkedList、Vector
+      ├── Set：HashSet、LinkedHashSet、TreeSet
+      └── Queue：ArrayDeque、PriorityQueue、BlockingQueue
+Map（独立分支）：HashMap、LinkedHashMap、TreeMap、Hashtable</code></pre>
+<p><strong>List</strong></p>
+<div class="table-wrap"><table><thead><tr><th>实现</th><th>底层</th><th>特点</th><th>适用</th></tr></thead><tbody><tr><td>ArrayList</td><td>动态数组</td><td>随机访问 O(1)，中间插入删除 O(n)，扩容约 1.5 倍</td><td><strong>默认选它</strong></td></tr><tr><td>LinkedList</td><td>双向链表</td><td>头尾插入删除 O(1)，随机访问 O(n)；实现 Deque</td><td>频繁头尾操作、当队列/栈用</td></tr><tr><td>Vector</td><td>动态数组</td><td>线程安全（synchronized），已过时</td><td>老代码</td></tr></tbody></table></div>
+<p><strong>Set</strong></p>
+<div class="table-wrap"><table><thead><tr><th>实现</th><th>底层</th><th>顺序</th><th>判重依据</th></tr></thead><tbody><tr><td>HashSet</td><td>哈希表</td><td>不保证</td><td><code>hashCode</code> + <code>equals</code></td></tr><tr><td>LinkedHashSet</td><td>哈希表 + 链表</td><td><strong>插入顺序</strong></td><td><code>hashCode</code> + <code>equals</code></td></tr><tr><td>TreeSet</td><td>红黑树</td><td><strong>排序</strong></td><td><code>compareTo</code> / <code>Comparator</code></td></tr></tbody></table></div>
+<p><strong>Queue</strong></p>
+<div class="table-wrap"><table><thead><tr><th>操作</th><th>失败抛异常</th><th>失败返回特殊值</th></tr></thead><tbody><tr><td>入队</td><td><code>add(e)</code></td><td><code>offer(e)</code> → false</td></tr><tr><td>出队</td><td><code>remove()</code></td><td><code>poll()</code> → null</td></tr><tr><td>查看队首</td><td><code>element()</code></td><td><code>peek()</code> → null</td></tr></tbody></table></div>
+<p><strong>Map</strong></p>
+<div class="table-wrap"><table><thead><tr><th>实现</th><th>底层</th><th>顺序</th><th>特点</th></tr></thead><tbody><tr><td>HashMap</td><td>数组 + 链表 + 红黑树</td><td>不保证</td><td>允许一个 null 键、多个 null 值；默认选它</td></tr><tr><td>LinkedHashMap</td><td>HashMap + 链表</td><td>插入/访问顺序</td><td>可做 LRU</td></tr><tr><td>TreeMap</td><td>红黑树</td><td><strong>按 key 排序</strong></td><td>范围查询</td></tr><tr><td>Hashtable</td><td>哈希表</td><td>不保证</td><td>线程安全，已过时</td></tr></tbody></table></div>
+<pre><code>Map&lt;String, Integer&gt; map = new HashMap&lt;&gt;();
+map.put(&quot;张三&quot;, 95);
+map.getOrDefault(&quot;李四&quot;, 0);
+map.containsKey(&quot;张三&quot;);
+for (Map.Entry&lt;String, Integer&gt; e : map.entrySet()) { ... }</code></pre>
+<p>【必背】HashMap 用 key 的 <code>hashCode</code> 定位桶，用 <code>equals</code> 在桶内比较；自定义对象作 key 必须同时重写两者。</p>
+<p><strong>Collections 工具类</strong>：<code>sort</code>、<code>reverse</code>、<code>shuffle</code>、<code>max</code>、<code>min</code>、<code>unmodifiableList</code>、<code>synchronizedList</code>。</p>
+<p><strong>Comparable vs Comparator</strong></p>
+<div class="table-wrap"><table><thead><tr><th>对比</th><th>Comparable</th><th>Comparator</th></tr></thead><tbody><tr><td>包</td><td><code>java.lang</code></td><td><code>java.util</code></td></tr><tr><td>方法</td><td><code>compareTo(T o)</code></td><td><code>compare(T a, T b)</code></td></tr><tr><td>位置</td><td>类自己实现（内比较器）</td><td>外部传入（外比较器）</td></tr><tr><td>排序规则</td><td>只能有一种默认规则</td><td>可定义多种规则</td></tr><tr><td>使用</td><td><code>Collections.sort(list)</code></td><td><code>list.sort(comparator)</code></td></tr></tbody></table></div>
+<pre><code>class Student implements Comparable&lt;Student&gt; {
+    public int compareTo(Student o) { return Integer.compare(this.score, o.score); }
+}
+list.sort((a, b) -&gt; b.getScore() - a.getScore());   // 降序
+list.sort(Comparator.comparing(Student::getName).thenComparing(Student::getScore));</code></pre>
+<h2 id="610-迭代器">6.10 迭代器</h2>
+<pre><code>Iterator&lt;String&gt; it = list.iterator();
+while (it.hasNext()) {
+    String s = it.next();
+    if (s.equals(&quot;x&quot;)) it.remove();   // 唯一安全的遍历中删除方式
+}</code></pre>
+<p>【坑】for-each 遍历时调用集合的 <code>add</code> / <code>remove</code> 会抛 <code>ConcurrentModificationException</code>（fail-fast）；要用 <code>Iterator.remove()</code>。</p>
+<h2 id="611-stream">6.11 Stream</h2>
+<p>【必背】Stream 三阶段：<strong>创建流 → 中间操作（惰性）→ 终结操作（触发执行）</strong>。</p>
+<div class="table-wrap"><table><thead><tr><th>阶段</th><th>方法</th></tr></thead><tbody><tr><td>创建</td><td><code>list.stream()</code>、<code>Arrays.stream(arr)</code>、<code>Stream.of(...)</code>、<code>Files.lines(path)</code></td></tr><tr><td>中间</td><td><code>filter</code>、<code>map</code>、<code>flatMap</code>、<code>distinct</code>、<code>sorted</code>、<code>limit</code>、<code>skip</code>、<code>peek</code></td></tr><tr><td>终结</td><td><code>forEach</code>、<code>collect</code>、<code>count</code>、<code>reduce</code>、<code>anyMatch</code>、<code>findFirst</code>、<code>max</code>、<code>min</code></td></tr></tbody></table></div>
+<pre><code>List&lt;String&gt; result = students.stream()
+    .filter(s -&gt; s.getScore() &gt;= 60)
+    .map(Student::getName)
+    .sorted()
+    .collect(Collectors.toList());</code></pre>
+<div class="table-wrap"><table><thead><tr><th>操作</th><th>作用</th><th>元素个数</th></tr></thead><tbody><tr><td><code>filter</code></td><td>按条件保留</td><td>可能变少</td></tr><tr><td><code>map</code></td><td>一对一转换</td><td>不变</td></tr><tr><td><code>flatMap</code></td><td>一对多展开</td><td>可能变多</td></tr><tr><td><code>distinct</code></td><td>去重（依赖 equals）</td><td>变少</td></tr><tr><td><code>sorted</code></td><td>排序</td><td>不变</td></tr><tr><td><code>limit(n)</code> / <code>skip(n)</code></td><td>截取 / 跳过</td><td>变少</td></tr></tbody></table></div>
+<p><strong>Collectors 常用</strong></p>
+<div class="table-wrap"><table><thead><tr><th>方法</th><th>结果</th></tr></thead><tbody><tr><td><code>toList()</code> / <code>toSet()</code></td><td>List / Set</td></tr><tr><td><code>toMap(k, v)</code></td><td>Map</td></tr><tr><td><code>joining(",")</code></td><td>拼接字符串</td></tr><tr><td><code>groupingBy(Function)</code></td><td>分组 Map</td></tr><tr><td><code>counting()</code> / <code>summingInt()</code></td><td>计数 / 求和</td></tr></tbody></table></div>
+<p>【坑】没有终结操作，中间操作不会执行；一个 Stream 只能消费一次，用完再操作抛 <code>IllegalStateException</code>。</p>
+<h2 id="612-本章易错清单">6.12 本章易错清单</h2>
+<ul><li>【坑】String 不可变，循环拼接用 StringBuilder。</li><li>【坑】<code>substring</code> 左闭右开。</li><li>【坑】<code>split(".")</code> 要转义。</li><li>【坑】Integer 缓存 -128～127，比较用 equals。</li><li>【坑】Calendar 月份从 0 开始。</li><li>【坑】SimpleDateFormat 线程不安全。</li><li>【坑】<code>Arrays.asList</code> 长度固定。</li><li>【坑】for-each 中删除元素抛 ConcurrentModificationException。</li><li>【坑】Stream 惰性，且只能消费一次。</li></ul>
+<hr>
+<h1 id="第-7-章-异常处理">第 7 章 异常处理</h1>
+<h2 id="71-为什么需要异常">7.1 为什么需要异常</h2>
+<div class="table-wrap"><table><thead><tr><th>方案</th><th>问题</th></tr></thead><tbody><tr><td>错误码</td><td>正常逻辑被 if 淹没；错误可被静默忽略；无堆栈信息</td></tr></tbody></table></div>
+<p>异常处理三大好处：<strong>错误处理与正常代码分离、异常可沿调用栈传播、能保留堆栈定位问题</strong>。</p>
+<h2 id="72-throwable-体系">7.2 Throwable 体系</h2>
+<pre><code>Throwable
+├── Error（JVM 级致命错误，不该 catch）
+│    ├── OutOfMemoryError
+│    ├── StackOverflowError
+│    └── LinkageError
+└── Exception
+     ├── RuntimeException（非受检）
+     │    ├── NullPointerException
+     │    ├── ArithmeticException
+     │    ├── ClassCastException
+     │    ├── ArrayIndexOutOfBoundsException
+     │    └── NumberFormatException
+     └── 其他（受检 Checked）
+          ├── IOException（FileNotFoundException）
+          ├── SQLException
+          └── ClassNotFoundException</code></pre>
+<p><strong>Checked vs Unchecked</strong></p>
+<div class="table-wrap"><table><thead><tr><th>对比</th><th>Checked</th><th>Unchecked</th></tr></thead><tbody><tr><td>继承</td><td>Exception（不含 RuntimeException）</td><td>RuntimeException、Error</td></tr><tr><td>编译器</td><td><strong>强制</strong>捕获或 throws</td><td>不检查</td></tr><tr><td>原因</td><td>外部环境（文件、网络）</td><td>代码逻辑、非法入参</td></tr><tr><td>处理</td><td>必须处理：恢复、提示、转换</td><td>提前判断为主，catch 兜底</td></tr><tr><td>代表</td><td>IOException、SQLException</td><td>NPE、ArithmeticException</td></tr></tbody></table></div>
+<p><strong>Throwable 五个常用方法</strong></p>
+<div class="table-wrap"><table><thead><tr><th>方法</th><th>作用</th></tr></thead><tbody><tr><td><code>getMessage()</code></td><td>异常详细信息，可能为 null</td></tr><tr><td><code>getCause()</code></td><td>根因异常</td></tr><tr><td><code>printStackTrace()</code></td><td>打印完整堆栈</td></tr><tr><td><code>toString()</code></td><td>异常类名 + 消息</td></tr><tr><td><code>getStackTrace()</code></td><td>堆栈数组</td></tr></tbody></table></div>
+<p>【必背】读堆栈：最后一行是入口 <code>main</code>，第一个 <code>at</code> 是异常抛出的位置。</p>
+<h2 id="73-throw-与-throws">7.3 throw 与 throws</h2>
+<div class="table-wrap"><table><thead><tr><th>对比</th><th>throw</th><th>throws</th></tr></thead><tbody><tr><td>位置</td><td><strong>方法体内</strong></td><td><strong>方法签名上</strong>（参数表之后）</td></tr><tr><td>后面跟</td><td>一个异常对象 <code>new ...</code></td><td>一个或多个异常类型</td></tr><tr><td>数量</td><td>一次一个</td><td>可多个，逗号分隔</td></tr><tr><td>作用</td><td>真正抛出</td><td>声明「我可能会抛」</td></tr></tbody></table></div>
+<pre><code>public void read() throws IOException {   // 声明
+    throw new IOException(&quot;文件损坏&quot;);     // 抛出
+}</code></pre>
+<ul><li><code>throws</code> 是承诺，<code>throw</code> 是履行。</li><li>抛出的 Checked 异常必须在签名中声明，否则编译不过。</li></ul>
+<h2 id="74-try-catch-finally">7.4 try-catch-finally</h2>
+<pre><code>try {
+    // 可能抛异常的代码
+} catch (具体异常 e) {
+    // 处理
+} catch (父异常 e) {
+    // 兜底
+} finally {
+    // 一定执行（除非 JVM 退出）
+}</code></pre>
+<p><strong>规则</strong></p>
+<ol><li><code>try</code> 不能单独存在，至少配一个 <code>catch</code> 或 <code>finally</code>。</li><li>多个 <code>catch</code> 按书写顺序匹配，<strong>子类在前、父类在后</strong>；顺序写反编译报错。</li><li>JDK 7 起支持多重捕获：<code>catch (IOException | SQLException e)</code>，类型之间不能是父子关系。</li><li><code>finally</code> 一定执行，除非 <code>System.exit()</code> 或 JVM 崩溃。</li></ol>
+<p>【坑】<strong>finally 与 return</strong>：<code>finally</code> 在 <code>return</code> 之前执行；如果 <code>finally</code> 里也写了 <code>return</code>，会覆盖前面的返回值。</p>
+<pre><code>static int f() {
+    try { return 1; }
+    finally { return 2; }   // 返回 2
+}</code></pre>
+<p>【坑】<code>finally</code> 里修改基本类型返回值无效（值已压栈），修改引用对象内容有效。</p>
+<h2 id="75-try-with-resources">7.5 try-with-resources</h2>
+<pre><code>try (BufferedReader br = new BufferedReader(new FileReader(&quot;a.txt&quot;))) {
+    return br.readLine();
+}</code></pre>
+<ul><li>资源必须实现 <code>AutoCloseable</code>（或 <code>Closeable</code>）。</li><li>多个资源用分号分隔，<strong>关闭顺序与声明顺序相反</strong>。</li><li>自动关闭，不需要写 <code>finally</code>。</li><li>关闭时抛出的异常会被「抑制」（suppressed），可通过 <code>getSuppressed()</code> 查看。</li></ul>
+<h2 id="76-自定义异常">7.6 自定义异常</h2>
+<pre><code>public class InsufficientBalanceException extends RuntimeException {
+    public InsufficientBalanceException(String message) { super(message); }
+    public InsufficientBalanceException(String message, Throwable cause) { super(message, cause); }
+}</code></pre>
+<div class="table-wrap"><table><thead><tr><th>父类</th><th>类型</th><th>适用</th></tr></thead><tbody><tr><td><code>Exception</code></td><td>Checked</td><td>调用方有明确应对办法，值得强制处理</td></tr><tr><td><code>RuntimeException</code></td><td>Unchecked</td><td>编程错误、参数非法，不想污染方法签名</td></tr></tbody></table></div>
+<p><strong>异常链</strong>：<code>new BusinessException("下单失败", e)</code> 保留根因；<code>printStackTrace()</code> 会打印 <code>Caused by:</code> 链。</p>
+<h2 id="77-最佳实践与反模式">7.7 最佳实践与反模式</h2>
+<p><strong>该做</strong></p>
+<ol><li>先捕获具体异常，再捕获宽泛异常。</li><li>不要吞异常：至少记录日志或转换后抛出。</li><li>资源用 try-with-resources。</li><li>分层转换：DAO 抛技术异常，Service 转业务异常。</li><li>自定义异常带 cause。</li><li>日志记录完整堆栈，不只打印 message。</li></ol>
+<p><strong>不该做</strong></p>
+<div class="table-wrap"><table><thead><tr><th>反模式</th><th>后果</th></tr></thead><tbody><tr><td>空 catch</td><td>错误被静默吞掉，问题在远处爆发</td></tr><tr><td><code>catch (Exception e)</code> 一把抓</td><td>掩盖未知异常，无法分别处理</td></tr><tr><td>只 <code>printStackTrace()</code></td><td>生产环境没有日志落地</td></tr><tr><td>用异常控制流程</td><td>性能差、语义不清</td></tr><tr><td>捕获后不处理也不抛</td><td>上层永远不知道失败</td></tr></tbody></table></div>
+<h2 id="78-本章易错清单">7.8 本章易错清单</h2>
+<ul><li>【坑】<code>Error</code> 不该 catch。</li><li>【坑】Checked 异常不处理编译不过。</li><li>【坑】<code>finally</code> 里 return 会覆盖 try 的返回值。</li><li>【坑】多 catch 顺序：子类必须在前。</li><li>【坑】try-with-resources 关闭顺序与声明相反。</li><li>【坑】自定义异常继承 <code>Exception</code> 是受检，继承 <code>RuntimeException</code> 是非受检。</li></ul>
+<hr>
+<h1 id="第-8-章-输入输出处理">第 8 章 输入输出处理</h1>
+<h2 id="81-流的概念">8.1 流的概念</h2>
+<p>【必背】流是<strong>有序的字节序列</strong>，单向、读完即过，没有下标、不能回头。</p>
+<ul><li>方向站在<strong>程序</strong>角度：输入流 = 读入程序，输出流 = 写出程序。</li><li>数据源/目的地：文件、内存、网络、标准输入输出。</li></ul>
+<h2 id="82-四大家族">8.2 四大家族</h2>
+<div class="table-wrap"><table><thead><tr><th>抽象类</th><th>处理单位</th><th>关键方法</th><th>典型实现</th></tr></thead><tbody><tr><td><code>InputStream</code></td><td>字节（8 位）</td><td><code>read()</code></td><td>FileInputStream、BufferedInputStream</td></tr><tr><td><code>OutputStream</code></td><td>字节</td><td><code>write()</code></td><td>FileOutputStream</td></tr><tr><td><code>Reader</code></td><td>字符（16 位）</td><td><code>read()</code></td><td>FileReader、BufferedReader</td></tr><tr><td><code>Writer</code></td><td>字符</td><td><code>write()</code></td><td>FileWriter、PrintWriter</td></tr></tbody></table></div>
+<p>【必背】命名规律：带 <code>Stream</code> 的是字节流，带 <code>Reader</code> / <code>Writer</code> 的是字符流；<code>Input</code> 是读，<code>Output</code> 是写。</p>
+<p><strong>选型</strong></p>
+<div class="table-wrap"><table><thead><tr><th>数据类型</th><th>用什么</th></tr></thead><tbody><tr><td>文本</td><td>字符流（避免中文被拆断）</td></tr><tr><td>图片、音视频、压缩包、序列化数据</td><td>字节流（编码转换会破坏原始字节）</td></tr><tr><td>拿不准</td><td>字节流</td></tr></tbody></table></div>
+<h2 id="83-装饰器模式">8.3 装饰器模式</h2>
+<pre><code>BufferedReader br = new BufferedReader(
+    new InputStreamReader(
+        new FileInputStream(&quot;data.txt&quot;),
+        StandardCharsets.UTF_8));</code></pre>
+<ul><li>装饰器与被装饰者继承同一个抽象类，套完类型不变，可继续套。</li><li><strong>关最外层 = 关全部</strong>。</li><li>包装顺序：<strong>先字节 → 再桥接字符 → 最后缓冲</strong>，顺序反了编译不过。</li></ul>
+<div class="table-wrap"><table><thead><tr><th>前缀</th><th>增加的能力</th></tr></thead><tbody><tr><td><code>Buffered</code></td><td>缓冲</td></tr><tr><td><code>Data</code></td><td>读写基本类型</td></tr><tr><td><code>Object</code></td><td>读写对象</td></tr><tr><td><code>Print</code></td><td>格式化输出</td></tr></tbody></table></div>
+<h2 id="84-标准输入输出">8.4 标准输入输出</h2>
+<div class="table-wrap"><table><thead><tr><th>字段</th><th>类型</th><th>用途</th></tr></thead><tbody><tr><td><code>System.in</code></td><td>InputStream</td><td>键盘输入（字节）</td></tr><tr><td><code>System.out</code></td><td>PrintStream</td><td>标准输出</td></tr><tr><td><code>System.err</code></td><td>PrintStream</td><td>错误输出</td></tr></tbody></table></div>
+<pre><code>System.out.print(&quot;不换行&quot;);
+System.out.println(&quot;换行&quot;);
+System.out.printf(&quot;%d %.2f %s%n&quot;, 1, 3.14, &quot;x&quot;);</code></pre>
+<ul><li><code>printf</code> 不自动换行，<code>%n</code> 是平台无关换行符。</li><li><code>%d</code> 整数、<code>%f</code> 浮点（默认 6 位小数）、<code>%.2f</code> 两位小数、<code>%s</code> 字符串、<code>%5d</code> 宽度 5 右对齐、<code>%-5d</code> 左对齐。</li><li><code>System.out</code> 是带缓冲的，<code>println</code> / <code>printf</code> / 换行时自动 flush。</li></ul>
+<p><strong>Scanner</strong>：<code>hasNextInt()</code> 判断、<code>nextInt()</code> 读、<code>nextLine()</code> 读整行。</p>
+<h2 id="85-file-类">8.5 File 类</h2>
+<p>【必背】<code>File</code> 只表示<strong>路径</strong>，不表示文件内容；它不能读写文件内容。</p>
+<div class="table-wrap"><table><thead><tr><th>方法</th><th>作用</th></tr></thead><tbody><tr><td><code>exists()</code></td><td>是否存在</td></tr><tr><td><code>isFile()</code> / <code>isDirectory()</code></td><td>是文件 / 目录</td></tr><tr><td><code>length()</code></td><td>字节数</td></tr><tr><td><code>getName()</code> / <code>getPath()</code> / <code>getAbsolutePath()</code></td><td>名称 / 路径 / 绝对路径</td></tr><tr><td><code>mkdir()</code> / <code>mkdirs()</code></td><td>创建目录（单级 / 多级）</td></tr><tr><td><code>createNewFile()</code></td><td>创建空文件</td></tr><tr><td><code>delete()</code></td><td>删除（目录必须为空）</td></tr><tr><td><code>list()</code> / <code>listFiles()</code></td><td>列目录（String[] / File[]）</td></tr></tbody></table></div>
+<p>【坑】<code>mkdirs()</code> 与 <code>mkdir()</code> 不同：前者会创建不存在的父目录。 【坑】<code>delete()</code> 失败只返回 false，不抛异常。</p>
+<h2 id="86-字节流">8.6 字节流</h2>
+<pre><code>try (InputStream in = new FileInputStream(&quot;a.bin&quot;);
+     OutputStream out = new FileOutputStream(&quot;b.bin&quot;)) {
+    byte[] buf = new byte[8192];
+    int n;
+    while ((n = in.read(buf)) != -1) {
+        out.write(buf, 0, n);
+    }
+}</code></pre>
+<div class="table-wrap"><table><thead><tr><th>方法</th><th>返回</th></tr></thead><tbody><tr><td><code>read()</code></td><td>读 1 字节，末尾返回 <strong>-1</strong></td></tr><tr><td><code>read(byte[] b)</code></td><td>读最多 b.length 字节，返回实际个数</td></tr><tr><td><code>read(b, off, len)</code></td><td>读最多 len 字节存到 off 处</td></tr></tbody></table></div>
+<ul><li><code>FileOutputStream(file, true)</code> 追加模式；默认覆盖。</li><li>不 <code>close()</code> / <code>flush()</code>，数据可能还在缓冲区。</li><li><strong>Buffered 流</strong>：默认缓冲区 8192 字节，逐字节读写与缓冲读写性能差两个数量级。</li><li><code>transferTo(out)</code>：Java 9+，一行拷贝，性能最好。</li><li><code>readAllBytes()</code> / <code>readNBytes()</code>：一次读完（适合小文件）。</li></ul>
+<p><strong>DataInputStream / DataOutputStream</strong>：按<strong>基本类型定长</strong>读写（<code>writeInt</code> 4 字节、<code>writeDouble</code> 8 字节），存的是二进制而不是可读文本；必须与 <code>DataInputStream</code> 成对使用，读写顺序一致。</p>
+<h2 id="87-字符流与编码">8.7 字符流与编码</h2>
+<pre><code>try (BufferedReader br = new BufferedReader(
+        new InputStreamReader(new FileInputStream(&quot;a.txt&quot;), StandardCharsets.UTF_8))) {
+    String line;
+    while ((line = br.readLine()) != null) {   // 末尾返回 null
+        System.out.println(line);
+    }
+}</code></pre>
+<div class="table-wrap"><table><thead><tr><th>类</th><th>作用</th></tr></thead><tbody><tr><td><code>FileReader</code> / <code>FileWriter</code></td><td>字符流基本形态（使用默认编码，不推荐）</td></tr><tr><td><code>InputStreamReader</code> / <code>OutputStreamWriter</code></td><td><strong>桥接流</strong>：字节 ↔ 字符，构造时指定 Charset</td></tr><tr><td><code>BufferedReader</code> / <code>BufferedWriter</code></td><td>缓冲，按行读写</td></tr><tr><td><code>PrintWriter</code></td><td>格式化输出，<code>print</code> / <code>println</code> / <code>printf</code></td></tr></tbody></table></div>
+<p>【必背】乱码根源：<strong>读写两端编码不一致</strong>。铁律：两端显式指定同一个 <code>Charset</code>（推荐 <code>StandardCharsets.UTF_8</code>）。</p>
+<ul><li>Java 18 起默认编码统一为 UTF-8（JEP 400），但仍建议显式指定。</li><li><code>readLine()</code> 返回 null 表示末尾，空行返回 <code>""</code>。</li><li><code>BufferedWriter</code> 换行要 <code>newLine()</code>，不会自动补。</li></ul>
+<h2 id="88-序列化">8.8 序列化</h2>
+<p>【必背】序列化 = 把对象状态转成字节流；反序列化 = 从字节流恢复对象。</p>
+<pre><code>class Student implements Serializable {
+    private static final long serialVersionUID = 1L;
+    private String name;
+    private transient String password;   // 不参与序列化
+}</code></pre>
+<div class="table-wrap"><table><thead><tr><th>关键字/接口</th><th>作用</th></tr></thead><tbody><tr><td><code>Serializable</code></td><td><strong>标记接口</strong>，没有任何方法，实现它才允许序列化</td></tr><tr><td><code>serialVersionUID</code></td><td>版本号；不一致时反序列化抛 <code>InvalidClassException</code></td></tr><tr><td><code>transient</code></td><td>该字段不参与序列化，反序列化后为默认值</td></tr></tbody></table></div>
+<pre><code>try (ObjectOutputStream out = new ObjectOutputStream(new FileOutputStream(&quot;s.bin&quot;))) {
+    out.writeObject(student);
+}
+try (ObjectInputStream in = new ObjectInputStream(new FileInputStream(&quot;s.bin&quot;))) {
+    Student s = (Student) in.readObject();
+}</code></pre>
+<p>【坑】静态字段属于类，不参与序列化；父类未实现 Serializable 时，父类字段不会被序列化（需父类有无参构造）。</p>
+<h2 id="89-nio2path-与-files">8.9 NIO.2：Path 与 Files</h2>
+<p>【必背】<code>Path</code> 管<strong>地址</strong>，<code>Files</code> 管<strong>操作</strong>。</p>
+<pre><code>Path p = Path.of(&quot;data&quot;, &quot;a.txt&quot;);       // Java 11+ 推荐
+Path abs = p.toAbsolutePath();
+Path other = p.resolve(&quot;sub&quot;);           // 拼接路径
+Path rel = base.relativize(other);       // 相对路径
+Path norm = p.normalize();               // 去掉 . 和 ..</code></pre>
+<div class="table-wrap"><table><thead><tr><th>Files 方法</th><th>作用</th></tr></thead><tbody><tr><td><code>exists</code> / <code>notExists</code></td><td>存在性</td></tr><tr><td><code>isRegularFile</code> / <code>isDirectory</code></td><td>类型判断</td></tr><tr><td><code>size</code> / <code>getLastModifiedTime</code></td><td>属性</td></tr><tr><td><code>createFile</code> / <code>createDirectory</code> / <code>createDirectories</code></td><td>创建</td></tr><tr><td><code>copy</code> / <code>move</code> / <code>delete</code></td><td>复制 / 移动 / 删除</td></tr><tr><td><code>readString</code> / <code>readAllLines</code> / <code>readAllBytes</code></td><td>一步读小文件</td></tr><tr><td><code>writeString</code> / <code>write</code></td><td>一步写小文件</td></tr><tr><td><code>lines</code></td><td>按行流式读大文件</td></tr><tr><td><code>walk</code> / <code>walkFileTree</code></td><td>遍历目录</td></tr><tr><td><code>mismatch</code></td><td>比较两个文件，返回 -1 表示相同</td></tr></tbody></table></div>
+<ul><li><code>Files.copy</code> 默认不覆盖，要覆盖加 <code>StandardCopyOption.REPLACE_EXISTING</code>。</li><li><code>Files.walk</code> 返回 Stream，适合「收集清单」；<code>walkFileTree</code> 适合「边遍历边处理」。</li><li>一步读写只适合小文件，大文件用 <code>lines()</code> / <code>newBufferedReader()</code> 流式处理。</li></ul>
+<h2 id="810-channel-与-buffer">8.10 Channel 与 Buffer</h2>
+<pre><code>Channel（通道）负责搬运，Buffer（缓冲区）负责装。</code></pre>
+<div class="table-wrap"><table><thead><tr><th>概念</th><th>说明</th></tr></thead><tbody><tr><td><code>FileChannel</code></td><td>可定位、截断、加锁；<code>FileChannel.open(path, options)</code></td></tr><tr><td><code>ByteBuffer</code></td><td><code>put</code> 写、<code>flip</code> 切换读模式、<code>get</code> 读、<code>clear</code> 清空</td></tr><tr><td><code>RandomAccessFile</code></td><td><code>seek(pos)</code> 随机访问，适合定长记录</td></tr><tr><td>内存映射</td><td><code>FileChannel.map(...)</code> 把文件映射到内存，适合大文件随机访问</td></tr></tbody></table></div>
+<h2 id="811-日志">8.11 日志</h2>
+<div class="table-wrap"><table><thead><tr><th>方案</th><th>说明</th></tr></thead><tbody><tr><td><code>System.out</code></td><td>无级别、不能关闭、不能落文件，不适合生产</td></tr><tr><td><code>java.util.logging</code>（JUL）</td><td>JDK 自带，级别 SEVERE / WARNING / INFO / CONFIG / FINE / FINER / FINEST</td></tr><tr><td>SLF4J + Logback</td><td>事实标准，门面 + 实现，支持占位符 <code>{}</code></td></tr></tbody></table></div>
+<p>【必背】日志级别从高到低：<strong>ERROR &gt; WARN &gt; INFO &gt; DEBUG &gt; TRACE</strong>。</p>
+<h2 id="812-本章易错清单">8.12 本章易错清单</h2>
+<ul><li>【坑】<code>read()</code> 到末尾返回 -1，不是 0。</li><li>【坑】字符流不指定编码，换平台可能乱码。</li><li>【坑】<code>File</code> 不能读写内容，只能管路径。</li><li>【坑】<code>mkdir()</code> 不能创建多级目录，要用 <code>mkdirs()</code>。</li><li>【坑】序列化时 <code>static</code> 和 <code>transient</code> 字段不参与。</li><li>【坑】<code>Files.readString</code> 适合小文件，大文件会 OOM。</li><li>【坑】装饰器包装顺序不能乱。</li></ul>
+<hr>
+<h1 id="第-9-章-jdbc">第 9 章 JDBC</h1>
+<h2 id="91-jdbc-是什么">9.1 JDBC 是什么</h2>
+<p>【必背】JDBC（Java Database Connectivity）是 Java 访问关系型数据库的<strong>标准接口</strong>，不是实现；<code>java.sql</code> 包几乎全是接口，实现由数据库厂商的驱动 jar 提供。</p>
+<p><strong>核心接口</strong></p>
+<div class="table-wrap"><table><thead><tr><th>名称</th><th>职责</th><th>线程安全</th></tr></thead><tbody><tr><td><code>Driver</code></td><td>连接数据库的入口</td><td>是</td></tr><tr><td><code>DriverManager</code></td><td>管理驱动、创建连接（<strong>是类不是接口</strong>）</td><td>是</td></tr><tr><td><code>Connection</code></td><td>一个数据库连接，也是<strong>事务边界</strong></td><td>否</td></tr><tr><td><code>Statement</code></td><td>执行 SQL 的载体</td><td>否</td></tr><tr><td><code>ResultSet</code></td><td>查询结果游标</td><td>否</td></tr></tbody></table></div>
+<p>【必背】两条铁律：① Connection 必须用连接池复用；② Connection / Statement / ResultSet 都不是线程安全的，不能作为成员变量共享。</p>
+<h2 id="92-六步走">9.2 六步走</h2>
+<div class="table-wrap"><table><thead><tr><th>步骤</th><th>动作</th><th>API</th></tr></thead><tbody><tr><td>1</td><td>加载驱动</td><td><code>Class.forName("com.mysql.cj.jdbc.Driver")</code>（JDBC 4.0 后可省）</td></tr><tr><td>2</td><td>获取连接</td><td><code>DriverManager.getConnection(url, user, pwd)</code></td></tr><tr><td>3</td><td>创建 Statement</td><td><code>createStatement()</code> / <code>prepareStatement(sql)</code></td></tr><tr><td>4</td><td>执行 SQL</td><td><code>executeQuery()</code> → ResultSet；<code>executeUpdate()</code> → int</td></tr><tr><td>5</td><td>处理结果集</td><td><code>while (rs.next())</code></td></tr><tr><td>6</td><td>关闭资源</td><td><code>ResultSet → Statement → Connection</code>（逆序）</td></tr></tbody></table></div>
+<pre><code>String url = &quot;jdbc:mysql://localhost:3306/school?useSSL=false&amp;serverTimezone=Asia/Shanghai&quot;;
+String sql = &quot;SELECT id, name, score FROM student WHERE score &gt; ?&quot;;
+
+try (Connection conn = DriverManager.getConnection(url, &quot;root&quot;, &quot;123456&quot;);
+     PreparedStatement ps = conn.prepareStatement(sql)) {
+    ps.setDouble(1, 85);
+    try (ResultSet rs = ps.executeQuery()) {
+        while (rs.next()) {
+            System.out.println(rs.getInt(&quot;id&quot;) + &quot;\t&quot; + rs.getString(&quot;name&quot;));
+        }
+    }
+}</code></pre>
+<p><strong>三个细节</strong></p>
+<ol><li>第 1 步可省：JDBC 4.0 起 SPI 自动注册；报 <code>No suitable driver found</code> 先查 jar 和 URL。</li><li>取值用列名，不用下标：<code>getXxx(int)</code> 下标从 <strong>1</strong> 开始，SQL 加列就错位。</li><li>关闭顺序不能乱：<code>ResultSet → Statement → Connection</code>；关 Statement 会连带关 ResultSet。</li></ol>
+<p><strong>三个执行方法</strong></p>
+<div class="table-wrap"><table><thead><tr><th>方法</th><th>用于</th><th>返回</th></tr></thead><tbody><tr><td><code>executeQuery()</code></td><td>SELECT</td><td><code>ResultSet</code></td></tr><tr><td><code>executeUpdate()</code></td><td>INSERT / UPDATE / DELETE / DDL</td><td><code>int</code> 影响行数</td></tr><tr><td><code>execute()</code></td><td>不确定语句类型</td><td><code>boolean</code>，true 表示有结果集</td></tr></tbody></table></div>
+<h2 id="93-三种-statement">9.3 三种 Statement</h2>
+<div class="table-wrap"><table><thead><tr><th></th><th>Statement</th><th>PreparedStatement</th><th>CallableStatement</th></tr></thead><tbody><tr><td>SQL</td><td>字符串拼接，每次编译</td><td><strong>预编译</strong>，<code>?</code> 占位</td><td>调用存储过程</td></tr><tr><td>SQL 注入</td><td>有风险</td><td><strong>可防范</strong></td><td>可防范</td></tr><tr><td>性能</td><td>每次解析</td><td>重复执行更快</td><td>—</td></tr><tr><td>可读性</td><td>差</td><td>好</td><td>—</td></tr></tbody></table></div>
+<pre><code>// 错误：注入
+String sql = &quot;SELECT * FROM user WHERE name = &#x27;&quot; + name + &quot;&#x27;&quot;;
+// 正确：预编译
+PreparedStatement ps = conn.prepareStatement(&quot;SELECT * FROM user WHERE name = ?&quot;);
+ps.setString(1, name);</code></pre>
+<p>【必背】PreparedStatement 防注入原理：SQL 先预编译成执行计划，参数后传且只当<strong>数据</strong>，不参与语法解析。</p>
+<h2 id="94-事务">9.4 事务</h2>
+<pre><code>Connection conn = ...;
+try {
+    conn.setAutoCommit(false);
+    // 多条 SQL
+    conn.commit();
+} catch (Exception e) {
+    conn.rollback();
+    throw e;
+} finally {
+    conn.setAutoCommit(true);
+    conn.close();
+}</code></pre>
+<p><strong>ACID</strong>：原子性、一致性、隔离性、持久性。</p>
+<p><strong>隔离级别</strong></p>
+<div class="table-wrap"><table><thead><tr><th>级别</th><th>脏读</th><th>不可重复读</th><th>幻读</th></tr></thead><tbody><tr><td>READ_UNCOMMITTED</td><td>可能</td><td>可能</td><td>可能</td></tr><tr><td>READ_COMMITTED</td><td>避免</td><td>可能</td><td>可能</td></tr><tr><td>REPEATABLE_READ</td><td>避免</td><td>避免</td><td>可能（MySQL 默认，间隙锁可避免）</td></tr><tr><td>SERIALIZABLE</td><td>避免</td><td>避免</td><td>避免</td></tr></tbody></table></div>
+<h2 id="95-连接池">9.5 连接池</h2>
+<ul><li>为什么：建立连接是重操作（TCP 握手、认证），频繁创建销毁成本高。</li><li>作用：复用连接、限制并发、健康检查、快速响应。</li><li>常见实现：<strong>HikariCP</strong>（Spring Boot 默认）、Druid、C3P0。</li><li>关键参数：最大连接数、最小空闲、获取超时、空闲存活时间。</li></ul>
+<h2 id="96-与-spring-的关系">9.6 与 Spring 的关系</h2>
+<ul><li>Spring 的 <code>JdbcTemplate</code> 封装了第 2～6 步：借连接、建 PreparedStatement、遍历 ResultSet、关闭/归还连接。</li><li>业务只需写 SQL 和 <code>RowMapper</code>。</li><li><strong>底层仍然是 JDBC</strong>，最终落到 <code>Connection / PreparedStatement / ResultSet</code>。</li></ul>
+<hr>
+<h1 id="附录-a-关键字与修饰符总表">附录 A 关键字与修饰符总表</h1>
+<h2 id="a1-访问修饰符">A.1 访问修饰符</h2>
+<div class="table-wrap"><table><thead><tr><th>修饰符</th><th>本类</th><th>同包</th><th>子类</th><th>任何位置</th></tr></thead><tbody><tr><td>private</td><td>✓</td><td>✗</td><td>✗</td><td>✗</td></tr><tr><td>缺省</td><td>✓</td><td>✓</td><td>✗</td><td>✗</td></tr><tr><td>protected</td><td>✓</td><td>✓</td><td>✓</td><td>✗</td></tr><tr><td>public</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr></tbody></table></div>
+<h2 id="a2-常用修饰符">A.2 常用修饰符</h2>
+<div class="table-wrap"><table><thead><tr><th>修饰符</th><th>类</th><th>方法</th><th>字段</th><th>一句话</th></tr></thead><tbody><tr><td>static</td><td>内部类</td><td>✓</td><td>✓</td><td>属于类，不属于对象</td></tr><tr><td>final</td><td>✓</td><td>✓</td><td>✓</td><td>不可继承 / 重写 / 赋值</td></tr><tr><td>abstract</td><td>✓</td><td>✓</td><td>✗</td><td>未完成，必须被继承/实现</td></tr><tr><td>synchronized</td><td>✗</td><td>✓</td><td>✗</td><td>同步锁</td></tr><tr><td>volatile</td><td>✗</td><td>✗</td><td>✓</td><td>可见性 + 禁止重排</td></tr><tr><td>transient</td><td>✗</td><td>✗</td><td>✓</td><td>序列化时跳过</td></tr><tr><td>native</td><td>✗</td><td>✓</td><td>✗</td><td>本地方法实现</td></tr></tbody></table></div>
+<h2 id="a3-java-关键字分类51-个">A.3 Java 关键字分类（51 个）</h2>
+<div class="table-wrap"><table><thead><tr><th>类别</th><th>关键字</th></tr></thead><tbody><tr><td>访问控制</td><td>public、protected、private</td></tr><tr><td>类/接口</td><td>class、interface、extends、implements、enum、record</td></tr><tr><td>对象</td><td>new、this、super、instanceof</td></tr><tr><td>修饰符</td><td>static、final、abstract、synchronized、volatile、transient、native、sealed、non-sealed、strictfp</td></tr><tr><td>流程</td><td>if、else、switch、case、default、while、do、for、break、continue、return、yield</td></tr><tr><td>异常</td><td>try、catch、finally、throw、throws、assert</td></tr><tr><td>包</td><td>package、import</td></tr><tr><td>类型</td><td>byte、short、int、long、float、double、char、boolean、void、var</td></tr><tr><td>值</td><td>true、false、null</td></tr><tr><td>其他</td><td>instanceof、module、requires、exports、opens、uses、provides、with、to、open</td></tr></tbody></table></div>
+<hr>
+<h1 id="附录-b-常用-api-速查">附录 B 常用 API 速查</h1>
+<h2 id="b1-string">B.1 String</h2>
+<div class="table-wrap"><table><thead><tr><th>方法</th><th>返回</th><th>说明</th></tr></thead><tbody><tr><td><code>length()</code></td><td>int</td><td>长度</td></tr><tr><td><code>charAt(i)</code></td><td>char</td><td>第 i 个字符</td></tr><tr><td><code>substring(b, e)</code></td><td>String</td><td>[b, e)</td></tr><tr><td><code>indexOf(s)</code></td><td>int</td><td>首次位置，找不到 -1</td></tr><tr><td><code>lastIndexOf(s)</code></td><td>int</td><td>末次位置</td></tr><tr><td><code>contains(s)</code></td><td>boolean</td><td>是否包含</td></tr><tr><td><code>equals(s)</code></td><td>boolean</td><td>内容比较</td></tr><tr><td><code>equalsIgnoreCase(s)</code></td><td>boolean</td><td>忽略大小写</td></tr><tr><td><code>compareTo(s)</code></td><td>int</td><td>字典序</td></tr><tr><td><code>replace(a, b)</code></td><td>String</td><td>字面量替换</td></tr><tr><td><code>replaceAll(regex, s)</code></td><td>String</td><td>正则替换</td></tr><tr><td><code>split(regex)</code></td><td>String[]</td><td>拆分</td></tr><tr><td><code>trim()</code> / <code>strip()</code></td><td>String</td><td>去首尾空白</td></tr><tr><td><code>toCharArray()</code></td><td>char[]</td><td>转字符数组</td></tr><tr><td><code>valueOf(x)</code></td><td>String</td><td>任意类型转字符串</td></tr></tbody></table></div>
+<h2 id="b2-集合">B.2 集合</h2>
+<div class="table-wrap"><table><thead><tr><th>接口/类</th><th>关键方法</th></tr></thead><tbody><tr><td>Collection</td><td>add、remove、contains、size、isEmpty、clear、iterator</td></tr><tr><td>List</td><td>get(i)、set(i, e)、add(i, e)、remove(i)、indexOf</td></tr><tr><td>Set</td><td>add（重复返回 false）、contains</td></tr><tr><td>Map</td><td>put、get、getOrDefault、containsKey、keySet、values、entrySet</td></tr><tr><td>Queue</td><td>offer、poll、peek</td></tr><tr><td>Deque</td><td>addFirst、addLast、pollFirst、pollLast</td></tr><tr><td>Iterator</td><td>hasNext、next、remove</td></tr></tbody></table></div>
+<h2 id="b3-异常">B.3 异常</h2>
+<div class="table-wrap"><table><thead><tr><th>异常</th><th>触发</th></tr></thead><tbody><tr><td>NullPointerException</td><td>调用 null 的方法/字段</td></tr><tr><td>ArithmeticException</td><td>整数除以 0</td></tr><tr><td>ArrayIndexOutOfBoundsException</td><td>数组下标越界</td></tr><tr><td>StringIndexOutOfBoundsException</td><td>字符串下标越界</td></tr><tr><td>ClassCastException</td><td>强转失败</td></tr><tr><td>NumberFormatException</td><td>数字格式错误</td></tr><tr><td>IllegalArgumentException</td><td>参数非法</td></tr><tr><td>IllegalStateException</td><td>状态不允许</td></tr><tr><td>ConcurrentModificationException</td><td>遍历中修改集合</td></tr><tr><td>UnsupportedOperationException</td><td>不支持的操作（如 Arrays.asList add）</td></tr><tr><td>FileNotFoundException</td><td>文件不存在</td></tr><tr><td>IOException</td><td>IO 失败</td></tr><tr><td>SQLException</td><td>数据库操作失败</td></tr><tr><td>ClassNotFoundException</td><td>类找不到</td></tr><tr><td>StackOverflowError</td><td>栈溢出（Error）</td></tr><tr><td>OutOfMemoryError</td><td>内存溢出（Error）</td></tr></tbody></table></div>
+<hr>
+<h1 id="附录-c-开卷答题模板">附录 C 开卷答题模板</h1>
+<h2 id="c1-名词解释三句话">C.1 名词解释（三句话）</h2>
+<pre><code>① 英文全称 + 中文名；
+② 一句话定义（是什么）；
+③ 一句话作用/特点（为什么用它）。</code></pre>
+<p>例：<strong>多态</strong>（Polymorphism）是指同一父类引用调用同一方法时，运行时根据实际对象类型执行不同实现；它让调用方只依赖父类接口，新增子类无需修改调用代码。</p>
+<h2 id="c2-简答题分点写">C.2 简答题（分点写）</h2>
+<ul><li>先给结论，再分 3～5 点展开，每点一个小标题。</li><li>对比题用表格，规则题用编号。</li><li>最后补一句「所以……」回扣题目。</li></ul>
+<h2 id="c3-代码阅读题四步">C.3 代码阅读题（四步）</h2>
+<pre><code>① 找类型：声明类型 vs 实际类型；
+② 找绑定：字段/静态方法看声明，实例方法看实际；
+③ 找异常：空指针、越界、类型转换、除零；
+④ 找顺序：静态块 → 实例块 → 构造器；try → catch → finally → return。</code></pre>
+<h2 id="c4-编程题先骨架后细节">C.4 编程题（先骨架后细节）</h2>
+<ul><li>类：字段 private，构造器注入，getter/setter 按需。</li><li>集合：优先 <code>List</code> / <code>Map</code>，声明用接口。</li><li>异常：<code>try-with-resources</code> 关资源，业务异常继承 <code>RuntimeException</code>。</li><li>JDBC：六步 + PreparedStatement + try-with-resources。</li></ul>
+<h2 id="c5-考前-10-分钟只看这些">C.5 考前 10 分钟只看这些</h2>
+<ol><li>JDK/JRE/JVM 关系、JVM 五块内存。</li><li>八种基本类型范围、类型转换规则。</li><li>数组三铁律、复制四法、<code>Arrays.asList</code> 的坑。</li><li>初始化顺序 1～6、<code>==</code> vs <code>equals</code>、Integer 缓存。</li><li>重写六规则、重载 vs 重写、多态动态分派。</li><li>抽象类 vs 接口、泛型擦除与 PECS。</li><li>String 不可变、StringBuilder、集合选型。</li><li>异常体系、finally 与 return、try-with-resources。</li><li>字节流 vs 字符流、编码、序列化三关键字。</li><li>JDBC 六步、PreparedStatement、事务 ACID。</li></ol>
+<hr>
+<p>*本手册依据第 1～8 章及 JDBC 教程课件整理；课件中的教学叙事、课堂练习与重复示例已删除，仅保留概念、规则、API 与易错点。*</p>
+</main>
+</div>
+<button id="toggle">深色</button>
+<script>
+const q=document.getElementById('q'),nav=document.getElementById('nav');
+q.addEventListener('input',()=>{
+  const v=q.value.trim().toLowerCase();
+  nav.querySelectorAll('a').forEach(a=>{
+    a.classList.toggle('hidden', v && !a.textContent.toLowerCase().includes(v));
+  });
+});
+const btn=document.getElementById('toggle');
+btn.addEventListener('click',()=>{
+  const d=document.documentElement.getAttribute('data-theme')==='dark';
+  document.documentElement.setAttribute('data-theme', d?'light':'dark');
+  btn.textContent=d?'深色':'浅色';
+});
+</script>
+</body>
+</html>
