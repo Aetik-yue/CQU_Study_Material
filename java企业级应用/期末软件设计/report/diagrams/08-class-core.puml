@@ -1,0 +1,58 @@
+@startuml
+!theme plain
+skinparam dpi 220
+skinparam defaultFontName "Microsoft YaHei"
+skinparam shadowing false
+
+title 核心微服务领域模型与设计模式类图
+
+interface ScorePolicy {
+  +computeTotal(ordinary, midTerm, experiment, finalExam) : BigDecimal
+  +computeGrade(total) : String
+  +weights() : BigDecimal[]
+}
+abstract class AbstractScorePolicy implements ScorePolicy
+class DefaultScorePolicy extends AbstractScorePolicy
+class ExperimentScorePolicy extends AbstractScorePolicy
+
+class ScorePolicyFactory {
+  -policies : Map<String, ScorePolicy>
+  +recalc(score : BizScore, courseType : String) : void
+  +weightsOf(courseType : String) : BigDecimal[]
+}
+
+class ScoreService {
+  -bizScoreMapper : BizScoreMapper
+  -metaFacade : AcademicMetaFacade
+  -outboxRelayService : OutboxRelayService
+  +update(scoreId, dto) : ScoreEntryVO
+  +publish(classId) : PublishResult
+}
+
+class AcademicMetaFacade {
+  -academicClient : AcademicInternalClient
+  +mapStudents(ids) : Map<Long, StudentMetaDTO>
+  +mapClasses(ids) : Map<Long, ClassMetaDTO>
+}
+
+class OutboxRelayService {
+  -outboxMapper : BizOutboxEventMapper
+  -authClient : AuthInternalClient
+  +enqueueNotification(userId, title, content, type) : void
+  +flushPendingNow() : void
+}
+
+class AiDiagnosisService {
+  -bizScoreMapper : BizScoreMapper
+  -metaFacade : AcademicMetaFacade
+  -gpaPolicy : GpaPolicy
+  +diagnoseStudent(studentId, targetGpa, credits) : StudentDiagnosisVO
+  +diagnoseClass(classId) : ClassDiagnosisVO
+}
+
+ScorePolicyFactory o-- ScorePolicy
+ScoreService --> ScorePolicyFactory
+ScoreService --> AcademicMetaFacade
+ScoreService --> OutboxRelayService
+AiDiagnosisService --> AcademicMetaFacade
+@enduml

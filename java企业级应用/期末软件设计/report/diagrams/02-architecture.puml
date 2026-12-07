@@ -1,0 +1,48 @@
+@startuml
+!theme plain
+skinparam dpi 220
+skinparam defaultFontName "Microsoft YaHei"
+skinparam shadowing false
+skinparam roundcorner 6
+skinparam componentStyle rectangle
+
+title GradeCloud 微服务软件总体架构图
+
+actor "管理员 / 教师 / 学生" as USER
+node "前端表现层 (Vue 3.5 + Element Plus + ECharts)" {
+  [SPA 动态路由界面\n(Gateway 静态托管)] as UI
+}
+
+node "服务治理与边缘接入层" {
+  [Netflix Eureka Server\n(:8761)] as EUREKA
+  [Spring Cloud Gateway WebFlux (:8080)\n边缘JWT验签 | 令牌桶限流 | HMAC签发\nX-Trace-Id追踪 | Resilience4j | Swagger聚合] as GW
+}
+
+node "业务微服务集群 (Spring Boot 3.5.7 + OpenFeign)" {
+  [gradecloud-auth (:8081)\n认证/RBAC/审计/SSE] as AUTH
+  [gradecloud-academic (:8082)\n学生/教师/课程/教学班] as ACAD
+  [gradecloud-score (:8083)\n成绩/排名/预警/Excel/AI诊断] as SCORE
+}
+
+database "MySQL 8.4 物理三库隔离" {
+  database "gradecloud_auth\n(9 张 sys_* 表)" as DB_AUTH
+  database "gradecloud_academic\n(4 张 biz_* 表)" as DB_ACAD
+  database "gradecloud_score\n(4 张表含 Outbox)" as DB_SCORE
+}
+
+USER --> UI
+UI --> GW : HTTPS / REST + SSE
+GW <--> EUREKA : 服务发现
+GW --> AUTH : lb://gradecloud-auth
+GW --> ACAD : lb://gradecloud-academic
+GW --> SCORE : lb://gradecloud-score
+
+ACAD <--> AUTH : OpenFeign (Saga建号/审计)
+ACAD --> SCORE : OpenFeign (删除引用守卫)
+SCORE <--> ACAD : OpenFeign + Caffeine (元数据聚合)
+SCORE --> AUTH : Outbox -> OpenFeign (通知/审计)
+
+AUTH --> DB_AUTH
+ACAD --> DB_ACAD
+SCORE --> DB_SCORE
+@enduml

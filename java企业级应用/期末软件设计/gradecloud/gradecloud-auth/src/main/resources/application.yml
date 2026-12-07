@@ -1,0 +1,64 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: gradecloud-auth
+  datasource:
+    url: jdbc:mysql://localhost:3306/gradecloud_auth?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: root
+    password: root
+    hikari:
+      maximum-pool-size: 10
+      connection-timeout: 8000
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:sql/schema.sql
+      data-locations: classpath:sql/data.sql
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: Asia/Shanghai
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    banner: false
+
+jwt:
+  secret: ${JWT_SECRET:gradecloud-jwt-secret-key-please-change-2026-cqu-03}
+  internal-secret: ${INTERNAL_SECRET:gradecloud-internal-hmac-zero-trust-secret-2026}
+  access-ttl-minutes: 120
+  refresh-ttl-days: 7
+
+gradeboot:
+  login:
+    max-fail: 5
+    lock-minutes: 10
+    captcha-enabled: ${CAPTCHA_ENABLED:true}
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+    registry-fetch-interval-seconds: 5
+  instance:
+    prefer-ip-address: true
+    lease-renewal-interval-in-seconds: 5
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true
+
+logging:
+  file:
+    name: logs/gradecloud-auth.log

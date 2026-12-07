@@ -1,0 +1,108 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: gradecloud-gateway
+  cloud:
+    gateway:
+      server:
+        webflux:
+          discovery:
+            locator:
+              enabled: true
+              lower-case-service-id: true
+          globalcors:
+            cors-configurations:
+              '[/**]':
+                allowedOrigins:
+                  - "http://localhost:5173"
+                allowedMethods: "*"
+                allowedHeaders: "*"
+          routes:
+            # 教学班成绩子路径优先路由至成绩微服务
+            - id: score-class-scores
+              uri: lb://gradecloud-score
+              order: -20
+              predicates:
+                - Path=/api/classes/*/scores,/api/classes/*/scores/**
+            # 认证、RBAC、通知、个人中心服务
+            - id: auth-service
+              uri: lb://gradecloud-auth
+              order: -10
+              predicates:
+                - Path=/api/auth/**,/api/rbac/**,/api/profile/**,/api/notifications/**
+            # 教务基础数据服务
+            - id: academic-service
+              uri: lb://gradecloud-academic
+              order: 0
+              predicates:
+                - Path=/api/students/**,/api/teachers/**,/api/courses/**,/api/classes/**
+            # 成绩、选课、排名、统计、预警、任务、仪表盘、AI诊断服务
+            - id: score-service
+              uri: lb://gradecloud-score
+              order: 0
+              predicates:
+                - Path=/api/selects/**,/api/scores/**,/api/my/**,/api/rank/**,/api/stats/**,/api/warnings/**,/api/tasks/**,/api/dashboard/**,/api/ai/**
+            # 聚合各微服务 OpenAPI JSON（供网关 Swagger UI 统一下拉切换）
+            - id: auth-docs
+              uri: lb://gradecloud-auth
+              order: 10
+              predicates:
+                - Path=/auth-docs/v3/api-docs
+              filters:
+                - RewritePath=/auth-docs/(?<segment>.*), /$\{segment}
+            - id: academic-docs
+              uri: lb://gradecloud-academic
+              order: 10
+              predicates:
+                - Path=/academic-docs/v3/api-docs
+              filters:
+                - RewritePath=/academic-docs/(?<segment>.*), /$\{segment}
+            - id: score-docs
+              uri: lb://gradecloud-score
+              order: 10
+              predicates:
+                - Path=/score-docs/v3/api-docs
+              filters:
+                - RewritePath=/score-docs/(?<segment>.*), /$\{segment}
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+    registry-fetch-interval-seconds: 5
+  instance:
+    prefer-ip-address: true
+    lease-renewal-interval-in-seconds: 5
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      scoreServiceDrill:
+        slidingWindowSize: 6
+        minimumNumberOfCalls: 3
+        failureRateThreshold: 50
+        waitDurationInOpenState: 10s
+        permittedNumberOfCallsInHalfOpenState: 2
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    urls:
+      - name: 1-认证权限服务(gradecloud-auth)
+        url: /auth-docs/v3/api-docs
+      - name: 2-教务主数据服务(gradecloud-academic)
+        url: /academic-docs/v3/api-docs
+      - name: 3-成绩与AI诊断服务(gradecloud-score)
+        url: /score-docs/v3/api-docs
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,gateway
+
+logging:
+  file:
+    name: logs/gradecloud-gateway.log

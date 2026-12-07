@@ -1,0 +1,127 @@
+@startuml
+!theme plain
+skinparam dpi 220
+skinparam defaultFontName "Microsoft YaHei"
+skinparam shadowing false
+skinparam linetype ortho
+
+title GradeCloud 物理三库隔离实体关系图 (Database-per-Service)
+
+package "DB1: gradecloud_auth (:8081)" {
+  entity sys_user {
+    * id : BIGINT <<PK>>
+    --
+    username : VARCHAR(50) <<UK>>
+    password : VARCHAR(128)
+    real_name : VARCHAR(50)
+    status : TINYINT
+  }
+  entity sys_role {
+    * id : BIGINT <<PK>>
+    --
+    code : VARCHAR(30) <<UK>>
+    data_scope : VARCHAR(10)
+  }
+  entity sys_permission {
+    * id : BIGINT <<PK>>
+    --
+    code : VARCHAR(50) <<UK>>
+    type : VARCHAR(10)
+    path : VARCHAR(100)
+  }
+  entity sys_notification {
+    * id : BIGINT <<PK>>
+    --
+    event_no : VARCHAR(64) <<UK>>
+    user_id : BIGINT
+    title : VARCHAR(100)
+    is_read : TINYINT
+  }
+  entity sys_audit_log {
+    * id : BIGINT <<PK>>
+    --
+    user_id : BIGINT
+    module : VARCHAR(30)
+    operation : VARCHAR(50)
+  }
+  sys_user }o--o{ sys_role : "sys_user_role"
+  sys_role }o--o{ sys_permission : "sys_role_permission"
+  sys_user ||--o{ sys_notification
+  sys_user ||--o{ sys_audit_log
+}
+
+package "DB2: gradecloud_academic (:8082)" {
+  entity biz_student {
+    * id : BIGINT <<PK>>
+    --
+    sno : VARCHAR(20) <<UK>>
+    name : VARCHAR(50)
+    admin_class : VARCHAR(20)
+    user_id : BIGINT
+  }
+  entity biz_teacher {
+    * id : BIGINT <<PK>>
+    --
+    tno : VARCHAR(20) <<UK>>
+    name : VARCHAR(50)
+    user_id : BIGINT
+  }
+  entity biz_course {
+    * id : BIGINT <<PK>>
+    --
+    cno : VARCHAR(20) <<UK>>
+    credit : DECIMAL(3,1)
+    course_type : VARCHAR(10)
+  }
+  entity biz_class {
+    * id : BIGINT <<PK>>
+    --
+    class_no : VARCHAR(30) <<UK>>
+    course_id : BIGINT
+    teacher_id : BIGINT
+    term : VARCHAR(20)
+  }
+  biz_course ||--o{ biz_class
+  biz_teacher ||--o{ biz_class
+}
+
+package "DB3: gradecloud_score (:8083)" {
+  entity biz_score {
+    * id : BIGINT <<PK>>
+    --
+    student_id : BIGINT
+    class_id : BIGINT
+    total : DECIMAL(5,1)
+    grade : VARCHAR(2)
+    status : TINYINT
+  }
+  entity biz_warning {
+    * id : BIGINT <<PK>>
+    --
+    student_id : BIGINT
+    class_id : BIGINT
+    warning_type : VARCHAR(20)
+    level : VARCHAR(10)
+    status : VARCHAR(10)
+  }
+  entity biz_task {
+    * id : BIGINT <<PK>>
+    --
+    task_no : VARCHAR(32) <<UK>>
+    status : VARCHAR(10)
+    operator_id : BIGINT
+  }
+  entity biz_outbox_event {
+    * id : BIGINT <<PK>>
+    --
+    event_no : VARCHAR(64) <<UK>>
+    status : VARCHAR(15)
+    retry_count : INT
+  }
+}
+
+biz_student ..o{ biz_score : "跨库逻辑外键 student_id"
+biz_class ..o{ biz_score : "跨库逻辑外键 class_id"
+sys_user ..o{ biz_student : "跨库绑定 user_id"
+sys_user ..o{ biz_teacher : "跨库绑定 user_id"
+@enduml

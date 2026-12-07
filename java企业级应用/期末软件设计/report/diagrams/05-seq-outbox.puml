@@ -1,0 +1,36 @@
+@startuml
+!theme plain
+skinparam dpi 220
+skinparam defaultFontName "Microsoft YaHei"
+skinparam shadowing false
+
+title 成绩发布 Transactional Outbox 跨服务最终一致性时序图
+
+actor 教师 as T
+participant "ScoreService\n(:8083)" as SS
+database "gradecloud_score\n(本地库)" as DB_S
+participant "OutboxRelayService\n& WarningEvaluator" as OB
+participant "AuthInternalClient\n(OpenFeign)" as FEIGN
+participant "AuthInternalController\n& SsePushService (:8081)" as AUTH
+database "gradecloud_auth\n(通知库)" as DB_A
+
+T -> SS : POST /api/scores/publish {classId}
+activate SS
+SS -> DB_S : SELECT ... FOR UPDATE 加行锁\n校验四分项齐全并更新 status=1
+SS -> DB_S : 同一事务 INSERT biz_outbox_event\n(eventNo, status='PENDING')
+SS -> SS : 发布 ScorePublishedEvent
+SS --> T : 返回发布成功条数
+deactivate SS
+
+== 事务提交后 (AFTER_COMMIT 异步线程) ==
+SS -> OB : 触发 ScorePublishedListener & WarningEvaluator
+activate OB
+OB -> DB_S : 评估不及格/GPA预警并写入新 WARN 事件
+OB -> FEIGN : flushPendingNow() 推送通知
+FEIGN -> AUTH : POST /internal/notifications (带 eventNo)
+AUTH -> DB_A : INSERT sys_notification (uk_event_no 幂等去重)
+AUTH -> AUTH : SsePushService.push() 实时推送前端铃铛
+AUTH --> FEIGN : 200 OK
+OB -> DB_S : UPDATE biz_outbox_event SET status='SENT'
+deactivate OB
+@enduml

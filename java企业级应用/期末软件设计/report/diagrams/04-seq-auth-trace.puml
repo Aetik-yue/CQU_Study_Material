@@ -1,0 +1,28 @@
+@startuml
+!theme plain
+skinparam dpi 220
+skinparam defaultFontName "Microsoft YaHei"
+skinparam shadowing false
+
+title 端到端请求与零信任 HMAC 防绕过鉴权时序图
+
+actor 用户 as U
+participant "Gateway\nSecurityFilter" as GW
+participant "gradecloud-auth\nAuthInternal" as AUTH
+participant "gradecloud-score\nContextInterceptor" as INT
+participant "PermissionAspect\n& Controller" as CTL
+
+U -> GW : GET /api/ai/diagnosis/student\nAuthorization: Bearer <JWT>
+GW -> GW : 1. 生成 X-Trace-Id (16位)\n2. 单IP令牌桶限流 (80/s)\n3. 清洗伪造 X-User-* 头
+GW -> GW : 4. JJWT HS256 边缘验签\n5. 生成 HMAC-SHA256 X-Internal-Sign
+GW -> INT : 转发请求 + X-User-Id / X-Internal-Ts / X-Internal-Sign
+INT -> INT : 校验 X-Internal-Sign 与 5 分钟时间窗\n(直连下游无签名则立即 403 拒绝)
+INT -> AUTH : OpenFeign getUserAuth(userId) (Caffeine 缓存)
+AUTH --> INT : UserAuthDTO (roles, permissions, dataScope)
+INT -> INT : 写入 UserContext ThreadLocal
+INT -> CTL : 放行至业务方法
+CTL -> CTL : AOP @RequiresPermission & DataScope 校验
+CTL --> GW : Result<StudentDiagnosisVO>
+GW -> GW : 记录 TraceRecord 至 MetricsStore
+GW --> U : 200 OK (响应头附 X-Trace-Id)
+@enduml

@@ -1,0 +1,412 @@
+/**
+ * 全局设计系统「学籍公文」(M11 视觉重构,概念稿 concept-c)。
+ *
+ * 设计立场(对照 M10 Aurora 的"AI 味"诊断,ui-beautify.md 调研口径):
+ *   - 零渐变 / 零玻璃拟态 / 零光晕——公文不用这些;
+ *   - 主色藏青 #16233C,辅助金线 #A98B2F,朱砂印 #A2352C,纸面米色 #F8F4E9;
+ *   - 标题用衬线(Noto Serif SC,离线回退宋体),正文无衬线;
+ *   - 圆角收敛到 0~3px,阴影只保留弹层一处极浅投影;
+ *   - 表格走"公文表格"口径:米色表头 + 横向细线,行不加彩。
+ *
+ * 分层:1) 设计令牌(浅/深两套) 2) Element Plus 变量成组覆盖(主色及其派生
+ * light-3/5/7/8/9 + dark-2 必须成组,官方 Theming 口径) 3) EP 组件精修
+ * 4) keyframes 动效(少量克制动效) 5) 工具类(印章/金线/衬线标题)。
+ * 本文件必须在 element-plus dark css-vars 之后引入(main.js 已保证顺序)。
+ */
+
+/* ------------------------------------------------ 1. 设计令牌 */
+:root {
+  --gb-navy: #16233c;
+  --gb-navy-2: #1d2e4f;
+  --gb-parch: #f8f4e9;
+  --gb-parch-2: #f2ecd9;
+  --gb-card: #fffdf7;
+  --gb-ink: #22262e;
+  --gb-dim: #7c7a6e;
+  --gb-gold: #a98b2f;
+  --gb-gold-2: #c8ae67;
+  --gb-line: #e2d9bc;
+  --gb-line-2: #efe8d2;
+  --gb-seal: #a2352c;
+  --gb-serif: "Noto Serif SC", "SimSun", serif;
+  --gb-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+html.dark {
+  --gb-navy: #101827;
+  --gb-navy-2: #16223b;
+  --gb-parch: #101827;
+  --gb-parch-2: #131d31;
+  --gb-card: #16223b;
+  --gb-ink: #e8e4d8;
+  --gb-dim: #8f8b7c;
+  --gb-gold: #c8ae67;
+  --gb-gold-2: #a98b2f;
+  --gb-line: #2a3147;
+  --gb-line-2: #202a40;
+  --gb-seal: #c26156;
+}
+
+/* ----------------------- 2. Element Plus 变量成组覆盖(浅色) */
+:root {
+  --el-color-primary: #16233c;
+  --el-color-primary-light-3: #3d4c6b;
+  --el-color-primary-light-5: #6b7690;
+  --el-color-primary-light-7: #99a1b4;
+  --el-color-primary-light-8: #c0c5d1;
+  --el-color-primary-light-9: #e6e8ee;
+  --el-color-primary-dark-2: #101a2e;
+  /* danger 全套换朱砂印色(公文"已发布/警告"口径,标签/按钮随之统一) */
+  --el-color-danger: #a2352c;
+  --el-color-danger-light-3: #be726c;
+  --el-color-danger-light-5: #d19a95;
+  --el-color-danger-light-7: #e4c3bf;
+  --el-color-danger-light-8: #edd5d2;
+  --el-color-danger-light-9: #f6eae8;
+  --el-color-danger-dark-2: #822922;
+  --el-border-radius-base: 3px;
+  --el-border-radius-small: 2px;
+  --el-bg-color-page: #f8f4e9;
+}
+
+/* ----------------------- 2. Element Plus 变量成组覆盖(深色) */
+html.dark {
+  --el-color-primary: #c8ae67;
+  --el-color-primary-light-3: #9c8748;
+  --el-color-primary-light-5: #6f6134;
+  --el-color-primary-light-7: #4a4225;
+  --el-color-primary-light-8: #33301f;
+  --el-color-primary-light-9: #262319;
+  --el-color-primary-dark-2: #d9c489;
+  --el-color-danger: #c26156;
+  --el-color-danger-light-3: #9e5349;
+  --el-color-danger-light-5: #6f3e37;
+  --el-color-danger-light-7: #4a2a25;
+  --el-color-danger-light-8: #33201d;
+  --el-color-danger-light-9: #261a17;
+  --el-color-danger-dark-2: #d17970;
+  --el-bg-color: #16223b;
+  --el-bg-color-overlay: #1b2846;
+  --el-bg-color-page: #101827;
+  --el-border-color: #2a3147;
+  --el-border-color-light: #232c46;
+  --el-border-color-lighter: #1e2940;
+  --el-fill-color-light: #1b2740;
+  --el-fill-color-lighter: #16223b;
+}
+
+/* ------------------------------------------------ 3. EP 组件精修 */
+
+/* 纸面底色:纯米色纸面(无极光无纹理),深色为夜航蓝 */
+body {
+  min-height: 100vh;
+  background: var(--el-bg-color-page);
+}
+
+/* 标题类全局默认继承公文衬线(h1-h4 由页面自行加 .serif 类亦可) */
+.el-card {
+  border-radius: 0;
+  border: 1px solid var(--gb-line);
+  box-shadow: none;
+  transition: border-color 0.2s var(--gb-ease);
+}
+
+/* 卡片 hover:不做上浮/阴影,只描边加深(公文克制口径) */
+.el-card.is-hover-shadow:hover {
+  border-color: var(--gb-gold);
+  box-shadow: none;
+}
+
+.el-card__header {
+  border-bottom: 1px solid var(--gb-line);
+  font-weight: 700;
+  color: var(--gb-navy);
+}
+
+html.dark .el-card__header {
+  color: var(--gb-ink);
+}
+
+/* 主按钮(实心):藏青纯色 + 米金字,无渐变无发光;按压无缩放(公文稳重) */
+.el-button--primary:not(.is-plain):not(.is-link):not(.is-text):not(.is-disabled) {
+  background: var(--gb-navy);
+  border-color: var(--gb-navy);
+  color: #efe3bc;
+  letter-spacing: 0.14em;
+}
+
+html.dark .el-button--primary:not(.is-plain):not(.is-link):not(.is-text):not(.is-disabled) {
+  background: var(--gb-gold);
+  border-color: var(--gb-gold);
+  color: #16223b;
+}
+
+.el-button--primary:not(.is-plain):not(.is-link):not(.is-text):not(.is-disabled):hover {
+  background: var(--gb-navy-2);
+  border-color: var(--gb-navy-2);
+  color: #efe3bc;
+}
+
+html.dark .el-button--primary:not(.is-plain):not(.is-link):not(.is-text):not(.is-disabled):hover {
+  background: #d9c489;
+  border-color: #d9c489;
+  color: #16223b;
+}
+
+/* 危险按钮 = 朱砂印色 */
+.el-button--danger:not(.is-plain):not(.is-link):not(.is-text):not(.is-disabled) {
+  background: var(--gb-seal);
+  border-color: var(--gb-seal);
+}
+
+/* 输入聚焦:金线描边(无光晕) */
+.el-input__wrapper.is-focus,
+.el-select__wrapper.is-focused,
+.el-textarea__inner:focus {
+  box-shadow: 0 0 0 1px var(--gb-gold) inset;
+}
+
+/* 公文表格:米色表头 + 横向细线;行悬浮仅微纸色加深,不用品牌色 */
+.el-table th.el-table__cell {
+  font-weight: 700;
+  background-color: var(--gb-line-2);
+  color: var(--gb-navy);
+  letter-spacing: 0.08em;
+}
+
+html.dark .el-table th.el-table__cell {
+  color: var(--gb-ink);
+}
+
+.el-table {
+  --el-table-row-hover-bg-color: rgba(169, 139, 47, 0.06);
+}
+
+html.dark .el-table {
+  --el-table-row-hover-bg-color: rgba(200, 174, 103, 0.08);
+}
+
+/* 弹层:方角 + 极浅投影(全站唯一允许的阴影) */
+.el-overlay {
+  background-color: rgba(22, 35, 60, 0.45);
+}
+
+html.dark .el-overlay {
+  background-color: rgba(4, 8, 16, 0.62);
+}
+
+.el-dialog {
+  border-radius: 0;
+  box-shadow: 0 24px 60px -24px rgba(9, 16, 32, 0.5);
+}
+
+.el-message-box {
+  border-radius: 0;
+}
+
+/* 消息提示:方角纸片(不做胶囊) */
+.el-message {
+  border-radius: 0;
+  border: 1px solid var(--gb-line);
+  box-shadow: 0 10px 30px -14px rgba(9, 16, 32, 0.4);
+}
+
+/* 细滚动条 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(124, 122, 110, 0.35);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(124, 122, 110, 0.55);
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* 统计数字:等宽数字防跳动 */
+.el-statistic__number {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ------------------------------------------------ 4. 动效(克制) */
+
+@keyframes gb-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes gb-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(162, 53, 44, 0.4);
+  }
+
+  70% {
+    box-shadow: 0 0 0 6px rgba(162, 53, 44, 0);
+  }
+
+  100% {
+    box-shadow: 0 0 0 0 rgba(162, 53, 44, 0);
+  }
+}
+
+@keyframes gb-swing {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+
+  18% {
+    transform: rotate(12deg);
+  }
+
+  38% {
+    transform: rotate(-9deg);
+  }
+
+  58% {
+    transform: rotate(6deg);
+  }
+
+  78% {
+    transform: rotate(-3deg);
+  }
+}
+
+@keyframes gb-pop {
+  0% {
+    transform: scale(0.7);
+    opacity: 0;
+  }
+
+  60% {
+    transform: scale(1.06);
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes gb-shine {
+  from {
+    transform: translateX(-130%) skewX(-18deg);
+  }
+
+  to {
+    transform: translateX(240%) skewX(-18deg);
+  }
+}
+
+/* 路由切换:短促淡入(MainLayout router-view 全局类) */
+.gb-page-enter-active {
+  animation: gb-fade-up 0.22s var(--gb-ease) both;
+}
+
+.gb-page-leave-active {
+  transition: opacity 0.12s ease;
+}
+
+.gb-page-leave-to {
+  opacity: 0;
+}
+
+/* ------------------------------------------------ 5. 工具类 */
+
+/* 公文衬线标题 */
+.gb-serif {
+  font-family: var(--gb-serif);
+  letter-spacing: 0.06em;
+}
+
+/* 朱砂印章框(已发布/状态印) */
+.gb-seal-tag {
+  display: inline-block;
+  border: 1.5px solid var(--gb-seal);
+  color: var(--gb-seal);
+  font-size: 11px;
+  padding: 2px 10px;
+  letter-spacing: 0.18em;
+  font-weight: 600;
+}
+
+/* 金色虚线框(草稿印) */
+.gb-draft-tag {
+  display: inline-block;
+  border: 1px dashed var(--gb-gold);
+  color: var(--gb-gold);
+  font-size: 11px;
+  padding: 2px 10px;
+  letter-spacing: 0.18em;
+}
+
+/* 名次圆章:金圈 navy 数字;第 1 名朱砂底 */
+.gb-medal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1.5px solid var(--gb-gold);
+  color: var(--gb-navy);
+  font-family: var(--gb-serif);
+  font-weight: 700;
+  font-size: 12.5px;
+}
+
+html.dark .gb-medal {
+  color: var(--gb-ink);
+}
+
+.gb-medal-1 {
+  background: var(--gb-seal);
+  border-color: var(--gb-seal);
+  color: #f8f4e9;
+}
+
+.gb-medal-2,
+.gb-medal-3 {
+  background: transparent;
+}
+
+/* 金色顶线卡(统计卡口径) */
+.gb-goldtop {
+  border-top: 3px solid var(--gb-gold);
+}
+
+/* 金色细分隔线 */
+.gb-hairline {
+  border: none;
+  border-top: 1px solid var(--gb-line);
+}
+
+/* 等宽数字 */
+.gb-num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 无障碍:偏好减少动效时全量降级 */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

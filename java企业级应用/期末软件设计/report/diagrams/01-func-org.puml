@@ -1,0 +1,53 @@
+@startuml
+!theme plain
+skinparam dpi 220
+skinparam defaultFontName "Microsoft YaHei"
+skinparam shadowing false
+skinparam roundcorner 6
+skinparam packageBackgroundColor #F7F9FC
+skinparam packageBorderColor #1D2E4F
+skinparam componentBackgroundColor #FFFFFF
+skinparam componentBorderColor #3D4C6B
+
+title GradeCloud 基于 Spring Cloud 微服务架构的系统功能组织图
+
+package "接入与治理层 (Gateway :8080 & Eureka :8761)" {
+  [统一边缘网关] as GW
+  [Eureka 注册中心] as REG
+  [微服务治理中心\n/ops/governance] as GOV
+  [OpenAPI 聚合文档] as DOC
+}
+
+package "认证与权限中心 (gradecloud-auth :8081)" {
+  [登录/双Token轮换] as AUTH
+  [RBAC 动态菜单权限] as RBAC
+  [集中式审计日志] as AUDIT
+  [SSE 实时通知推送] as SSE
+}
+
+package "教务主数据中心 (gradecloud-academic :8082)" {
+  [学生/教师档案管理] as STU
+  [课程/教学班排课] as CLS
+  [Saga 绑定账号协同] as SAGA
+  [删除引用远程守卫] as GUARD
+}
+
+package "成绩与智能计算中心 (gradecloud-score :8083)" {
+  [选课/退课管理] as SEL
+  [四分项策略录分与发布] as SCR
+  [窗口排名与 GPA 排名] as RNK
+  [学业预警与 Excel 导入导出] as WRN
+  [Outbox 事务消息中继] as OBX
+  [AI 智能学业诊断引擎] as AI
+}
+
+GW --> AUTH
+GW --> STU
+GW --> SCR
+GW --> GOV
+GW --> DOC
+REG ..> GW : 服务发现
+SCR --> OBX : 发布事件
+OBX --> SSE : 幂等推送
+SCR --> AI : Z-Score/GPA 推演
+@enduml

@@ -1,0 +1,38 @@
+@startuml
+!theme plain
+skinparam dpi 220
+skinparam defaultFontName "Microsoft YaHei"
+skinparam shadowing false
+
+title Resilience4j 熔断降级与容错演练流程活动图
+
+start
+:请求进入 Gateway 或 OpenFeign 客户端;
+:检查熔断器当前状态机;
+if (状态 == OPEN ?) then (是)
+  if (已超过 waitDurationInOpenState 10s ?) then (是)
+    :流转至 HALF_OPEN 半开状态\n允许 2 次探测调用;
+  else (否)
+    :直接短路拒绝 (CallNotPermittedException);
+    :执行 FallbackFactory 降级逻辑\n返回 503 友好提示或空统计;
+    stop
+  endif
+else (CLOSED / HALF_OPEN)
+endif
+
+:发起真实远程调用 (WebClient / Feign);
+if (响应正常且未超时 ?) then (是)
+  :记录成功指标至滑动窗口 (size=6);
+  if (当前为 HALF_OPEN 且探测全成功 ?) then (是)
+    :熔断器恢复 CLOSED 闭合态;
+  endif
+  :返回真实业务数据;
+else (否：超时 / 503 故障注入)
+  :记录失败调用并计算窗口失败率;
+  if (调用数 >= 3 且失败率 >= 50% ?) then (是)
+    :触发熔断：状态跳变为 OPEN;
+  endif
+  :执行降级兜底 (快速失败提示);
+endif
+stop
+@enduml

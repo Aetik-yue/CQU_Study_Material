@@ -1,0 +1,49 @@
+@startuml
+!theme plain
+skinparam dpi 220
+skinparam defaultFontName "Microsoft YaHei"
+skinparam shadowing false
+
+title GradeCloud Maven 多模块包依赖关系图
+
+package "com.cqu:gradecloud (父POM)" {
+  package "gradecloud-common" as COMMON {
+    [common (Result/ErrorCode/Page)]
+    [security (JWT/PBKDF2/InternalSignUtil)]
+  }
+
+  package "gradecloud-api" as API {
+    [api.client (Feign契约)]
+    [api.dto (跨服务DTO)]
+    [api.fallback (Resilience4j)]
+    [api.support (拦截器/切面/审计)]
+  }
+
+  package "gradecloud-registry" as REG {
+    [registry (Eureka Server)]
+  }
+
+  package "gradecloud-gateway" as GW {
+    [gateway.filter (边缘鉴权/限流)]
+    [gateway.governance (治理聚合)]
+  }
+
+  package "gradecloud-auth" as AUTH {
+    [auth / rbac / notify / profile]
+  }
+
+  package "gradecloud-academic" as ACAD {
+    [biz (Student/Teacher/Course/Class)]
+  }
+
+  package "gradecloud-score" as SCORE {
+    [biz.score / warn / stats / task / outbox / ai]
+  }
+}
+
+API --> COMMON
+GW --> COMMON
+AUTH --> API
+ACAD --> API
+SCORE --> API
+@enduml

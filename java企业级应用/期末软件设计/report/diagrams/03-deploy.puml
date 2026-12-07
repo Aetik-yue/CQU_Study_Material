@@ -1,0 +1,47 @@
+@startuml
+!theme plain
+skinparam dpi 220
+skinparam defaultFontName "Microsoft YaHei"
+skinparam shadowing false
+
+title GradeCloud 多库物理隔离部署拓扑图
+
+node "客户端浏览器" as CLI
+
+node "Windows 宿主机 / JVM 进程集群" {
+  node "JVM 1 :8761" {
+    [gradecloud-registry\nEureka Server] as R
+  }
+  node "JVM 2 :8080" {
+    [gradecloud-gateway\nWebFlux + SPA静态资源] as G
+  }
+  node "JVM 3 :8081" {
+    [gradecloud-auth\nAuth/RBAC/Audit/SSE] as A
+  }
+  node "JVM 4 :8082" {
+    [gradecloud-academic\nStudent/Teacher/Course/Class] as C
+  }
+  node "JVM 5 :8083" {
+    [gradecloud-score\nScore/Rank/Warn/Outbox/AI] as S
+  }
+}
+
+node "MySQL 8.4.11 (:3306)" {
+  database "gradecloud_auth" as DA
+  database "gradecloud_academic" as DC
+  database "gradecloud_score" as DS
+}
+
+CLI --> G : HTTP :8080
+G --> A : 8081 (X-Internal-Sign)
+G --> C : 8082 (X-Internal-Sign)
+G --> S : 8083 (X-Internal-Sign)
+A ..> R : 心跳注册 5s
+C ..> R : 心跳注册 5s
+S ..> R : 心跳注册 5s
+G ..> R : 拉取注册表 5s
+
+A --> DA : HikariCP
+C --> DC : HikariCP
+S --> DS : HikariCP
+@enduml
