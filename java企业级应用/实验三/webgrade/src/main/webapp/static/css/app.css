@@ -1,0 +1,538 @@
+/* ============================================================
+   webgrade 设计系统 v2 —— 基于 Tabler 1.7 (MIT) 深度定制
+   高级感要点：渐变侧栏 / 毛玻璃顶栏 / 层叠阴影卡片 / 微动效
+   ============================================================ */
+
+:root {
+    --wg-sidebar-w: 244px;
+    --wg-primary: #206bc4;
+    --wg-primary-dark: #1a5aa8;
+    --wg-sidebar-bg-1: #101828;
+    --wg-sidebar-bg-2: #1b2537;
+    --wg-card-r: 14px;
+}
+
+/* ==================== 布局骨架 ==================== */
+body.wg-layout {
+    display: flex;
+    min-height: 100vh;
+    margin: 0;
+    background: var(--tblr-body-bg, #f6f8fb);
+}
+
+.wg-main {
+    flex: 1;
+    min-width: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.wg-content {
+    padding: 22px 26px 48px;
+    max-width: 1400px;
+    width: 100%;
+    margin: 0 auto;
+    flex: 1 0 auto; /* 内容不足一屏时把 footer 沉到视口底（评审：短页面页脚悬空） */
+    animation: wgFadeUp .35s ease both;
+}
+
+/* 角色管理：点击左侧角色行后高亮对应权限卡（评审：列表与面板归属不明） */
+.wg-card:target {
+    border-color: #206bc4;
+    box-shadow: 0 0 0 3px rgba(32, 107, 196, .15);
+    transition: box-shadow .2s ease, border-color .2s ease;
+}
+
+@keyframes wgFadeUp {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: none; }
+}
+
+/* ==================== 侧边栏（Linear 风格深色玻璃） ==================== */
+.wg-sidebar {
+    width: var(--wg-sidebar-w);
+    flex-shrink: 0;
+    height: 100vh;
+    position: sticky;
+    top: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    color: #a9b6cd;
+    background:
+        radial-gradient(560px 300px at -30% -6%, rgba(59, 130, 246, .28), transparent 62%),
+        radial-gradient(420px 260px at 130% 12%, rgba(139, 92, 246, .20), transparent 60%),
+        radial-gradient(520px 320px at -40% 108%, rgba(14, 165, 167, .14), transparent 62%),
+        linear-gradient(178deg, #0c1322 0%, #111a2c 46%, #0d1524 100%);
+    box-shadow:
+        1px 0 0 rgba(148, 163, 184, .10),
+        10px 0 32px -8px rgba(2, 6, 23, .55);
+    scrollbar-width: thin;
+    scrollbar-color: rgba(148, 163, 184, .22) transparent;
+}
+
+/* 极淡网格纹理（提高质感） */
+.wg-sidebar::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(148, 163, 184, .045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, .045) 1px, transparent 1px);
+    background-size: 26px 26px;
+    mask-image: linear-gradient(180deg, rgba(0,0,0,.9), rgba(0,0,0,.25) 55%, transparent);
+    -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,.9), rgba(0,0,0,.25) 55%, transparent);
+    pointer-events: none;
+}
+
+/* ---- 品牌区 ---- */
+.wg-sidebar .brand {
+    position: relative;
+    padding: 20px 18px 16px;
+    border-bottom: 1px solid transparent;
+    border-image: linear-gradient(90deg, transparent, rgba(148,163,184,.28), transparent) 1;
+    margin-bottom: 2px;
+}
+
+.wg-sidebar .brand .logo {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    font-size: 1.35rem;
+    color: #fff;
+    background: linear-gradient(135deg, #2563eb 0%, #4f46e5 55%, #7c3aed 100%);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, .35),
+        0 8px 20px -4px rgba(67, 88, 220, .65);
+    transition: transform var(--wg-t-fast, .18s cubic-bezier(.4,0,.2,1)), box-shadow var(--wg-t-fast);
+}
+.wg-sidebar .brand:hover .logo {
+    transform: translateY(-1px) rotate(-3deg);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, .4),
+        0 10px 26px -4px rgba(79, 70, 229, .8);
+}
+
+.wg-sidebar .brand .title {
+    color: #f1f5f9;
+    font-weight: 700;
+    font-size: .9rem;
+    line-height: 1.35;
+    letter-spacing: .01em;
+}
+
+.wg-sidebar .brand .sub {
+    color: #556483;
+    font-size: .66rem;
+    margin-top: 3px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+/* ---- 菜单区 ---- */
+.wg-menu {
+    padding: 10px 12px 16px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.wg-menu .group-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #46536e;
+    font-size: .66rem;
+    font-weight: 700;
+    letter-spacing: .16em;
+    padding: 16px 10px 7px;
+    white-space: nowrap;
+}
+/* 分组标题两侧渐变装饰线 */
+.wg-menu .group-label::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(148, 163, 184, .22), transparent);
+}
+
+.wg-menu a.item {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    color: #a9b6cd;
+    text-decoration: none;
+    padding: 9px 12px;
+    border-radius: 10px;
+    font-size: .875rem;
+    margin: 2px 0;
+    position: relative;
+    transition: color .18s var(--wg-ease, ease), transform .18s var(--wg-ease, ease);
+}
+
+/* hover 滑入玻璃层（替代直接 background，过渡更顺滑） */
+.wg-menu a.item::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(90deg, rgba(148, 163, 184, .14), rgba(148, 163, 184, .05));
+    opacity: 0;
+    transform: scaleX(.92);
+    transform-origin: left center;
+    transition: opacity .18s var(--wg-ease, ease), transform .18s var(--wg-ease, ease);
+    pointer-events: none;
+}
+.wg-menu a.item:hover::before {
+    opacity: 1;
+    transform: scaleX(1);
+}
+
+.wg-menu a.item i {
+    position: relative;
+    z-index: 1;
+    font-size: 1.15rem;
+    width: 22px;
+    text-align: center;
+    color: #7c8db0;
+    transition: color .18s, transform .18s var(--wg-ease, ease);
+}
+.wg-menu a.item .txt { position: relative; z-index: 1; }
+
+.wg-menu a.item:hover {
+    color: #e8edf6;
+    transform: translateX(2px);
+}
+.wg-menu a.item:hover i { color: #93b4f8; }
+
+/* active：玻璃胶囊 + 发光指示条 + 右侧光点 */
+.wg-menu a.item.active {
+    color: #fff;
+    font-weight: 600;
+}
+.wg-menu a.item.active::before {
+    opacity: 1;
+    transform: scaleX(1);
+    background: linear-gradient(90deg, rgba(59, 130, 246, .32), rgba(59, 130, 246, .10));
+    box-shadow:
+        inset 0 0 0 1px rgba(96, 165, 250, .30),
+        inset 0 1px 0 rgba(255, 255, 255, .10);
+}
+.wg-menu a.item.active i { color: #7db2ff; }
+.wg-menu a.item.active::after {
+    content: "";
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    transform: translateY(-50%);
+    background: #60a5fa;
+    box-shadow: 0 0 8px 2px rgba(96, 165, 250, .65);
+}
+
+/* active 左侧发光指示条（贴侧栏外沿） */
+.wg-menu a.item.active .txt::before {
+    content: "";
+    position: absolute;
+    left: -12px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 3px;
+    height: 18px;
+    border-radius: 3px;
+    background: linear-gradient(180deg, #60a5fa, #3b82f6);
+    box-shadow: 0 0 10px rgba(96, 165, 250, .8);
+}
+
+/* ---- 底部状态条 ---- */
+.wg-sidebar-foot {
+    margin-top: auto;
+    padding: 12px 16px 14px;
+    border-top: 1px solid transparent;
+    border-image: linear-gradient(90deg, transparent, rgba(148,163,184,.22), transparent) 1;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: .72rem;
+    color: #556483;
+    letter-spacing: .04em;
+}
+.wg-sidebar-foot .pulse {
+    position: relative;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #34d399;
+    flex-shrink: 0;
+}
+.wg-sidebar-foot .pulse::after {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    border: 1px solid rgba(52, 211, 153, .6);
+    animation: wgPing 2s cubic-bezier(0, 0, .2, 1) infinite;
+}
+@keyframes wgPing {
+    0% { transform: scale(.6); opacity: .9; }
+    80%, 100% { transform: scale(1.9); opacity: 0; }
+}
+.wg-sidebar-foot .ver { margin-left: auto; font-variant-numeric: tabular-nums; }
+
+/* ==================== 顶栏（毛玻璃） ==================== */
+.wg-topbar {
+    background: color-mix(in srgb, var(--tblr-body-bg, #f6f8fb) 78%, transparent);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--tblr-border-color, #e6e8eb);
+    padding: 10px 26px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.wg-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: inline-grid;
+    place-items: center;
+    color: #fff;
+    font-size: .8rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #206bc4, #7c3aed);
+    box-shadow: 0 2px 8px rgba(32,107,196,.4);
+}
+
+.wg-icon-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    display: inline-grid;
+    place-items: center;
+    border: 1px solid var(--tblr-border-color, #e6e8eb);
+    background: var(--tblr-bg-surface, #fff);
+    color: var(--tblr-secondary, #5f6b7d);
+    text-decoration: none;
+    position: relative;
+    transition: all .18s;
+}
+
+.wg-icon-btn:hover { border-color: var(--wg-primary); color: var(--wg-primary); transform: translateY(-1px); }
+
+.wg-icon-btn .badge {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    font-size: .62rem;
+}
+
+/* ==================== 卡片 ==================== */
+.wg-card {
+    border: 1px solid var(--tblr-border-color, #e6e8eb);
+    border-radius: var(--wg-card-r);
+    background: var(--tblr-bg-surface, #fff);
+    box-shadow: 0 1px 2px rgba(16, 24, 40, .04), 0 8px 24px -12px rgba(16, 24, 40, .12);
+    transition: box-shadow .2s ease, transform .2s ease;
+}
+
+.wg-card:hover {
+    box-shadow: 0 2px 4px rgba(16, 24, 40, .05), 0 16px 36px -14px rgba(16, 24, 40, .18);
+}
+
+/* 悬浮上浮的卡片（班级卡片/选课大厅） */
+.wg-hover-lift:hover { transform: translateY(-3px); }
+
+/* ==================== 指标卡（渐变+光斑） ==================== */
+.wg-stat {
+    position: relative;
+    border-radius: var(--wg-card-r);
+    padding: 18px 20px;
+    color: #fff;
+    height: 100%;
+    overflow: hidden;
+    box-shadow: 0 10px 24px -10px rgba(16, 24, 40, .35);
+}
+
+.wg-stat::after {
+    content: "";
+    position: absolute;
+    right: -28px;
+    top: -28px;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.14);
+}
+
+.wg-stat .num {
+    font-size: 1.8rem;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -.01em;
+}
+
+.wg-stat .label {
+    opacity: .85;
+    font-size: .8rem;
+    margin-top: 2px;
+}
+
+.wg-stat .ico {
+    position: absolute;
+    right: 16px;
+    bottom: 12px;
+    font-size: 2rem;
+    opacity: .3;
+    z-index: 1;
+}
+
+.wg-blue   { background: linear-gradient(135deg, #206bc4, #4299e1); }
+.wg-green  { background: linear-gradient(135deg, #0ca678, #38d9a9); }
+.wg-orange { background: linear-gradient(135deg, #e8590c, #ffa94d); }
+.wg-purple { background: linear-gradient(135deg, #6741d9, #9775fa); }
+.wg-red    { background: linear-gradient(135deg, #e03131, #ff6b6b); }
+.wg-dark   { background: linear-gradient(135deg, #101828, #343a40); }
+
+/* ==================== 表格 ==================== */
+.table.wg-table thead th {
+    font-size: .72rem;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: var(--tblr-secondary, #5f6b7d);
+    font-weight: 700;
+    white-space: nowrap;
+    border-bottom-width: 1px;
+}
+
+.table.wg-table tbody td {
+    vertical-align: middle;
+    font-size: .88rem;
+}
+
+.table.wg-table tbody tr {
+    transition: background .15s;
+}
+
+/* ==================== 按钮 & 徽章微调 ==================== */
+.btn { border-radius: 9px; font-size: .875rem; }
+.btn-sm { border-radius: 8px; }
+
+/* Tabler 的 .badge 字色跟随主题变量，实色底徽章在浅色主题下字色过浅 —— 显式提亮 */
+.badge.bg-primary, .badge.bg-secondary, .badge.bg-success, .badge.bg-danger,
+.badge.bg-warning:not(.text-dark), .badge.bg-info:not(.text-dark), .badge.bg-dark {
+    color: #fff !important;
+}
+
+.btn-primary {
+    --tblr-btn-bg: var(--wg-primary);
+    --tblr-btn-border-color: var(--wg-primary);
+    --tblr-btn-hover-bg: var(--wg-primary-dark);
+    box-shadow: 0 4px 12px -4px rgba(32, 107, 196, .5);
+}
+
+/* ==================== 分页 ==================== */
+.wg-pagination .page-link {
+    border-radius: 9px;
+    margin: 0 2px;
+    border: none;
+    color: var(--tblr-secondary, #5f6b7d);
+}
+
+.wg-pagination .page-item.active .page-link {
+    background: var(--wg-primary);
+    color: #fff;
+    box-shadow: 0 4px 10px -3px rgba(32,107,196,.6);
+}
+
+/* ==================== 登录页 ==================== */
+.wg-login-page {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background:
+        radial-gradient(900px 500px at 85% -10%, rgba(103, 65, 217, .55), transparent 55%),
+        radial-gradient(900px 600px at -10% 110%, rgba(32, 107, 196, .6), transparent 55%),
+        linear-gradient(160deg, #0b1220 0%, #101828 55%, #17223b 100%);
+}
+
+.wg-login-card {
+    width: 100%;
+    max-width: 420px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, .07);
+    border: 1px solid rgba(255, 255, 255, .12);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow: 0 24px 80px -24px rgba(0, 0, 0, .6);
+    color: #e6eaf2;
+}
+
+.wg-login-card .form-control,
+.wg-login-card .form-select {
+    background: rgba(255,255,255,.08);
+    border-color: rgba(255,255,255,.16);
+    color: #f2f5fa;
+}
+
+.wg-login-card .form-control::placeholder { color: rgba(230, 234, 242, .45); }
+.wg-login-card .form-control:focus {
+    background: rgba(255,255,255,.12);
+    border-color: #4299e1;
+    box-shadow: 0 0 0 .2rem rgba(66, 153, 225, .25);
+    color: #fff;
+}
+
+.wg-login-card .form-label { color: #b9c4d8; }
+.wg-login-card .form-check-label { color: #b9c4d8; }
+.wg-login-card .input-group-text { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.16); color: #b9c4d8; }
+
+.wg-login-logo {
+    width: 64px;
+    height: 64px;
+    border-radius: 18px;
+    display: grid;
+    place-items: center;
+    font-size: 2rem;
+    margin: 0 auto 14px;
+    color: #fff;
+    background: linear-gradient(135deg, #206bc4, #7c3aed);
+    box-shadow: 0 14px 34px -8px rgba(32, 107, 196, .7);
+}
+
+/* ==================== 滚动条 ==================== */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, .35); border-radius: 8px; border: 2px solid transparent; background-clip: content-box; }
+::-webkit-scrollbar-thumb:hover { background-color: rgba(100, 116, 139, .55); }
+::-webkit-scrollbar-track { background: transparent; }
+
+/* ==================== 打印 / 窄屏 ==================== */
+@media print {
+    .wg-sidebar, .wg-topbar { display: none !important; }
+}
+
+@media (max-width: 768px) {
+    :root { --wg-sidebar-w: 64px; }
+    .wg-sidebar .brand .sub, .wg-sidebar .brand .title span { display: none; }
+    .wg-sidebar .brand .logo { margin: 0 auto; }
+    .wg-menu a.item .txt, .wg-menu .group-label { display: none; }
+    .wg-menu a.item { justify-content: center; }
+    .wg-menu a.item.active .txt::before { display: none; }
+    .wg-menu a.item.active::after { display: none; }
+    .wg-sidebar::before { display: none; }
+    .wg-sidebar-foot { padding: 12px 8px; }
+    .wg-sidebar-foot span:not(.pulse) { display: none; }
+    .wg-sidebar-foot { justify-content: center; }
+    .wg-content { padding: 16px 14px 40px; }
+}

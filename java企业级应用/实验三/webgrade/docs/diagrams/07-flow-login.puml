@@ -1,0 +1,50 @@
+@startuml
+skinparam defaultFontName "Microsoft YaHei"
+skinparam defaultFontSize 11
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam dpi 150
+skinparam sequence {
+  ArrowColor #475569
+  LifeLineBorderColor #94A3B8
+  ParticipantBorderColor #64748B
+  ParticipantBackgroundColor #EFF6FF
+  ActorBorderColor #475569
+  GroupBorderColor #94A3B8
+  GroupBackgroundColor #FEF3C7
+}
+actor 浏览器 as B
+participant "AuthServlet" as A
+participant "UserService\n(动态代理审计)" as U
+database "sys_user" as DB
+participant "AuditListener" as AL
+participant "EventBus" as EB
+
+B -> A : GET /login（CsrfFilter 生成一次性 token）
+A -->> B : 登录页（验证码图可点击刷新）
+
+== 登录提交 POST /login ==
+B -> A : username / password / captcha / remember / _csrf
+A -> A : ① 验证码比对（用后即失效防重放）
+A -> U : login(username, password)
+U -> DB : findByUsername
+U -> U : ② 锁定检查（failCount≥5 → 锁 15 分钟）
+U -> U : ③ PBKDF2 恒定时间比对
+alt 任一环节失败
+  U -> DB : failCount+1（达到阈值设 lockUntil）
+  U -> EB : 审计 FAILURE
+  EB -> AL : AuditEvent(FAILURE)
+  AL -> DB : sys_audit_log 落库
+  A -->> B : 302 /login（flash 提示）
+else 全部通过
+  U -> DB : resetFail
+  U -> EB : 审计 LOGIN SUCCESS
+  U -->> A : LoginUser（角色码+权限码+业务身份）
+  A -> A : ④ changeSessionId 防会话固定\n重放并轮换 CSRF token
+  A -> A : ⑤ session 装配 LoginUser
+  opt 勾选记住我
+    A -> DB : sys_remember_me 存 SHA-256(token)\nCookie(HttpOnly, 7天)
+  end
+  A -->> B : 302 /dashboard（动态菜单按权限渲染）
+end
+@enduml

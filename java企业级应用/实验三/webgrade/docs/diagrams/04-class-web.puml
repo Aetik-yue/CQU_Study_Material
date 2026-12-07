@@ -1,0 +1,120 @@
+@startuml
+skinparam defaultFontName "Microsoft YaHei"
+skinparam defaultFontSize 11
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam dpi 150
+skinparam classAttributeIconSize 0
+skinparam classBorderColor #64748B
+skinparam ArrowColor #475569
+skinparam ArrowThickness 1.2
+
+package "Web 层" #DBEAFE {
+  abstract class BaseServlet {
+    # {abstract} dispatch(act, req, resp)
+    + prepareView(req) void
+    + currentUser(req) LoginUser
+    + renderError(...) void
+  }
+  class AuthServlet {
+    - doLogin()
+    - doLogout()
+  }
+  class StudentServlet {
+    - doList() / doSave() / doRemove()
+  }
+  class ScoreServlet {
+    - doEdit() / doPublish() / doExportXls()
+  }
+  class StatsServlet {
+    - doClassStat() / doApiRadar()
+  }
+  class "…其余 18 个 Servlet" as OthersServlet
+}
+
+package "过滤层（责任链）" #EDE9FE {
+  class EncodingFilter
+  class RateLimitFilter {
+    - ConcurrentHashMap windows
+  }
+  class CsrfTokenFilter
+  class LoginFilter {
+    - tryRememberMe() boolean
+  }
+  class PermissionFilter
+  class PerformanceFilter
+  class XssRequestWrapper <<decorator>>
+}
+
+package "安全 security" #FEE2E2 {
+  class PasswordEncoder {
+    + encode(raw, salt) String
+    + matches(raw, salt, hash) boolean
+  }
+  class RememberMeService {
+    + issue(userId) String
+    + verify(token) VerifyResult
+  }
+  interface UserServiceOps {
+    + login(u, p) LoginUser
+    + assemble(u) LoginUser
+  }
+}
+
+package "业务 service" #D1FAE5 {
+  class UserService
+  class ScoreService {
+    + saveStage() / publish() / generateMissing()
+  }
+  class MenuService {
+    + menuTreeFor(user) List
+  }
+  class ServiceProxyFactory {
+    + {static} wrap(iface, target) $T
+  }
+  class "AuditHandler" as AH <<InvocationHandler>>
+}
+
+package "基础设施" #FEF3C7 {
+  class AppContext <<singleton>> {
+    + {static} get() $
+    + jdbc() / eventBus() / taskPool()
+  }
+  class JdbcTemplate {
+    + query(sql, mapper, args...)
+    + insert(sql, args...) long
+    + tx(work) void
+  }
+  class SlowSqlRecorder {
+    + record(costMs, sql, n) void
+  }
+  class EventBus <<singleton>> {
+    + post(event) void
+    + register(listener) void
+  }
+  interface AppEventListener<E> {
+    + eventType() Class<E>
+    + onEvent(e) void
+  }
+}
+
+BaseServlet <|-- AuthServlet
+BaseServlet <|-- StudentServlet
+BaseServlet <|-- ScoreServlet
+BaseServlet <|-- StatsServlet
+BaseServlet <|-- OthersServlet
+EncodingFilter ..> XssRequestWrapper : 装饰请求
+LoginFilter --> RememberMeService : 免登录校验
+AuthServlet --> UserServiceOps : <<代理>>
+UserServiceOps <|.. UserService
+ServiceProxyFactory --> AH : 创建
+ServiceProxyFactory ..> UserServiceOps : 包装
+ScoreServlet --> ScoreService
+ScoreService --> JdbcTemplate : 经 DAO
+AppContext o-- JdbcTemplate
+AppContext o-- EventBus
+AppContext o-- PasswordEncoder
+JdbcTemplate o-- SlowSqlRecorder : 慢SQL埋点
+EventBus o-- AppEventListener : 4 个监听者
+MenuService --> JdbcTemplate : 经 PermissionDao
+@enduml

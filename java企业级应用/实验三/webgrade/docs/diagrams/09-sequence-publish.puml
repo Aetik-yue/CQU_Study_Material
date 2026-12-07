@@ -1,0 +1,53 @@
+@startuml
+skinparam defaultFontName "Microsoft YaHei"
+skinparam defaultFontSize 11
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam dpi 150
+skinparam sequence {
+  ArrowColor #475569
+  LifeLineBorderColor #94A3B8
+  ParticipantBorderColor #64748B
+  ParticipantBackgroundColor #ECFDF5
+  ActorBorderColor #475569
+  GroupBorderColor #94A3B8
+}
+actor 教师 as T
+participant "PerformanceFilter" as PF
+participant "ScoreServlet" as S
+participant "ScoreService" as SS
+participant "ScorePolicyFactory\n(策略模式)" as PF
+database "biz_score" as DB
+participant "EventBus\n(event-bus-worker 单线程)" as EB
+participant "AuditListener" as A
+participant "NotificationListener" as N
+participant "WarningListener" as W
+participant "NotifyPushListener" as WS
+actor 学生 as STU
+
+T -> S : act=publish (classId)
+S -> SS : publish(classId, user)
+SS -> PF : of(course) 按课程类型选权重
+PF -->> SS : 默认20/20/20/40 或 实验课30/10/40/20
+loop 每名学生
+  SS -> SS : 校验四分项齐全
+  SS -> SS : calcTotal() 加权 + 定级 A/B/C/D/F
+  SS -> DB : upsert(total, grade_level)
+end
+SS -> DB : 批量 status=1, publish_time=NOW()
+SS -> EB : post(ScorePublishEvent)
+
+== 观察者模式：一次发布，通知/预警/推送三个监听者独立异步响应 ==
+EB -> N : 给全班选课学生批量发 INFO 通知\n(sys_notification 落库, 离线可补看)
+EB -> W : 重算该班不及格名单
+EB -> WS : WebSocket 实时推送顶栏 toast（在线秒达）
+W -> EB : post(WarningRaisedEvent)（若有）
+EB -> N : 给预警学生发 WARN 通知（7 天防重发）
+EB -> WS : 推送预警提醒
+STU -> STU : 红点 +1 / 弹出 toast / 【我的成绩】立即可见
+
+== 发布留痕：来自页面访问审计（非 ScorePublishEvent） ==
+note over PF, A : AuditListener 仅订阅 AuditEvent；ScoreService 未被代理，\ndoPublish 也不发审计事件
+PF -> EB : 响应完成后 post AuditEvent("访问" act=publish)
+EB -> A : AuditListener 落库 sys_audit_log
+@enduml

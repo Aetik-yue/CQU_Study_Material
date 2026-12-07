@@ -1,0 +1,46 @@
+@startuml
+skinparam defaultFontName "Microsoft YaHei"
+skinparam defaultFontSize 11
+skinparam componentStyle rectangle
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam dpi 150
+skinparam roundCorner 10
+skinparam ArrowColor #475569
+skinparam ArrowThickness 1.3
+skinparam componentBorderColor #64748B
+
+actor 浏览器 as B
+actor "客户端\n(响应)" as R
+
+rectangle "① EncodingFilter\nUTF-8 + XSS 转义" as F1 #EFF6FF
+rectangle "② RateLimitFilter\n滑动窗口限流" as F2 #EFF6FF
+rectangle "③ CsrfTokenFilter\n写操作 token 校验" as F3 #EFF6FF
+rectangle "④ LoginFilter\n登录态 + 记住我" as F4 #EFF6FF
+rectangle "⑤ PermissionFilter\nURL→权限码" as F5 #EFF6FF
+rectangle "⑥ PerformanceFilter\n访问计时审计" as F6 #EFF6FF
+rectangle "BaseServlet\n按 act 分发" as S #ECFDF5
+rectangle "Service\n代理审计+数据权限" as SVC #ECFDF5
+rectangle "DAO → JdbcTemplate\n(慢SQL埋点)" as DAO #FFFBEB
+rectangle "JSP 视图渲染\n(Model 2)" as V #FEF3C7
+
+rectangle "拒绝响应\n429 / 403 / 401 / 302" as RJ #FEE2E2
+
+B -d-> F1
+F1 -r-> F2
+F2 -r-> F3
+F3 -d-> F4
+F4 -l-> F5
+F5 -l-> F6
+F6 -d-> S
+S -d-> SVC
+SVC -d-> DAO
+S -r-> V
+V -d-> R
+DAO ..> R : JSON / HTML
+
+F2 ..> RJ : 超限
+F3 ..> RJ : token 不匹配
+F4 ..> RJ : 未登录
+F5 ..> RJ : 缺权限码
+@enduml

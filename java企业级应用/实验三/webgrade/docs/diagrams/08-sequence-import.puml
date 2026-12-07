@@ -1,0 +1,49 @@
+@startuml
+skinparam defaultFontName "Microsoft YaHei"
+skinparam defaultFontSize 11
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam dpi 150
+skinparam sequence {
+  ArrowColor #475569
+  LifeLineBorderColor #94A3B8
+  ParticipantBorderColor #64748B
+  ParticipantBackgroundColor #EFF6FF
+  ActorBorderColor #475569
+}
+actor 教师 as T
+participant "score/import.jsp" as P
+participant "ScoreImportServlet\n@MultipartConfig" as S
+participant "TaskExecutor" as TE
+participant "CsvImportTask\n(task-worker 线程池×2)" as T2
+database "biz_task / biz_score" as DB
+participant "EventBus" as EB
+participant "NotificationListener" as NL
+participant "NotifyPushListener" as NPL
+
+T -> P : 选择 CSV（学号,平时,期中,实验,期末）
+P -> S : POST multipart（X-CSRF-Token）
+S -> S : 校验 .csv / ≤1MB
+S -> DB : INSERT biz_task(PENDING)
+S -> TE : submit(taskId, csvContent)
+TE -->> S : 立即返回
+S -->> P : {ok:true, taskId}
+P -> S : setInterval 800ms 轮询\n/apiProgress?taskId=
+
+note over TE, T2 : HTTP 线程零阻塞，解析在后台线程执行
+
+TE -> T2 : 提交线程池
+T2 -> DB : markRunning(RUNNING)
+loop 逐行解析（每 5 行心跳一次）
+  T2 -> T2 : 学号存在? 已选本班?\n已发布拒绝覆盖? 分数 0~100?
+  T2 -> DB : ScoreDao.upsert（选课即成绩草稿行）
+  T2 -> DB : progress=总行数百分比, okRows, failRows
+  P -> S : 轮询进度
+  S -->> P : {progress, okRows, failRows}
+  P -> P : 进度条动画更新
+end
+T2 -> DB : finish(SUCCESS/FAILED + 失败明细)
+T2 -> EB : post(TaskFinishEvent)
+EB -> NL : 通知发起人（站内信落库）
+EB -> NPL : WebSocket 推送顶栏 toast
+@enduml

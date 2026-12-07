@@ -1,0 +1,84 @@
+
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="_csrf" content="542f6562fe65bc64230d9bfd90036349">
+    <title>登录 - 基于RBAC的学生成绩管理Web系统</title>
+    <link rel="stylesheet" href="/webgrade/static/lib/tabler.min.css">
+    <link rel="stylesheet" href="/webgrade/static/lib/tabler-icons-local.css">
+    <link rel="stylesheet" href="/webgrade/static/css/app.css">
+    <link rel="stylesheet" href="/webgrade/static/css/wg-motion.css">
+</head>
+<body class="wg-login-page">
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<div class="orb orb-3"></div>
+
+<div class="wg-login-card p-4 p-md-5">
+    <div class="text-center mb-4">
+        <div class="wg-login-logo"><i class="ti ti-school"></i></div>
+        <h4 class="fw-bold mb-1 wg-login-brand">基于RBAC的学生成绩管理Web系统</h4>
+        <div class="small" style="color:#8b98ad;">
+            <i class="ti ti-shield-lock me-1"></i>Java Web 单体应用 · Servlet / JSP / Filter / Listener
+        </div>
+    </div>
+
+    
+    
+
+    <form method="post" action="/webgrade/login">
+        <input type="hidden" name="_csrf" value="542f6562fe65bc64230d9bfd90036349">
+        <input type="hidden" name="act" value="login">
+
+        <div class="mb-3">
+            <label class="form-label">用户名</label>
+            <div class="input-group">
+                <span class="input-group-text"><i class="ti ti-user"></i></span>
+                <input type="text" class="form-control" name="username" required autofocus
+                       placeholder="admin / t001 / s001">
+            </div>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">密码</label>
+            <div class="input-group">
+                <span class="input-group-text"><i class="ti ti-lock"></i></span>
+                <input type="password" class="form-control" name="password" required placeholder="••••••••">
+            </div>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">验证码</label>
+            <div class="input-group">
+                <span class="input-group-text"><i class="ti ti-shield-check"></i></span>
+                <input type="text" class="form-control" name="captcha" required maxlength="4"
+                       placeholder="不区分大小写" autocomplete="off">
+                <img src="/webgrade/captcha" alt="验证码" id="captchaImg"
+                     style="height: 38px; cursor: pointer; border-radius: 8px; border: 1px solid rgba(255,255,255,.16);"
+                     title="点击刷新"
+                     onclick="this.src='/webgrade/captcha?t='+Date.now()">
+            </div>
+        </div>
+        <div class="form-check mb-4">
+            <input class="form-check-input" type="checkbox" name="remember" id="remember">
+            <label class="form-check-label small" for="remember">
+                <i class="ti ti-cookie me-1"></i>7 天内免登录（记住我）
+            </label>
+        </div>
+        <button type="submit" class="btn btn-primary w-100 fw-bold" style="padding:.6rem;">
+            <i class="ti ti-login-2 me-1"></i>登 录 系 统
+        </button>
+    </form>
+
+    <hr style="border-color: rgba(255,255,255,.1);">
+    <div class="small text-center" style="color:#8b98ad;">
+        演示账号：<span class="font-monospace">admin / t001 / s001</span><br>
+        <span class="font-monospace">Admin@123 · Teacher@123 · Student@123</span>
+    </div>
+</div>
+
+<script src="/webgrade/static/lib/tabler.min.js"></script>
+</body>
+</html>

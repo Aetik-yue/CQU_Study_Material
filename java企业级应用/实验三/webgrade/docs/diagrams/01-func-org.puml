@@ -1,0 +1,49 @@
+@startwbs
+skinparam defaultFontName "Microsoft YaHei"
+skinparam defaultFontSize 12
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam dpi 150
+skinparam roundCorner 10
+skinparam wbsArrowColor #475569
+skinparam wbsBorderColor #64748B
+
+* 基于RBAC的学生成绩管理Web系统
+** 认证与安全
+*** 登录（图形验证码 / 失败锁定）
+*** 登出
+*** 记住我（7 天免登录）
+*** CSRF / 限流 / XSS 防护
+** 工作台（全角色）
+*** 角色化指标卡片
+*** 待办与系统动态
+** 业务管理（ADMIN）
+*** 学生管理
+*** 教师管理
+*** 课程管理
+*** 教学班管理（选课名单）
+** 成绩中心（TEACHER）
+*** 分阶段成绩录入
+*** 一键模拟生成
+*** 成绩发布（事件驱动）
+*** CSV 批量导入（异步）
+*** 统计分析（直方图）
+*** 班级对比大屏
+*** 成绩预警
+** 我的事务（STUDENT）
+*** 我的成绩（四分项雷达图）
+*** 选课大厅（STUDENT）
+*** 我的选课 / 退课
+** 系统管理（ADMIN）
+*** 用户管理
+*** 角色管理（权限树分配）
+*** 权限管理
+*** 资源管理
+*** 审计日志
+*** 异步任务
+*** 运行监控（连池 / 慢SQL）
+** 通用
+*** 站内通知中心（红点）
+*** 个人中心（资料 / 改密）
+*** 深浅色主题切换
+@endwbs

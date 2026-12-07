@@ -1,0 +1,123 @@
+@startuml
+skinparam defaultFontName "Microsoft YaHei"
+skinparam defaultFontSize 11
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam dpi 150
+skinparam classAttributeIconSize 0
+skinparam classBorderColor #64748B
+skinparam ArrowColor #475569
+skinparam ArrowThickness 1.2
+skinparam nodesep 12
+skinparam ranksep 55
+
+package "领域模型 domain.entity" #DBEAFE {
+  abstract class BaseEntity {
+    # Long id
+    # LocalDateTime createTime
+  }
+  class User {
+    - String username
+    - String password / salt
+    - Integer loginFailCount
+    - LocalDateTime lockUntil
+    + isLocked() boolean
+  }
+  class Role {
+    - String roleCode
+    - Long parentId
+  }
+  class Permission {
+    - String permissionCode
+    - String permissionType
+    - String path / icon
+  }
+  class Resource {
+    - String resourceCode
+  }
+  class Student {
+    - String sno
+    - Long userId
+  }
+  class Teacher {
+    - String tno
+    - Long userId
+  }
+  class Course {
+    - String courseNo
+    - String courseType
+  }
+  class ClassRoom {
+    - String classNo
+    - Long courseId / teacherId
+  }
+  class Score {
+    - BigDecimal ordinary / mid / experiment / finalExam
+    - BigDecimal total
+    - Integer status
+    + calcTotal(weights[]) void
+  }
+  class AuditLog {
+    - String module / operation
+    - Long durationMs
+  }
+  class BizTask {
+    - String status
+    - Integer progress
+  }
+}
+
+package "会话快照 domain.dto" #EDE9FE {
+  class LoginUser <<immutable>> {
+    - Set<String> roleCodes
+    - Set<String> permissionCodes
+    + hasPermission(code) boolean
+    + isAdmin() / isTeacher() / isStudent()
+  }
+  class "PageVO<T>" as PageVO {
+    - int pageNo / pageSize
+    - long total
+  }
+}
+
+' 继承关系
+BaseEntity <|-- User
+BaseEntity <|-- Role
+BaseEntity <|-- Permission
+BaseEntity <|-- Resource
+BaseEntity <|-- Student
+BaseEntity <|-- Teacher
+BaseEntity <|-- Course
+BaseEntity <|-- ClassRoom
+BaseEntity <|-- Score
+BaseEntity <|-- AuditLog
+BaseEntity <|-- BizTask
+
+' 关联关系
+User "1" --> "*" Role : 拥有 sys_user_role
+Role "1" --> "*" Permission : 授予 sys_role_permission
+Permission "*" --> "0..1" Resource : resource_id
+Student "1" -- "1" User : user_id 绑定
+Teacher "1" -- "1" User : user_id 绑定
+ClassRoom "*" --> "1" Course : course_id
+ClassRoom "*" --> "1" Teacher : teacher_id
+Score "*" --> "1" Student : student_id
+Score "*" --> "1" ClassRoom : class_id
+LoginUser ..> User : 登录时装配
+
+' 布局约束（仅用于排版，不画出）
+User -[hidden]r- Student
+Student -[hidden]r- Teacher
+Role -[hidden]r- Course
+Course -[hidden]r- ClassRoom
+Permission -[hidden]r- Score
+Resource -[hidden]r- AuditLog
+AuditLog -[hidden]r- BizTask
+User -[hidden]d- Role
+Role -[hidden]d- Permission
+Permission -[hidden]d- Resource
+Student -[hidden]d- Course
+Course -[hidden]d- Score
+Teacher -[hidden]d- ClassRoom
+LoginUser -[hidden]r- PageVO
+@enduml

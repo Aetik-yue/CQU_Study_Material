@@ -1,0 +1,139 @@
+@startuml
+skinparam defaultFontName "Microsoft YaHei"
+skinparam defaultFontSize 11
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam dpi 150
+skinparam entityBorderColor #64748B
+skinparam ArrowColor #475569
+skinparam ArrowThickness 1.2
+
+entity "sys_user 用户" as sys_user #DBEAFE {
+  * id : BIGINT <<PK>>
+  --
+  * username : VARCHAR(50) <<UK>>
+  * password / salt
+  real_name / email / phone
+  * status : TINYINT
+  * login_fail_count : INT
+  lock_until : DATETIME
+}
+
+entity "sys_role 角色" as sys_role #D1FAE5 {
+  * id : BIGINT <<PK>>
+  --
+  * role_code : VARCHAR(50) <<UK>>
+  * role_name
+  parent_id : BIGINT
+}
+
+entity "sys_permission 权限" as sys_perm #EDE9FE {
+  * id : BIGINT <<PK>>
+  --
+  * permission_code <<UK>>
+  permission_type : MENU/OPERATION
+  path / icon / sort_order
+  parent_id（权限树）
+}
+
+entity "sys_resource 资源" as sys_res #F3E8FF {
+  * id : BIGINT <<PK>>
+  --
+  * resource_code <<UK>>
+  resource_type
+}
+
+entity "sys_user_role" as ur #F8FAFC {
+  user_id + role_id <<UK>>
+}
+entity "sys_role_permission" as rp #F8FAFC {
+  role_id + permission_id <<UK>>
+}
+
+entity "sys_audit_log 审计" as audit #FEE2E2 {
+  * id : BIGINT <<PK>>
+  --
+  username / module / operation
+  result : SUCCESS/FAILURE
+  duration_ms
+}
+
+entity "sys_notification 通知" as notify #FEF3C7 {
+  * id : BIGINT <<PK>>
+  --
+  * user_id（接收者）
+  title / content / notify_type
+  biz_type / biz_id
+  is_read : TINYINT
+}
+
+entity "sys_remember_me 记住我" as rm #FFE4E6 {
+  * token_hash : CHAR(64) <<UK>>
+  user_id / expires_at
+}
+
+entity "biz_student 学生" as stu #DBEAFE {
+  * id : BIGINT <<PK>>
+  --
+  * sno : VARCHAR(20) <<UK>>
+  name / gender / major
+  admin_class / phone
+  user_id（绑定登录账号）
+}
+
+entity "biz_teacher 教师" as tea #D1FAE5 {
+  * id : BIGINT <<PK>>
+  --
+  * tno <<UK>>
+  name / title / dept
+  user_id
+}
+
+entity "biz_course 课程" as course #EDE9FE {
+  * id : BIGINT <<PK>>
+  --
+  * course_no <<UK>>
+  course_name / credit / hours
+  course_type : 必修/选修/实验
+}
+
+entity "biz_class 教学班" as cls #FEF3C7 {
+  * id : BIGINT <<PK>>
+  --
+  * class_no <<UK>>
+  course_id / teacher_id
+  term / capacity
+}
+
+entity "biz_score 成绩" as score #FFEDD5 {
+  * id : BIGINT <<PK>>
+  --
+  student_id + class_id <<UK>>
+  ordinary / mid / experiment / final_exam
+  total / grade_level
+  status : 0草稿/1已发布
+}
+
+entity "biz_task 异步任务" as task #F8FAFC {
+  * id : BIGINT <<PK>>
+  --
+  task_type / status / progress
+  ok_rows / fail_rows / creator
+}
+
+sys_user ||--o{ ur
+sys_role ||--o{ ur
+sys_role ||--o{ rp
+sys_perm ||--o{ rp
+sys_res |o--o{ sys_perm : resource_id
+sys_user ||--o{ rm
+sys_user ||--o{ notify
+sys_user |o--o| stu : user_id
+sys_user |o--o| tea : user_id
+course ||--o{ cls
+tea ||--o{ cls
+stu ||--o{ score
+cls ||--o{ score
+sys_user |o--o{ audit : username
+sys_user |o--o{ task : creator
+@enduml
