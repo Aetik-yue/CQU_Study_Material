@@ -12,6 +12,7 @@ tmp:resource
 DATA
 /tmp/data
 演示资源
+y
 3
 3
 临时资源2

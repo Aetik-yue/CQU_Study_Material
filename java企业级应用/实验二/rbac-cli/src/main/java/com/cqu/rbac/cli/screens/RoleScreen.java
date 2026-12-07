@@ -3,14 +3,12 @@ package com.cqu.rbac.cli.screens;
 import com.cqu.rbac.cli.console.BackSignal;
 import com.cqu.rbac.cli.console.ConsolePrinter;
 import com.cqu.rbac.cli.console.ConsoleReader;
-import com.cqu.rbac.cli.console.BackSignal;
-import com.cqu.rbac.cli.console.ConsolePrinter;
-import com.cqu.rbac.cli.console.ConsoleReader;
 import com.cqu.rbac.cli.console.Theme;
 import com.cqu.rbac.cli.menu.Menu;
 import com.cqu.rbac.cli.menu.MenuEngine;
 import com.cqu.rbac.common.constants.Constants;
 import com.cqu.rbac.common.enums.CommonStatus;
+import com.cqu.rbac.common.enums.DataScope;
 import com.cqu.rbac.common.exception.BusinessException;
 import com.cqu.rbac.common.util.SelectionExpression;
 import com.cqu.rbac.domain.dto.RoleDTO;
@@ -114,6 +112,9 @@ public class RoleScreen extends AbstractScreen {
         if (me.hasPermission("role:delete")) {
             menu.add("4", "删除角色", () -> doDelete(roleId, true));
         }
+        if (me.hasPermission("role:update")) {
+            menu.add("5", "设置数据范围（ALL/SELF/NONE）", () -> doSetDataScope(roleId));
+        }
         menu.addBack("0", "返回角色列表");
         engine.run(menu);
     }
@@ -125,6 +126,7 @@ public class RoleScreen extends AbstractScreen {
             int permissionCount = locator.roleService().listPermissions(roleId).size();
             return role.getRoleName() + " · 编码：" + role.getRoleCode()
                     + " · 父角色：" + role.getParentId()
+                    + " · 数据范围：" + role.getDataScope().getDescription()
                     + " · 状态：" + CommonStatus.textOf(role.getStatus())
                     + " · 直接权限：" + permissionCount + " 项";
         } catch (BusinessException e) {
@@ -140,35 +142,22 @@ public class RoleScreen extends AbstractScreen {
         }
     }
 
-    // ---------------- 2. 新增 ----------------
+    // ---------------- 2. 新增（表单） ----------------
 
     private void createRole() {
-        printer.title("新增角色");
-        printOperationLegend();
+        List<FormField> fields = List.of(
+                new FormField("roleName", "角色名称", "2-50 位", "仓库管理员", true, false),
+                new FormField("roleCode", "角色编码", "大写字母开头，如 DEPT_MANAGER", "DEPT_MANAGER", true, false),
+                new FormField("parentId", "父角色 ID", "回车=0 顶级，用于角色继承", "0", false, false).value("0"),
+                new FormField("description", "描述", "回车跳过", "示例角色", false, false));
 
         RoleDTO dto = new RoleDTO();
-        dto.setRoleName(reader.readNonEmpty("角色名称（2-50 位，b 取消）："));
-        dto.setRoleCode(reader.readNonEmpty("角色编码（大写字母开头，如 DEPT_MANAGER，b 取消）："));
-        dto.setParentId(readParentId(dto.getRoleName()));
-        dto.setDescription(reader.readOptionalOperation("描述（回车跳过，b 取消）：", ""));
-
-        submitWithRefill(() -> locator.roleService().create(dto), field -> {
-            switch (field) {
-                case "roleName":
-                    dto.setRoleName(reader.readNonEmpty("角色名称（2-50 位）："));
-                    return true;
-                case "roleCode":
-                    dto.setRoleCode(reader.readNonEmpty("角色编码（大写字母开头）："));
-                    return true;
-                case "parentId":
-                    dto.setParentId(readParentId(dto.getRoleName()));
-                    return true;
-                case "description":
-                    dto.setDescription(readField("描述", dto.getDescription()));
-                    return true;
-                default:
-                    return false;
-            }
+        runForm("新增角色", fields, () -> {
+            dto.setRoleName(fields.get(0).value);
+            dto.setRoleCode(fields.get(1).value);
+            dto.setParentId(parseLongField(fields.get(2).value, "parentId", "父角色 ID", Constants.ROOT_PARENT_ID));
+            dto.setDescription(fields.get(3).value);
+            locator.roleService().create(dto);
         });
         printer.success("创建角色 [" + dto.getRoleName() + "]（" + dto.getRoleCode() + "）成功");
     }
@@ -195,6 +184,7 @@ public class RoleScreen extends AbstractScreen {
         printOperationLegend();
         printer.keyValue("角色", role.getRoleName() + "（" + role.getRoleCode() + "）");
         printer.keyValue("父角色 ID", String.valueOf(role.getParentId()));
+        printer.keyValue("数据范围", role.getDataScope().getDescription());
         printer.keyValue("当前描述", role.getDescription() == null ? "-" : role.getDescription());
 
         RoleDTO dto = new RoleDTO();
@@ -250,6 +240,26 @@ public class RoleScreen extends AbstractScreen {
         if (inWorkbench) {
             throw new BackSignal();
         }
+    }
+
+    // ---------------- 4.1 设置数据范围 ----------------
+
+    private void doSetDataScope(Long id) {
+        Role role = locator.roleService().get(id);
+        printer.title("设置数据范围 · " + role.getRoleCode());
+        printer.keyValue("角色", role.getRoleName() + "（" + role.getRoleCode() + "）");
+        printer.keyValue("当前数据范围", role.getDataScope().getDescription());
+        printer.info("ALL 全部数据 / SELF 仅本人 / NONE 无数据（对重新登录后的会话生效）");
+
+        String input = reader.readString("数据范围（ALL / SELF / NONE，b 取消）：");
+        if ("b".equalsIgnoreCase(input)) {
+            printer.warn("操作已取消");
+            return;
+        }
+        DataScope scope = DataScope.parse(input);
+        locator.roleService().updateDataScope(id, scope.name());
+        printer.success("已将角色 [" + role.getRoleCode() + "] 的数据范围设置为 "
+                + scope.getDescription() + "（重新登录后生效）");
     }
 
     // ---------------- 5. 分配权限 ----------------

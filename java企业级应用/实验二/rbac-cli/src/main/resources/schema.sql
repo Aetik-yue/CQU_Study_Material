@@ -31,6 +31,7 @@ CREATE TABLE IF NOT EXISTS sys_role (
     role_code   VARCHAR(50) NOT NULL COMMENT '角色编码',
     parent_id   BIGINT               DEFAULT 0 COMMENT '父角色id（0表示无，角色继承）',
     description VARCHAR(200)         DEFAULT NULL,
+    data_scope  VARCHAR(10) NOT NULL DEFAULT 'ALL' COMMENT '数据权限范围：ALL全部 / SELF仅本人 / NONE无',
     status      TINYINT     NOT NULL DEFAULT 1,
     create_time DATETIME    NOT NULL DEFAULT CURRENT_TIMESTAMP,
     update_time DATETIME    NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
@@ -111,3 +112,30 @@ CREATE TABLE IF NOT EXISTS sys_audit_log (
     KEY idx_module (module),
     KEY idx_time (create_time)
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COMMENT ='审计日志表';
+
+-- 业务任务表（虚拟业务系统：报表生成等长时任务，由线程池异步执行）
+CREATE TABLE IF NOT EXISTS sys_biz_task (
+    id             BIGINT       NOT NULL AUTO_INCREMENT,
+    task_no        VARCHAR(40)  NOT NULL COMMENT '任务编号（业务主键）',
+    task_name      VARCHAR(100) NOT NULL COMMENT '任务名称',
+    task_type      VARCHAR(30)  NOT NULL COMMENT '任务类型：MONTHLY/QUARTERLY/YEARLY',
+    period         VARCHAR(20)           DEFAULT NULL COMMENT '报表期间，如 2026-10',
+    detail_rows    INT          NOT NULL DEFAULT 200 COMMENT '明细行数',
+    requester_id   BIGINT       NOT NULL COMMENT '提交人 id',
+    requester_name VARCHAR(50)           DEFAULT NULL COMMENT '提交人用户名',
+    status         VARCHAR(20)  NOT NULL DEFAULT 'PENDING' COMMENT 'PENDING/RUNNING/SUCCESS/FAILED/CANCELLED',
+    progress       INT          NOT NULL DEFAULT 0 COMMENT '进度 0-100',
+    result_path    VARCHAR(255)          DEFAULT NULL COMMENT '结果文件路径',
+    result_summary VARCHAR(500)          DEFAULT NULL COMMENT '结果摘要',
+    error_message  VARCHAR(500)          DEFAULT NULL COMMENT '失败原因',
+    started_at     DATETIME              DEFAULT NULL,
+    finished_at    DATETIME              DEFAULT NULL,
+    duration_ms    BIGINT                DEFAULT NULL,
+    create_time    DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    update_time    DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    PRIMARY KEY (id),
+    UNIQUE KEY uk_task_no (task_no),
+    KEY idx_requester (requester_id),
+    KEY idx_status (status),
+    KEY idx_create_time (create_time)
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COMMENT ='业务任务表（异步长时任务）';

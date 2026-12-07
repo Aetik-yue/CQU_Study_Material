@@ -1,0 +1,2 @@
+#id	taskNo	taskName	taskType	period	detailRows	requesterId	requesterName	status	progress	resultPath	resultSummary	errorMessage	startedAt	finishedAt	durationMs	createTime	updateTime
+1	RPT20261027200049910	文件模式任务	MONTHLY	2026-10	80	2	manager1	SUCCESS	100	E:\\严浩睿的珍藏学习资料\\java企业级应用\\实验二\\rbac-cli\\data\\reports\\report_RPT20261027200049910.csv	共 80 行，合计 ¥388,559.07		2026-10-27T20:00:49.803759300	2026-10-27T20:00:53.331856500	3528	2026-10-27T20:00:49.797705400	2026-10-27T20:00:53.331856500

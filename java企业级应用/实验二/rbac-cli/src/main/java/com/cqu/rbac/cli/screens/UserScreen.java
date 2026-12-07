@@ -173,59 +173,26 @@ public class UserScreen extends AbstractScreen {
         }
     }
 
-    // ---------------- 2. 新增 ----------------
+    // ---------------- 2. 新增（表单） ----------------
 
     private void createUser() {
-        printer.title("新增用户");
-        printOperationLegend();
+        List<FormField> fields = List.of(
+                new FormField("username", "用户名", "3-50 位，字母开头，不可重复", "zhangsan", true, false),
+                new FormField("password", "密码", "6-64 位", "（星号掩码）", true, true),
+                new FormField("realName", "姓名", "回车跳过", "张三", false, false),
+                new FormField("email", "邮箱", "回车跳过，格式 xxx@yyy", "a@b.com", false, false),
+                new FormField("phone", "电话", "回车跳过", "13800000000", false, false));
 
         UserDTO dto = new UserDTO();
-        dto.setUsername(askUsername());
-        dto.setPassword(askPassword());
-        dto.setRealName(reader.readOptionalOperation("姓名（回车跳过，b 取消）：", ""));
-        dto.setEmail(reader.readOptionalOperation("邮箱（回车跳过，b 取消）：", ""));
-        dto.setPhone(reader.readOptionalOperation("电话（回车跳过，b 取消）：", ""));
-
-        submitWithRefill(() -> locator.userService().create(dto), field -> {
-            switch (field) {
-                case "username":
-                    dto.setUsername(askUsername());
-                    return true;
-                case "password":
-                    dto.setPassword(askPassword());
-                    return true;
-                case "realName":
-                    dto.setRealName(askAgain("姓名"));
-                    return true;
-                case "email":
-                    dto.setEmail(askAgain("邮箱"));
-                    return true;
-                case "phone":
-                    dto.setPhone(askAgain("电话"));
-                    return true;
-                default:
-                    return false;
-            }
+        runForm("新增用户", fields, () -> {
+            dto.setUsername(fields.get(0).value);
+            dto.setPassword(fields.get(1).value);
+            dto.setRealName(fields.get(2).value);
+            dto.setEmail(fields.get(3).value);
+            dto.setPhone(fields.get(4).value);
+            locator.userService().create(dto);
         });
-        printer.success("创建用户 [" + dto.getUsername() + "] 成功");
-    }
-
-    /** 校验失败后重填可选字段：回车表示留空（不回填无效值） */
-    private String askAgain(String label) {
-        return reader.readOptionalOperation(label + "（重新输入，回车=留空，b 取消）：", "");
-    }
-
-    private String askUsername() {
-        return reader.readNonEmpty("用户名（3-50 位，字母开头，b 取消）：");
-    }
-
-    private String askPassword() {
-        String password = reader.readPasswordOperation("密码（6-64 位，b 取消）：");
-        if (password.isEmpty()) {
-            printer.warn("密码不能为空");
-            return askPassword();
-        }
-        return password;
+        printer.success("创建用户 [" + fields.get(0).value + "] 成功");
     }
 
     // ---------------- 3. 修改 ----------------
@@ -240,55 +207,56 @@ public class UserScreen extends AbstractScreen {
         doUpdate(id);
     }
 
-    /** 修改资料（工作台入口：ID 已确定） */
+    /** 修改资料（工作台入口：ID 已确定）——表单式：当前值预填，提交后输出变更摘要 */
     private void doUpdate(Long id) {
         UserVO vo = locator.userService().get(id);
         User u = vo.getUser();
-        printer.title("修改资料 · " + u.getUsername());
-        printOperationLegend();
-        showUserDetail(vo);
+        List<FormField> fields = List.of(
+                new FormField("realName", "姓名", "回车保持当前值",
+                        u.getRealName() == null ? "（空）" : u.getRealName(), false, false)
+                        .value(u.getRealName()),
+                new FormField("email", "邮箱", "回车保持当前值，格式 xxx@yyy",
+                        u.getEmail() == null ? "（空）" : u.getEmail(), false, false)
+                        .value(u.getEmail()),
+                new FormField("phone", "电话", "回车保持当前值",
+                        u.getPhone() == null ? "（空）" : u.getPhone(), false, false)
+                        .value(u.getPhone()),
+                new FormField("status", "状态", "1 启用 / 0 禁用，回车保持",
+                        CommonStatus.textOf(u.getStatus()) + "（" + u.getStatus() + "）", false, false)
+                        .value(String.valueOf(u.getStatus())));
 
         UserDTO dto = new UserDTO();
-        dto.setId(id);
-        dto.setRealName(readField("姓名", u.getRealName()));
-        dto.setEmail(readField("邮箱", u.getEmail()));
-        dto.setPhone(readField("电话", u.getPhone()));
-        dto.setStatus(reader.readOptionalInt("状态（1 启用 / 0 禁用，回车保持）：", u.getStatus()));
-
-        // 保存旧值用于变更摘要
-        String oldName = u.getRealName();
-        String oldEmail = u.getEmail();
-        String oldPhone = u.getPhone();
-        Integer oldStatus = u.getStatus();
-
-        submitWithRefill(() -> locator.userService().update(dto), field -> {
-            switch (field) {
-                case "realName":
-                    dto.setRealName(askAgain("姓名"));
-                    return true;
-                case "email":
-                    dto.setEmail(askAgain("邮箱"));
-                    return true;
-                case "phone":
-                    dto.setPhone(askAgain("电话"));
-                    return true;
-                case "status":
-                    dto.setStatus(reader.readOptionalInt("状态（1 启用 / 0 禁用）：", dto.getStatus()));
-                    return true;
-                default:
-                    return false;
-            }
+        runForm("修改资料 · " + u.getUsername(), fields, () -> {
+            dto.setId(id);
+            dto.setRealName(fields.get(0).value);
+            dto.setEmail(fields.get(1).value);
+            dto.setPhone(fields.get(2).value);
+            dto.setStatus(parseStatus(fields.get(3).value));
+            locator.userService().update(dto);
         });
+
         String changes = diffText(
-                "姓名", oldName, dto.getRealName(),
-                "邮箱", oldEmail, dto.getEmail(),
-                "电话", oldPhone, dto.getPhone(),
-                "状态", CommonStatus.textOf(oldStatus), CommonStatus.textOf(dto.getStatus()));
+                "姓名", u.getRealName(), dto.getRealName(),
+                "邮箱", u.getEmail(), dto.getEmail(),
+                "电话", u.getPhone(), dto.getPhone(),
+                "状态", CommonStatus.textOf(u.getStatus()), CommonStatus.textOf(dto.getStatus()));
         if (changes.isEmpty()) {
             printer.info("用户 [" + u.getUsername() + "] 资料未发生变化");
         } else {
             printer.success("修改用户 [" + u.getUsername() + "] 成功：" + changes);
         }
+    }
+
+    /** 状态字段解析：1 启用 / 0 禁用；非法值抛带字段名的异常（表单自动回填该项） */
+    private Integer parseStatus(String value) {
+        String text = value == null ? "" : value.trim();
+        if ("1".equals(text)) {
+            return Constants.STATUS_ENABLED;
+        }
+        if ("0".equals(text)) {
+            return Constants.STATUS_DISABLED;
+        }
+        throw new BusinessException("E1103", "状态只能是 1（启用）或 0（禁用）", "status");
     }
 
     // ---------------- 4. 删除 ----------------

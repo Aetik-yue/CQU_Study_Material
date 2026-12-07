@@ -1,5 +1,6 @@
 package com.cqu.rbac.dao.impl;
 
+import com.cqu.rbac.common.enums.DataScope;
 import com.cqu.rbac.dao.RoleDao;
 import com.cqu.rbac.domain.entity.Role;
 import com.cqu.rbac.jdbc.JdbcTemplate;
@@ -41,14 +42,14 @@ public class RoleDaoImpl extends AbstractJdbcDao<Role, Long> implements RoleDao 
 
     @Override
     protected String getInsertSql() {
-        return "INSERT INTO sys_role (role_name, role_code, parent_id, description, status) "
-                + "VALUES (?, ?, ?, ?, ?)";
+        return "INSERT INTO sys_role (role_name, role_code, parent_id, description, data_scope, status) "
+                + "VALUES (?, ?, ?, ?, ?, ?)";
     }
 
     @Override
     protected String getUpdateSql() {
-        return "UPDATE sys_role SET role_name = ?, role_code = ?, parent_id = ?, description = ?, status = ? "
-                + "WHERE id = ?";
+        return "UPDATE sys_role SET role_name = ?, role_code = ?, parent_id = ?, description = ?, "
+                + "data_scope = ?, status = ? WHERE id = ?";
     }
 
     @Override
@@ -57,6 +58,7 @@ public class RoleDaoImpl extends AbstractJdbcDao<Role, Long> implements RoleDao 
                 r.getRoleName(), r.getRoleCode(),
                 r.getParentId() == null ? 0L : r.getParentId(),
                 r.getDescription(),
+                (r.getDataScope() == null ? DataScope.ALL : r.getDataScope()).name(),
                 r.getStatus() == null ? 1 : r.getStatus()
         };
     }
@@ -66,7 +68,9 @@ public class RoleDaoImpl extends AbstractJdbcDao<Role, Long> implements RoleDao 
         return new Object[]{
                 r.getRoleName(), r.getRoleCode(),
                 r.getParentId() == null ? 0L : r.getParentId(),
-                r.getDescription(), r.getStatus(), r.getId()
+                r.getDescription(),
+                (r.getDataScope() == null ? DataScope.ALL : r.getDataScope()).name(),
+                r.getStatus(), r.getId()
         };
     }
 
@@ -81,6 +85,7 @@ public class RoleDaoImpl extends AbstractJdbcDao<Role, Long> implements RoleDao 
         role.setId(rs.getLong("id"));
         role.setParentId(rs.getLong("parent_id"));
         role.setDescription(rs.getString("description"));
+        role.setDataScope(DataScope.of(rs.getString("data_scope")));
         role.setStatus(rs.getInt("status"));
         role.setCreateTime(UserDaoImpl.toLocalDateTime(rs.getTimestamp("create_time")));
         role.setUpdateTime(UserDaoImpl.toLocalDateTime(rs.getTimestamp("update_time")));

@@ -1,0 +1,60 @@
+@startuml
+skinparam defaultFontName "Microsoft YaHei"
+skinparam defaultFontSize 12
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam dpi 150
+skinparam ArrowColor #475569
+skinparam ArrowThickness 1.3
+skinparam ActivityBackgroundColor #EFF6FF
+skinparam ActivityBorderColor #2563EB
+skinparam ActivityDiamondBackgroundColor #FEF3C7
+skinparam ActivityDiamondBorderColor #D97706
+skinparam ActivityStartColor #059669
+skinparam ActivityEndColor #DC2626
+skinparam PartitionBorderColor #CBD5E1
+skinparam PartitionFontStyle bold
+
+|启动初始化|
+start
+:程序启动;
+:ServiceLocator.init()\n组装数据源 / DAO / 服务代理 / 事件总线;
+:DataInitializer.initialize()\n建表 + 初始化资源 / 权限 / 角色 / 用户;
+:TaskStore.markInterrupted()\n恢复上次中断的异步任务;
+
+|登录认证|
+repeat
+  :LoginScreen 登录\n主页横幅 + 密码逐键 *;
+  backward :提示错误 / 累计失败\n（连续 5 次锁定 10 分钟）;
+repeat while (账号密码正确?) is (否)
+->是;
+:装载角色、权限、数据范围、菜单树;
+
+|菜单交互|
+repeat
+  :渲染主菜单（按 MENU 权限动态构建）;
+  if (选择业务模块?) then (是)
+    :进入子菜单 / 对象工作台\n调用 Service 代理;
+    if (有权限?) then (否)
+      #FFE4E6:代理拦截 AuthException\n审计记录 FAILURE;
+    else (是)
+      #D1FAE5:Service 实现\n校验 + 事务 + 业务规则;
+      :DAO / JdbcTemplate 访问 MySQL;
+      :审计事件 → EventBus → 审计落库;
+      :CLI 显示成功 / 失败;
+    endif
+  else (否)
+    if (切换账号?) then (是)
+      :注销会话，回到登录页;
+    else (否)
+      #FFE4E6:退出登录并关闭程序;
+      stop
+    endif
+  endif
+  repeat while (继续操作?) is (是)
+
+|退出收尾|
+:AsyncTaskEngine.shutdown()\n停止 biz-worker 线程池;
+:TaskStore 落盘 / 关闭 HikariCP 连接池;
+stop
+@enduml

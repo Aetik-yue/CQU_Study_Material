@@ -1,0 +1,53 @@
+@startuml
+autonumber
+skinparam defaultFontName "Microsoft YaHei"
+skinparam defaultFontSize 11
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam dpi 150
+skinparam ArrowColor #475569
+skinparam ArrowThickness 1.2
+skinparam SequenceLifeLineBorderColor #CBD5E1
+skinparam SequenceGroupBorderColor #94A3B8
+skinparam SequenceGroupBackgroundColor #F8FAFC
+skinparam SequenceGroupHeaderFontSize 11
+skinparam ParticipantPadding 8
+
+actor "用户" as User #FFE4E6
+participant "UserScreen\n（CLI）" as Screen #DBEAFE
+participant "ServiceProxyFactory\n（JDK 动态代理）" as Proxy #EDE9FE
+participant "AuthorizationFacade" as Facade #DBEAFE
+participant "PermissionCache" as Cache #FEF3C7
+participant "UserServiceImpl" as Service #D1FAE5
+participant "UserDao / JdbcTemplate" as Dao #FFEDD5
+participant "EventBus" as Bus #DCFCE7
+participant "AuditEventListener" as Listener #CFFAFE
+database "MySQL" as DB #F1F5F9
+
+User -> Screen : 选择「删除用户」
+Screen -> Proxy : userService.delete(id)
+Proxy -> Proxy : 读取 @RequiresPermission("user:delete")
+Proxy -> Facade : hasPermission(userId, "user:delete")
+Facade -> Cache : get(userId)
+alt 缓存未命中
+  Facade -> Dao : 查询用户角色/角色链/权限
+  Facade -> Cache : put(userId, permissions)
+end
+Facade --> Proxy : true / false
+alt 无权限
+  Proxy -[#DC2626]> Bus : publish(审计 FAILURE)
+  Bus -> Listener : onEvent
+  Listener -> DB : INSERT sys_audit_log
+  Proxy -[#DC2626]> Screen : AuthException（权限不足）
+else 有权限
+  Proxy -> Service : delete(id)
+  Service -> Dao : 删除用户 / 角色关联
+  Dao -> DB : PreparedStatement
+  Service --> Proxy : 成功
+  Proxy -[#16A34A]> Bus : publish(审计 SUCCESS)
+  Bus -> Listener : onEvent
+  Listener -> DB : INSERT sys_audit_log
+  Proxy --> Screen : 返回
+end
+Screen -> User : 显示结果
+@enduml

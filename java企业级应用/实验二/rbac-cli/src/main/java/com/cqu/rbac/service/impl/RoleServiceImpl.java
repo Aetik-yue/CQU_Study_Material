@@ -3,6 +3,7 @@ package com.cqu.rbac.service.impl;
 import com.cqu.rbac.common.annotation.AuditLog;
 import com.cqu.rbac.common.annotation.RequiresPermission;
 import com.cqu.rbac.common.constants.Constants;
+import com.cqu.rbac.common.enums.DataScope;
 import com.cqu.rbac.common.enums.PermissionType;
 import com.cqu.rbac.common.exception.BusinessException;
 import com.cqu.rbac.common.result.PageQuery;
@@ -102,6 +103,7 @@ public class RoleServiceImpl implements RoleService {
         Role role = new Role(dto.getRoleName().trim(), code);
         role.setParentId(dto.getParentId() == null ? Constants.ROOT_PARENT_ID : dto.getParentId());
         role.setDescription(ValidateUtil.trimToNull(dto.getDescription()));
+        role.setDataScope(dto.getDataScope() == null ? DataScope.ALL : dto.getDataScope());
         role.setStatus(dto.getStatus() == null ? Constants.STATUS_ENABLED : dto.getStatus());
         roleDao.insert(role);
         log.info("创建角色 [{}]（{}）成功，父角色={}", role.getRoleName(), code, role.getParentId());
@@ -124,6 +126,9 @@ public class RoleServiceImpl implements RoleService {
             role.setParentId(dto.getParentId());
         }
         role.setDescription(ValidateUtil.trimToNull(dto.getDescription()));
+        if (dto.getDataScope() != null) {
+            role.setDataScope(dto.getDataScope());
+        }
         if (dto.getStatus() != null) {
             role.setStatus(dto.getStatus());
         }
@@ -199,6 +204,19 @@ public class RoleServiceImpl implements RoleService {
             return Collections.emptyList();
         }
         return permissionDao.findByIds(ids);
+    }
+
+    @Override
+    @RequiresPermission("role:update")
+    @AuditLog(module = Constants.MODULE_ROLE, operation = "SET_DATA_SCOPE")
+    public void updateDataScope(Long roleId, String dataScope) {
+        Role role = requireRole(roleId);
+        DataScope scope = DataScope.parse(dataScope);
+        role.setDataScope(scope);
+        roleDao.update(role);
+        // 数据范围在登录时装入会话：当前已登录用户需重新登录后生效
+        authorizationFacade.evictAll();
+        log.info("设置角色 [{}] 数据范围为 {}（重新登录后生效）", role.getRoleCode(), scope);
     }
 
     // ---------------- 私有辅助 ----------------

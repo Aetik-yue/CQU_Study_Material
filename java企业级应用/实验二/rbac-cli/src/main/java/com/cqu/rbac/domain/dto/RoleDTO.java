@@ -1,5 +1,7 @@
 package com.cqu.rbac.domain.dto;
 
+import com.cqu.rbac.common.enums.DataScope;
+
 /**
  * 角色新增/修改 DTO。
  */
@@ -15,6 +17,8 @@ public class RoleDTO {
     private Long parentId;
     /** 描述 */
     private String description;
+    /** 数据权限范围：ALL 全部 / SELF 仅本人 / NONE 无 */
+    private DataScope dataScope;
     /** 状态：1 启用 / 0 禁用 */
     private Integer status;
 
@@ -58,6 +62,14 @@ public class RoleDTO {
         this.description = description;
     }
 
+    public DataScope getDataScope() {
+        return dataScope;
+    }
+
+    public void setDataScope(DataScope dataScope) {
+        this.dataScope = dataScope;
+    }
+
     public Integer getStatus() {
         return status;
     }
@@ -68,6 +80,6 @@ public class RoleDTO {
 
     @Override
     public String toString() {
-        return "RoleDTO{id=" + id + ", roleCode='" + roleCode + "'}";
+        return "RoleDTO{id=" + id + ", roleCode='" + roleCode + "', dataScope=" + dataScope + "}";
     }
 }

@@ -13,8 +13,10 @@ public class Menu {
 
     private final String title;
     private final List<MenuItem> items = new ArrayList<>();
-    /** 副标题（动态求值，可为 null） */
+    /** 副标题（动态求值，可为 null；可含 \n 渲染为多行） */
     private Supplier<String> subtitle;
+    /** 页脚动态行（动态求值，每次渲染求值；渲染为独立分区，如"最近动态"） */
+    private Supplier<List<String>> footer;
 
     public Menu(String title) {
         this.title = title;
@@ -53,6 +55,17 @@ public class Menu {
     /** 取当前副标题（无则返回 null） */
     public String getSubtitle() {
         return subtitle == null ? null : subtitle.get();
+    }
+
+    /** 设置页脚动态行（每次渲染求值，渲染为面板底部独立分区；null 或空列表不渲染） */
+    public Menu footer(Supplier<List<String>> footerSupplier) {
+        this.footer = footerSupplier;
+        return this;
+    }
+
+    /** 取页脚动态行（无则返回 null） */
+    public List<String> getFooter() {
+        return footer == null ? null : footer.get();
     }
 
     /** 按 key 查找菜单项（分组标题不参与） */

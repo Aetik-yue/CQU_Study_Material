@@ -3,8 +3,10 @@ package com.cqu.rbac.cli.screens;
 import com.cqu.rbac.cli.console.ConsolePrinter;
 import com.cqu.rbac.cli.console.ConsoleReader;
 import com.cqu.rbac.cli.menu.Menu;
+import com.cqu.rbac.common.constants.Constants;
 import com.cqu.rbac.common.enums.CommonStatus;
 import com.cqu.rbac.common.enums.PermissionType;
+import com.cqu.rbac.common.exception.BusinessException;
 import com.cqu.rbac.domain.entity.Permission;
 import com.cqu.rbac.domain.vo.PermissionNode;
 import com.cqu.rbac.support.ServiceLocator;
@@ -38,6 +40,7 @@ public class PermissionScreen extends AbstractScreen {
     // ---------------- 1. 权限树 ----------------
 
     private void showTree() {
+        printer.clearScreen();
         printer.title("权限树");
         String typeInput = reader.readOptional("类型过滤（MENU/OPERATION/RESOURCE，回车=全部）：", "");
         String type = typeInput.isEmpty() ? null : typeInput.toUpperCase();
@@ -45,12 +48,18 @@ public class PermissionScreen extends AbstractScreen {
         List<PermissionNode> tree = locator.permissionService().tree(type);
         if (tree.isEmpty()) {
             printer.warn("暂无权限数据");
+            if (pauseEnabled()) {
+                reader.readString("按回车返回权限菜单：");
+            }
             return;
         }
         for (PermissionNode node : tree) {
             printNode(node);
         }
         printer.info("说明：括号内依次为 类型/权限编码/ID");
+        if (pauseEnabled()) {
+            reader.readString("按回车返回权限菜单：");
+        }
     }
 
     /** 递归打印权限树节点 */
@@ -100,31 +109,38 @@ public class PermissionScreen extends AbstractScreen {
         printer.info("共 " + permissions.size() + " 项");
     }
 
-    // ---------------- 4. 新增 ----------------
+    // ---------------- 4. 新增（表单） ----------------
 
     private void createPermission() {
-        printer.title("新增权限");
-        printOperationLegend();
-        String name = reader.readNonEmpty("权限名称（2-80 位，b 取消）：");
-        String code = reader.readNonEmpty("权限编码（小写字母开头，如 report:export，b 取消）：");
-        String type = reader.readNonEmpty("权限类型（MENU / OPERATION / RESOURCE，b 取消）：");
-        Integer parentId = reader.readOptionalInt("父权限 ID（回车=0 顶级，b 取消）：", 0);
-        Integer resourceId = reader.readOptionalInt("关联资源 ID（回车=不关联，b 取消）：", null);
-        String path = reader.readOptionalOperation("菜单路径/标识（回车跳过，b 取消）：", "");
-        Integer sortOrder = reader.readOptionalInt("排序号（回车=0，b 取消）：", 0);
+        List<FormField> fields = List.of(
+                new FormField("permissionName", "权限名称", "2-80 位", "导出报表", true, false),
+                new FormField("permissionCode", "权限编码", "小写字母开头，如 report:export", "report:export", true, false),
+                new FormField("permissionType", "权限类型", "MENU / OPERATION / RESOURCE", "OPERATION", true, false)
+                        .value("OPERATION"),
+                new FormField("parentId", "父权限 ID", "回车=0 顶级", "0", false, false).value("0"),
+                new FormField("resourceId", "关联资源 ID", "回车=不关联", "（不关联）", false, false),
+                new FormField("path", "菜单路径/标识", "回车跳过", "/report/export", false, false),
+                new FormField("sortOrder", "排序号", "回车=0", "0", false, false).value("0"));
 
-        Permission permission = new Permission(name, code, type.toUpperCase());
-        if (parentId != null && parentId != 0) {
-            permission.setParentId(parentId.longValue());
-        }
-        if (resourceId != null) {
-            permission.setResourceId(resourceId.longValue());
-        }
-        permission.setPath(path);
-        permission.setSortOrder(sortOrder);
-
-        locator.permissionService().create(permission);
-        printer.success("创建权限 [" + code + "] 成功");
+        runForm("新增权限", fields, () -> {
+            String type = fields.get(2).value == null ? "" : fields.get(2).value.trim().toUpperCase();
+            try {
+                PermissionType.valueOf(type);
+            } catch (IllegalArgumentException e) {
+                throw new BusinessException("E1104", "权限类型只能是 MENU / OPERATION / RESOURCE", "permissionType");
+            }
+            Permission permission = new Permission(fields.get(0).value, fields.get(1).value, type);
+            permission.setParentId(parseLongField(fields.get(3).value, "parentId", "父权限 ID",
+                    Constants.ROOT_PARENT_ID));
+            Long resourceId = parseOptionalLongField(fields.get(4).value, "resourceId", "关联资源 ID");
+            if (resourceId != null) {
+                permission.setResourceId(resourceId);
+            }
+            permission.setPath(fields.get(5).value);
+            permission.setSortOrder((int) parseLongField(fields.get(6).value, "sortOrder", "排序号", 0));
+            locator.permissionService().create(permission);
+        });
+        printer.success("创建权限 [" + fields.get(1).value + "] 成功");
     }
 
     // ---------------- 5. 修改 ----------------

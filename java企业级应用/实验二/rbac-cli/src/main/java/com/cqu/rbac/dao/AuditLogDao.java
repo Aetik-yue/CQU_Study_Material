@@ -31,4 +31,18 @@ public interface AuditLogDao extends BaseDao<AuditLog, Long> {
 
     /** 计数"排除某模块"的日志 */
     long countExcluding(String excludeModule);
+
+    /**
+     * 查询用户上一次成功登录时间（不含本次；登录成功但审计尚未落库时调用）。
+     *
+     * @return 无历史登录记录时返回 null
+     */
+    LocalDateTime findLastLoginTime(String username);
+
+    /**
+     * 最近一次成功登录的用户名（登录页回填用）。
+     *
+     * @return 无成功登录记录时返回 null
+     */
+    String findLastLoginUsername();
 }

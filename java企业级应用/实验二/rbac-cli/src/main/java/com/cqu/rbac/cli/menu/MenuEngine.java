@@ -6,6 +6,7 @@ import com.cqu.rbac.cli.console.ConsolePrinter;
 import com.cqu.rbac.cli.console.ConsoleReader;
 import com.cqu.rbac.cli.console.InputClosedException;
 import com.cqu.rbac.cli.console.QuitSignal;
+import com.cqu.rbac.cli.console.ReloginSignal;
 import com.cqu.rbac.cli.console.Theme;
 import com.cqu.rbac.cli.session.SessionManager;
 import com.cqu.rbac.common.constants.Constants;
@@ -13,7 +14,6 @@ import com.cqu.rbac.common.exception.BusinessException;
 import com.cqu.rbac.common.exception.GlobalExceptionHandler;
 import com.cqu.rbac.domain.vo.LoginUser;
 
-import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
@@ -22,13 +22,18 @@ import java.util.List;
 
 /**
  * 菜单引擎：负责渲染菜单、读取选项、调度命令、处理返回/退出与异常。
- * <p>视觉结构（自顶向下）：品牌标题面板 → 当前用户行 → 动态副标题（可选）→ 分组菜单（双列）→ 状态栏 → 输入提示。</p>
- * <p>约定：b 返回上级，q 退出整个程序；非法输入提示后重新输入，绝不崩溃；
+ * <p>视觉结构（自顶向下）：品牌标题面板 → 当前用户行 → 动态副标题（可选）→ 分组菜单（双列，分组间留空行）
+ * → 状态栏（仅子菜单）→ 输入提示。整屏在交互式终端上水平居中（由打印器统一控制左边距）。</p>
+ * <p>约定：b 返回上级，q 退出整个程序，主菜单 9 切换账号；非法输入提示后重新输入，绝不崩溃；
  * 业务异常统一转为语义色提示（不打印堆栈）。</p>
  */
 public class MenuEngine {
 
-    private static final DateTimeFormatter TIME_FORMAT = DateTimeFormatter.ofPattern("HH:mm:ss");
+    /** 上次登录时间展示格式 */
+    private static final DateTimeFormatter LAST_LOGIN_FORMAT = DateTimeFormatter.ofPattern("MM-dd HH:mm");
+
+    /** 页脚动态分区的标题（如主菜单的"最近动态"） */
+    private static final String FOOTER_TITLE = "最 近 动 态";
 
     /** 单次菜单调度的结果 */
     private enum Outcome {
@@ -50,6 +55,9 @@ public class MenuEngine {
     /** 全局退出标记：置位后所有嵌套的菜单循环逐层退出 */
     private boolean quitProgram = false;
 
+    /** 切换账号标记：与退出标记同时置位时，主流程回到登录页而非关闭程序 */
+    private boolean reloginRequested = false;
+
     public MenuEngine(ConsolePrinter printer, ConsoleReader reader, SessionManager sessionManager) {
         this.printer = printer;
         this.reader = reader;
@@ -59,6 +67,17 @@ public class MenuEngine {
     /** 是否已请求退出程序 */
     public boolean isQuitProgram() {
         return quitProgram;
+    }
+
+    /** 是否请求切换账号（与退出标记联合判断） */
+    public boolean isReloginRequested() {
+        return reloginRequested;
+    }
+
+    /** 重置导航状态（切换账号回到登录页前调用） */
+    public void resetForRelogin() {
+        quitProgram = false;
+        reloginRequested = false;
     }
 
     /**
@@ -72,6 +91,11 @@ public class MenuEngine {
 
                 String key = readKey();
                 if (key == null || key.isEmpty()) {
+                    continue;
+                }
+                if ("?".equals(key)) {
+                    printHelp(menu);
+                    reader.pause();
                     continue;
                 }
                 if ("b".equalsIgnoreCase(key) || "0".equals(key) && menu.find("0") == null) {
@@ -122,6 +146,11 @@ public class MenuEngine {
             }
         } catch (QuitSignal e) {
             return Outcome.QUIT;
+        } catch (ReloginSignal e) {
+            // 切换账号：置位标记并逐层退出菜单栈，主流程回到登录页
+            reloginRequested = true;
+            quitProgram = true;
+            return Outcome.QUIT;
         } catch (BackSignal e) {
             // 动作主动结束当前层级（如删除对象后关闭工作台）
             return Outcome.BACK;
@@ -156,7 +185,7 @@ public class MenuEngine {
 
     // ---------------- 渲染 ----------------
 
-    /** 渲染菜单：品牌面板 + 用户行 + 动态副标题 + 分组菜单 + 状态栏 */
+    /** 渲染菜单：品牌面板 + 用户行 + 动态副标题 + 分组菜单 + 页脚动态分区 + 状态栏 */
     private void render(Menu menu) {
         printer.clearScreen();
         printer.panelTop("◆ " + Constants.APP_NAME, String.join(" / ", breadcrumb));
@@ -168,22 +197,53 @@ public class MenuEngine {
 
         String subtitle = menu.getSubtitle();
         if (subtitle != null && !subtitle.isEmpty()) {
-            printer.panelLine(" " + Theme.truncate(subtitle, printer.contentWidth() - 2) + " ");
+            for (String line : subtitle.split("\n")) {
+                printer.panelLine(" " + Theme.truncate(line, printer.contentWidth() - 2) + " ");
+            }
         }
 
         renderItems(menu);
+
+        List<String> footer = menu.getFooter();
+        if (footer != null && !footer.isEmpty()) {
+            printer.panelBlank();
+            printer.panelDivider(FOOTER_TITLE);
+            for (String line : footer) {
+                printer.panelLine(" " + Theme.truncate(line, printer.contentWidth() - 2) + " ");
+            }
+        }
+
         printer.panelBottom();
 
-        String shortcuts = breadcrumb.size() > 1 ? "b 返回上级 · q 退出程序" : "q 退出程序";
-        printer.statusBar("输入编号执行操作", shortcuts);
+        if (breadcrumb.size() > 1) {
+            printer.statusBar("输入编号执行操作", "b 返回上级 · q 退出程序 · ? 帮助");
+        } else {
+            printer.statusBar("", "q 退出程序 · ? 帮助");
+        }
         printer.blankLine();
     }
 
-    /** 当前用户行（左：在线状态+用户+角色；右：版本+时间） */
+    /** 当前菜单的帮助面板：按键 → 功能对照表 + 快捷键说明 */
+    private void printHelp(Menu menu) {
+        printer.title("帮助 · " + menu.getTitle());
+        List<String[]> rows = new java.util.ArrayList<>();
+        for (MenuItem item : menu.getItems()) {
+            if (!item.isSection()) {
+                rows.add(new String[]{item.getKey(), item.getTitle() + (item.isExit() ? "（退出程序）" : "")});
+            }
+        }
+        rows.add(new String[]{"b", "返回上级菜单"});
+        rows.add(new String[]{"q", "退出整个程序"});
+        rows.add(new String[]{"?", "显示本页帮助"});
+        printer.table(new String[]{"按键", "功能"}, rows);
+        printer.info("提示：直接输入编号回车执行；非法输入会被提示后重新输入");
+    }
+
+    /** 当前用户行（左：在线状态+用户+角色；右：版本+上次登录时间） */
     private String userLine(LoginUser user) {
         Theme theme = printer.theme();
+        String rightPlain = "v" + Constants.APP_VERSION + " · " + lastLoginText(user);
         String leftPlain = "● " + user.getUsername() + "（" + user.roleNamesText() + "）";
-        String rightPlain = "v" + Constants.APP_VERSION + " · " + LocalTime.now().format(TIME_FORMAT);
 
         String leftStyled = theme.fg(Theme.SUCCESS, "●") + " "
                 + theme.fgBold(Theme.TEXT, user.getUsername())
@@ -196,6 +256,13 @@ public class MenuEngine {
             pad = 1;
         }
         return " " + leftStyled + Theme.repeat(' ', pad) + rightStyled + " ";
+    }
+
+    /** 上次登录时间文案（无记录 = 首次登录） */
+    private String lastLoginText(LoginUser user) {
+        return user.getLastLoginAt() == null
+                ? "首次登录"
+                : "上次登录 " + user.getLastLoginAt().format(LAST_LOGIN_FORMAT);
     }
 
     /** 渲染菜单项：按分组标题切分；条目较少且宽度允许时使用双列布局 */
@@ -214,6 +281,7 @@ public class MenuEngine {
             if (item.isSection()) {
                 flushRows(buffer, maxCell, twoColumns);
                 buffer.clear();
+                printer.panelBlank();
                 printer.panelDivider(item.getTitle());
             } else {
                 buffer.add(item);
@@ -238,18 +306,18 @@ public class MenuEngine {
         }
     }
 
-    /** 单个菜单条目的显示宽度（不含 ANSI） */
+    /** 单个菜单条目的显示宽度（不含 ANSI）：编号徽章 " n "（3 列）+ 间隔（1 列）+ 标题 */
     private int cellWidth(MenuItem item) {
-        return item.getKey().length() + 2 + Theme.displayWidth(item.getTitle());
+        return 4 + Theme.displayWidth(item.getTitle());
     }
 
-    /** 单个菜单条目：序号高亮 + 标题；返回/退出项使用次要色 */
+    /** 单个菜单条目：反色编号徽章 + 标题；返回/退出项使用次要色徽章 */
     private String cell(MenuItem item, int width) {
         Theme theme = printer.theme();
-        Theme.Color keyColor = (item.isBack() || item.isExit()) ? Theme.MUTED : Theme.PRIMARY;
-        Theme.Color titleColor = (item.isBack() || item.isExit()) ? Theme.MUTED : Theme.TEXT;
-
-        String styled = theme.fgBold(keyColor, item.getKey()) + "  " + theme.fg(titleColor, item.getTitle());
+        boolean secondary = item.isBack() || item.isExit();
+        String badge = theme.badge(secondary ? Theme.BORDER : Theme.PRIMARY,
+                secondary ? Theme.TEXT : Theme.BADGE_TEXT, " " + item.getKey() + " ");
+        String styled = badge + " " + theme.fg(secondary ? Theme.MUTED : Theme.TEXT, item.getTitle());
         int pad = width - cellWidth(item);
         return pad <= 0 ? styled : styled + Theme.repeat(' ', pad);
     }

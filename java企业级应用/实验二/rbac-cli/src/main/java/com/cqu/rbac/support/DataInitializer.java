@@ -1,6 +1,7 @@
 package com.cqu.rbac.support;
 
 import com.cqu.rbac.common.constants.Constants;
+import com.cqu.rbac.common.enums.DataScope;
 import com.cqu.rbac.common.enums.PermissionType;
 import com.cqu.rbac.common.enums.ResourceType;
 import com.cqu.rbac.common.exception.DaoException;
@@ -63,6 +64,7 @@ public class DataInitializer {
         ConfigManager config = ConfigManager.getInstance();
         if (config.getBoolean("db.autoInit", true)) {
             executeSchema();
+            ensureSchemaUpgrades();
         }
         if (resourceDao.count() == 0) {
             initResources();
@@ -88,6 +90,24 @@ public class DataInitializer {
             jdbcTemplate.update(sql);
         }
         log.info("数据库表结构检查完成（{} 条建表语句）", statements.size());
+    }
+
+    /**
+     * 轻量结构升级：老库（CREATE TABLE IF NOT EXISTS 不会补列）缺少 data_scope 时自动补列。
+     * <p>MySQL 8 不支持 ADD COLUMN IF NOT EXISTS，故先查 information_schema 再 ALTER。</p>
+     */
+    private void ensureSchemaUpgrades() {
+        if (!columnExists("sys_role", "data_scope")) {
+            jdbcTemplate.update("ALTER TABLE sys_role ADD COLUMN data_scope VARCHAR(10) "
+                    + "NOT NULL DEFAULT 'ALL' COMMENT '数据权限范围：ALL全部 / SELF仅本人 / NONE无'");
+            log.info("表结构升级：sys_role 新增 data_scope 列（默认 ALL）");
+        }
+    }
+
+    private boolean columnExists(String table, String column) {
+        return jdbcTemplate.count("SELECT COUNT(*) FROM information_schema.COLUMNS "
+                + "WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND COLUMN_NAME = ?",
+                table, column) > 0;
     }
 
     /** 读取 classpath 资源为字符串 */
@@ -212,7 +232,15 @@ public class DataInitializer {
 
                 // ---- 资源权限（RESOURCE，关联具体资源） ----
                 new PermSeed("finance:report", "财务报表资源权限", PermissionType.RESOURCE.name(), null, null, 60, "report:finance"),
-                new PermSeed("api:user", "用户接口资源权限", PermissionType.RESOURCE.name(), null, null, 61, "api:user")
+                new PermSeed("api:user", "用户接口资源权限", PermissionType.RESOURCE.name(), null, null, 61, "api:user"),
+
+                // ---- 业务中心（虚拟业务系统：异步报表任务）----
+                // 注意：新增权限追加在末尾，保持既有权限 id 稳定（回归脚本按 id 操作）
+                new PermSeed("menu:business", "业务中心", PermissionType.MENU.name(), "menu:system", "business", 7, null),
+                new PermSeed("business:task:submit", "提交报表任务", PermissionType.OPERATION.name(), "menu:business", null, 70, null),
+                new PermSeed("business:task:list", "查看任务列表", PermissionType.OPERATION.name(), "menu:business", null, 71, null),
+                new PermSeed("business:task:cancel", "取消任务", PermissionType.OPERATION.name(), "menu:business", null, 72, null),
+                new PermSeed("business:task:result", "查看任务结果", PermissionType.OPERATION.name(), "menu:business", null, 73, null)
         );
 
         // 先建父权限，再建子权限（seeds 已按父先序排列）
@@ -243,15 +271,15 @@ public class DataInitializer {
 
         // 1) 创建角色
         Role admin = createRole(Constants.ROLE_CODE_ADMIN, "超级管理员", Constants.ROOT_PARENT_ID,
-                "系统内置超级管理员，拥有全部权限");
+                "系统内置超级管理员，拥有全部权限", DataScope.ALL);
         Role userManager = createRole(Constants.ROLE_CODE_USER_MANAGER, "用户管理员", Constants.ROOT_PARENT_ID,
-                "负责用户的日常管理（增删改查、分配角色、重置密码）");
+                "负责用户的日常管理（增删改查、分配角色、重置密码），数据范围仅本人", DataScope.SELF);
         Role auditor = createRole(Constants.ROLE_CODE_AUDITOR, "审计员", Constants.ROOT_PARENT_ID,
-                "只读查看各模块并拥有审计日志权限");
+                "只读查看各模块并拥有审计日志权限，数据范围全部", DataScope.ALL);
         Role user = createRole(Constants.ROLE_CODE_USER, "普通用户", Constants.ROOT_PARENT_ID,
-                "仅可登录与修改本人密码");
+                "仅可登录与修改本人密码，无业务数据权限", DataScope.NONE);
         Role auditorLead = createRole(Constants.ROLE_CODE_AUDITOR_LEAD, "审计主管", auditor.getId(),
-                "审计员的上级角色（演示角色继承：自身不配权限，自动继承父角色权限）");
+                "审计员的上级角色（演示角色继承：自身不配权限，自动继承父角色权限与数据范围）", DataScope.SELF);
         codeToRoleId.put(admin.getRoleCode(), admin.getId());
         codeToRoleId.put(userManager.getRoleCode(), userManager.getId());
         codeToRoleId.put(auditor.getRoleCode(), auditor.getId());
@@ -268,19 +296,21 @@ public class DataInitializer {
         // ADMIN：全部权限
         grant(codeToRoleId.get(Constants.ROLE_CODE_ADMIN), codeToPermId, codeToPermId.keySet());
 
-        // USER_MANAGER：系统管理/用户管理菜单 + 用户全部操作 + 角色只读 + 资源校验 + 用户接口资源权限
+        // USER_MANAGER：系统管理/用户管理/业务中心菜单 + 用户全部操作 + 角色只读 + 资源校验 + 业务任务（仅本人数据）
         grant(codeToRoleId.get(Constants.ROLE_CODE_USER_MANAGER), codeToPermId, Arrays.asList(
-                "menu:system", "menu:user",
+                "menu:system", "menu:user", "menu:business",
                 "user:list", "user:create", "user:update", "user:delete",
                 "user:assign-role", "user:reset-password", "user:toggle",
-                "role:list", "resource:check", "api:user"));
+                "role:list", "resource:check", "api:user",
+                "business:task:submit", "business:task:list", "business:task:cancel", "business:task:result"));
 
-        // AUDITOR：系统管理/审计菜单 + 审计全部 + 各模块只读 + 财务报表资源权限
+        // AUDITOR：系统管理/审计/业务中心菜单 + 审计全部 + 各模块只读 + 财务报表资源权限 + 业务任务只读（全部数据）
         grant(codeToRoleId.get(Constants.ROLE_CODE_AUDITOR), codeToPermId, Arrays.asList(
-                "menu:system", "menu:audit",
+                "menu:system", "menu:audit", "menu:business",
                 "audit:list", "audit:login", "audit:operation",
                 "user:list", "role:list", "permission:list", "resource:list",
-                "finance:report"));
+                "finance:report",
+                "business:task:list", "business:task:result"));
 
         // USER：仅修改本人密码
         grant(codeToRoleId.get(Constants.ROLE_CODE_USER), codeToPermId,
@@ -290,11 +320,17 @@ public class DataInitializer {
         log.info("初始化角色 5 个并完成授权");
     }
 
-    /** 创建角色 */
+    /** 创建角色（默认数据范围 ALL） */
     private Role createRole(String code, String name, Long parentId, String description) {
+        return createRole(code, name, parentId, description, DataScope.ALL);
+    }
+
+    /** 创建角色并指定数据范围 */
+    private Role createRole(String code, String name, Long parentId, String description, DataScope dataScope) {
         Role role = new Role(name, code);
         role.setParentId(parentId == null ? Constants.ROOT_PARENT_ID : parentId);
         role.setDescription(description);
+        role.setDataScope(dataScope);
         roleDao.insert(role);
         return role;
     }
@@ -319,15 +355,15 @@ public class DataInitializer {
         // 默认管理员
         createUser(Constants.DEFAULT_ADMIN_USERNAME, Constants.DEFAULT_ADMIN_PASSWORD, "超级管理员",
                 "ADMIN");
-        log.info("初始化默认管理员账号：{} / {}", Constants.DEFAULT_ADMIN_USERNAME, Constants.DEFAULT_ADMIN_PASSWORD);
+        // 安全约束：初始密码绝不写入日志（仅账号名可记录），密码见 README 或首次启动控制台提示
+        log.info("初始化默认管理员账号：{}", Constants.DEFAULT_ADMIN_USERNAME);
 
         if (demoData) {
             createUser("manager1", Constants.DEFAULT_DEMO_PASSWORD, "王经理", Constants.ROLE_CODE_USER_MANAGER);
             createUser("auditor1", Constants.DEFAULT_DEMO_PASSWORD, "李审计", Constants.ROLE_CODE_AUDITOR);
             createUser("auditlead1", Constants.DEFAULT_DEMO_PASSWORD, "赵主管", Constants.ROLE_CODE_AUDITOR_LEAD);
             createUser("user1", Constants.DEFAULT_DEMO_PASSWORD, "张三", Constants.ROLE_CODE_USER);
-            log.info("初始化演示账号 4 个（manager1 / auditor1 / auditlead1 / user1），密码均为 {}",
-                    Constants.DEFAULT_DEMO_PASSWORD);
+            log.info("初始化演示账号 4 个（manager1 / auditor1 / auditlead1 / user1）");
         }
     }
 

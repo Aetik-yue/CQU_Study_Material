@@ -3,8 +3,8 @@ package com.cqu.rbac.cli.screens;
 import com.cqu.rbac.cli.console.ConsolePrinter;
 import com.cqu.rbac.cli.console.ConsoleReader;
 import com.cqu.rbac.cli.menu.Menu;
-import com.cqu.rbac.common.constants.Constants;
 import com.cqu.rbac.common.enums.CommonStatus;
+import com.cqu.rbac.common.exception.BusinessException;
 import com.cqu.rbac.domain.entity.Resource;
 import com.cqu.rbac.support.ServiceLocator;
 
@@ -46,6 +46,9 @@ public class ResourceScreen extends AbstractScreen {
         }
         printer.table(HEADERS, rows);
         printer.info("共 " + resources.size() + " 项资源");
+        if (pauseEnabled()) {
+            reader.readString("按回车返回资源菜单：");
+        }
     }
 
     private String[] toRow(Resource r) {
@@ -60,23 +63,28 @@ public class ResourceScreen extends AbstractScreen {
         };
     }
 
-    // ---------------- 2. 新增 ----------------
+    // ---------------- 2. 新增（表单） ----------------
 
     private void createResource() {
-        printer.title("新增资源");
-        printOperationLegend();
-        String name = reader.readNonEmpty("资源名称（2-80 位，b 取消）：");
-        String code = reader.readNonEmpty("资源编码（如 report:finance，b 取消）：");
-        String type = reader.readNonEmpty("资源类型（MENU / FILE / API / DATA，b 取消）：");
-        String path = reader.readOptionalOperation("资源路径/URI（回车跳过，b 取消）：", "");
-        String description = reader.readOptionalOperation("描述（回车跳过，b 取消）：", "");
+        List<FormField> fields = List.of(
+                new FormField("resourceName", "资源名称", "2-80 位", "财务报表", true, false),
+                new FormField("resourceCode", "资源编码", "如 report:finance", "report:finance", true, false),
+                new FormField("resourceType", "资源类型", "MENU / FILE / API / DATA", "DATA", true, false)
+                        .value("DATA"),
+                new FormField("resourcePath", "资源路径/URI", "回车跳过", "/report/finance", false, false),
+                new FormField("description", "描述", "回车跳过", "示例资源", false, false));
 
-        Resource resource = new Resource(name, code, type.toUpperCase());
-        resource.setResourcePath(path);
-        resource.setDescription(description);
-
-        locator.resourceService().create(resource);
-        printer.success("创建资源 [" + code + "] 成功");
+        runForm("新增资源", fields, () -> {
+            String type = fields.get(2).value == null ? "" : fields.get(2).value.trim().toUpperCase();
+            if (!type.matches("MENU|FILE|API|DATA")) {
+                throw new BusinessException("E1105", "资源类型只能是 MENU / FILE / API / DATA", "resourceType");
+            }
+            Resource resource = new Resource(fields.get(0).value, fields.get(1).value, type);
+            resource.setResourcePath(fields.get(3).value);
+            resource.setDescription(fields.get(4).value);
+            locator.resourceService().create(resource);
+        });
+        printer.success("创建资源 [" + fields.get(1).value + "] 成功");
     }
 
     // ---------------- 3. 修改 ----------------

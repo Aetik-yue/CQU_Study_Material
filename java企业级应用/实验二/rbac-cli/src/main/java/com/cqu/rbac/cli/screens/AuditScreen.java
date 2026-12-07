@@ -5,6 +5,7 @@ import com.cqu.rbac.cli.console.ConsoleReader;
 import com.cqu.rbac.cli.menu.Menu;
 import com.cqu.rbac.cli.session.UiState;
 import com.cqu.rbac.common.constants.Constants;
+import com.cqu.rbac.common.result.PageResult;
 import com.cqu.rbac.domain.entity.AuditLog;
 import com.cqu.rbac.support.ServiceLocator;
 
@@ -44,6 +45,8 @@ public class AuditScreen extends AbstractScreen {
         menu.add("2", "登录日志", this::listLoginLogs);
         menu.add("3", "操作日志（不含认证）", this::listOperationLogs);
         menu.add("4", "失败日志（最近 20 条）", this::listFailureLogs);
+        menu.addSection("导 出");
+        menu.add("6", "导出 CSV（按上次查询条件）", this::exportCsv);
         menu.addBack("0", "返回上级");
         return menu;
     }
@@ -174,6 +177,82 @@ public class AuditScreen extends AbstractScreen {
         if (result.getTotal() > rows.size()) {
             printer.info("更多记录请用「1 审计日志查询（多条件）」按条件分页查看");
         }
+    }
+
+    // ---------------- 导出 CSV ----------------
+
+    /**
+     * 按上次查询条件导出全部命中记录为 CSV（UTF-8 BOM，Excel 可直接打开）。
+     * <p>分页拉取（每页 {@link Constants#MAX_PAGE_SIZE} 条）直至取完；未执行过查询时提示先查询。</p>
+     */
+    private void exportCsv() {
+        UiState.AuditFilter filter = UiState.getInstance().getLastAuditFilter();
+        if (filter == null) {
+            printer.warn("还没有查询记录：请先执行「1 审计日志查询（多条件）」再导出");
+            return;
+        }
+        printer.clearScreen();
+        printer.title("导出 CSV");
+        printer.info("条件：" + filter.describe());
+
+        List<AuditLog> all = new java.util.ArrayList<>();
+        int page = 1;
+        while (true) {
+            PageResult<AuditLog> result = locator.auditService().page(filter.getModule(), filter.getUsername(),
+                    filter.getResult(), filter.getFrom(), filter.getTo(), page, Constants.MAX_PAGE_SIZE);
+            all.addAll(result.getRecords());
+            if (page >= result.getPages()) {
+                break;
+            }
+            page++;
+        }
+        if (all.isEmpty()) {
+            printer.warn("当前条件下没有可导出的记录");
+            return;
+        }
+        try {
+            java.nio.file.Path dir = java.nio.file.Paths.get("export");
+            java.nio.file.Files.createDirectories(dir);
+            String fileName = "audit_" + LocalDateTime.now()
+                    .format(DateTimeFormatter.ofPattern("yyyyMMdd_HHmmss")) + ".csv";
+            java.nio.file.Path file = dir.resolve(fileName);
+
+            StringBuilder csv = new StringBuilder("\uFEFF");
+            csv.append("ID,时间,操作人,模块,操作,对象,结果,耗时(ms),失败原因,详情\r\n");
+            for (AuditLog log : all) {
+                csv.append(csvCell(log.getId())).append(',')
+                        .append(csvCell(formatTime(log.getCreateTime()))).append(',')
+                        .append(csvCell(log.getUsername())).append(',')
+                        .append(csvCell(log.getModule())).append(',')
+                        .append(csvCell(log.getOperation())).append(',')
+                        .append(csvCell(log.getTargetObject())).append(',')
+                        .append(csvCell(log.getResult())).append(',')
+                        .append(csvCell(log.getDurationMs())).append(',')
+                        .append(csvCell(log.getErrorMessage())).append(',')
+                        .append(csvCell(log.getDetail())).append("\r\n");
+            }
+            java.nio.file.Files.writeString(file, csv.toString(),
+                    java.nio.charset.StandardCharsets.UTF_8);
+            printer.success("已导出 " + all.size() + " 条记录 → " + file.toAbsolutePath());
+            printer.info("文件为 UTF-8（带 BOM），Excel 双击可直接打开");
+        } catch (Exception e) {
+            printer.error("导出失败：" + e.getMessage());
+        }
+        if (pauseEnabled()) {
+            reader.readString("按回车返回审计菜单：");
+        }
+    }
+
+    /** CSV 单元格转义（含逗号/引号/换行时加引号并转义内部引号） */
+    private String csvCell(Object value) {
+        if (value == null) {
+            return "";
+        }
+        String text = String.valueOf(value);
+        if (text.contains(",") || text.contains("\"") || text.contains("\n") || text.contains("\r")) {
+            return "\"" + text.replace("\"", "\"\"") + "\"";
+        }
+        return text;
     }
 
     // ---------------- 时间与行渲染 ----------------

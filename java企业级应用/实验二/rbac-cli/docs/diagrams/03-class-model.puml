@@ -1,0 +1,112 @@
+@startuml
+skinparam defaultFontName "Microsoft YaHei"
+skinparam defaultFontSize 12
+skinparam classAttributeIconSize 0
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam dpi 150
+skinparam roundCorner 6
+skinparam classBorderColor #64748B
+skinparam ArrowColor #475569
+skinparam ArrowThickness 1.2
+skinparam classFontStyle bold
+
+abstract class BaseEntity #FEF3C7 {
+  # Long id
+  # LocalDateTime createTime
+  # LocalDateTime updateTime
+}
+
+class User #DBEAFE extends BaseEntity {
+  - String username
+  - String password
+  - String salt
+  - String realName
+  - String email
+  - String phone
+  - Integer status
+  - Integer loginFailCount
+  - LocalDateTime lockUntil
+  + Builder builder()
+}
+
+class Role #DBEAFE extends BaseEntity {
+  - String roleName
+  - String roleCode
+  - Long parentId
+  - String description
+  - DataScope dataScope
+  - Integer status
+  + boolean isEnabled()
+}
+
+class Permission #DBEAFE extends BaseEntity {
+  - String permissionName
+  - String permissionCode
+  - String permissionType
+  - Long parentId
+  - Long resourceId
+  - String path
+  - Integer sortOrder
+  - Integer status
+}
+
+class Resource #DBEAFE extends BaseEntity {
+  - String resourceName
+  - String resourceCode
+  - String resourceType
+  - String resourcePath
+  - String description
+  - Integer status
+}
+
+class AuditLog #CFFAFE extends BaseEntity {
+  - Long userId
+  - String username
+  - String module
+  - String operation
+  - String targetObject
+  - String detail
+  - String result
+  - Long durationMs
+  - String errorMessage
+  + Builder builder()
+}
+
+class BizTask #FFE4E6 extends BaseEntity {
+  - String taskNo
+  - String taskName
+  - String taskType
+  - String period
+  - Integer detailRows
+  - Long requesterId
+  - String requesterName
+  - BizTaskStatus status
+  - Integer progress
+  - String resultPath
+  - String resultSummary
+  - String errorMessage
+  - LocalDateTime startedAt
+  - LocalDateTime finishedAt
+  - Long durationMs
+}
+
+class UserRole #F1F5F9 {
+  - Long userId
+  - Long roleId
+}
+
+class RolePermission #F1F5F9 {
+  - Long roleId
+  - Long permissionId
+}
+
+User "1" -- "0..*" UserRole
+Role "1" -- "0..*" UserRole
+Role "1" -- "0..*" RolePermission
+Permission "1" -- "0..*" RolePermission
+Role "0..*" --> "0..1" Role : parentId 继承
+Permission "0..*" --> "0..1" Permission : parentId 树
+Permission "0..*" --> "0..1" Resource : resourceId
+User "1" -- "0..*" BizTask : 提交
+@enduml

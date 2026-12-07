@@ -62,7 +62,7 @@ public class ResourceServiceImpl implements ResourceService {
         validateFields(resource);
         String code = resource.getResourceCode().trim();
         if (resourceDao.findByCode(code) != null) {
-            throw new BusinessException("E6001", "资源编码 [" + code + "] 已存在");
+            throw new BusinessException("E6001", "资源编码 [" + code + "] 已存在", "resourceCode");
         }
         normalize(resource);
         resourceDao.insert(resource);
@@ -128,13 +128,13 @@ public class ResourceServiceImpl implements ResourceService {
     }
 
     private void validateFields(Resource resource) {
-        ValidateUtil.requireNonBlank(resource.getResourceName(), "资源名称", 2, 80);
-        ValidateUtil.requireNonBlank(resource.getResourceCode(), "资源编码", 2, 100);
-        ValidateUtil.requireMatch(resource.getResourceCode(), "资源编码", CODE_PATTERN,
+        ValidateUtil.requireNonBlank(resource.getResourceName(), "resourceName", "资源名称", 2, 80);
+        ValidateUtil.requireNonBlank(resource.getResourceCode(), "resourceCode", "资源编码", 2, 100);
+        ValidateUtil.requireMatch(resource.getResourceCode(), "resourceCode", "资源编码", CODE_PATTERN,
                 "字母开头，可含字母/数字/冒号/短横线/下划线/点，如 report:finance");
         ResourceType.of(resource.getResourceType()); // 非法类型抛业务异常
-        ValidateUtil.optionalMaxLength(resource.getResourcePath(), "资源路径", 255);
-        ValidateUtil.optionalMaxLength(resource.getDescription(), "描述", 200);
+        ValidateUtil.optionalMaxLength(resource.getResourcePath(), "resourcePath", "资源路径", 255);
+        ValidateUtil.optionalMaxLength(resource.getDescription(), "description", "描述", 200);
     }
 
     private void normalize(Resource resource) {

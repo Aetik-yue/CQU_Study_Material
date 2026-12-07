@@ -36,4 +36,7 @@ public interface RoleService {
 
     /** 查看角色直接拥有的权限 */
     List<Permission> listPermissions(Long roleId);
+
+    /** 设置角色数据权限范围（ALL / SELF / NONE；对重新登录后的会话生效） */
+    void updateDataScope(Long roleId, String dataScope);
 }

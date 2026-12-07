@@ -1,0 +1,48 @@
+@startwbs
+skinparam defaultFontName "Microsoft YaHei"
+skinparam defaultFontSize 13
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam dpi 150
+<style>
+wbsDiagram {
+  LineColor #64748B
+  ArrowThickness 1.2
+  .root {
+    BackgroundColor #2563EB
+    FontColor #FFFFFF
+    FontStyle bold
+    RoundCorner 10
+  }
+  .b1 { BackgroundColor #DBEAFE }
+  .b2 { BackgroundColor #D1FAE5 }
+  .b3 { BackgroundColor #FEF3C7 }
+  .b4 { BackgroundColor #E0E7FF }
+  node {
+    RoundCorner 6
+    FontName "Microsoft YaHei"
+  }
+}
+</style>
+* RBAC 权限管理系统 —— 管理功能 <<root>>
+** 用户管理 <<b1>>
+*** 分页 / 关键字 / 状态查询
+*** 新增（表单）
+*** 修改（表单 + 变更摘要）
+*** 删除（禁止删自己 / 超管）
+*** 分配角色
+*** 启用 / 禁用 / 重置密码
+** 角色管理 <<b2>>
+*** 列表 / 工作台
+*** 新增 / 修改 / 删除
+*** 分配权限（权限树 + 选择表达式）
+*** 设置数据范围（ALL / SELF / NONE）
+*** 角色继承（parent_id）
+** 权限管理 <<b3>>
+*** 权限树 / 按类型查询
+*** 新增 / 修改 / 删除
+*** 子权限与被引用保护
+** 资源管理 <<b4>>
+*** 增删改查
+*** 资源访问校验（RESOURCE 权限）
+@endwbs

@@ -321,9 +321,233 @@ public abstract class AbstractScreen {
         }
     }
 
+    /** 是否需要在信息页后暂停（真实交互终端，或录屏用的 ui.forceInteractive） */
+    protected boolean pauseEnabled() {
+        return reader.isInteractive() || Boolean.getBoolean("ui.forceInteractive");
+    }
+
     /** 操作页快捷键图例（表单类页面顶部使用） */
     protected void printOperationLegend() {
         printer.info("提示：b 取消当前操作 · q 退出程序 · 回车使用默认值");
+    }
+
+    // ---------------- 表单引擎（引导表格 + 逐项填写 + 摘要确认） ----------------
+
+    /**
+     * 表单字段定义：引导表展示"规则/示例/必填性"，填写结果保存在 {@link #value}。
+     */
+    protected static final class FormField {
+        private final String key;
+        private final String label;
+        private final String rule;
+        private final String example;
+        private final boolean required;
+        private final boolean secret;
+        /** 当前值（表单会话内可变） */
+        String value = "";
+
+        FormField(String key, String label, String rule, String example, boolean required, boolean secret) {
+            this.key = key;
+            this.label = label;
+            this.rule = rule;
+            this.example = example;
+            this.required = required;
+            this.secret = secret;
+        }
+
+        /** 设置初始值（链式；用于"修改"类表单的当前值预填） */
+        FormField value(String initial) {
+            this.value = initial == null ? "" : initial;
+            return this;
+        }
+
+        /** 摘要展示值（密码以星号显示） */
+        private String display() {
+            if (secret) {
+                StringBuilder sb = new StringBuilder(value.length());
+                for (int i = 0; i < value.length(); i++) {
+                    sb.append('*');
+                }
+                return sb.length() == 0 ? "-" : sb.toString();
+            }
+            return value.isEmpty() ? "-" : value;
+        }
+    }
+
+    /**
+     * 运行一个表单：
+     * <ol>
+     *   <li>先渲染字段引导表格（序号/字段/规则/示例/必填性）；</li>
+     *   <li>逐项填写（步骤前缀 {@code [i/n]}，密码掩码），每项填完回显；</li>
+     *   <li>提交前展示摘要表格，支持 {@code y} 提交 / 输入序号回改单项 / {@code b} 取消；</li>
+     *   <li>提交校验失败且异常带字段名时，自动回到该字段重填，其余内容保留。</li>
+     * </ol>
+     *
+     * @param title  表单标题（如"新增用户"）
+     * @param fields 字段定义（顺序即填写顺序）
+     * @param submit 提交动作（可能抛带字段名的 {@link BusinessException}）
+     */
+    protected void runForm(String title, List<FormField> fields, Runnable submit) {
+        printer.clearScreen();
+        printer.title(title);
+        printFormGuide(fields);
+        printOperationLegend();
+
+        for (int i = 0; i < fields.size(); i++) {
+            askField(fields, i);
+        }
+
+        while (true) {
+            printer.title("确认信息");
+            printFormSummary(fields);
+            String command = reader.readString("确认提交？（y 提交 / 输入序号修改该项 / b 取消）：").trim();
+            if ("b".equalsIgnoreCase(command)) {
+                throw new com.cqu.rbac.cli.console.CancelSignal();
+            }
+            if ("q".equalsIgnoreCase(command)) {
+                throw new QuitSignal();
+            }
+            int index = parseFieldIndex(command, fields.size());
+            if (index > 0) {
+                askField(fields, index - 1);
+                continue;
+            }
+            if ("y".equalsIgnoreCase(command) || "yes".equalsIgnoreCase(command)) {
+                try {
+                    submit.run();
+                    return;
+                } catch (BusinessException e) {
+                    printer.warn(e.getMessage());
+                    int fieldIndex = indexOfField(fields, e.getField());
+                    if (fieldIndex >= 0) {
+                        printer.info("其余已填内容已保留，请只重新输入该项");
+                        askField(fields, fieldIndex, false);
+                        continue;
+                    }
+                    printer.info("请按摘要修改后重试，或输入 b 取消");
+                    continue;
+                }
+            }
+            printer.warn("无效输入 [" + command + "]：y 提交 / 序号修改 / b 取消");
+        }
+    }
+
+    /** 渲染字段引导表格 */
+    private void printFormGuide(List<FormField> fields) {
+        List<String[]> rows = new ArrayList<>();
+        for (int i = 0; i < fields.size(); i++) {
+            FormField field = fields.get(i);
+            rows.add(new String[]{
+                    String.valueOf(i + 1),
+                    field.label,
+                    field.rule,
+                    field.example,
+                    field.required ? "必填" : "可选"
+            });
+        }
+        printer.table(new String[]{"序号", "字段", "规则", "示例", "说明"}, rows);
+        printer.info("按序号逐项填写；可选字段回车保持原值，输入 - 清空；密码输入以星号确认位数");
+    }
+
+    /** 渲染提交前摘要表格 */
+    private void printFormSummary(List<FormField> fields) {
+        List<String[]> rows = new ArrayList<>();
+        for (int i = 0; i < fields.size(); i++) {
+            FormField field = fields.get(i);
+            rows.add(new String[]{String.valueOf(i + 1), field.label, field.display()});
+        }
+        printer.table(new String[]{"序号", "字段", "值"}, rows);
+    }
+
+    /** 询问单个字段（可选项回车保留当前值） */
+    private void askField(List<FormField> fields, int index) {
+        askField(fields, index, true);
+    }
+
+    /**
+     * 询问单个字段（必填重试 / 可选回车跳过 / 密码掩码）。
+     *
+     * @param keepDefault 可选字段回车时是否保留当前值（校验失败回填时为 false：回车=清空，不复用非法值）
+     */
+    private void askField(List<FormField> fields, int index, boolean keepDefault) {
+        FormField field = fields.get(index);
+        String label = "[" + (index + 1) + "/" + fields.size() + "] "
+                + (field.rule.isEmpty() ? field.label : field.label + "（" + field.rule + "）");
+        if (field.secret) {
+            while (true) {
+                String value = reader.readPasswordOperation(label + "：");
+                if (!field.required || !value.isEmpty()) {
+                    field.value = value;
+                    break;
+                }
+                printer.warn(field.label + "不能为空");
+            }
+            return;
+        }
+        if (field.required) {
+            // 必填字段也允许"回车保持预填值"（新增表单无预填时回车仍会提示重试）
+            while (true) {
+                String value = reader.readOptionalOperation(label + "：", keepDefault ? field.value : "");
+                if (!value.isEmpty()) {
+                    field.value = value;
+                    break;
+                }
+                printer.warn(field.label + "不能为空");
+            }
+        } else {
+            String value = reader.readOptionalOperation(label + "：", keepDefault ? field.value : "");
+            field.value = "-".equals(value) ? "" : value;
+        }
+        printer.success(field.label + " = " + (field.value.isEmpty() ? "（空）" : field.value));
+    }
+
+    /** 解析回改序号：合法（1..size）返回 1-based 序号，否则返回 -1 */
+    private int parseFieldIndex(String command, int size) {
+        try {
+            int index = Integer.parseInt(command);
+            return index >= 1 && index <= size ? index : -1;
+        } catch (NumberFormatException e) {
+            return -1;
+        }
+    }
+
+    /** 按字段 key 定位序号（-1 表示未找到 / key 为空） */
+    private int indexOfField(List<FormField> fields, String key) {
+        if (key == null || key.isEmpty()) {
+            return -1;
+        }
+        for (int i = 0; i < fields.size(); i++) {
+            if (fields.get(i).key.equals(key)) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    /** 解析数字字段：空返回默认值；非法抛带字段名的异常（触发表单自动回填） */
+    protected long parseLongField(String value, String fieldKey, String fieldLabel, long defaultValue) {
+        String text = value == null ? "" : value.trim();
+        if (text.isEmpty()) {
+            return defaultValue;
+        }
+        try {
+            return Long.parseLong(text);
+        } catch (NumberFormatException e) {
+            throw new BusinessException("E1102", fieldLabel + "必须是数字", fieldKey);
+        }
+    }
+
+    /** 解析可空数字字段：空返回 null；非法抛带字段名的异常 */
+    protected Long parseOptionalLongField(String value, String fieldKey, String fieldLabel) {
+        String text = value == null ? "" : value.trim();
+        if (text.isEmpty()) {
+            return null;
+        }
+        try {
+            return Long.parseLong(text);
+        } catch (NumberFormatException e) {
+            throw new BusinessException("E1102", fieldLabel + "必须是数字", fieldKey);
+        }
     }
 
     /**
@@ -368,6 +592,7 @@ public abstract class AbstractScreen {
         printer.title("我的身份与权限");
         printer.keyValue("用户名 / 姓名", me.getUsername() + " / " + me.realNameOrUsername());
         printer.keyValue("角色", me.roleNamesText() + "（" + me.roleCodesText() + "）");
+        printer.keyValue("数据范围", me.getDataScope().getDescription());
         printer.keyValue("有效权限数", String.valueOf(me.getPermissions().size()));
 
         printer.title("我的权限清单（含角色继承）");
@@ -394,18 +619,19 @@ public abstract class AbstractScreen {
     /** 打印一组权限：前缀列对齐 + 后缀按显示宽度自动换行，避免超长行 */
     private void printWrappedGroup(String prefix, List<String> suffixes, int prefixWidth) {
         String paddedPrefix = Theme.padRight(prefix, prefixWidth);
-        StringBuilder line = new StringBuilder("   ")
+        StringBuilder line = new StringBuilder(printer.margin())
+                .append(" ")
                 .append(printer.theme().fgBold(Theme.PRIMARY, paddedPrefix))
                 .append("  ");
-        int lineWidth = 3 + prefixWidth + 2;
-        int maxWidth = 76;
+        int lineWidth = 1 + prefixWidth + 2;
+        int maxWidth = printer.margin().length() + 74;
 
         for (String suffix : suffixes) {
             int suffixWidth = Theme.displayWidth(suffix) + 3;
             if (lineWidth + suffixWidth > maxWidth && lineWidth > 8) {
                 printer.line(line.toString());
-                line = new StringBuilder("   ").append(Theme.repeat(' ', prefixWidth + 2));
-                lineWidth = 3 + prefixWidth + 2;
+                line = new StringBuilder(printer.margin()).append(" ").append(Theme.repeat(' ', prefixWidth + 2));
+                lineWidth = 1 + prefixWidth + 2;
             }
             line.append(printer.theme().fg(Theme.TEXT, suffix))
                     .append(printer.theme().fg(Theme.MUTED, "   "));
@@ -429,7 +655,7 @@ public abstract class AbstractScreen {
     /** 递归打印菜单树节点 */
     private void printMenuNode(MenuNode node, int depth) {
         Theme theme = printer.theme();
-        StringBuilder indent = new StringBuilder("  ");
+        StringBuilder indent = new StringBuilder(printer.margin()).append(" ");
         for (int i = 0; i < depth; i++) {
             indent.append("    ");
         }

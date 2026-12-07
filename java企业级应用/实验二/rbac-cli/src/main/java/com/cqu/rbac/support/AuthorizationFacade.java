@@ -1,5 +1,6 @@
 package com.cqu.rbac.support;
 
+import com.cqu.rbac.common.enums.DataScope;
 import com.cqu.rbac.common.enums.PermissionType;
 import com.cqu.rbac.dao.PermissionDao;
 import com.cqu.rbac.dao.ResourceDao;
@@ -7,6 +8,7 @@ import com.cqu.rbac.dao.RoleDao;
 import com.cqu.rbac.dao.UserDao;
 import com.cqu.rbac.domain.entity.Permission;
 import com.cqu.rbac.domain.entity.Resource;
+import com.cqu.rbac.domain.entity.Role;
 import com.cqu.rbac.domain.vo.MenuNode;
 import com.cqu.rbac.security.PermissionCache;
 import org.slf4j.Logger;
@@ -82,6 +84,29 @@ public class AuthorizationFacade {
         permissionCache.put(userId, codes);
         log.debug("权限聚合完成：userId={}, 角色链={} 条, 权限={} 个", userId, directRoleIds.size(), codes.size());
         return codes;
+    }
+
+    /**
+     * 加载用户的数据权限范围：沿角色继承链取最宽范围（ALL &gt; SELF &gt; NONE）。
+     * <p>与权限聚合分离缓存：数据范围只在登录时装载到会话，角色变更后重新登录生效。</p>
+     */
+    public DataScope loadDataScope(Long userId) {
+        DataScope scope = DataScope.NONE;
+        List<Long> directRoleIds = userDao.findRoleIds(userId);
+        if (directRoleIds.isEmpty()) {
+            return scope;
+        }
+        Set<Long> chainRoleIds = new LinkedHashSet<>(directRoleIds);
+        for (Long roleId : directRoleIds) {
+            chainRoleIds.addAll(roleDao.findRoleChainIds(roleId));
+        }
+        for (Long roleId : chainRoleIds) {
+            Role role = roleDao.findById(roleId);
+            if (role != null && role.isEnabled()) {
+                scope = scope.widen(role.getDataScope());
+            }
+        }
+        return scope;
     }
 
     // ---------------- 权限判定（策略：单个 / 任意 / 全部 / 资源） ----------------

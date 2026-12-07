@@ -5,6 +5,7 @@ import com.cqu.rbac.common.annotation.AuditLog;
 import com.cqu.rbac.common.constants.Constants;
 import com.cqu.rbac.common.exception.AuthException;
 import com.cqu.rbac.common.util.ValidateUtil;
+import com.cqu.rbac.dao.AuditLogDao;
 import com.cqu.rbac.dao.UserDao;
 import com.cqu.rbac.domain.dto.LoginDTO;
 import com.cqu.rbac.domain.entity.User;
@@ -32,13 +33,16 @@ public class AuthServiceImpl implements AuthService {
     private final PasswordEncoder passwordEncoder;
     private final AuthorizationFacade authorizationFacade;
     private final SessionManager sessionManager;
+    private final AuditLogDao auditLogDao;
 
     public AuthServiceImpl(UserDao userDao, PasswordEncoder passwordEncoder,
-                           AuthorizationFacade authorizationFacade, SessionManager sessionManager) {
+                           AuthorizationFacade authorizationFacade, SessionManager sessionManager,
+                           AuditLogDao auditLogDao) {
         this.userDao = userDao;
         this.passwordEncoder = passwordEncoder;
         this.authorizationFacade = authorizationFacade;
         this.sessionManager = sessionManager;
+        this.auditLogDao = auditLogDao;
     }
 
     @Override
@@ -99,9 +103,12 @@ public class AuthServiceImpl implements AuthService {
         loginUser.setUserId(user.getId());
         loginUser.setUsername(user.getUsername());
         loginUser.setRealName(user.getRealName());
+        // 上次登录时间须在本次登录审计落库前查询（审计由代理在方法返回后异步发布）
+        loginUser.setLastLoginAt(auditLogDao.findLastLoginTime(username));
         loginUser.setRoleCodes(userDao.findRoleCodes(user.getId()));
         loginUser.setRoleNames(userDao.findRoleNames(user.getId()));
         loginUser.setPermissions(authorizationFacade.loadPermissions(user.getId()));
+        loginUser.setDataScope(authorizationFacade.loadDataScope(user.getId()));
         loginUser.setMenus(authorizationFacade.buildMenus(user.getId()));
         sessionManager.setLoginUser(loginUser);
         log.info("登录成功：用户 [{}]，角色 {}，有效权限 {} 项",

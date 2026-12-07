@@ -4,6 +4,7 @@ import com.cqu.rbac.cli.console.ConsolePrinter;
 import com.cqu.rbac.cli.console.ConsoleReader;
 import com.cqu.rbac.cli.console.InputClosedException;
 import com.cqu.rbac.cli.console.Theme;
+import com.cqu.rbac.cli.console.Transition;
 import com.cqu.rbac.common.constants.Constants;
 import com.cqu.rbac.common.exception.BusinessException;
 import com.cqu.rbac.domain.dto.LoginDTO;
@@ -26,12 +27,14 @@ public class LoginScreen extends AbstractScreen {
      * @return true 表示登录成功
      */
     public boolean show() {
+        String lastUsername = lastLoginUsername();
         for (int attempt = 1; attempt <= Constants.MAX_LOGIN_ATTEMPTS; attempt++) {
             render(attempt);
 
+            String prompt = lastUsername == null ? "用户名" : "用户名（回车使用 " + lastUsername + "）";
             String username;
             try {
-                username = reader.readString(printer.prompt("用户名"));
+                username = reader.readString(printer.prompt(prompt));
             } catch (InputClosedException e) {
                 return false; // 输入流结束（脚本模式）：安静退出
             }
@@ -39,9 +42,12 @@ public class LoginScreen extends AbstractScreen {
                 return false;
             }
             if (username.isEmpty()) {
-                printer.warn("用户名不能为空");
-                reader.pause();
-                continue;
+                if (lastUsername == null) {
+                    printer.warn("用户名不能为空");
+                    reader.pause();
+                    continue;
+                }
+                username = lastUsername;
             }
 
             String password = reader.readPassword(printer.prompt("密　码"));
@@ -53,10 +59,10 @@ public class LoginScreen extends AbstractScreen {
 
             try {
                 LoginUser user = locator.authService().login(new LoginDTO(username, password));
-                printer.blankLine();
-                printer.success("登录成功，欢迎 " + user.realNameOrUsername()
-                        + "（" + user.roleNamesText() + "）");
-                reader.pause();
+                // 转场动画：交互式自动播放后直接进入主菜单（无需回车）；
+                // ui.animation=false 关闭 / force 非交互式也播放（自检用）
+                String animMode = locator.config().getString("ui.animation", "true").trim().toLowerCase();
+                Transition.afterLogin(printer, !"false".equals(animMode), "force".equals(animMode), user);
                 return true;
             } catch (BusinessException e) {
                 printer.blankLine();
@@ -70,6 +76,15 @@ public class LoginScreen extends AbstractScreen {
         return false;
     }
 
+    /** 上次成功登录的用户名（登录页回填；查询失败返回 null，不影响登录） */
+    private String lastLoginUsername() {
+        try {
+            return locator.auditLogDao().findLastLoginUsername();
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
     /** 渲染登录界面：品牌面板 + 系统信息 + 提示 */
     private void render(int attempt) {
         printer.clearScreen();
@@ -79,8 +94,8 @@ public class LoginScreen extends AbstractScreen {
         Theme theme = printer.theme();
         String leftPlain = "默认账号 admin / admin123";
         String rightPlain = "MySQL 8 · HikariCP · PBKDF2";
-        int pad = printer.contentWidth() + 4 - Theme.displayWidth(leftPlain) - Theme.displayWidth(rightPlain);
-        printer.line("  " + theme.fg(Theme.MUTED, leftPlain) + Theme.repeat(' ', Math.max(1, pad))
+        int pad = printer.contentWidth() + 2 - Theme.displayWidth(leftPlain) - Theme.displayWidth(rightPlain);
+        printer.line(printer.margin() + theme.fg(Theme.MUTED, leftPlain) + Theme.repeat(' ', Math.max(1, pad))
                 + theme.fg(Theme.MUTED, rightPlain));
 
         if (attempt > 1) {

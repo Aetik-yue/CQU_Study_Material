@@ -5,6 +5,7 @@ import java.io.Console;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
+import java.util.function.Supplier;
 
 /**
  * 控制台输入器：统一封装字符串/整数/密码/确认等读取，保证非法输入不崩溃。
@@ -30,17 +31,28 @@ public class ConsoleReader {
     private final boolean interactive;
     /** 提示语着色（可为 null，表示不着色） */
     private final Theme theme;
+    /** 行级消息的左边距（与打印器居中布局对齐；默认 2 空格） */
+    private final Supplier<String> marginSupplier;
     /** 密码明文回退提示是否已输出（避免每次输入都刷屏） */
     private boolean fallbackNoteShown = false;
 
     public ConsoleReader() {
-        this(null);
+        this((Theme) null);
     }
 
     public ConsoleReader(Theme theme) {
+        this(null, theme);
+    }
+
+    public ConsoleReader(ConsolePrinter printer) {
+        this(printer, printer != null ? printer.theme() : null);
+    }
+
+    private ConsoleReader(ConsolePrinter printer, Theme theme) {
         this.console = System.console();
         this.interactive = console != null;
         this.theme = theme;
+        this.marginSupplier = printer != null ? printer::margin : () -> "  ";
         this.bufferedReader = new BufferedReader(new InputStreamReader(System.in, StandardCharsets.UTF_8));
     }
 
@@ -76,7 +88,7 @@ public class ConsoleReader {
             if (!value.isEmpty()) {
                 return value;
             }
-            System.out.println("  输入不能为空，请重新输入（b 取消 / q 退出）");
+            System.out.println(margin() + "输入不能为空，请重新输入（b 取消 / q 退出）");
         }
     }
 
@@ -118,7 +130,7 @@ public class ConsoleReader {
             try {
                 return Integer.parseInt(value);
             } catch (NumberFormatException e) {
-                System.out.println("  请输入合法的数字，或直接回车使用默认值（b 取消 / q 退出）");
+                System.out.println(margin() + "请输入合法的数字，或直接回车使用默认值（b 取消 / q 退出）");
             }
         }
     }
@@ -140,12 +152,12 @@ public class ConsoleReader {
             try {
                 long id = Long.parseLong(value);
                 if (id <= 0) {
-                    System.out.println("  id 必须为正整数，请重新输入（输入 b 取消）");
+                    System.out.println(margin() + "id 必须为正整数，请重新输入（输入 b 取消）");
                     continue;
                 }
                 return id;
             } catch (NumberFormatException e) {
-                System.out.println("  请输入合法的数字 id（输入 b 取消 / q 退出）");
+                System.out.println(margin() + "请输入合法的数字 id（输入 b 取消 / q 退出）");
             }
         }
     }
@@ -177,11 +189,16 @@ public class ConsoleReader {
 
     private String readPasswordInternal(String prompt, boolean cancellable) {
         if (console != null) {
-            char[] chars = console.readPassword("%s", prompt);
-            if (chars == null) {
-                throw new InputClosedException();
+            // 优先：Windows 原始模式逐键回显 *（与 sudo/git 等一致）；不支持时回退整行无回显读取
+            String value = ConsoleRawReader.read(prompt, System.out);
+            boolean maskedLive = value != null;
+            if (value == null) {
+                char[] chars = console.readPassword("%s", prompt);
+                if (chars == null) {
+                    throw new InputClosedException();
+                }
+                value = new String(chars);
             }
-            String value = new String(chars);
             if (cancellable) {
                 if (isCancel(value)) {
                     throw new CancelSignal();
@@ -190,11 +207,20 @@ public class ConsoleReader {
                     throw new QuitSignal();
                 }
             }
+            // 回退路径不回显：回车后按实际长度补一行星号，至少能确认位数
+            if (!maskedLive && !value.isEmpty()) {
+                StringBuilder mask = new StringBuilder(value.length());
+                for (int i = 0; i < value.length(); i++) {
+                    mask.append('*');
+                }
+                System.out.println(margin() + color(Theme.SUCCESS, mask.toString())
+                        + "  " + color(Theme.MUTED, "（已输入 " + value.length() + " 位）"));
+            }
             return value;
         }
         if (!fallbackNoteShown) {
             System.out.println();
-            System.out.println("  " + color(Theme.MUTED, "（当前环境无法隐藏输入，密码将以明文显示）"));
+            System.out.println(margin() + color(Theme.MUTED, "（当前环境无法隐藏输入，密码将以明文显示）"));
             fallbackNoteShown = true;
         }
         String value = rawReadLine(prompt);
@@ -216,7 +242,7 @@ public class ConsoleReader {
         if (!interactive) {
             return;
         }
-        System.out.print("  " + color(Theme.MUTED, "按回车继续 …"));
+        System.out.print(margin() + color(Theme.MUTED, "按回车继续 …"));
         System.out.flush();
         try {
             String line = console != null ? console.readLine() : bufferedReader.readLine();
@@ -247,7 +273,7 @@ public class ConsoleReader {
         }
         String text = prompt;
         if (theme != null && theme.isColorEnabled() && prompt.indexOf('\u001B') < 0) {
-            text = "  " + theme.fg(Theme.MUTED, prompt);
+            text = margin() + theme.fg(Theme.MUTED, prompt);
         }
         System.out.print(text);
         System.out.flush();
@@ -270,5 +296,10 @@ public class ConsoleReader {
     /** 着色（theme 为空或未启用时原样返回） */
     private String color(Theme.Color color, String text) {
         return theme == null ? text : theme.fg(color, text);
+    }
+
+    /** 行级消息左边距（与打印器布局一致） */
+    private String margin() {
+        return marginSupplier.get();
     }
 }

@@ -105,6 +105,7 @@ public class AuthzTestScreen extends AbstractScreen {
     // ---------------- 5. 模拟越权调用 ----------------
 
     private void simulateDenied() {
+        printer.clearScreen();
         printer.title("模拟越权调用（动态代理拦截演示）");
         printer.info("说明：仅对『当前用户没有的权限』发起真实服务调用，代理层将在方法执行前拦截");
         printer.info("拦截结果同时写入审计日志（模块=权限校验 或 方法自身模块，结果=FAILURE）");
@@ -127,6 +128,9 @@ public class AuthzTestScreen extends AbstractScreen {
         tryInvoke(userId, "permission:delete", "删除权限", () -> locator.permissionService().delete(1L));
         tryInvoke(userId, "resource:delete", "删除资源", () -> locator.resourceService().delete(1L));
         tryInvoke(userId, "audit:login", "查询登录日志", () -> locator.auditService().listLoginLogs(1, 1));
+        if (pauseEnabled()) {
+            reader.readString("按回车返回权限校验菜单：");
+        }
     }
 
     /** 仅当"缺权限"时发起调用，验证代理拦截（保证无副作用） */

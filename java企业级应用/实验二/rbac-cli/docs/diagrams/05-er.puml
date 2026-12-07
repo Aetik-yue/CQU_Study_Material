@@ -1,0 +1,120 @@
+@startuml
+skinparam defaultFontName "Microsoft YaHei"
+skinparam defaultFontSize 11
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam dpi 150
+skinparam entityBorderColor #64748B
+skinparam ArrowColor #475569
+skinparam ArrowThickness 1.2
+
+entity "sys_user 用户" as sys_user #DBEAFE {
+  * id : BIGINT <<PK>>
+  --
+  * username : VARCHAR(50) <<UK>>
+  * password : VARCHAR(200)
+  * salt : VARCHAR(64)
+  real_name : VARCHAR(50)
+  email : VARCHAR(100)
+  phone : VARCHAR(20)
+  * status : TINYINT
+  * login_fail_count : INT
+  lock_until : DATETIME
+  * create_time : DATETIME
+}
+
+entity "sys_role 角色" as sys_role #D1FAE5 {
+  * id : BIGINT <<PK>>
+  --
+  * role_name : VARCHAR(50)
+  * role_code : VARCHAR(50) <<UK>>
+  parent_id : BIGINT
+  description : VARCHAR(200)
+  * data_scope : VARCHAR(10)
+  * status : TINYINT
+}
+
+entity "sys_permission 权限" as sys_permission #FEF3C7 {
+  * id : BIGINT <<PK>>
+  --
+  * permission_name : VARCHAR(80)
+  * permission_code : VARCHAR(100) <<UK>>
+  * permission_type : VARCHAR(20)
+  * parent_id : BIGINT
+  resource_id : BIGINT
+  path : VARCHAR(200)
+  * sort_order : INT
+  * status : TINYINT
+}
+
+entity "sys_resource 资源" as sys_resource #E0E7FF {
+  * id : BIGINT <<PK>>
+  --
+  * resource_name : VARCHAR(80)
+  * resource_code : VARCHAR(100) <<UK>>
+  * resource_type : VARCHAR(20)
+  resource_path : VARCHAR(255)
+  description : VARCHAR(200)
+  * status : TINYINT
+}
+
+entity "sys_user_role 用户角色" as sys_user_role #F1F5F9 {
+  * id : BIGINT <<PK>>
+  --
+  * user_id : BIGINT <<FK>>
+  * role_id : BIGINT <<FK>>
+}
+
+entity "sys_role_permission 角色权限" as sys_role_permission #F1F5F9 {
+  * id : BIGINT <<PK>>
+  --
+  * role_id : BIGINT <<FK>>
+  * permission_id : BIGINT <<FK>>
+}
+
+entity "sys_audit_log 审计日志" as sys_audit_log #CFFAFE {
+  * id : BIGINT <<PK>>
+  --
+  user_id : BIGINT
+  username : VARCHAR(50)
+  module : VARCHAR(50)
+  operation : VARCHAR(50)
+  target_object : VARCHAR(200)
+  detail : VARCHAR(500)
+  * result : VARCHAR(20)
+  * duration_ms : BIGINT
+  error_message : VARCHAR(500)
+  * client : VARCHAR(50)
+  * create_time : DATETIME
+}
+
+entity "sys_biz_task 业务任务" as sys_biz_task #FFE4E6 {
+  * id : BIGINT <<PK>>
+  --
+  * task_no : VARCHAR(40) <<UK>>
+  * task_name : VARCHAR(100)
+  * task_type : VARCHAR(30)
+  period : VARCHAR(20)
+  * detail_rows : INT
+  * requester_id : BIGINT <<FK>>
+  requester_name : VARCHAR(50)
+  * status : VARCHAR(20)
+  * progress : INT
+  result_path : VARCHAR(255)
+  result_summary : VARCHAR(500)
+  error_message : VARCHAR(500)
+  started_at : DATETIME
+  finished_at : DATETIME
+  duration_ms : BIGINT
+  * create_time : DATETIME
+}
+
+sys_user ||--o{ sys_user_role
+sys_role ||--o{ sys_user_role
+sys_role ||--o{ sys_role_permission
+sys_permission ||--o{ sys_role_permission
+sys_role }o--o| sys_role : parent_id
+sys_permission }o--o| sys_permission : parent_id
+sys_permission }o--o| sys_resource : resource_id
+sys_user ||--o{ sys_biz_task : requester_id
+@enduml

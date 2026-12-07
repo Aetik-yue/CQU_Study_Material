@@ -110,7 +110,8 @@ public class PermissionServiceImpl implements PermissionService {
     public void create(Permission permission) {
         validateFields(permission);
         if (permissionDao.findByCode(permission.getPermissionCode().trim()) != null) {
-            throw new BusinessException("E5001", "权限编码 [" + permission.getPermissionCode() + "] 已存在");
+            throw new BusinessException("E5001", "权限编码 [" + permission.getPermissionCode() + "] 已存在",
+                    "permissionCode");
         }
         validateParent(permission.getParentId(), null);
         validateResource(permission.getResourceId());
@@ -173,14 +174,14 @@ public class PermissionServiceImpl implements PermissionService {
         return permission;
     }
 
-    /** 字段校验：名称/编码/类型 */
+    /** 字段校验：名称/编码/类型（带字段名，供表单定位重填） */
     private void validateFields(Permission permission) {
-        ValidateUtil.requireNonBlank(permission.getPermissionName(), "权限名称", 2, 80);
-        ValidateUtil.requireNonBlank(permission.getPermissionCode(), "权限编码", 2, 100);
-        ValidateUtil.requireMatch(permission.getPermissionCode(), "权限编码", CODE_PATTERN,
+        ValidateUtil.requireNonBlank(permission.getPermissionName(), "permissionName", "权限名称", 2, 80);
+        ValidateUtil.requireNonBlank(permission.getPermissionCode(), "permissionCode", "权限编码", 2, 100);
+        ValidateUtil.requireMatch(permission.getPermissionCode(), "permissionCode", "权限编码", CODE_PATTERN,
                 "小写字母开头，可含小写字母/数字/冒号/短横线/下划线，如 user:create");
         PermissionType.of(permission.getPermissionType()); // 非法类型抛业务异常
-        ValidateUtil.optionalMaxLength(permission.getPath(), "路径", 200);
+        ValidateUtil.optionalMaxLength(permission.getPath(), "path", "路径", 200);
     }
 
     /** 归一化字段默认值 */
@@ -200,11 +201,11 @@ public class PermissionServiceImpl implements PermissionService {
             return;
         }
         if (selfId != null && parentId.equals(selfId)) {
-            throw new BusinessException("E5007", "父权限不能是自己");
+            throw new BusinessException("E5007", "父权限不能是自己", "parentId");
         }
         Permission parent = permissionDao.findById(parentId);
         if (parent == null) {
-            throw new BusinessException("E5008", "父权限不存在：id=" + parentId);
+            throw new BusinessException("E5008", "父权限不存在：id=" + parentId, "parentId");
         }
         if (selfId != null) {
             // 沿父链上溯，防止把权限挂到自己的子孙下形成环
@@ -212,7 +213,7 @@ public class PermissionServiceImpl implements PermissionService {
             int guard = 0;
             while (current != null && guard++ < 32) {
                 if (selfId.equals(current.getId())) {
-                    throw new BusinessException("E5009", "不能把权限挂到自己的子权限下（会形成层级环）");
+                    throw new BusinessException("E5009", "不能把权限挂到自己的子权限下（会形成层级环）", "parentId");
                 }
                 Long pid = current.getParentId();
                 current = (pid == null || pid == Constants.ROOT_PARENT_ID) ? null : permissionDao.findById(pid);
@@ -223,7 +224,7 @@ public class PermissionServiceImpl implements PermissionService {
     /** 关联资源校验 */
     private void validateResource(Long resourceId) {
         if (resourceId != null && resourceDao.findById(resourceId) == null) {
-            throw new BusinessException("E5010", "关联的资源不存在：id=" + resourceId);
+            throw new BusinessException("E5010", "关联的资源不存在：id=" + resourceId, "resourceId");
         }
     }
 

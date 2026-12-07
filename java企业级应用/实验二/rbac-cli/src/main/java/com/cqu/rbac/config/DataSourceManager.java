@@ -182,6 +182,26 @@ public final class DataSourceManager {
         return dataSource;
     }
 
+    /**
+     * 连接池状态摘要：{@code 活跃 2/上限 10}（主菜单概况展示用）。
+     *
+     * @return 池尚未启动 / MXBean 不可用 / 发生异常时返回 null（展示层隐藏该段）
+     */
+    public String poolSummary() {
+        try {
+            HikariDataSource ds = getHikariDataSource();
+            if (ds == null || ds.isClosed() || ds.getHikariPoolMXBean() == null) {
+                return null;
+            }
+            int active = ds.getHikariPoolMXBean().getActiveConnections();
+            int max = ds.getMaximumPoolSize();
+            return "连接 活跃 " + active + "/上限 " + max;
+        } catch (Exception e) {
+            log.debug("获取连接池状态失败：{}", e.getMessage());
+            return null;
+        }
+    }
+
     /** 关闭连接池（程序退出前调用） */
     public synchronized void close() {
         if (dataSource != null && !dataSource.isClosed()) {

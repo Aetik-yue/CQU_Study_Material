@@ -1,0 +1,45 @@
+@startwbs
+skinparam defaultFontName "Microsoft YaHei"
+skinparam defaultFontSize 13
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam dpi 150
+<style>
+wbsDiagram {
+  LineColor #64748B
+  ArrowThickness 1.2
+  .root {
+    BackgroundColor #0F766E
+    FontColor #FFFFFF
+    FontStyle bold
+    RoundCorner 10
+  }
+  .b1 { BackgroundColor #FFE4E6 }
+  .b2 { BackgroundColor #EDE9FE }
+  .b3 { BackgroundColor #CFFAFE }
+  .b4 { BackgroundColor #F1F5F9 }
+  node {
+    RoundCorner 6
+    FontName "Microsoft YaHei"
+  }
+}
+</style>
+* RBAC 权限管理系统 —— 业务 / 审计 / 账户 <<root>>
+** 业务中心（虚拟业务系统） <<b1>>
+*** 提交报表任务（异步执行）
+*** 任务列表 / 刷新进度
+*** 查看结果（CSV 预览）
+*** 取消任务
+** 权限校验演示 <<b2>>
+*** 单个 / 批量（AND / OR）校验
+*** 资源访问校验
+*** 模拟越权调用（代理拦截）
+** 审计日志 <<b3>>
+*** 多条件分页查询
+*** 登录日志 / 操作日志
+*** 导出 CSV
+** 账户 <<b4>>
+*** 修改本人密码
+*** 我的身份与权限
+*** 切换账号 / 退出
+@endwbs

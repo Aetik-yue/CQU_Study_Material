@@ -1,0 +1,36 @@
+# -*- coding: utf-8 -*-
+"""docx → PDF（Word COM）→ 逐页 PNG，供报告目检。"""
+import io
+import os
+import sys
+
+import fitz
+import win32com.client
+
+sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="replace")
+
+BASE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(BASE)
+DOCX = os.path.join(ROOT, "20240395严浩睿2-基于命令行的权限管理系统.docx")
+PDF = os.path.join(BASE, "report_preview.pdf")
+PAGES = os.path.join(BASE, "pages")
+os.makedirs(PAGES, exist_ok=True)
+
+word = win32com.client.Dispatch("Word.Application")
+word.Visible = False
+word.DisplayAlerts = 0
+try:
+    doc = word.Documents.Open(DOCX, ReadOnly=True)
+    doc.SaveAs(PDF, FileFormat=17)
+    doc.Close(False)
+finally:
+    word.Quit()
+print("PDF 已生成:", PDF, os.path.getsize(PDF) // 1024, "KB")
+
+pdf = fitz.open(PDF)
+print("总页数:", len(pdf))
+for i, page in enumerate(pdf):
+    pix = page.get_pixmap(matrix=fitz.Matrix(1.45, 1.45))
+    out = os.path.join(PAGES, "page%02d.png" % (i + 1))
+    pix.save(out)
+print("页面图片输出到", PAGES)

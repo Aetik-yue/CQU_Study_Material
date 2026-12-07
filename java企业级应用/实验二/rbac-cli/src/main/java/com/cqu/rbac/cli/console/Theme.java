@@ -83,6 +83,8 @@ public final class Theme {
     public static final Color BORDER = new Color(71, 85, 105, 240);
     /** 强调边框（品红色，用于品牌标题） */
     public static final Color BRAND = new Color(94, 234, 212, 50);
+    /** 徽章文字色（深藏青，配 PRIMARY 亮色底） */
+    public static final Color BADGE_TEXT = new Color(13, 22, 38, 17);
 
     private final Mode mode;
 
@@ -129,6 +131,22 @@ public final class Theme {
             return AnsiColors.BOLD + CSI + "38;2;" + color.r + ";" + color.g + ";" + color.b + "m" + text + RESET;
         }
         return AnsiColors.BOLD + CSI + "38;5;" + color.index256 + "m" + text + RESET;
+    }
+
+    /**
+     * 反色徽章：背景色块 + 前景色（用于菜单编号等小徽章，宽度按纯文本计算）。
+     */
+    public String badge(Color background, Color foreground, String text) {
+        if (mode == Mode.NONE || text == null || text.isEmpty()) {
+            return text;
+        }
+        String bgSeq = mode == Mode.TRUE_COLOR
+                ? CSI + "48;2;" + background.r + ";" + background.g + ";" + background.b + "m"
+                : CSI + "48;5;" + background.index256 + "m";
+        String fgSeq = mode == Mode.TRUE_COLOR
+                ? CSI + "38;2;" + foreground.r + ";" + foreground.g + ";" + foreground.b + "m"
+                : CSI + "38;5;" + foreground.index256 + "m";
+        return bgSeq + fgSeq + text + RESET;
     }
 
     /**

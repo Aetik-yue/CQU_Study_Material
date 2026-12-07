@@ -1,0 +1,55 @@
+@startuml
+autonumber
+skinparam defaultFontName "Microsoft YaHei"
+skinparam defaultFontSize 11
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam dpi 150
+skinparam ArrowColor #475569
+skinparam ArrowThickness 1.2
+skinparam SequenceLifeLineBorderColor #CBD5E1
+skinparam SequenceGroupBorderColor #94A3B8
+skinparam SequenceGroupBackgroundColor #F8FAFC
+skinparam SequenceGroupHeaderFontSize 11
+skinparam SequenceDividerBackgroundColor #E2E8F0
+skinparam SequenceDividerBorderColor #94A3B8
+skinparam ParticipantPadding 8
+
+actor "用户" as User #FFE4E6
+participant "BusinessScreen\n（CLI）" as Screen #DBEAFE
+participant "BizTaskService\n（代理）" as Service #D1FAE5
+participant "TaskStore\n(jdbc/file)" as Store #CFFAFE
+participant "AsyncTaskEngine\n(biz-worker-N)" as Engine #FFE4E6
+participant "AuditService" as Audit #DCFCE7
+database "MySQL" as DB #F1F5F9
+participant "结果文件\n(data/reports)" as File #FFEDD5
+
+User -> Screen : 提交报表任务
+Screen -> Service : submit(dto)
+Service -> Service : 校验 + @RequiresPermission
+Service -> Store : save(task PENDING)
+Store -> DB : INSERT sys_biz_task
+Service -> Engine : submit(task)
+Engine --> Service : 立即返回（任务入队）
+Service --> Screen : taskNo（PENDING）
+Screen -> User : 回到菜单，前台可继续操作
+
+== 后台线程（biz-worker-N） ==
+Engine -> Store : update RUNNING 5%
+Engine -> Store : update 25% / 50% / 75% / 90%
+Engine -> File : 生成 report_<taskNo>.csv
+Engine -> Store : update SUCCESS 100% + 结果摘要
+Engine -> Audit : record(TASK_FINISH)
+Audit -> DB : INSERT sys_audit_log
+
+== 前台轮询 ==
+User -> Screen : 任务列表 / 刷新
+Screen -> Service : list(limit)
+Service -> Store : list（按 data_scope 过滤）
+Store -> DB : SELECT ...
+Store --> Screen : 任务 + 进度 + 结果摘要
+User -> Screen : 查看结果
+Screen -> Service : readResult(id)
+Service -> File : 读取 CSV 前 12 行
+Service --> Screen : 摘要 + 预览
+@enduml

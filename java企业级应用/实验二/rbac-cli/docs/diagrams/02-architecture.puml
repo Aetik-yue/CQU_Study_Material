@@ -1,0 +1,74 @@
+@startuml
+skinparam defaultFontName "Microsoft YaHei"
+skinparam defaultFontSize 12
+skinparam componentStyle rectangle
+skinparam packageStyle rectangle
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam dpi 150
+skinparam roundCorner 10
+skinparam ArrowColor #475569
+skinparam ArrowThickness 1.3
+skinparam packageBorderColor #94A3B8
+skinparam packageFontStyle bold
+skinparam componentBorderColor #64748B
+skinparam databaseBorderColor #475569
+
+package "CLI 表示层" #DBEAFE {
+  [MenuEngine / Screens] #EFF6FF
+  [ConsolePrinter / ConsoleReader] #EFF6FF
+}
+
+package "Proxy 代理层" #EDE9FE {
+  [ServiceProxyFactory] #F5F3FF
+  [AuditAndAuthInvocationHandler] #F5F3FF
+}
+
+package "Service 业务层" #D1FAE5 {
+  [UserService / RoleService / PermissionService] #ECFDF5
+  [ResourceService / AuditService / AuthService] #ECFDF5
+  [BizTaskService] #ECFDF5
+}
+
+package "DAO 持久层" #FEF3C7 {
+  [DAO 接口 + AbstractJdbcDao] #FFFBEB
+  [各业务 DAO] #FFFBEB
+}
+
+package "JDBC 基础设施" #FFEDD5 {
+  [JdbcTemplate] #FFF7ED
+  [TransactionTemplate] #FFF7ED
+  [HikariCP 连接池] #FFF7ED
+}
+
+package "横切支撑" #CFFAFE {
+  [AuthorizationFacade] #ECFEFF
+  [PermissionCache] #ECFEFF
+  [EventBus / AuditEventListener] #ECFEFF
+  [AsyncTaskEngine] #ECFEFF
+  [TaskStore jdbc/file] #ECFEFF
+}
+
+database "MySQL rbac_db" as DB #F1F5F9
+
+[MenuEngine / Screens] --> [ServiceProxyFactory]
+[ConsolePrinter / ConsoleReader] --> [MenuEngine / Screens]
+[ServiceProxyFactory] --> [AuditAndAuthInvocationHandler]
+[ServiceProxyFactory] --> [UserService / RoleService / PermissionService]
+[ServiceProxyFactory] --> [ResourceService / AuditService / AuthService]
+[ServiceProxyFactory] --> [BizTaskService]
+[AuditAndAuthInvocationHandler] --> [AuthorizationFacade]
+[AuditAndAuthInvocationHandler] --> [EventBus / AuditEventListener]
+[UserService / RoleService / PermissionService] --> [DAO 接口 + AbstractJdbcDao]
+[ResourceService / AuditService / AuthService] --> [DAO 接口 + AbstractJdbcDao]
+[BizTaskService] --> [TaskStore jdbc/file]
+[TaskStore jdbc/file] -[#D97706;dashed]-> [各业务 DAO]
+[DAO 接口 + AbstractJdbcDao] --> [JdbcTemplate]
+[JdbcTemplate] --> [TransactionTemplate]
+[TransactionTemplate] --> [HikariCP 连接池]
+[HikariCP 连接池] --> DB
+[BizTaskService] --> [AsyncTaskEngine]
+[AsyncTaskEngine] --> [TaskStore jdbc/file]
+[AuthorizationFacade] --> [PermissionCache]
+[EventBus / AuditEventListener] -[#0891B2;dashed]-> [各业务 DAO]
+@enduml

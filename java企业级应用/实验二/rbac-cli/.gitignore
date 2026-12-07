@@ -8,6 +8,12 @@ target/
 logs/*.log
 logs/*.log.*
 
+# ---- 审计导出 ----
+export/
+
+# ---- 业务任务文件存储 / 报表结果 ----
+data/
+
 # ---- IDE ----
 .idea/
 *.iml
@@ -18,7 +24,10 @@ logs/*.log.*
 # ---- 临时/测试输出 ----
 test/*_out.txt
 test/reg_*.txt
+test/tmp_*.tsv
 test/_*.txt
+test/_*.py
+test/_*.bat
 test/_*.log
 _*.log
 _smoke_out.txt

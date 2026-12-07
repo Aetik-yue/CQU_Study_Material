@@ -1,0 +1,91 @@
+@startuml
+skinparam defaultFontName "Microsoft YaHei"
+skinparam defaultFontSize 12
+skinparam classAttributeIconSize 0
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam dpi 150
+skinparam roundCorner 6
+skinparam classBorderColor #64748B
+skinparam ArrowColor #475569
+skinparam ArrowThickness 1.2
+
+interface UserService #F1F5F9
+interface RoleService #F1F5F9
+interface BizTaskService #F1F5F9
+interface TaskStore #F1F5F9
+
+class ServiceProxyFactory #EDE9FE {
+  + <T> T createProxy(T target, Class<T> iface)
+}
+
+class AuditAndAuthInvocationHandler #EDE9FE {
+  - PermissionChecker checker
+  - SessionManager session
+  - EventBus eventBus
+  + Object invoke(proxy, method, args)
+}
+
+class AuthorizationFacade #DBEAFE {
+  + Set<String> loadPermissions(Long userId)
+  + DataScope loadDataScope(Long userId)
+  + boolean hasPermission(Long userId, String code)
+  + boolean hasAny(Long userId, Collection<String>)
+  + boolean hasAll(Long userId, Collection<String>)
+  + boolean canAccessResource(Long userId, String code)
+  + List<MenuNode> buildMenus(Long userId)
+  + void evictAll()
+}
+
+class PermissionCache #FEF3C7 {
+  - ConcurrentHashMap<Long, Set<String>> cache
+  + Set<String> get(Long userId)
+  + void put(Long userId, Set<String>)
+  + void evictAll()
+}
+
+class PermissionChecker #DBEAFE {
+  + void check(String permissionCode)
+}
+
+class EventBus #D1FAE5 {
+  - CopyOnWriteArrayList<EventListener> listeners
+  + void register(EventListener)
+  + void publish(Object event)
+}
+
+class AuditEventListener #D1FAE5 {
+  + void onEvent(Object event)
+}
+
+class AsyncTaskEngine #FFE4E6 {
+  - ExecutorService executor
+  - Map<Long, TaskRuntime> running
+  + void submit(BizTask task)
+  + boolean cancel(Long taskId)
+  + void shutdown()
+}
+
+class JdbcTaskStore #CFFAFE
+class FileTaskStore #CFFAFE
+
+class BizTaskServiceImpl #ECFDF5 {
+  + BizTask submit(BizTaskSubmitDTO dto)
+  + List<BizTask> list(int limit)
+  + BizTask get(Long id)
+  + void cancel(Long id)
+  + String readResult(Long id)
+}
+
+ServiceProxyFactory --> AuditAndAuthInvocationHandler : 创建
+AuditAndAuthInvocationHandler --> PermissionChecker : 方法级鉴权
+AuditAndAuthInvocationHandler --> AuthorizationFacade : 权限聚合
+AuditAndAuthInvocationHandler --> EventBus : 发布审计事件
+EventBus --> AuditEventListener : 通知
+AuthorizationFacade --> PermissionCache : 缓存
+BizTaskService <|.. BizTaskServiceImpl
+BizTaskServiceImpl --> AsyncTaskEngine : 提交长任务
+AsyncTaskEngine --> TaskStore : 进度/结果持久化
+TaskStore <|.. JdbcTaskStore
+TaskStore <|.. FileTaskStore
+@enduml

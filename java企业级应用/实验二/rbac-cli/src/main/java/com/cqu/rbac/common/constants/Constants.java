@@ -61,6 +61,8 @@ public final class Constants {
     public static final String MODULE_PROFILE = "个人中心";
     /** 权限校验失败专用审计模块 */
     public static final String MODULE_AUTHZ = "权限校验";
+    /** 虚拟业务系统（异步报表任务） */
+    public static final String MODULE_BUSINESS = "业务中心";
 
     /** 审计客户端标识 */
     public static final String CLIENT_CLI = "CLI";

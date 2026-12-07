@@ -1,5 +1,8 @@
 package com.cqu.rbac.domain.vo;
 
+import com.cqu.rbac.common.enums.DataScope;
+
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -17,12 +20,16 @@ public class LoginUser {
     private String username;
     /** 姓名 */
     private String realName;
+    /** 上一次成功登录时间（本次登录之前最近一次；null 表示首次登录） */
+    private LocalDateTime lastLoginAt;
     /** 角色编码列表（如 ADMIN） */
     private List<String> roleCodes = new ArrayList<>();
     /** 角色名称列表（展示用，如"超级管理员"） */
     private List<String> roleNames = new ArrayList<>();
     /** 有效权限码集合（含角色继承；TreeSet 保证有序便于展示） */
     private Set<String> permissions = new TreeSet<>();
+    /** 数据权限范围（含角色继承，取最宽） */
+    private DataScope dataScope = DataScope.NONE;
     /** 可访问菜单树 */
     private List<MenuNode> menus = new ArrayList<>();
 
@@ -85,6 +92,14 @@ public class LoginUser {
         this.realName = realName;
     }
 
+    public LocalDateTime getLastLoginAt() {
+        return lastLoginAt;
+    }
+
+    public void setLastLoginAt(LocalDateTime lastLoginAt) {
+        this.lastLoginAt = lastLoginAt;
+    }
+
     public List<String> getRoleCodes() {
         return roleCodes;
     }
@@ -107,6 +122,14 @@ public class LoginUser {
 
     public void setPermissions(Set<String> permissions) {
         this.permissions = permissions;
+    }
+
+    public DataScope getDataScope() {
+        return dataScope;
+    }
+
+    public void setDataScope(DataScope dataScope) {
+        this.dataScope = dataScope == null ? DataScope.NONE : dataScope;
     }
 
     public List<MenuNode> getMenus() {

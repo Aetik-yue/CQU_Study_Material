@@ -145,4 +145,22 @@ public class AuditLogDaoImpl extends AbstractJdbcDao<AuditLog, Long> implements 
                 "SELECT COUNT(*) FROM sys_audit_log WHERE module IS NULL OR module NOT LIKE ?",
                 "%" + excludeModule + "%");
     }
+
+    @Override
+    public LocalDateTime findLastLoginTime(String username) {
+        return jdbcTemplate.queryForObjectOrNull(
+                "SELECT MAX(create_time) FROM sys_audit_log "
+                        + "WHERE username = ? AND module = ? AND result = 'SUCCESS'",
+                (rs, rowNum) -> rs.getObject(1, LocalDateTime.class),
+                username, com.cqu.rbac.common.constants.Constants.MODULE_AUTH);
+    }
+
+    @Override
+    public String findLastLoginUsername() {
+        return jdbcTemplate.queryForObjectOrNull(
+                "SELECT username FROM sys_audit_log WHERE module = ? AND result = 'SUCCESS' "
+                        + "AND username IS NOT NULL ORDER BY id DESC LIMIT 1",
+                (rs, rowNum) -> rs.getString(1),
+                com.cqu.rbac.common.constants.Constants.MODULE_AUTH);
+    }
 }
