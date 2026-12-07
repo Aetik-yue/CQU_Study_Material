@@ -1,0 +1,105 @@
+{
+  "hardcore_negative_total": 58730,
+  "embedding_backend": "PyTorch_TextCNN_G3_RTX4060_plus_TFIDF_SVD128",
+  "seed_stats": {
+    "explicit_seed_matched": 29836,
+    "semantic_centroid_assigned": 28894
+  },
+  "kmeans_sweep": [
+    {
+      "k": 4,
+      "sse_inertia": 37389.89,
+      "silhouette_cosine": 0.1956
+    },
+    {
+      "k": 6,
+      "sse_inertia": 33384.36,
+      "silhouette_cosine": 0.2475
+    },
+    {
+      "k": 8,
+      "sse_inertia": 31784.88,
+      "silhouette_cosine": 0.2572
+    },
+    {
+      "k": 10,
+      "sse_inertia": 29854.94,
+      "silhouette_cosine": 0.2966
+    },
+    {
+      "k": 12,
+      "sse_inertia": 28522.6,
+      "silhouette_cosine": 0.2999
+    }
+  ],
+  "retrieval_benchmark": {
+    "index_total_docs": 58730,
+    "vector_dim": 128,
+    "flat_cpu": {
+      "recall_at_10": 1.0,
+      "p50_ms": 3.101,
+      "p99_ms": 6.663
+    },
+    "flat_gpu_rtx4060": {
+      "recall_at_10": 1.0,
+      "p50_ms": 0.65,
+      "p99_ms": 11.784
+    },
+    "ann_ivf_sweep": [
+      {
+        "method": "IVF128_nprobe4",
+        "nprobe": 4,
+        "recall_at_10": 0.8715,
+        "p50_ms": 0.87,
+        "p99_ms": 6.673
+      },
+      {
+        "method": "IVF128_nprobe8",
+        "nprobe": 8,
+        "recall_at_10": 0.8905,
+        "p50_ms": 3.292,
+        "p99_ms": 8.522
+      },
+      {
+        "method": "IVF128_nprobe16",
+        "nprobe": 16,
+        "recall_at_10": 0.8995,
+        "p50_ms": 5.584,
+        "p99_ms": 12.738
+      },
+      {
+        "method": "IVF128_nprobe32",
+        "nprobe": 32,
+        "recall_at_10": 0.901,
+        "p50_ms": 9.507,
+        "p99_ms": 15.359
+      },
+      {
+        "method": "IVF128_nprobe64",
+        "nprobe": 64,
+        "recall_at_10": 0.9085,
+        "p50_ms": 17.367,
+        "p99_ms": 26.076
+      }
+    ],
+    "sparse_vs_dense_vs_rrf": {
+      "BM25_Sparse": {
+        "aspect_precision_at_5": 0.33,
+        "mrr_at_10": 0.4884
+      },
+      "Dense_Semantic": {
+        "aspect_precision_at_5": 0.4433,
+        "mrr_at_10": 0.6856
+      },
+      "RRF_Hybrid": {
+        "aspect_precision_at_5": 0.46,
+        "mrr_at_10": 0.5387
+      }
+    }
+  },
+  "table_row_counts": {
+    "aspect_painpoint_radar": 720,
+    "aspect_painpoint_drift": 1006,
+    "painpoint_churn_matrix": 180
+  }
+}

@@ -1,0 +1,32 @@
+<Slide style={{ width: 1280, height: 720, background: '#F7F4EC', padding: '60px 60px', fontFamily: 'Microsoft YaHei', display: 'flex', flexDirection: 'column' }}>
+    <Text style={{ fontSize: 14, color: '#6E695E', letterSpacing: 2, lineHeight: 1.4 }}>《大数据架构与技术》课程项目 · 第一次答辩</Text>
+
+    <Box style={{ marginTop: 140, flexDirection: 'column' }}>
+        <Text style={{ fontSize: 66, color: '#26241F', lineHeight: 1.22, fontWeight: 400 }}>Steam 游戏评论</Text>
+        <Text style={{ fontSize: 66, color: '#26241F', lineHeight: 1.22, fontWeight: 400 }}>多源大数据平台</Text>
+        <Text style={{ fontSize: 20, color: '#6E695E', lineHeight: 1.5, marginTop: 28 }}>数据集采集与预处理、系统部署与项目设计</Text>
+    </Box>
+
+    <Box style={{ flex: 1, flexDirection: 'row', justifyContent: 'flex-end', alignItems: 'flex-end' }}>
+        <svg width={360} height={180} viewBox='0 0 360 180'>
+            <path d='M20 20 L130 90' fill='none' stroke='#D9D3C4' strokeWidth='1.2' />
+            <path d='M20 55 L130 90' fill='none' stroke='#D9D3C4' strokeWidth='1.2' />
+            <path d='M20 90 L130 90' fill='none' stroke='#D9D3C4' strokeWidth='1.2' />
+            <path d='M20 125 L130 90' fill='none' stroke='#D9D3C4' strokeWidth='1.2' />
+            <path d='M20 160 L130 90' fill='none' stroke='#D9D3C4' strokeWidth='1.2' />
+            <circle cx='20' cy='20' r='4' fill='#F7F4EC' stroke='#C15B3C' strokeWidth='1.2' />
+            <circle cx='20' cy='55' r='4' fill='#F7F4EC' stroke='#C15B3C' strokeWidth='1.2' />
+            <circle cx='20' cy='90' r='4' fill='#F7F4EC' stroke='#C15B3C' strokeWidth='1.2' />
+            <circle cx='20' cy='125' r='4' fill='#F7F4EC' stroke='#C15B3C' strokeWidth='1.2' />
+            <circle cx='20' cy='160' r='4' fill='#F7F4EC' stroke='#C15B3C' strokeWidth='1.2' />
+            <circle cx='130' cy='90' r='5' fill='#C15B3C' />
+            <path d='M130 90 L300 90' fill='none' stroke='#26241F' strokeWidth='1.2' />
+            <rect x='300' y='62' width='48' height='56' fill='none' stroke='#26241F' strokeWidth='1.2' />
+            <path d='M300 80 L348 80' fill='none' stroke='#D9D3C4' strokeWidth='1' />
+            <path d='M300 99 L348 99' fill='none' stroke='#D9D3C4' strokeWidth='1' />
+        </svg>
+    </Box>
+
+    <Box style={{ height: 1, background: '#D9D3C4', width: '100%' }} />
+    <Text style={{ fontSize: 14, color: '#6E695E', lineHeight: 1.4, marginTop: 14 }}>指导教师 冯永　｜　严浩睿　吴勇　｜　2026 年 11 月 30 日</Text>
+</Slide>

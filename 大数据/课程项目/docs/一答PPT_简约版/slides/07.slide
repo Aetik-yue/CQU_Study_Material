@@ -1,0 +1,28 @@
+<Slide style={{ width: 1280, height: 720, background: '#F7F4EC', padding: '60px 60px', fontFamily: 'Microsoft YaHei', display: 'flex', flexDirection: 'column' }}>
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', height: 24 }}>
+        <Text style={{ fontSize: 14, color: '#6E695E', letterSpacing: 1, lineHeight: 1.4 }}>02　/　系统安装部署情况</Text>
+        <Text style={{ fontSize: 14, color: '#6E695E', fontFamily: 'Georgia', lineHeight: 1.4 }}>07 / 11</Text>
+    </Box>
+    <Box style={{ height: 1, background: '#D9D3C4', width: '100%', marginTop: 14, marginBottom: 26 }} />
+
+    <Text style={{ fontSize: 36, color: '#26241F', lineHeight: 1.25, fontWeight: 400 }}>存储与计算控制台验收</Text>
+    <Text style={{ fontSize: 18, color: '#6E695E', lineHeight: 1.5, marginTop: 12, marginBottom: 26 }}>HDFS 与 Spark 的 Web 控制台确认：存储可读写，Spark 可向 Worker 提交分布式作业。</Text>
+
+    <Box style={{ flex: 1, flexDirection: 'row', gap: 40 }}>
+        <Box style={{ width: 560, flexDirection: 'column' }}>
+            <Box style={{ height: 290, flexDirection: 'column', justifyContent: 'center', alignItems: 'center' }}>
+                <Image src="assets/shot_hdfs_ui.png" style={{ width: 560, height: 279, border: '1px solid #D9D3C4' }} />
+            </Box>
+            <Text style={{ fontSize: 14, color: '#6E695E', lineHeight: 1.5, marginTop: 14 }}>图 5　·　HDFS Overview（:50070）：master:9000 active、Safemode off、Configured Capacity 39.12 GB。</Text>
+        </Box>
+        <Box style={{ flex: 1, flexDirection: 'column' }}>
+            <Box style={{ height: 290, flexDirection: 'column', justifyContent: 'center', alignItems: 'center' }}>
+                <Image src="assets/shot_spark_ui.png" style={{ width: 560, height: 201, border: '1px solid #D9D3C4' }} />
+            </Box>
+            <Text style={{ fontSize: 14, color: '#6E695E', lineHeight: 1.5, marginTop: 14 }}>图 6　·　Spark Master（:8080）：Alive Workers = 1，两个 jieba 冒烟任务均为 FINISHED。</Text>
+        </Box>
+    </Box>
+
+    <Box style={{ height: 1, background: '#D9D3C4', width: '100%', marginTop: 20 }} />
+    <Text style={{ fontSize: 14, color: '#6E695E', lineHeight: 1.4, marginTop: 12 }}>Steam 游戏评论多源大数据平台　·　第一次答辩</Text>
+</Slide>

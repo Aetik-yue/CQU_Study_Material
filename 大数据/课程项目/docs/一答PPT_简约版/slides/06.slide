@@ -1,0 +1,54 @@
+<Slide style={{ width: 1280, height: 720, background: '#F7F4EC', padding: '60px 60px', fontFamily: 'Microsoft YaHei', display: 'flex', flexDirection: 'column' }}>
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', height: 24 }}>
+        <Text style={{ fontSize: 14, color: '#6E695E', letterSpacing: 1, lineHeight: 1.4 }}>02　/　系统安装部署情况</Text>
+        <Text style={{ fontSize: 14, color: '#6E695E', fontFamily: 'Georgia', lineHeight: 1.4 }}>06 / 11</Text>
+    </Box>
+    <Box style={{ height: 1, background: '#D9D3C4', width: '100%', marginTop: 14, marginBottom: 26 }} />
+
+    <Text style={{ fontSize: 36, color: '#26241F', lineHeight: 1.25, fontWeight: 400 }}>华为云跨账号双节点，组件与进程验收</Text>
+    <Text style={{ fontSize: 18, color: '#6E695E', lineHeight: 1.5, marginTop: 12, marginBottom: 26 }}>两台云主机分属不同账号：Master 承担管理与调度，slave01 承担存储与执行。</Text>
+
+    <Box style={{ flex: 1, flexDirection: 'row', gap: 60 }}>
+        <Box style={{ width: 700, flexDirection: 'column' }}>
+            <Text style={{ fontSize: 22, color: '#26241F', lineHeight: 1.35, marginBottom: 10 }}>环境与组件</Text>
+            <Box style={{ flexDirection: 'row', alignItems: 'center', height: 42, borderBottom: '1px solid #D9D3C4' }}>
+                <Text style={{ width: 120, fontSize: 18, color: '#26241F', lineHeight: 1.4 }}>Master</Text>
+                <Text style={{ flex: 1, fontSize: 17, color: '#6E695E', lineHeight: 1.4 }}>121.36.41.238　｜　8 GB / 60 GB　｜　CentOS 8.2</Text>
+            </Box>
+            <Box style={{ flexDirection: 'row', alignItems: 'center', height: 42, borderBottom: '1px solid #D9D3C4' }}>
+                <Text style={{ width: 120, fontSize: 18, color: '#26241F', lineHeight: 1.4 }}>云端组件</Text>
+                <Text style={{ flex: 1, fontSize: 17, color: '#6E695E', lineHeight: 1.4 }}>Hadoop 2.8.5　·　Spark 2.4.4　·　Python 3.6.8　·　MySQL 8.0</Text>
+            </Box>
+            <Box style={{ flexDirection: 'row', alignItems: 'center', height: 42, borderBottom: '1px solid #D9D3C4' }}>
+                <Text style={{ width: 120, fontSize: 18, color: '#26241F', lineHeight: 1.4 }}>Slave01</Text>
+                <Text style={{ flex: 1, fontSize: 17, color: '#6E695E', lineHeight: 1.4 }}>120.46.86.255　｜　4 GB / 40 GB　｜　Worker 1 Core / 1 g</Text>
+            </Box>
+            <Box style={{ flexDirection: 'row', alignItems: 'center', height: 42, borderBottom: '1px solid #D9D3C4' }}>
+                <Text style={{ width: 120, fontSize: 18, color: '#26241F', lineHeight: 1.4 }}>守护进程</Text>
+                <Text style={{ flex: 1, fontSize: 17, color: '#6E695E', lineHeight: 1.4 }}>NameNode · SNN · RM · Spark Master ／ DataNode · NM · Worker</Text>
+            </Box>
+            <Box style={{ flexDirection: 'row', alignItems: 'center', height: 42, borderBottom: '1px solid #D9D3C4' }}>
+                <Text style={{ width: 120, fontSize: 18, color: '#26241F', lineHeight: 1.4 }}>运行依赖</Text>
+                <Text style={{ flex: 1, fontSize: 17, color: '#6E695E', lineHeight: 1.4 }}>jieba 0.42.1　·　numpy 1.19.5　·　PyMySQL 1.0.2</Text>
+            </Box>
+
+            <Text style={{ fontSize: 22, color: '#26241F', lineHeight: 1.35, marginTop: 22, marginBottom: 10 }}>运维记录</Text>
+            <Box style={{ flexDirection: 'row', alignItems: 'center', height: 42, borderBottom: '1px solid #D9D3C4' }}>
+                <Text style={{ width: 120, fontSize: 18, color: '#26241F', lineHeight: 1.4 }}>跨账号私网</Text>
+                <Text style={{ flex: 1, fontSize: 17, color: '#6E695E', lineHeight: 1.4 }}>公私网混配 /etc/hosts + SPARK_LOCAL_HOSTNAME，解决路由不通</Text>
+            </Box>
+            <Box style={{ flexDirection: 'row', alignItems: 'center', height: 42, borderBottom: '1px solid #D9D3C4' }}>
+                <Text style={{ width: 120, fontSize: 18, color: '#26241F', lineHeight: 1.4 }}>安全组</Text>
+                <Text style={{ flex: 1, fontSize: 17, color: '#6E695E', lineHeight: 1.4 }}>收紧为白名单，重装节点后关闭过宽的公网端口</Text>
+            </Box>
+        </Box>
+
+        <Box style={{ flex: 1, flexDirection: 'column', alignItems: 'center' }}>
+            <Image src="assets/shot_jps.png" style={{ width: 360, height: 314, objectFit: 'contain', border: '1px solid #D9D3C4' }} />
+            <Text style={{ fontSize: 14, color: '#6E695E', lineHeight: 1.45, marginTop: 12, width: 360 }}>图 4　·　master 与 slave01 同屏 jps：4 + 3 共 7 个守护进程。</Text>
+        </Box>
+    </Box>
+
+    <Box style={{ height: 1, background: '#D9D3C4', width: '100%', marginTop: 20 }} />
+    <Text style={{ fontSize: 14, color: '#6E695E', lineHeight: 1.4, marginTop: 12 }}>Steam 游戏评论多源大数据平台　·　第一次答辩</Text>
+</Slide>

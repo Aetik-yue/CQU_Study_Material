@@ -1,0 +1,72 @@
+{
+  "evaluated_count": 100,
+  "progress_A": "100/100",
+  "progress_B": "100/100",
+  "four_class_kappa": {
+    "n": 100,
+    "classes": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "agreement_count": 86,
+    "agreement_pct": 86.0,
+    "po": 0.86,
+    "pe": 0.2569,
+    "cohen_kappa": 0.8116,
+    "confusion_matrix": [
+      [
+        12,
+        1,
+        2,
+        1
+      ],
+      [
+        2,
+        25,
+        0,
+        2
+      ],
+      [
+        3,
+        0,
+        25,
+        1
+      ],
+      [
+        2,
+        0,
+        0,
+        24
+      ]
+    ]
+  },
+  "binary_mapped_kappa": {
+    "n": 100,
+    "classes": [
+      0,
+      1
+    ],
+    "agreement_count": 90,
+    "agreement_pct": 90.0,
+    "po": 0.9,
+    "pe": 0.505,
+    "cohen_kappa": 0.798,
+    "confusion_matrix": [
+      [
+        40,
+        5
+      ],
+      [
+        5,
+        50
+      ]
+    ]
+  },
+  "weak_prior_accuracy_on_agreed_pct": {
+    "four_class": 93.02,
+    "binary": 96.51
+  },
+  "disagreement_count": 14
+}

@@ -1,0 +1,50 @@
+# 临时调试与抓图目录
+cap/
+
+# 压缩包与大文件（如 冯永PPT.zip 等冗余归档）
+*.zip
+*.rar
+*.7z
+
+# 操作系统生成文件
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# IDE / 编辑器与本地工具目录
+.vscode/
+.idea/
+.claude/
+.trae/
+.workbuddy/
+*.swp
+*.swo
+*~
+
+# Python 缓存与构建产物
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+
+# 敏感文件
+*.key
+*.pem
+.env
+.env.local
+**/token.txt
+**/*token*
+**/*secret*
+**/*password*
+**/*credential*
+
+# 临时与备份文件
+*.tmp
+*.bak
+*.cache
+~*
+~$*

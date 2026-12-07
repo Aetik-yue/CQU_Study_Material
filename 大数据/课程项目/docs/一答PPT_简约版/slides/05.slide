@@ -1,0 +1,75 @@
+<Slide style={{ width: 1280, height: 720, background: '#F7F4EC', padding: '60px 60px', fontFamily: 'Microsoft YaHei', display: 'flex', flexDirection: 'column' }}>
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', height: 24 }}>
+        <Text style={{ fontSize: 14, color: '#6E695E', letterSpacing: 1, lineHeight: 1.4 }}>01　/　数据集采集与预处理方法</Text>
+        <Text style={{ fontSize: 14, color: '#6E695E', fontFamily: 'Georgia', lineHeight: 1.4 }}>05 / 11</Text>
+    </Box>
+    <Box style={{ height: 1, background: '#D9D3C4', width: '100%', marginTop: 12, marginBottom: 18 }} />
+
+    <Text style={{ fontSize: 36, color: '#26241F', lineHeight: 1.25, fontWeight: 400 }}>PySpark 六维质控：全量实测与关键实现</Text>
+    <Text style={{ fontSize: 18, color: '#6E695E', lineHeight: 1.5, marginTop: 10, marginBottom: 18 }}>全量 371,097 条在双节点端到端清洗耗时 115.33 s，保留有效记录 367,646 条（99.07%）；实现见 spark/spark_clean_qc.py。</Text>
+
+    <Box style={{ flex: 1, flexDirection: 'row', gap: 40 }}>
+        <Box style={{ width: 690, flexDirection: 'column' }}>
+            <Text style={{ fontSize: 22, color: '#26241F', lineHeight: 1.35, marginBottom: 10 }}>一、六维质控全量实测结果</Text>
+
+            <Box style={{ flexDirection: 'row', alignItems: 'center', height: 34, borderBottom: '1px solid #26241F' }}>
+                <Text style={{ width: 104, fontSize: 14, fontWeight: 'bold', color: '#26241F', lineHeight: 1.4 }}>质控维度</Text>
+                <Text style={{ width: 236, fontSize: 14, fontWeight: 'bold', color: '#26241F', lineHeight: 1.4 }}>全量实测结果</Text>
+                <Text style={{ flex: 1, fontSize: 14, fontWeight: 'bold', color: '#26241F', lineHeight: 1.4 }}>清洗治理策略</Text>
+            </Box>
+            <Box style={{ flexDirection: 'row', alignItems: 'center', height: 46, borderBottom: '1px solid #D9D3C4' }}>
+                <Text style={{ width: 104, fontSize: 14, color: '#C15B3C', lineHeight: 1.4 }}>1　完整性</Text>
+                <Text style={{ width: 236, fontSize: 14, color: '#26241F', lineHeight: 1.4 }}>主键 / 语区 100%，正文非空 99.76%</Text>
+                <Text style={{ flex: 1, fontSize: 13, color: '#6E695E', lineHeight: 1.4 }}>显式 cast 修复字符串评分；缺失时长回落总时长</Text>
+            </Box>
+            <Box style={{ flexDirection: 'row', alignItems: 'center', height: 46, borderBottom: '1px solid #D9D3C4' }}>
+                <Text style={{ width: 104, fontSize: 14, color: '#C15B3C', lineHeight: 1.4 }}>2　唯一性</Text>
+                <Text style={{ width: 236, fontSize: 14, color: '#26241F', lineHeight: 1.4 }}>去重前后均 371,097 条（0 重复）</Text>
+                <Text style={{ flex: 1, fontSize: 13, color: '#6E695E', lineHeight: 1.4 }}>按 recommendationid 全局去重，验证双机分片零重叠</Text>
+            </Box>
+            <Box style={{ flexDirection: 'row', alignItems: 'center', height: 46, borderBottom: '1px solid #D9D3C4' }}>
+                <Text style={{ width: 104, fontSize: 14, color: '#C15B3C', lineHeight: 1.4 }}>3　一致性</Text>
+                <Text style={{ width: 236, fontSize: 14, color: '#26241F', lineHeight: 1.4 }}>时长倒挂 7 条，时间戳倒挂 0 条</Text>
+                <Text style={{ flex: 1, fontSize: 13, color: '#6E695E', lineHeight: 1.4 }}>greatest() 修正时长顺序；7 天窗口判定弃坑</Text>
+            </Box>
+            <Box style={{ flexDirection: 'row', alignItems: 'center', height: 46, borderBottom: '1px solid #D9D3C4' }}>
+                <Text style={{ width: 104, fontSize: 14, color: '#C15B3C', lineHeight: 1.4 }}>4　有效性</Text>
+                <Text style={{ width: 236, fontSize: 14, color: '#26241F', lineHeight: 1.4 }}>剔除 3,451 条，保留 99.07%</Text>
+                <Text style={{ flex: 1, fontSize: 13, color: '#6E695E', lineHeight: 1.4 }}>盲文 / 复读先打标 4,655 条再清理，极长高时长不误删</Text>
+            </Box>
+            <Box style={{ flexDirection: 'row', alignItems: 'center', height: 46, borderBottom: '1px solid #D9D3C4' }}>
+                <Text style={{ width: 104, fontSize: 14, color: '#C15B3C', lineHeight: 1.4 }}>5　准确性</Text>
+                <Text style={{ width: 236, fontSize: 14, color: '#26241F', lineHeight: 1.4 }}>双人 4 分类盲标 κ = 0.8116</Text>
+                <Text style={{ flex: 1, fontSize: 13, color: '#6E695E', lineHeight: 1.4 }}>86 条全票一致金标，弱监督规则准确率 93.02%</Text>
+            </Box>
+            <Box style={{ flexDirection: 'row', alignItems: 'center', height: 46, borderBottom: '1px solid #D9D3C4' }}>
+                <Text style={{ width: 104, fontSize: 14, color: '#C15B3C', lineHeight: 1.4 }}>6　时效覆盖</Text>
+                <Text style={{ width: 236, fontSize: 14, color: '#26241F', lineHeight: 1.4 }}>2014–2026 年，维表匹配 100%</Text>
+                <Text style={{ flex: 1, fontSize: 13, color: '#6E695E', lineHeight: 1.4 }}>广播 2,477 条补丁，bisect_right 算距最近补丁天数</Text>
+            </Box>
+        </Box>
+
+        <Box style={{ flex: 1, flexDirection: 'column' }}>
+            <Text style={{ fontSize: 22, color: '#26241F', lineHeight: 1.35, marginBottom: 10 }}>二、关键实现（spark_clean_qc.py）</Text>
+            <Box style={{ width: '100%', border: '1px solid #D9D3C4', background: '#EFEBE0', padding: '12px 14px', flexDirection: 'column' }}>
+                <Text style={{ fontSize: 12, fontFamily: 'Consolas', color: '#6E695E', lineHeight: 1.5 }}># 1  cast + coalesce 兜底空列；# 2 全局去重</Text>
+                <Text style={{ fontSize: 12, fontFamily: 'Consolas', color: '#26241F', lineHeight: 1.5 }}>safe_col_cast(df, "vote_score", "double", 0.0)</Text>
+                <Text style={{ fontSize: 12, fontFamily: 'Consolas', color: '#26241F', lineHeight: 1.5 }}>df.dropDuplicates(["recommendationid"])</Text>
+                <Text style={{ fontSize: 12, fontFamily: 'Consolas', color: '#6E695E', lineHeight: 1.5 }}># 3  噪声打标与跨语区长度对齐</Text>
+                <Text style={{ fontSize: 12, fontFamily: 'Consolas', color: '#26241F', lineHeight: 1.5 }}>is_spam = (ascii_cnt &gt;= 3) | repeat_spam</Text>
+                <Text style={{ fontSize: 12, fontFamily: 'Consolas', color: '#26241F', lineHeight: 1.5 }}>review_unit_len = F.when(...).otherwise(...)</Text>
+                <Text style={{ fontSize: 12, fontFamily: 'Consolas', color: '#6E695E', lineHeight: 1.5 }}># 4  过滤无效行，按 (appid, year) 落盘</Text>
+                <Text style={{ fontSize: 12, fontFamily: 'Consolas', color: '#26241F', lineHeight: 1.5 }}>.filter(F.col("review_unit_len") &gt; 0)</Text>
+                <Text style={{ fontSize: 12, fontFamily: 'Consolas', color: '#26241F', lineHeight: 1.5 }}>.write.partitionBy(*cols).parquet(out)</Text>
+            </Box>
+
+            <Box style={{ background: '#EFEBE0', padding: '10px 14px', marginTop: 14, flexDirection: 'column' }}>
+                <Text style={{ fontSize: 13, color: '#26241F', lineHeight: 1.5 }}>跨语区尺度：日文 P50 约为英文 6.25 倍，中日韩按字符、英文按词数构造 review_unit_len，避免一刀切误杀有效短评。</Text>
+                <Text style={{ fontSize: 13, color: '#6E695E', lineHeight: 1.5 }}>分区策略：按 (appid, review_year) + Snappy 列存，DWD 省 65.16% 空间、单游戏查询提速 5.05×，且避开按月分区的小文件 OOM。</Text>
+            </Box>
+        </Box>
+    </Box>
+
+    <Box style={{ height: 1, background: '#D9D3C4', width: '100%', marginTop: 14 }} />
+    <Text style={{ fontSize: 14, color: '#6E695E', lineHeight: 1.4, marginTop: 10 }}>Steam 游戏评论多源大数据平台　·　第一次答辩</Text>
+</Slide>

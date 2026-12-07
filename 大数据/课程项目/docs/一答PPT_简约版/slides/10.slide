@@ -1,0 +1,80 @@
+<Slide style={{ width: 1280, height: 720, background: '#F7F4EC', padding: '60px 60px', fontFamily: 'Microsoft YaHei', display: 'flex', flexDirection: 'column' }}>
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', height: 24 }}>
+        <Text style={{ fontSize: 14, color: '#6E695E', letterSpacing: 1, lineHeight: 1.4 }}>03　/　课程项目设计思路</Text>
+        <Text style={{ fontSize: 14, color: '#6E695E', fontFamily: 'Georgia', lineHeight: 1.4 }}>10 / 11</Text>
+    </Box>
+    <Box style={{ height: 1, background: '#D9D3C4', width: '100%', marginTop: 14, marginBottom: 26 }} />
+
+    <Text style={{ fontSize: 36, color: '#26241F', lineHeight: 1.25, fontWeight: 400 }}>云边协同的分层设计</Text>
+    <Text style={{ fontSize: 18, color: '#6E695E', lineHeight: 1.5, marginTop: 12, marginBottom: 26 }}>云端集群锁定旧版 Python 与 Spark，本地 GPU 使用现代环境，两边通过 HDFS 与 MySQL 交换数据。</Text>
+
+    <Box style={{ flex: 1, flexDirection: 'row', gap: 60 }}>
+        <Box style={{ width: 700, flexDirection: 'column' }}>
+            <Box style={{ flexDirection: 'row', alignItems: 'center', height: 76 }}>
+                <Text style={{ width: 96, fontSize: 17, color: '#6E695E', lineHeight: 1.4 }}>数据层</Text>
+                <Box style={{ flex: 1, height: 60, border: '1px solid #D9D3C4', justifyContent: 'center', alignItems: 'center' }}>
+                    <Text style={{ fontSize: 17, color: '#26241F', lineHeight: 1.4 }}>5 源公开接口</Text>
+                </Box>
+                <Box style={{ width: 26, height: 1, background: '#C15B3C' }} />
+                <Box style={{ flex: 1, height: 60, border: '1px solid #D9D3C4', justifyContent: 'center', alignItems: 'center' }}>
+                    <Text style={{ fontSize: 17, color: '#26241F', lineHeight: 1.4 }}>HDFS ODS · JSONL</Text>
+                </Box>
+                <Box style={{ width: 26, height: 1, background: '#C15B3C' }} />
+                <Box style={{ flex: 1, height: 60, border: '1px solid #D9D3C4', justifyContent: 'center', alignItems: 'center' }}>
+                    <Text style={{ fontSize: 17, color: '#26241F', lineHeight: 1.4 }}>DWD · 分区 Parquet</Text>
+                </Box>
+            </Box>
+
+            <Box style={{ height: 1, background: '#D9D3C4', width: '100%', marginTop: 8, marginBottom: 8 }} />
+
+            <Box style={{ flexDirection: 'row', alignItems: 'center', height: 76 }}>
+                <Text style={{ width: 96, fontSize: 17, color: '#6E695E', lineHeight: 1.4 }}>计算层</Text>
+                <Box style={{ flex: 1, height: 60, border: '1px solid #D9D3C4', justifyContent: 'center', alignItems: 'center' }}>
+                    <Text style={{ fontSize: 17, color: '#26241F', lineHeight: 1.4 }}>云端双节点 Spark · 清洗与聚合</Text>
+                </Box>
+                <Box style={{ width: 26, height: 1, background: '#C15B3C' }} />
+                <Box style={{ flex: 1, height: 60, border: '1px solid #D9D3C4', justifyContent: 'center', alignItems: 'center' }}>
+                    <Text style={{ fontSize: 17, color: '#26241F', lineHeight: 1.4 }}>MySQL 业务聚合表</Text>
+                </Box>
+            </Box>
+
+            <Box style={{ height: 1, background: '#D9D3C4', width: '100%', marginTop: 8, marginBottom: 8 }} />
+
+            <Box style={{ flexDirection: 'row', alignItems: 'center', height: 76 }}>
+                <Text style={{ width: 96, fontSize: 17, color: '#6E695E', lineHeight: 1.4 }}>后续阶段</Text>
+                <Box style={{ flex: 1, height: 60, border: '1px dashed #D9D3C4', justifyContent: 'center', alignItems: 'center' }}>
+                    <Text style={{ fontSize: 17, color: '#6E695E', lineHeight: 1.4 }}>本地 RTX 4060 · 模型工作</Text>
+                </Box>
+                <Box style={{ width: 26, height: 1, background: '#D9D3C4' }} />
+                <Box style={{ flex: 1, height: 60, border: '1px dashed #D9D3C4', justifyContent: 'center', alignItems: 'center' }}>
+                    <Text style={{ fontSize: 17, color: '#6E695E', lineHeight: 1.4 }}>分析链路与系统联调</Text>
+                </Box>
+            </Box>
+            <Text style={{ fontSize: 14, color: '#6E695E', lineHeight: 1.4, marginTop: 14 }}>虚线部分为后续阶段，本次答辩不展开。</Text>
+        </Box>
+
+        <Box style={{ flex: 1, flexDirection: 'column' }}>
+            <Text style={{ fontSize: 22, color: '#26241F', lineHeight: 1.35, marginBottom: 14 }}>设计取舍</Text>
+            <Text style={{ fontSize: 17, color: '#26241F', lineHeight: 1.55 }}>云端 Python 3.6.8 与 Spark 2.4.4 装不上新版深度学习依赖；把需要现代环境的部分放到本地 GPU，通过 HDFS 与 MySQL 交换数据，避开环境冲突。</Text>
+
+            <Box style={{ height: 1, background: '#D9D3C4', width: '100%', marginTop: 24, marginBottom: 24 }} />
+
+            <Text style={{ fontSize: 22, color: '#26241F', lineHeight: 1.35, marginBottom: 14 }}>阶段安排</Text>
+            <Box style={{ flexDirection: 'row', height: 40, alignItems: 'center', borderBottom: '1px solid #D9D3C4' }}>
+                <Text style={{ width: 84, fontSize: 16, color: '#C15B3C', fontFamily: 'Georgia', lineHeight: 1.4 }}>I</Text>
+                <Text style={{ flex: 1, fontSize: 17, color: '#26241F', lineHeight: 1.4 }}>数据底座与集群（本次）</Text>
+            </Box>
+            <Box style={{ flexDirection: 'row', height: 40, alignItems: 'center', borderBottom: '1px solid #D9D3C4' }}>
+                <Text style={{ width: 84, fontSize: 16, color: '#C15B3C', fontFamily: 'Georgia', lineHeight: 1.4 }}>II</Text>
+                <Text style={{ flex: 1, fontSize: 17, color: '#26241F', lineHeight: 1.4 }}>分析链路与系统联调</Text>
+            </Box>
+            <Box style={{ flexDirection: 'row', height: 40, alignItems: 'center', borderBottom: '1px solid #D9D3C4' }}>
+                <Text style={{ width: 84, fontSize: 16, color: '#C15B3C', fontFamily: 'Georgia', lineHeight: 1.4 }}>III</Text>
+                <Text style={{ flex: 1, fontSize: 17, color: '#26241F', lineHeight: 1.4 }}>课程报告与第二次答辩</Text>
+            </Box>
+        </Box>
+    </Box>
+
+    <Box style={{ height: 1, background: '#D9D3C4', width: '100%', marginTop: 20 }} />
+    <Text style={{ fontSize: 14, color: '#6E695E', lineHeight: 1.4, marginTop: 12 }}>Steam 游戏评论多源大数据平台　·　第一次答辩</Text>
+</Slide>

@@ -1,0 +1,42 @@
+<Slide style={{ width: 1280, height: 720, background: '#F7F4EC', padding: '60px 60px', fontFamily: 'Microsoft YaHei', display: 'flex', flexDirection: 'column' }}>
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', height: 24 }}>
+        <Text style={{ fontSize: 14, color: '#6E695E', letterSpacing: 1, lineHeight: 1.4 }}>01　/　数据集采集与预处理方法</Text>
+        <Text style={{ fontSize: 14, color: '#6E695E', fontFamily: 'Georgia', lineHeight: 1.4 }}>04 / 11</Text>
+    </Box>
+    <Box style={{ height: 1, background: '#D9D3C4', width: '100%', marginTop: 14, marginBottom: 26 }} />
+
+    <Text style={{ fontSize: 36, color: '#26241F', lineHeight: 1.25, fontWeight: 400 }}>全量数据校验与上传 HDFS</Text>
+    <Text style={{ fontSize: 18, color: '#6E695E', lineHeight: 1.5, marginTop: 12, marginBottom: 18 }}>先压缩传输（68.6 MB）至 Master，解压为 384.2 MB JSONL 后推送 HDFS，保障按块并行切分。</Text>
+
+    <Box style={{ flex: 1, flexDirection: 'row', gap: 20 }}>
+        <Box style={{ width: 400, flexDirection: 'column' }}>
+            <Text style={{ fontSize: 16, color: '#26241F', lineHeight: 1.4, height: 24, marginBottom: 6 }}>步骤 1　·　压缩传输至 Master</Text>
+            <Box style={{ height: 210, flexDirection: 'column', justifyContent: 'center', alignItems: 'center' }}>
+                <Image src="assets/shot_scp_upload.png" style={{ width: 400, height: 100, objectFit: 'contain', border: '1px solid #D9D3C4' }} />
+            </Box>
+            <Text style={{ fontSize: 14, color: '#6E695E', lineHeight: 1.45, marginTop: 8 }}>图 1　·　scp 把 4 个原始数据文件传到 Master，压缩评论包 69 MB。</Text>
+        </Box>
+        <Box style={{ width: 360, flexDirection: 'column' }}>
+            <Text style={{ fontSize: 16, color: '#26241F', lineHeight: 1.4, height: 24, marginBottom: 6 }}>步骤 2　·　解压与行数核验</Text>
+            <Box style={{ height: 210, flexDirection: 'column', justifyContent: 'center', alignItems: 'center' }}>
+                <Image src="assets/shot_wc_lines.png" style={{ width: 360, height: 134, objectFit: 'contain', border: '1px solid #D9D3C4' }} />
+            </Box>
+            <Text style={{ fontSize: 14, color: '#6E695E', lineHeight: 1.45, marginTop: 8 }}>图 2　·　wc -l：评论 371,097 行、游戏 30 行、补丁 2,477 行。</Text>
+        </Box>
+        <Box style={{ flex: 1, flexDirection: 'column' }}>
+            <Text style={{ fontSize: 16, color: '#26241F', lineHeight: 1.4, height: 24, marginBottom: 6 }}>步骤 3　·　推送 HDFS 与容量核验</Text>
+            <Box style={{ height: 210, flexDirection: 'column', justifyContent: 'center', alignItems: 'center' }}>
+                <Image src="assets/shot_hdfs_put.png" style={{ width: 350, height: 206, objectFit: 'contain', border: '1px solid #D9D3C4' }} />
+            </Box>
+            <Text style={{ fontSize: 14, color: '#6E695E', lineHeight: 1.45, marginTop: 8 }}>图 3　·　hdfs dfs -put 写入 /steam/ods/，dfs -ls -h 核验 384.2 M。</Text>
+        </Box>
+    </Box>
+
+    <Box style={{ background: '#EFEBE0', padding: '10px 16px', marginTop: 16, flexDirection: 'column' }}>
+        <Text style={{ fontSize: 14, color: '#26241F', lineHeight: 1.5 }}>HDFS 目录分层：/steam/ods/reviews 384.2 M　·　games 21.1 K　·　patches 1.9 M　·　ccu 3.0 K</Text>
+        <Text style={{ fontSize: 14, color: '#6E695E', lineHeight: 1.5 }}>关键细节：不把 .gz 直接交给 Spark —— gzip 不支持跨块切分，仅 1 个 Task 易使 1g Worker OOM；解压后按 HDFS 块并行读取。</Text>
+    </Box>
+
+    <Box style={{ height: 1, background: '#D9D3C4', width: '100%', marginTop: 14 }} />
+    <Text style={{ fontSize: 14, color: '#6E695E', lineHeight: 1.4, marginTop: 12 }}>Steam 游戏评论多源大数据平台　·　第一次答辩</Text>
+</Slide>

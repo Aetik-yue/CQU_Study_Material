@@ -1,0 +1,28 @@
+<Slide style={{ width: 1280, height: 720, background: '#F7F4EC', padding: '60px 60px', fontFamily: 'Microsoft YaHei', display: 'flex', flexDirection: 'column' }}>
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', height: 24 }}>
+        <Text style={{ fontSize: 14, color: '#6E695E', letterSpacing: 1, lineHeight: 1.4 }}>02　/　系统安装部署情况</Text>
+        <Text style={{ fontSize: 14, color: '#6E695E', fontFamily: 'Georgia', lineHeight: 1.4 }}>08 / 11</Text>
+    </Box>
+    <Box style={{ height: 1, background: '#D9D3C4', width: '100%', marginTop: 14, marginBottom: 26 }} />
+
+    <Text style={{ fontSize: 36, color: '#26241F', lineHeight: 1.25, fontWeight: 400 }}>资源管理与业务库验收</Text>
+    <Text style={{ fontSize: 18, color: '#6E695E', lineHeight: 1.5, marginTop: 12, marginBottom: 26 }}>YARN 能为作业分配容器；MySQL 在 8 GB 主节点上限制内存后正常启动，启动脚本可复现。</Text>
+
+    <Box style={{ flex: 1, flexDirection: 'row', gap: 60 }}>
+        <Box style={{ width: 700, flexDirection: 'column' }}>
+            <Image src="assets/shot_yarn_ui.png" style={{ width: 700, height: 241, objectFit: 'contain', border: '1px solid #D9D3C4' }} />
+            <Text style={{ fontSize: 14, color: '#6E695E', lineHeight: 1.5, marginTop: 14 }}>图 7　·　YARN Nodes（:8088）：Active Nodes = 1、slave01 RUNNING、8 VCores。</Text>
+            <Text style={{ fontSize: 18, color: '#26241F', lineHeight: 1.5, marginTop: 20 }}>资源管理、分布式存储与计算三条链路都可承接全量清洗作业，部署不是只停留在进程存活。</Text>
+        </Box>
+
+        <Box style={{ flex: 1, flexDirection: 'column' }}>
+            <Image src="assets/shot_mysql_tune.png" style={{ width: 380, height: 186, objectFit: 'contain', border: '1px solid #D9D3C4' }} />
+            <Text style={{ fontSize: 14, color: '#6E695E', lineHeight: 1.5, marginTop: 12, width: 380 }}>图 8　·　MySQL 8.0：256M 缓冲池、utf8mb4、仅本机监听，active (running)。</Text>
+            <Image src="assets/shot_start_dfs.png" style={{ width: 380, height: 80, objectFit: 'contain', border: '1px solid #D9D3C4', marginTop: 12 }} />
+            <Text style={{ fontSize: 14, color: '#6E695E', lineHeight: 1.5, marginTop: 8, width: 380 }}>图 9　·　start-dfs.sh 启动日志：NameNode / DataNode / SNN 依次拉起。</Text>
+        </Box>
+    </Box>
+
+    <Box style={{ height: 1, background: '#D9D3C4', width: '100%', marginTop: 20 }} />
+    <Text style={{ fontSize: 14, color: '#6E695E', lineHeight: 1.4, marginTop: 12 }}>Steam 游戏评论多源大数据平台　·　第一次答辩</Text>
+</Slide>

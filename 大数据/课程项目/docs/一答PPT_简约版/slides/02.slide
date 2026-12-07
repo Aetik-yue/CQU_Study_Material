@@ -1,0 +1,24 @@
+<Slide style={{ width: 1280, height: 720, background: '#F7F4EC', padding: '60px 60px', fontFamily: 'Microsoft YaHei', display: 'flex', flexDirection: 'column' }}>
+    <Text style={{ fontSize: 54, color: '#26241F', lineHeight: 1.25, fontWeight: 400 }}>目录</Text>
+
+    <Box style={{ marginTop: 70, flexDirection: 'column' }}>
+        <Box style={{ flexDirection: 'row', alignItems: 'center', height: 88, borderBottom: '1px solid #D9D3C4' }}>
+            <Text style={{ width: 96, fontSize: 40, color: '#C15B3C', fontFamily: 'Georgia', lineHeight: 1.2 }}>01</Text>
+            <Text style={{ flex: 1, fontSize: 26, color: '#26241F', lineHeight: 1.4 }}>数据集采集与预处理方法</Text>
+            <Text style={{ width: 150, fontSize: 16, color: '#6E695E', fontFamily: 'Georgia', textAlign: 'right', lineHeight: 1.4 }}>P03 – P05</Text>
+        </Box>
+        <Box style={{ flexDirection: 'row', alignItems: 'center', height: 88, borderBottom: '1px solid #D9D3C4' }}>
+            <Text style={{ width: 96, fontSize: 40, color: '#C15B3C', fontFamily: 'Georgia', lineHeight: 1.2 }}>02</Text>
+            <Text style={{ flex: 1, fontSize: 26, color: '#26241F', lineHeight: 1.4 }}>系统安装部署情况</Text>
+            <Text style={{ width: 150, fontSize: 16, color: '#6E695E', fontFamily: 'Georgia', textAlign: 'right', lineHeight: 1.4 }}>P06 – P09</Text>
+        </Box>
+        <Box style={{ flexDirection: 'row', alignItems: 'center', height: 88, borderBottom: '1px solid #D9D3C4' }}>
+            <Text style={{ width: 96, fontSize: 40, color: '#C15B3C', fontFamily: 'Georgia', lineHeight: 1.2 }}>03</Text>
+            <Text style={{ flex: 1, fontSize: 26, color: '#26241F', lineHeight: 1.4 }}>课程项目设计思路</Text>
+            <Text style={{ width: 150, fontSize: 16, color: '#6E695E', fontFamily: 'Georgia', textAlign: 'right', lineHeight: 1.4 }}>P10</Text>
+        </Box>
+    </Box>
+
+    <Box style={{ flex: 1 }} />
+    <Text style={{ fontSize: 14, color: '#6E695E', lineHeight: 1.4 }}>重庆大学《大数据架构与技术》　｜　第一次答辩</Text>
+</Slide>

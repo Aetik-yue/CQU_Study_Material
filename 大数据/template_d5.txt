@@ -1,0 +1,77 @@
+# Dimension 5: table structure
+source: E:\严浩睿的珍藏学习资料\大数据\实验报告模板.docx
+location_base: /word/document.xml/w:body/
+syntax: [T<n>] starts a table, [R<n>] a row, and [C<n>] a cell; listed defaults apply when omitted; null means unset/inherited.
+table_defaults: borders=w:tblBorders(w:top(w:val="single",w:sz="4",w:space="0",w:color="auto"),w:left(w:val="single",w:sz="4",w:space="0",w:color="auto"),w:bottom(w:val="single",w:sz="4",w:space="0",w:color="auto"),w:right(w:val="single",w:sz="4",w:space="0",w:color="auto"),w:insideH(w:val="single",w:sz="4",w:space="0",w:color="auto"),w:insideV(w:val="single",w:sz="4",w:space="0",w:color="auto")), grid=[{"w":"1263"},{"w":"717"},{"w":"1312"},{"w":"1365"},{"w":"1008"},{"w":"851"},{"w":"1864"}], nesting_level=0, part="word/document.xml", section_index=1, width={"w":"8380","type":"dxa"}
+row_defaults: none
+cell_defaults: paragraphs=1, valign="center"
+definitions: @v1 cell.width={"w":"1263","type":"dxa"}; @v2 cell.width={"w":"2029","type":"dxa"}; @v3 cell.width={"w":"1365","type":"dxa"}; @v4 cell.width={"w":"3723","type":"dxa"}; @v5 cell.width={"w":"8380","type":"dxa"}; @v6 cell.borders=w:tcBorders(w:bottom(w:val="single",w:sz="4",w:space="0",w:color="auto")); @v7 cell.cell_margin=w:tcMar(w:top(w:w="57",w:type="dxa"),w:left(w:w="142",w:type="dxa"),w:bottom(w:w="57",w:type="dxa"),w:right(w:w="567",w:type="dxa"))
+text_policy: full text is emitted without truncation.
+omitted: record_type=table; repeated defaults; table text because it is the ordered concatenation of cell text; raw table XML.
+normalized: loc is relative to location_base; @v references definitions; border and margin XML are losslessly compacted by tag and attributes.
+
+[T1 loc=3]
+
+[R1 height={"val":"590"} cant_split=true]
+[C1 width={"w":"1980","type":"dxa"} colspan="2"]
+年级、专业、班级
+[C2 width={"w":"3685","type":"dxa"} colspan="3"]
+<empty/>
+[C3 width={"w":"851","type":"dxa"}]
+姓名
+[C4 width={"w":"1864","type":"dxa"}]
+<empty/>
+
+[R2 height={"val":"590"} cant_split=true]
+[C1 width=@v1]
+实验题目
+[C2 width={"w":"7117","type":"dxa"} colspan="6"]
+<empty/>
+
+[R3 height={"val":"579"} cant_split=true]
+[C1 width=@v1]
+实验时间
+[C2 width=@v2 colspan="2"]
+ 
+[C3 width=@v3]
+实验地点
+[C4 width=@v4 colspan="3"]
+<empty/>
+
+[R4 height={"val":"505"} cant_split=true]
+[C1 width=@v1]
+实验成绩
+[C2 width=@v2 colspan="2"]
+<empty/>
+[C3 width=@v3]
+ 实验性质
+[C4 width=@v4 colspan="3"]
+□验证性  □设计性  ☑综合性
+
+[R5 height={"val":"2196"}]
+[C1 paragraphs=5 width=@v5 colspan="7" borders=@v6 cell_margin=@v7 valign=null]
+教师评价：
+☑算法/实验过程正确；   ☑源程序/实验内容提交     ☑程序结构/实验步骤合理；
+☑实验结果正确；        ☑语法、语义正确；        □报告规范；           
+其他：完成实验要求的所有功能，条理清晰，有图表说明，实验报告内容较为简单。
+                                          评价教师签名：
+
+[R6 height={"val":"1119"}]
+[C1 paragraphs=2 width=@v5 colspan="7" borders=@v6 cell_margin=@v7 valign=null]
+一、实验目的
+
+
+[R7 height={"val":"1574"}]
+[C1 paragraphs=3 width=@v5 colspan="7" cell_margin=@v7 valign=null]
+	二、实验项目内容
+	
+	
+
+[R8 height={"val":"1301"}]
+[C1 paragraphs=2 width=@v5 colspan="7" cell_margin=@v7 valign=null]
+	三、实验过程或算法（源程序）
+	
+
+[R9 height={"val":"1705"}]
+[C1 paragraphs=5 width=@v5 colspan="7" borders=@v6 cell_margin=@v7 valign=null]
+	四、实验结果及分析和（或）源程序调试过程

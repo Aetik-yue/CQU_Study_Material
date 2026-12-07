@@ -1,0 +1,732 @@
+{
+  "dataset": {
+    "weak_pool_class_counts": {
+      "3": 24557,
+      "2": 43947,
+      "0": 6926,
+      "1": 3725
+    },
+    "train_rows": 27843,
+    "weak_test_rows": 6917,
+    "human_gold_rows": 86,
+    "blind_excluded_ids": 100
+  },
+  "lang_gain_G3_minus_G4": {
+    "weak_macro_f1_delta": 0.004,
+    "gold_macro_f1_delta": -0.0034,
+    "gold_accuracy_delta": 0.0
+  },
+  "experiments": [
+    {
+      "model": "SparkMLlib_LogisticRegression",
+      "group": "G1_full",
+      "train_seconds": 20.83,
+      "weak_test": {
+        "n": 6917,
+        "accuracy": 0.8099,
+        "macro_f1": 0.8273,
+        "weighted_f1": 0.8102,
+        "binary_accuracy": 0.954,
+        "binary_f1": 0.967,
+        "binary_roc_auc": 0.9821,
+        "per_class": {
+          "0": {
+            "support": 1356,
+            "precision": 0.9355,
+            "recall": 0.8127,
+            "f1": 0.8698
+          },
+          "1": {
+            "support": 777,
+            "precision": 0.8156,
+            "recall": 0.9395,
+            "f1": 0.8732
+          },
+          "2": {
+            "support": 2369,
+            "precision": 0.7833,
+            "recall": 0.7784,
+            "f1": 0.7809
+          },
+          "3": {
+            "support": 2415,
+            "precision": 0.7735,
+            "recall": 0.7975,
+            "f1": 0.7853
+          }
+        },
+        "infer_total_ms": 669.94,
+        "infer_ms_per_sample": 0.0969
+      },
+      "gold_human": {
+        "n": 86,
+        "accuracy": 0.8256,
+        "macro_f1": 0.8263,
+        "weighted_f1": 0.8235,
+        "binary_accuracy": 0.9302,
+        "binary_f1": 0.9362,
+        "binary_roc_auc": 0.9719,
+        "per_class": {
+          "0": {
+            "support": 12,
+            "precision": 0.7857,
+            "recall": 0.9167,
+            "f1": 0.8462
+          },
+          "1": {
+            "support": 25,
+            "precision": 0.8519,
+            "recall": 0.92,
+            "f1": 0.8846
+          },
+          "2": {
+            "support": 25,
+            "precision": 0.8182,
+            "recall": 0.72,
+            "f1": 0.766
+          },
+          "3": {
+            "support": 24,
+            "precision": 0.8261,
+            "recall": 0.7917,
+            "f1": 0.8085
+          }
+        },
+        "infer_total_ms": 300.38,
+        "infer_ms_per_sample": 3.4928
+      }
+    },
+    {
+      "model": "SparkMLlib_LogisticRegression",
+      "group": "G2_no_playtime",
+      "train_seconds": 20.35,
+      "weak_test": {
+        "n": 6917,
+        "accuracy": 0.8066,
+        "macro_f1": 0.8211,
+        "weighted_f1": 0.807,
+        "binary_accuracy": 0.9508,
+        "binary_f1": 0.9647,
+        "binary_roc_auc": 0.9809,
+        "per_class": {
+          "0": {
+            "support": 1356,
+            "precision": 0.9366,
+            "recall": 0.8068,
+            "f1": 0.8669
+          },
+          "1": {
+            "support": 777,
+            "precision": 0.7892,
+            "recall": 0.9254,
+            "f1": 0.8519
+          },
+          "2": {
+            "support": 2369,
+            "precision": 0.7838,
+            "recall": 0.7759,
+            "f1": 0.7798
+          },
+          "3": {
+            "support": 2415,
+            "precision": 0.7734,
+            "recall": 0.7983,
+            "f1": 0.7857
+          }
+        },
+        "infer_total_ms": 544.97,
+        "infer_ms_per_sample": 0.0788
+      },
+      "gold_human": {
+        "n": 86,
+        "accuracy": 0.8256,
+        "macro_f1": 0.8263,
+        "weighted_f1": 0.8235,
+        "binary_accuracy": 0.9302,
+        "binary_f1": 0.9362,
+        "binary_roc_auc": 0.9702,
+        "per_class": {
+          "0": {
+            "support": 12,
+            "precision": 0.7857,
+            "recall": 0.9167,
+            "f1": 0.8462
+          },
+          "1": {
+            "support": 25,
+            "precision": 0.8519,
+            "recall": 0.92,
+            "f1": 0.8846
+          },
+          "2": {
+            "support": 25,
+            "precision": 0.8182,
+            "recall": 0.72,
+            "f1": 0.766
+          },
+          "3": {
+            "support": 24,
+            "precision": 0.8261,
+            "recall": 0.7917,
+            "f1": 0.8085
+          }
+        },
+        "infer_total_ms": 290.19,
+        "infer_ms_per_sample": 3.3742
+      }
+    },
+    {
+      "model": "SparkMLlib_LogisticRegression",
+      "group": "G3_no_leak_with_lang",
+      "train_seconds": 20.58,
+      "weak_test": {
+        "n": 6917,
+        "accuracy": 0.7713,
+        "macro_f1": 0.7682,
+        "weighted_f1": 0.7708,
+        "binary_accuracy": 0.9433,
+        "binary_f1": 0.9596,
+        "binary_roc_auc": 0.9788,
+        "per_class": {
+          "0": {
+            "support": 1356,
+            "precision": 0.8979,
+            "recall": 0.6482,
+            "f1": 0.7529
+          },
+          "1": {
+            "support": 777,
+            "precision": 0.6786,
+            "recall": 0.8803,
+            "f1": 0.7664
+          },
+          "2": {
+            "support": 2369,
+            "precision": 0.7806,
+            "recall": 0.778,
+            "f1": 0.7793
+          },
+          "3": {
+            "support": 2415,
+            "precision": 0.7509,
+            "recall": 0.7988,
+            "f1": 0.7741
+          }
+        },
+        "infer_total_ms": 438.65,
+        "infer_ms_per_sample": 0.0634
+      },
+      "gold_human": {
+        "n": 86,
+        "accuracy": 0.814,
+        "macro_f1": 0.8087,
+        "weighted_f1": 0.8126,
+        "binary_accuracy": 0.9419,
+        "binary_f1": 0.9474,
+        "binary_roc_auc": 0.9735,
+        "per_class": {
+          "0": {
+            "support": 12,
+            "precision": 0.8182,
+            "recall": 0.75,
+            "f1": 0.7826
+          },
+          "1": {
+            "support": 25,
+            "precision": 0.7931,
+            "recall": 0.92,
+            "f1": 0.8519
+          },
+          "2": {
+            "support": 25,
+            "precision": 0.8261,
+            "recall": 0.76,
+            "f1": 0.7917
+          },
+          "3": {
+            "support": 24,
+            "precision": 0.8261,
+            "recall": 0.7917,
+            "f1": 0.8085
+          }
+        },
+        "infer_total_ms": 276.86,
+        "infer_ms_per_sample": 3.2193
+      }
+    },
+    {
+      "model": "SparkMLlib_LogisticRegression",
+      "group": "G4_no_leak_no_lang",
+      "train_seconds": 22.07,
+      "weak_test": {
+        "n": 6917,
+        "accuracy": 0.7687,
+        "macro_f1": 0.7642,
+        "weighted_f1": 0.7684,
+        "binary_accuracy": 0.9388,
+        "binary_f1": 0.9564,
+        "binary_roc_auc": 0.977,
+        "per_class": {
+          "0": {
+            "support": 1356,
+            "precision": 0.8983,
+            "recall": 0.6445,
+            "f1": 0.7505
+          },
+          "1": {
+            "support": 777,
+            "precision": 0.6606,
+            "recall": 0.8816,
+            "f1": 0.7552
+          },
+          "2": {
+            "support": 2369,
+            "precision": 0.7812,
+            "recall": 0.7733,
+            "f1": 0.7773
+          },
+          "3": {
+            "support": 2415,
+            "precision": 0.7518,
+            "recall": 0.7975,
+            "f1": 0.774
+          }
+        },
+        "infer_total_ms": 442.47,
+        "infer_ms_per_sample": 0.064
+      },
+      "gold_human": {
+        "n": 86,
+        "accuracy": 0.814,
+        "macro_f1": 0.8121,
+        "weighted_f1": 0.8115,
+        "binary_accuracy": 0.9419,
+        "binary_f1": 0.9474,
+        "binary_roc_auc": 0.9724,
+        "per_class": {
+          "0": {
+            "support": 12,
+            "precision": 0.9,
+            "recall": 0.75,
+            "f1": 0.8182
+          },
+          "1": {
+            "support": 25,
+            "precision": 0.8,
+            "recall": 0.96,
+            "f1": 0.8727
+          },
+          "2": {
+            "support": 25,
+            "precision": 0.8182,
+            "recall": 0.72,
+            "f1": 0.766
+          },
+          "3": {
+            "support": 24,
+            "precision": 0.7917,
+            "recall": 0.7917,
+            "f1": 0.7917
+          }
+        },
+        "infer_total_ms": 271.6,
+        "infer_ms_per_sample": 3.1581
+      }
+    },
+    {
+      "model": "SparkMLlib_LogisticRegression",
+      "group": "G5_text_only",
+      "train_seconds": 21.73,
+      "weak_test": {
+        "n": 6917,
+        "accuracy": 0.6522,
+        "macro_f1": 0.6071,
+        "weighted_f1": 0.6537,
+        "binary_accuracy": 0.8732,
+        "binary_f1": 0.9072,
+        "binary_roc_auc": 0.9069,
+        "per_class": {
+          "0": {
+            "support": 1356,
+            "precision": 0.4299,
+            "recall": 0.4137,
+            "f1": 0.4216
+          },
+          "1": {
+            "support": 777,
+            "precision": 0.4784,
+            "recall": 0.5843,
+            "f1": 0.5261
+          },
+          "2": {
+            "support": 2369,
+            "precision": 0.7634,
+            "recall": 0.7328,
+            "f1": 0.7478
+          },
+          "3": {
+            "support": 2415,
+            "precision": 0.7367,
+            "recall": 0.7288,
+            "f1": 0.7327
+          }
+        },
+        "infer_total_ms": 410.06,
+        "infer_ms_per_sample": 0.0593
+      },
+      "gold_human": {
+        "n": 86,
+        "accuracy": 0.5814,
+        "macro_f1": 0.5513,
+        "weighted_f1": 0.6131,
+        "binary_accuracy": 0.907,
+        "binary_f1": 0.9111,
+        "binary_roc_auc": 0.9515,
+        "per_class": {
+          "0": {
+            "support": 12,
+            "precision": 0.0952,
+            "recall": 0.1667,
+            "f1": 0.1212
+          },
+          "1": {
+            "support": 25,
+            "precision": 0.5417,
+            "recall": 0.52,
+            "f1": 0.5306
+          },
+          "2": {
+            "support": 25,
+            "precision": 0.8421,
+            "recall": 0.64,
+            "f1": 0.7273
+          },
+          "3": {
+            "support": 24,
+            "precision": 0.8636,
+            "recall": 0.7917,
+            "f1": 0.8261
+          }
+        },
+        "infer_total_ms": 263.77,
+        "infer_ms_per_sample": 3.0671
+      }
+    },
+    {
+      "model": "SparkMLlib_RandomForest_ChiSq250",
+      "group": "G1_full",
+      "train_seconds": 16.05,
+      "weak_test": {
+        "n": 6917,
+        "accuracy": 0.8265,
+        "macro_f1": 0.8657,
+        "weighted_f1": 0.8274,
+        "binary_accuracy": 0.9757,
+        "binary_f1": 0.9826,
+        "binary_roc_auc": 0.9991,
+        "per_class": {
+          "0": {
+            "support": 1356,
+            "precision": 0.9643,
+            "recall": 0.8968,
+            "f1": 0.9293
+          },
+          "1": {
+            "support": 777,
+            "precision": 0.9786,
+            "recall": 1.0,
+            "f1": 0.9892
+          },
+          "2": {
+            "support": 2369,
+            "precision": 0.7511,
+            "recall": 0.7873,
+            "f1": 0.7688
+          },
+          "3": {
+            "support": 2415,
+            "precision": 0.7814,
+            "recall": 0.7698,
+            "f1": 0.7756
+          }
+        },
+        "infer_total_ms": 903.55,
+        "infer_ms_per_sample": 0.1306
+      },
+      "gold_human": {
+        "n": 86,
+        "accuracy": 0.8372,
+        "macro_f1": 0.8328,
+        "weighted_f1": 0.8381,
+        "binary_accuracy": 0.9535,
+        "binary_f1": 0.9574,
+        "binary_roc_auc": 0.984,
+        "per_class": {
+          "0": {
+            "support": 12,
+            "precision": 0.6667,
+            "recall": 1.0,
+            "f1": 0.8
+          },
+          "1": {
+            "support": 25,
+            "precision": 1.0,
+            "recall": 0.92,
+            "f1": 0.9583
+          },
+          "2": {
+            "support": 25,
+            "precision": 0.8947,
+            "recall": 0.68,
+            "f1": 0.7727
+          },
+          "3": {
+            "support": 24,
+            "precision": 0.7692,
+            "recall": 0.8333,
+            "f1": 0.8
+          }
+        },
+        "infer_total_ms": 428.42,
+        "infer_ms_per_sample": 4.9816
+      }
+    },
+    {
+      "model": "SparkMLlib_GBT_OneVsRest_ChiSq250",
+      "group": "G1_full",
+      "train_seconds": 278.92,
+      "weak_test": {
+        "n": 6917,
+        "accuracy": 0.8343,
+        "macro_f1": 0.88,
+        "weighted_f1": 0.8343,
+        "binary_accuracy": 0.9997,
+        "binary_f1": 0.9998,
+        "binary_roc_auc": 1.0,
+        "per_class": {
+          "0": {
+            "support": 1356,
+            "precision": 0.9978,
+            "recall": 1.0,
+            "f1": 0.9989
+          },
+          "1": {
+            "support": 777,
+            "precision": 1.0,
+            "recall": 0.9987,
+            "f1": 0.9994
+          },
+          "2": {
+            "support": 2369,
+            "precision": 0.7529,
+            "recall": 0.7704,
+            "f1": 0.7615
+          },
+          "3": {
+            "support": 2415,
+            "precision": 0.7693,
+            "recall": 0.7511,
+            "f1": 0.7601
+          }
+        },
+        "infer_total_ms": 2532.39,
+        "infer_ms_per_sample": 0.3661
+      },
+      "gold_human": {
+        "n": 86,
+        "accuracy": 0.7558,
+        "macro_f1": 0.7559,
+        "weighted_f1": 0.7575,
+        "binary_accuracy": 0.9535,
+        "binary_f1": 0.9574,
+        "binary_roc_auc": 0.9556,
+        "per_class": {
+          "0": {
+            "support": 12,
+            "precision": 0.6,
+            "recall": 1.0,
+            "f1": 0.75
+          },
+          "1": {
+            "support": 25,
+            "precision": 1.0,
+            "recall": 0.84,
+            "f1": 0.913
+          },
+          "2": {
+            "support": 25,
+            "precision": 0.75,
+            "recall": 0.6,
+            "f1": 0.6667
+          },
+          "3": {
+            "support": 24,
+            "precision": 0.68,
+            "recall": 0.7083,
+            "f1": 0.6939
+          }
+        },
+        "infer_total_ms": 1735.26,
+        "infer_ms_per_sample": 20.1774
+      }
+    },
+    {
+      "model": "SparkMLlib_RandomForest_ChiSq250",
+      "group": "G3_no_leak_with_lang",
+      "train_seconds": 13.59,
+      "weak_test": {
+        "n": 6917,
+        "accuracy": 0.7632,
+        "macro_f1": 0.7769,
+        "weighted_f1": 0.7626,
+        "binary_accuracy": 0.9987,
+        "binary_f1": 0.9991,
+        "binary_roc_auc": 0.9999,
+        "per_class": {
+          "0": {
+            "support": 1356,
+            "precision": 0.8759,
+            "recall": 0.8591,
+            "f1": 0.8675
+          },
+          "1": {
+            "support": 777,
+            "precision": 0.7694,
+            "recall": 0.7902,
+            "f1": 0.7797
+          },
+          "2": {
+            "support": 2369,
+            "precision": 0.7014,
+            "recall": 0.7982,
+            "f1": 0.7467
+          },
+          "3": {
+            "support": 2415,
+            "precision": 0.7688,
+            "recall": 0.6663,
+            "f1": 0.7138
+          }
+        },
+        "infer_total_ms": 735.64,
+        "infer_ms_per_sample": 0.1064
+      },
+      "gold_human": {
+        "n": 86,
+        "accuracy": 0.6977,
+        "macro_f1": 0.6871,
+        "weighted_f1": 0.7055,
+        "binary_accuracy": 0.9535,
+        "binary_f1": 0.9574,
+        "binary_roc_auc": 0.9708,
+        "per_class": {
+          "0": {
+            "support": 12,
+            "precision": 0.45,
+            "recall": 0.75,
+            "f1": 0.5625
+          },
+          "1": {
+            "support": 25,
+            "precision": 0.8095,
+            "recall": 0.68,
+            "f1": 0.7391
+          },
+          "2": {
+            "support": 25,
+            "precision": 0.7727,
+            "recall": 0.68,
+            "f1": 0.7234
+          },
+          "3": {
+            "support": 24,
+            "precision": 0.7391,
+            "recall": 0.7083,
+            "f1": 0.7234
+          }
+        },
+        "infer_total_ms": 421.88,
+        "infer_ms_per_sample": 4.9056
+      }
+    },
+    {
+      "model": "SparkMLlib_GBT_OneVsRest_ChiSq250",
+      "group": "G3_no_leak_with_lang",
+      "train_seconds": 266.44,
+      "weak_test": {
+        "n": 6917,
+        "accuracy": 0.7508,
+        "macro_f1": 0.7725,
+        "weighted_f1": 0.7418,
+        "binary_accuracy": 0.9993,
+        "binary_f1": 0.9995,
+        "binary_roc_auc": 1.0,
+        "per_class": {
+          "0": {
+            "support": 1356,
+            "precision": 0.9584,
+            "recall": 0.8149,
+            "f1": 0.8808
+          },
+          "1": {
+            "support": 777,
+            "precision": 0.7472,
+            "recall": 0.9395,
+            "f1": 0.8324
+          },
+          "2": {
+            "support": 2369,
+            "precision": 0.6387,
+            "recall": 0.9177,
+            "f1": 0.7532
+          },
+          "3": {
+            "support": 2415,
+            "precision": 0.8561,
+            "recall": 0.4903,
+            "f1": 0.6235
+          }
+        },
+        "infer_total_ms": 2323.31,
+        "infer_ms_per_sample": 0.3359
+      },
+      "gold_human": {
+        "n": 86,
+        "accuracy": 0.7326,
+        "macro_f1": 0.7152,
+        "weighted_f1": 0.724,
+        "binary_accuracy": 0.9535,
+        "binary_f1": 0.9574,
+        "binary_roc_auc": 0.944,
+        "per_class": {
+          "0": {
+            "support": 12,
+            "precision": 0.6,
+            "recall": 0.75,
+            "f1": 0.6667
+          },
+          "1": {
+            "support": 25,
+            "precision": 0.8462,
+            "recall": 0.88,
+            "f1": 0.8627
+          },
+          "2": {
+            "support": 25,
+            "precision": 0.6562,
+            "recall": 0.84,
+            "f1": 0.7368
+          },
+          "3": {
+            "support": 24,
+            "precision": 0.8462,
+            "recall": 0.4583,
+            "f1": 0.5946
+          }
+        },
+        "infer_total_ms": 1671.93,
+        "infer_ms_per_sample": 19.4411
+      }
+    }
+  ]
+}

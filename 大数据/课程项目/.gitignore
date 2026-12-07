@@ -1,0 +1,46 @@
+# 默认忽略 data/ 下除放行目录外的所有内容
+data/*
+!data/raw_A/
+!data/samples/
+!data/snapshots/
+!data/blind_label/
+
+# data/raw_A/ 下仅放行静态维度表与 2000 样例，继续忽略持续增长的全量评测与断点
+data/raw_A/*
+!data/raw_A/dim_*.jsonl
+!data/raw_A/sample_*.jsonl
+
+# data/samples/ 下放行多语区 2000 样例
+data/samples/*
+!data/samples/*.jsonl
+
+# data/snapshots/ 下放行压缩快照
+data/snapshots/*
+!data/snapshots/*.jsonl.gz
+
+# data/blind_label/ 下放行 240 条盲标集与 Kappa 质控报告
+data/blind_label/*
+!data/blind_label/*.json
+
+# 兜底忽略超大原始流、断点与临时产物
+**/ods_reviews_*.jsonl
+**/*.parquet
+checkpoint_*.json
+*.tmp
+
+# Python 缓存与虚拟环境
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.idea/
+.vscode/
+
+# 本地深度模型权重与检索向量矩阵（严禁提交至 Git）
+local_dl/checkpoints/
+*.pt
+*.pkl
+*.npz
+
+# 本地隔离安装的 Flask MySQL 驱动（避免污染外部环境，严禁提交至 Git）
+web/_deps/

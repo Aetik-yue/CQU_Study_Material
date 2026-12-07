@@ -1,0 +1,1802 @@
+[
+  {
+    "appid": "ALL",
+    "aspect_name": "剧情与本地化",
+    "hardcore_neg_count": 4968,
+    "mention_ratio": 0.0846,
+    "churn_rate": 0.2256,
+    "median_post_review_hours": 17.87,
+    "priority_score": 1.9087,
+    "quadrant": "P1 隐性流失地雷(低频+高弃坑)"
+  },
+  {
+    "appid": "ALL",
+    "aspect_name": "性能优化",
+    "hardcore_neg_count": 14665,
+    "mention_ratio": 0.2497,
+    "churn_rate": 0.1394,
+    "median_post_review_hours": 28.18,
+    "priority_score": 3.482,
+    "quadrant": "P2 高频嘴硬吐槽(高频+低弃坑)"
+  },
+  {
+    "appid": "ALL",
+    "aspect_name": "数值与平衡",
+    "hardcore_neg_count": 8984,
+    "mention_ratio": 0.153,
+    "churn_rate": 0.324,
+    "median_post_review_hours": 5.39,
+    "priority_score": 4.9566,
+    "quadrant": "P1 隐性流失地雷(低频+高弃坑)"
+  },
+  {
+    "appid": "ALL",
+    "aspect_name": "玩法与内容",
+    "hardcore_neg_count": 9352,
+    "mention_ratio": 0.1592,
+    "churn_rate": 0.2476,
+    "median_post_review_hours": 13.32,
+    "priority_score": 3.9435,
+    "quadrant": "P1 隐性流失地雷(低频+高弃坑)"
+  },
+  {
+    "appid": "ALL",
+    "aspect_name": "联机与反作弊",
+    "hardcore_neg_count": 12799,
+    "mention_ratio": 0.2179,
+    "churn_rate": 0.1442,
+    "median_post_review_hours": 29.72,
+    "priority_score": 3.1415,
+    "quadrant": "P2 高频嘴硬吐槽(高频+低弃坑)"
+  },
+  {
+    "appid": "ALL",
+    "aspect_name": "运营与定价",
+    "hardcore_neg_count": 7962,
+    "mention_ratio": 0.1356,
+    "churn_rate": 0.1841,
+    "median_post_review_hours": 34.58,
+    "priority_score": 2.4962,
+    "quadrant": "P3 次要观察项(低频+低弃坑)"
+  },
+  {
+    "appid": "1085660",
+    "aspect_name": "剧情与本地化",
+    "hardcore_neg_count": 323,
+    "mention_ratio": 0.0865,
+    "churn_rate": 0.0836,
+    "median_post_review_hours": 299.87,
+    "priority_score": 0.7231,
+    "quadrant": "P3 次要观察项(低频+低弃坑)"
+  },
+  {
+    "appid": "1085660",
+    "aspect_name": "性能优化",
+    "hardcore_neg_count": 642,
+    "mention_ratio": 0.1719,
+    "churn_rate": 0.0483,
+    "median_post_review_hours": 380.55,
+    "priority_score": 0.8302,
+    "quadrant": "P2 高频嘴硬吐槽(高频+低弃坑)"
+  },
+  {
+    "appid": "1085660",
+    "aspect_name": "数值与平衡",
+    "hardcore_neg_count": 421,
+    "mention_ratio": 0.1127,
+    "churn_rate": 0.1663,
+    "median_post_review_hours": 160.18,
+    "priority_score": 1.8747,
+    "quadrant": "P1 隐性流失地雷(低频+高弃坑)"
+  },
+  {
+    "appid": "1085660",
+    "aspect_name": "玩法与内容",
+    "hardcore_neg_count": 573,
+    "mention_ratio": 0.1535,
+    "churn_rate": 0.1065,
+    "median_post_review_hours": 211.85,
+    "priority_score": 1.6336,
+    "quadrant": "P1 隐性流失地雷(低频+高弃坑)"
+  },
+  {
+    "appid": "1085660",
+    "aspect_name": "联机与反作弊",
+    "hardcore_neg_count": 964,
+    "mention_ratio": 0.2582,
+    "churn_rate": 0.083,
+    "median_post_review_hours": 320.01,
+    "priority_score": 2.1425,
+    "quadrant": "P2 高频嘴硬吐槽(高频+低弃坑)"
+  },
+  {
+    "appid": "1085660",
+    "aspect_name": "运营与定价",
+    "hardcore_neg_count": 811,
+    "mention_ratio": 0.2172,
+    "churn_rate": 0.0999,
+    "median_post_review_hours": 214.48,
+    "priority_score": 2.1693,
+    "quadrant": "P0 致命核心痛点(高频+高弃坑)"
+  },
+  {
+    "appid": "1086940",
+    "aspect_name": "剧情与本地化",
+    "hardcore_neg_count": 67,
+    "mention_ratio": 0.2454,
+    "churn_rate": 0.3582,
+    "median_post_review_hours": 4.35,
+    "priority_score": 8.7912,
+    "quadrant": "P2 高频嘴硬吐槽(高频+低弃坑)"
+  },
+  {
+    "appid": "1086940",
+    "aspect_name": "性能优化",
+    "hardcore_neg_count": 73,
+    "mention_ratio": 0.2674,
+    "churn_rate": 0.2055,
+    "median_post_review_hours": 23.0,
+    "priority_score": 5.4945,
+    "quadrant": "P2 高频嘴硬吐槽(高频+低弃坑)"
+  },
+  {
+    "appid": "1086940",
+    "aspect_name": "数值与平衡",
+    "hardcore_neg_count": 38,
+    "mention_ratio": 0.1392,
+    "churn_rate": 0.3947,
+    "median_post_review_hours": 1.95,
+    "priority_score": 5.4945,
+    "quadrant": "P1 隐性流失地雷(低频+高弃坑)"
+  },
+  {
+    "appid": "1086940",
+    "aspect_name": "玩法与内容",
+    "hardcore_neg_count": 62,
+    "mention_ratio": 0.2271,
+    "churn_rate": 0.4355,
+    "median_post_review_hours": 1.16,
+    "priority_score": 9.8901,
+    "quadrant": "P0 致命核心痛点(高频+高弃坑)"
+  },
+  {
+    "appid": "1086940",
+    "aspect_name": "联机与反作弊",
+    "hardcore_neg_count": 19,
+    "mention_ratio": 0.0696,
+    "churn_rate": 0.3684,
+    "median_post_review_hours": 7.58,
+    "priority_score": 2.5641,
+    "quadrant": "P1 隐性流失地雷(低频+高弃坑)"
+  },
+  {
+    "appid": "1086940",
+    "aspect_name": "运营与定价",
+    "hardcore_neg_count": 14,
+    "mention_ratio": 0.0513,
+    "churn_rate": 0.1429,
+    "median_post_review_hours": 51.71,
+    "priority_score": 0.7326,
+    "quadrant": "P3 次要观察项(低频+低弃坑)"
+  },
+  {
+    "appid": "1091500",
+    "aspect_name": "剧情与本地化",
+    "hardcore_neg_count": 160,
+    "mention_ratio": 0.2116,
+    "churn_rate": 0.2875,
+    "median_post_review_hours": 3.81,
+    "priority_score": 6.0847,
+    "quadrant": "P2 高频嘴硬吐槽(高频+低弃坑)"
+  },
+  {
+    "appid": "1091500",
+    "aspect_name": "性能优化",
+    "hardcore_neg_count": 276,
+    "mention_ratio": 0.3651,
+    "churn_rate": 0.2174,
+    "median_post_review_hours": 10.14,
+    "priority_score": 7.9365,
+    "quadrant": "P2 高频嘴硬吐槽(高频+低弃坑)"
+  },
+  {
+    "appid": "1091500",
+    "aspect_name": "数值与平衡",
+    "hardcore_neg_count": 80,
+    "mention_ratio": 0.1058,
+    "churn_rate": 0.4,
+    "median_post_review_hours": 3.3,
+    "priority_score": 4.2328,
+    "quadrant": "P1 隐性流失地雷(低频+高弃坑)"
+  },
+  {
+    "appid": "1091500",
+    "aspect_name": "玩法与内容",
+    "hardcore_neg_count": 134,
+    "mention_ratio": 0.1772,
+    "churn_rate": 0.3582,
+    "median_post_review_hours": 4.16,
+    "priority_score": 6.3492,
+    "quadrant": "P0 致命核心痛点(高频+高弃坑)"
+  },
+  {
+    "appid": "1091500",
+    "aspect_name": "联机与反作弊",
+    "hardcore_neg_count": 48,
+    "mention_ratio": 0.0635,
+    "churn_rate": 0.3125,
+    "median_post_review_hours": 2.79,
+    "priority_score": 1.9841,
+    "quadrant": "P1 隐性流失地雷(低频+高弃坑)"
+  },
+  {
+    "appid": "1091500",
+    "aspect_name": "运营与定价",
+    "hardcore_neg_count": 58,
+    "mention_ratio": 0.0767,
+    "churn_rate": 0.3103,
+    "median_post_review_hours": 6.84,
+    "priority_score": 2.381,
+    "quadrant": "P3 次要观察项(低频+低弃坑)"
+  },
+  {
+    "appid": "1142710",
+    "aspect_name": "剧情与本地化",
+    "hardcore_neg_count": 89,
+    "mention_ratio": 0.0302,
+    "churn_rate": 0.0787,
+    "median_post_review_hours": 119.9,
+    "priority_score": 0.2373,
+    "quadrant": "P1 隐性流失地雷(低频+高弃坑)"
+  },
+  {
+    "appid": "1142710",
+    "aspect_name": "性能优化",
+    "hardcore_neg_count": 765,
+    "mention_ratio": 0.2593,
+    "churn_rate": 0.0379,
+    "median_post_review_hours": 186.15,
+    "priority_score": 0.9831,
+    "quadrant": "P2 高频嘴硬吐槽(高频+低弃坑)"
+  },
+  {
+    "appid": "1142710",
+    "aspect_name": "数值与平衡",
+    "hardcore_neg_count": 304,
+    "mention_ratio": 0.1031,
+    "churn_rate": 0.1579,
+    "median_post_review_hours": 66.52,
+    "priority_score": 1.6271,
+    "quadrant": "P1 隐性流失地雷(低频+高弃坑)"
+  },
+  {
+    "appid": "1142710",
+    "aspect_name": "玩法与内容",
+    "hardcore_neg_count": 386,
+    "mention_ratio": 0.1308,
+    "churn_rate": 0.0674,
+    "median_post_review_hours": 179.88,
+    "priority_score": 0.8814,
+    "quadrant": "P1 隐性流失地雷(低频+高弃坑)"
+  },
+  {
+    "appid": "1142710",
+    "aspect_name": "联机与反作弊",
+    "hardcore_neg_count": 218,
+    "mention_ratio": 0.0739,
+    "churn_rate": 0.0321,
+    "median_post_review_hours": 205.46,
+    "priority_score": 0.2373,
+    "quadrant": "P3 次要观察项(低频+低弃坑)"
+  },
+  {
+    "appid": "1142710",
+    "aspect_name": "运营与定价",
+    "hardcore_neg_count": 1188,
+    "mention_ratio": 0.4027,
+    "churn_rate": 0.0438,
+    "median_post_review_hours": 238.57,
+    "priority_score": 1.7627,
+    "quadrant": "P2 高频嘴硬吐槽(高频+低弃坑)"
+  },
+  {
+    "appid": "1172470",
+    "aspect_name": "剧情与本地化",
+    "hardcore_neg_count": 13,
+    "mention_ratio": 0.048,
+    "churn_rate": 0.0,
+    "median_post_review_hours": 385.25,
+    "priority_score": 0.0,
+    "quadrant": "P3 次要观察项(低频+低弃坑)"
+  },
+  {
+    "appid": "1172470",
+    "aspect_name": "性能优化",
+    "hardcore_neg_count": 40,
+    "mention_ratio": 0.1476,
+    "churn_rate": 0.0,
+    "median_post_review_hours": 248.35,
+    "priority_score": 0.0,
+    "quadrant": "P3 次要观察项(低频+低弃坑)"
+  },
+  {
+    "appid": "1172470",
+    "aspect_name": "数值与平衡",
+    "hardcore_neg_count": 95,
+    "mention_ratio": 0.3506,
+    "churn_rate": 0.0737,
+    "median_post_review_hours": 73.25,
+    "priority_score": 2.583,
+    "quadrant": "P0 致命核心痛点(高频+高弃坑)"
+  },
+  {
+    "appid": "1172470",
+    "aspect_name": "玩法与内容",
+    "hardcore_neg_count": 13,
+    "mention_ratio": 0.048,
+    "churn_rate": 0.1538,
+    "median_post_review_hours": 90.52,
+    "priority_score": 0.738,
+    "quadrant": "P1 隐性流失地雷(低频+高弃坑)"
+  },
+  {
+    "appid": "1172470",
+    "aspect_name": "联机与反作弊",
+    "hardcore_neg_count": 87,
+    "mention_ratio": 0.321,
+    "churn_rate": 0.069,
+    "median_post_review_hours": 184.85,
+    "priority_score": 2.214,
+    "quadrant": "P2 高频嘴硬吐槽(高频+低弃坑)"
+  },
+  {
+    "appid": "1172470",
+    "aspect_name": "运营与定价",
+    "hardcore_neg_count": 23,
+    "mention_ratio": 0.0849,
+    "churn_rate": 0.2174,
+    "median_post_review_hours": 69.58,
+    "priority_score": 1.845,
+    "quadrant": "P1 隐性流失地雷(低频+高弃坑)"
+  },
+  {
+    "appid": "1174180",
+    "aspect_name": "剧情与本地化",
+    "hardcore_neg_count": 63,
+    "mention_ratio": 0.176,
+    "churn_rate": 0.3492,
+    "median_post_review_hours": 2.08,
+    "priority_score": 6.1453,
+    "quadrant": "P0 致命核心痛点(高频+高弃坑)"
+  },
+  {
+    "appid": "1174180",
+    "aspect_name": "性能优化",
+    "hardcore_neg_count": 83,
+    "mention_ratio": 0.2318,
+    "churn_rate": 0.253,
+    "median_post_review_hours": 9.03,
+    "priority_score": 5.8659,
+    "quadrant": "P2 高频嘴硬吐槽(高频+低弃坑)"
+  },
+  {
+    "appid": "1174180",
+    "aspect_name": "数值与平衡",
+    "hardcore_neg_count": 18,
+    "mention_ratio": 0.0503,
+    "churn_rate": 0.6111,
+    "median_post_review_hours": 0.0,
+    "priority_score": 3.0726,
+    "quadrant": "P1 隐性流失地雷(低频+高弃坑)"
+  },
+  {
+    "appid": "1174180",
+    "aspect_name": "玩法与内容",
+    "hardcore_neg_count": 64,
+    "mention_ratio": 0.1788,
+    "churn_rate": 0.3906,
+    "median_post_review_hours": 2.69,
+    "priority_score": 6.9832,
+    "quadrant": "P0 致命核心痛点(高频+高弃坑)"
+  },
+  {
+    "appid": "1174180",
+    "aspect_name": "联机与反作弊",
+    "hardcore_neg_count": 99,
+    "mention_ratio": 0.2765,
+    "churn_rate": 0.1515,
+    "median_post_review_hours": 18.3,
+    "priority_score": 4.1899,
+    "quadrant": "P2 高频嘴硬吐槽(高频+低弃坑)"
+  },
+  {
+    "appid": "1174180",
+    "aspect_name": "运营与定价",
+    "hardcore_neg_count": 31,
+    "mention_ratio": 0.0866,
+    "churn_rate": 0.2581,
+    "median_post_review_hours": 10.75,
+    "priority_score": 2.2346,
+    "quadrant": "P3 次要观察项(低频+低弃坑)"
+  },
+  {
+    "appid": "1203220",
+    "aspect_name": "剧情与本地化",
+    "hardcore_neg_count": 207,
+    "mention_ratio": 0.0409,
+    "churn_rate": 0.0628,
+    "median_post_review_hours": 113.52,
+    "priority_score": 0.2571,
+    "quadrant": "P3 次要观察项(低频+低弃坑)"
+  },
+  {
+    "appid": "1203220",
+    "aspect_name": "性能优化",
+    "hardcore_neg_count": 1095,
+    "mention_ratio": 0.2165,
+    "churn_rate": 0.0575,
+    "median_post_review_hours": 124.73,
+    "priority_score": 1.2458,
+    "quadrant": "P2 高频嘴硬吐槽(高频+低弃坑)"
+  },
+  {
+    "appid": "1203220",
+    "aspect_name": "数值与平衡",
+    "hardcore_neg_count": 423,
+    "mention_ratio": 0.0836,
+    "churn_rate": 0.0922,
+    "median_post_review_hours": 87.37,
+    "priority_score": 0.7712,
+    "quadrant": "P3 次要观察项(低频+低弃坑)"
+  },
+  {
+    "appid": "1203220",
+    "aspect_name": "玩法与内容",
+    "hardcore_neg_count": 305,
+    "mention_ratio": 0.0603,
+    "churn_rate": 0.1016,
+    "median_post_review_hours": 87.55,
+    "priority_score": 0.613,
+    "quadrant": "P1 隐性流失地雷(低频+高弃坑)"
+  },
+  {
+    "appid": "1203220",
+    "aspect_name": "联机与反作弊",
+    "hardcore_neg_count": 1996,
+    "mention_ratio": 0.3947,
+    "churn_rate": 0.1343,
+    "median_post_review_hours": 80.55,
+    "priority_score": 5.2996,
+    "quadrant": "P0 致命核心痛点(高频+高弃坑)"
+  },
+  {
+    "appid": "1203220",
+    "aspect_name": "运营与定价",
+    "hardcore_neg_count": 1031,
+    "mention_ratio": 0.2039,
+    "churn_rate": 0.1164,
+    "median_post_review_hours": 103.03,
+    "priority_score": 2.3729,
+    "quadrant": "P0 致命核心痛点(高频+高弃坑)"
+  },
+  {
+    "appid": "1245620",
+    "aspect_name": "剧情与本地化",
+    "hardcore_neg_count": 227,
+    "mention_ratio": 0.2142,
+    "churn_rate": 0.2247,
+    "median_post_review_hours": 17.73,
+    "priority_score": 4.8113,
+    "quadrant": "P0 致命核心痛点(高频+高弃坑)"
+  },
+  {
+    "appid": "1245620",
+    "aspect_name": "性能优化",
+    "hardcore_neg_count": 93,
+    "mention_ratio": 0.0877,
+    "churn_rate": 0.1505,
+    "median_post_review_hours": 11.78,
+    "priority_score": 1.3208,
+    "quadrant": "P3 次要观察项(低频+低弃坑)"
+  },
+  {
+    "appid": "1245620",
+    "aspect_name": "数值与平衡",
+    "hardcore_neg_count": 309,
+    "mention_ratio": 0.2915,
+    "churn_rate": 0.2977,
+    "median_post_review_hours": 9.17,
+    "priority_score": 8.6792,
+    "quadrant": "P0 致命核心痛点(高频+高弃坑)"
+  },
+  {
+    "appid": "1245620",
+    "aspect_name": "玩法与内容",
+    "hardcore_neg_count": 162,
+    "mention_ratio": 0.1528,
+    "churn_rate": 0.3951,
+    "median_post_review_hours": 4.04,
+    "priority_score": 6.0377,
+    "quadrant": "P1 隐性流失地雷(低频+高弃坑)"
+  },
+  {
+    "appid": "1245620",
+    "aspect_name": "联机与反作弊",
+    "hardcore_neg_count": 129,
+    "mention_ratio": 0.1217,
+    "churn_rate": 0.155,
+    "median_post_review_hours": 22.22,
+    "priority_score": 1.8868,
+    "quadrant": "P3 次要观察项(低频+低弃坑)"
+  },
+  {
+    "appid": "1245620",
+    "aspect_name": "运营与定价",
+    "hardcore_neg_count": 140,
+    "mention_ratio": 0.1321,
+    "churn_rate": 0.2071,
+    "median_post_review_hours": 11.35,
+    "priority_score": 2.7358,
+    "quadrant": "P3 次要观察项(低频+低弃坑)"
+  },
+  {
+    "appid": "1366540",
+    "aspect_name": "剧情与本地化",
+    "hardcore_neg_count": 22,
+    "mention_ratio": 0.1106,
+    "churn_rate": 0.1364,
+    "median_post_review_hours": 60.08,
+    "priority_score": 1.5075,
+    "quadrant": "P3 次要观察项(低频+低弃坑)"
+  },
+  {
+    "appid": "1366540",
+    "aspect_name": "性能优化",
+    "hardcore_neg_count": 31,
+    "mention_ratio": 0.1558,
+    "churn_rate": 0.2258,
+    "median_post_review_hours": 14.95,
+    "priority_score": 3.5176,
+    "quadrant": "P1 隐性流失地雷(低频+高弃坑)"
+  },
+  {
+    "appid": "1366540",
+    "aspect_name": "数值与平衡",
+    "hardcore_neg_count": 51,
+    "mention_ratio": 0.2563,
+    "churn_rate": 0.4118,
+    "median_post_review_hours": 0.83,
+    "priority_score": 10.5528,
+    "quadrant": "P0 致命核心痛点(高频+高弃坑)"
+  },
+  {
+    "appid": "1366540",
+    "aspect_name": "玩法与内容",
+    "hardcore_neg_count": 65,
+    "mention_ratio": 0.3266,
+    "churn_rate": 0.2308,
+    "median_post_review_hours": 9.12,
+    "priority_score": 7.5377,
+    "quadrant": "P0 致命核心痛点(高频+高弃坑)"
+  },
+  {
+    "appid": "1366540",
+    "aspect_name": "联机与反作弊",
+    "hardcore_neg_count": 20,
+    "mention_ratio": 0.1005,
+    "churn_rate": 0.0,
+    "median_post_review_hours": 88.26,
+    "priority_score": 0.0,
+    "quadrant": "P3 次要观察项(低频+低弃坑)"
+  },
+  {
+    "appid": "1366540",
+    "aspect_name": "运营与定价",
+    "hardcore_neg_count": 10,
+    "mention_ratio": 0.0503,
+    "churn_rate": 0.2,
+    "median_post_review_hours": 17.98,
+    "priority_score": 1.005,
+    "quadrant": "P3 次要观察项(低频+低弃坑)"
+  },
+  {
+    "appid": "1468810",
+    "aspect_name": "剧情与本地化",
+    "hardcore_neg_count": 148,
+    "mention_ratio": 0.065,
+    "churn_rate": 0.3041,
+    "median_post_review_hours": 8.34,
+    "priority_score": 1.9772,
+    "quadrant": "P1 隐性流失地雷(低频+高弃坑)"
+  },
+  {
+    "appid": "1468810",
+    "aspect_name": "性能优化",
+    "hardcore_neg_count": 452,
+    "mention_ratio": 0.1986,
+    "churn_rate": 0.1925,
+    "median_post_review_hours": 12.74,
+    "priority_score": 3.8225,
+    "quadrant": "P2 高频嘴硬吐槽(高频+低弃坑)"
+  },
+  {
+    "appid": "1468810",
+    "aspect_name": "数值与平衡",
+    "hardcore_neg_count": 305,
+    "mention_ratio": 0.134,
+    "churn_rate": 0.1574,
+    "median_post_review_hours": 20.03,
+    "priority_score": 2.109,
+    "quadrant": "P3 次要观察项(低频+低弃坑)"
+  },
+  {
+    "appid": "1468810",
+    "aspect_name": "玩法与内容",
+    "hardcore_neg_count": 850,
+    "mention_ratio": 0.3735,
+    "churn_rate": 0.2906,
+    "median_post_review_hours": 9.03,
+    "priority_score": 10.8524,
+    "quadrant": "P0 致命核心痛点(高频+高弃坑)"
+  },
+  {
+    "appid": "1468810",
+    "aspect_name": "联机与反作弊",
+    "hardcore_neg_count": 272,
+    "mention_ratio": 0.1195,
+    "churn_rate": 0.2243,
+    "median_post_review_hours": 9.08,
+    "priority_score": 2.6801,
+    "quadrant": "P3 次要观察项(低频+低弃坑)"
+  },
+  {
+    "appid": "1468810",
+    "aspect_name": "运营与定价",
+    "hardcore_neg_count": 249,
+    "mention_ratio": 0.1094,
+    "churn_rate": 0.3574,
+    "median_post_review_hours": 4.47,
+    "priority_score": 3.9104,
+    "quadrant": "P1 隐性流失地雷(低频+高弃坑)"
+  },
+  {
+    "appid": "1517290",
+    "aspect_name": "剧情与本地化",
+    "hardcore_neg_count": 219,
+    "mention_ratio": 0.0861,
+    "churn_rate": 0.21,
+    "median_post_review_hours": 14.9,
+    "priority_score": 1.8089,
+    "quadrant": "P3 次要观察项(低频+低弃坑)"
+  },
+  {
+    "appid": "1517290",
+    "aspect_name": "性能优化",
+    "hardcore_neg_count": 463,
+    "mention_ratio": 0.1821,
+    "churn_rate": 0.2225,
+    "median_post_review_hours": 7.4,
+    "priority_score": 4.0503,
+    "quadrant": "P2 高频嘴硬吐槽(高频+低弃坑)"
+  },
+  {
+    "appid": "1517290",
+    "aspect_name": "数值与平衡",
+    "hardcore_neg_count": 263,
+    "mention_ratio": 0.1034,
+    "churn_rate": 0.5323,
+    "median_post_review_hours": 0.05,
+    "priority_score": 5.5053,
+    "quadrant": "P1 隐性流失地雷(低频+高弃坑)"
+  },
+  {
+    "appid": "1517290",
+    "aspect_name": "玩法与内容",
+    "hardcore_neg_count": 234,
+    "mention_ratio": 0.092,
+    "churn_rate": 0.3248,
+    "median_post_review_hours": 2.86,
+    "priority_score": 2.9886,
+    "quadrant": "P1 隐性流失地雷(低频+高弃坑)"
+  },
+  {
+    "appid": "1517290",
+    "aspect_name": "联机与反作弊",
+    "hardcore_neg_count": 1147,
+    "mention_ratio": 0.451,
+    "churn_rate": 0.2738,
+    "median_post_review_hours": 3.85,
+    "priority_score": 12.3476,
+    "quadrant": "P2 高频嘴硬吐槽(高频+低弃坑)"
+  },
+  {
+    "appid": "1517290",
+    "aspect_name": "运营与定价",
+    "hardcore_neg_count": 217,
+    "mention_ratio": 0.0853,
+    "churn_rate": 0.3088,
+    "median_post_review_hours": 1.97,
+    "priority_score": 2.6347,
+    "quadrant": "P1 隐性流失地雷(低频+高弃坑)"
+  },
+  {
+    "appid": "1623730",
+    "aspect_name": "剧情与本地化",
+    "hardcore_neg_count": 178,
+    "mention_ratio": 0.2262,
+    "churn_rate": 0.2978,
+    "median_post_review_hours": 8.12,
+    "priority_score": 6.7344,
+    "quadrant": "P0 致命核心痛点(高频+高弃坑)"
+  },
+  {
+    "appid": "1623730",
+    "aspect_name": "性能优化",
+    "hardcore_neg_count": 197,
+    "mention_ratio": 0.2503,
+    "churn_rate": 0.0964,
+    "median_post_review_hours": 21.23,
+    "priority_score": 2.4142,
+    "quadrant": "P2 高频嘴硬吐槽(高频+低弃坑)"
+  },
+  {
+    "appid": "1623730",
+    "aspect_name": "数值与平衡",
+    "hardcore_neg_count": 115,
+    "mention_ratio": 0.1461,
+    "churn_rate": 0.3304,
+    "median_post_review_hours": 5.9,
+    "priority_score": 4.8285,
+    "quadrant": "P1 隐性流失地雷(低频+高弃坑)"
+  },
+  {
+    "appid": "1623730",
+    "aspect_name": "玩法与内容",
+    "hardcore_neg_count": 115,
+    "mention_ratio": 0.1461,
+    "churn_rate": 0.3391,
+    "median_post_review_hours": 4.05,
+    "priority_score": 4.9555,
+    "quadrant": "P1 隐性流失地雷(低频+高弃坑)"
+  },
+  {
+    "appid": "1623730",
+    "aspect_name": "联机与反作弊",
+    "hardcore_neg_count": 142,
+    "mention_ratio": 0.1804,
+    "churn_rate": 0.1901,
+    "median_post_review_hours": 12.12,
+    "priority_score": 3.4307,
+    "quadrant": "P2 高频嘴硬吐槽(高频+低弃坑)"
+  },
+  {
+    "appid": "1623730",
+    "aspect_name": "运营与定价",
+    "hardcore_neg_count": 40,
+    "mention_ratio": 0.0508,
+    "churn_rate": 0.275,
+    "median_post_review_hours": 18.15,
+    "priority_score": 1.3977,
+    "quadrant": "P3 次要观察项(低频+低弃坑)"
+  },
+  {
+    "appid": "1716740",
+    "aspect_name": "剧情与本地化",
+    "hardcore_neg_count": 404,
+    "mention_ratio": 0.1353,
+    "churn_rate": 0.3738,
+    "median_post_review_hours": 3.27,
+    "priority_score": 5.0586,
+    "quadrant": "P1 隐性流失地雷(低频+高弃坑)"
+  },
+  {
+    "appid": "1716740",
+    "aspect_name": "性能优化",
+    "hardcore_neg_count": 640,
+    "mention_ratio": 0.2144,
+    "churn_rate": 0.2,
+    "median_post_review_hours": 17.44,
+    "priority_score": 4.2881,
+    "quadrant": "P2 高频嘴硬吐槽(高频+低弃坑)"
+  },
+  {
+    "appid": "1716740",
+    "aspect_name": "数值与平衡",
+    "hardcore_neg_count": 349,
+    "mention_ratio": 0.1169,
+    "churn_rate": 0.51,
+    "median_post_review_hours": 0.0,
+    "priority_score": 5.9631,
+    "quadrant": "P1 隐性流失地雷(低频+高弃坑)"
+  },
+  {
+    "appid": "1716740",
+    "aspect_name": "玩法与内容",
+    "hardcore_neg_count": 1210,
+    "mention_ratio": 0.4054,
+    "churn_rate": 0.3099,
+    "median_post_review_hours": 6.16,
+    "priority_score": 12.5628,
+    "quadrant": "P0 致命核心痛点(高频+高弃坑)"
+  },
+  {
+    "appid": "1716740",
+    "aspect_name": "联机与反作弊",
+    "hardcore_neg_count": 135,
+    "mention_ratio": 0.0452,
+    "churn_rate": 0.2593,
+    "median_post_review_hours": 5.33,
+    "priority_score": 1.1725,
+    "quadrant": "P3 次要观察项(低频+低弃坑)"
+  },
+  {
+    "appid": "1716740",
+    "aspect_name": "运营与定价",
+    "hardcore_neg_count": 247,
+    "mention_ratio": 0.0827,
+    "churn_rate": 0.2996,
+    "median_post_review_hours": 7.1,
+    "priority_score": 2.4791,
+    "quadrant": "P3 次要观察项(低频+低弃坑)"
+  },
+  {
+    "appid": "2054970",
+    "aspect_name": "剧情与本地化",
+    "hardcore_neg_count": 295,
+    "mention_ratio": 0.1296,
+    "churn_rate": 0.3085,
+    "median_post_review_hours": 7.7,
+    "priority_score": 3.9982,
+    "quadrant": "P1 隐性流失地雷(低频+高弃坑)"
+  },
+  {
+    "appid": "2054970",
+    "aspect_name": "性能优化",
+    "hardcore_neg_count": 517,
+    "mention_ratio": 0.2272,
+    "churn_rate": 0.1663,
+    "median_post_review_hours": 13.4,
+    "priority_score": 3.7786,
+    "quadrant": "P2 高频嘴硬吐槽(高频+低弃坑)"
+  },
+  {
+    "appid": "2054970",
+    "aspect_name": "数值与平衡",
+    "hardcore_neg_count": 247,
+    "mention_ratio": 0.1085,
+    "churn_rate": 0.2955,
+    "median_post_review_hours": 5.95,
+    "priority_score": 3.2074,
+    "quadrant": "P3 次要观察项(低频+低弃坑)"
+  },
+  {
+    "appid": "2054970",
+    "aspect_name": "玩法与内容",
+    "hardcore_neg_count": 724,
+    "mention_ratio": 0.3181,
+    "churn_rate": 0.3149,
+    "median_post_review_hours": 3.68,
+    "priority_score": 10.0176,
+    "quadrant": "P0 致命核心痛点(高频+高弃坑)"
+  },
+  {
+    "appid": "2054970",
+    "aspect_name": "联机与反作弊",
+    "hardcore_neg_count": 116,
+    "mention_ratio": 0.051,
+    "churn_rate": 0.2931,
+    "median_post_review_hours": 4.62,
+    "priority_score": 1.4938,
+    "quadrant": "P3 次要观察项(低频+低弃坑)"
+  },
+  {
+    "appid": "2054970",
+    "aspect_name": "运营与定价",
+    "hardcore_neg_count": 377,
+    "mention_ratio": 0.1656,
+    "churn_rate": 0.3448,
+    "median_post_review_hours": 2.3,
+    "priority_score": 5.7118,
+    "quadrant": "P1 隐性流失地雷(低频+高弃坑)"
+  },
+  {
+    "appid": "2246340",
+    "aspect_name": "剧情与本地化",
+    "hardcore_neg_count": 1018,
+    "mention_ratio": 0.1196,
+    "churn_rate": 0.2888,
+    "median_post_review_hours": 8.92,
+    "priority_score": 3.4535,
+    "quadrant": "P1 隐性流失地雷(低频+高弃坑)"
+  },
+  {
+    "appid": "2246340",
+    "aspect_name": "性能优化",
+    "hardcore_neg_count": 2889,
+    "mention_ratio": 0.3394,
+    "churn_rate": 0.198,
+    "median_post_review_hours": 14.95,
+    "priority_score": 6.7191,
+    "quadrant": "P2 高频嘴硬吐槽(高频+低弃坑)"
+  },
+  {
+    "appid": "2246340",
+    "aspect_name": "数值与平衡",
+    "hardcore_neg_count": 1074,
+    "mention_ratio": 0.1262,
+    "churn_rate": 0.1806,
+    "median_post_review_hours": 15.89,
+    "priority_score": 2.2789,
+    "quadrant": "P3 次要观察项(低频+低弃坑)"
+  },
+  {
+    "appid": "2246340",
+    "aspect_name": "玩法与内容",
+    "hardcore_neg_count": 1214,
+    "mention_ratio": 0.1426,
+    "churn_rate": 0.2545,
+    "median_post_review_hours": 10.56,
+    "priority_score": 3.6297,
+    "quadrant": "P1 隐性流失地雷(低频+高弃坑)"
+  },
+  {
+    "appid": "2246340",
+    "aspect_name": "联机与反作弊",
+    "hardcore_neg_count": 1031,
+    "mention_ratio": 0.1211,
+    "churn_rate": 0.2047,
+    "median_post_review_hours": 14.13,
+    "priority_score": 2.4786,
+    "quadrant": "P3 次要观察项(低频+低弃坑)"
+  },
+  {
+    "appid": "2246340",
+    "aspect_name": "运营与定价",
+    "hardcore_neg_count": 1287,
+    "mention_ratio": 0.1512,
+    "churn_rate": 0.2929,
+    "median_post_review_hours": 7.62,
+    "priority_score": 4.4285,
+    "quadrant": "P1 隐性流失地雷(低频+高弃坑)"
+  },
+  {
+    "appid": "230410",
+    "aspect_name": "剧情与本地化",
+    "hardcore_neg_count": 3,
+    "mention_ratio": 0.0231,
+    "churn_rate": 0.0,
+    "median_post_review_hours": 106.87,
+    "priority_score": 0.0,
+    "quadrant": "P3 次要观察项(低频+低弃坑)"
+  },
+  {
+    "appid": "230410",
+    "aspect_name": "性能优化",
+    "hardcore_neg_count": 22,
+    "mention_ratio": 0.1692,
+    "churn_rate": 0.0909,
+    "median_post_review_hours": 265.35,
+    "priority_score": 1.5385,
+    "quadrant": "P0 致命核心痛点(高频+高弃坑)"
+  },
+  {
+    "appid": "230410",
+    "aspect_name": "数值与平衡",
+    "hardcore_neg_count": 37,
+    "mention_ratio": 0.2846,
+    "churn_rate": 0.027,
+    "median_post_review_hours": 207.45,
+    "priority_score": 0.7692,
+    "quadrant": "P0 致命核心痛点(高频+高弃坑)"
+  },
+  {
+    "appid": "230410",
+    "aspect_name": "玩法与内容",
+    "hardcore_neg_count": 37,
+    "mention_ratio": 0.2846,
+    "churn_rate": 0.0,
+    "median_post_review_hours": 280.17,
+    "priority_score": 0.0,
+    "quadrant": "P2 高频嘴硬吐槽(高频+低弃坑)"
+  },
+  {
+    "appid": "230410",
+    "aspect_name": "联机与反作弊",
+    "hardcore_neg_count": 20,
+    "mention_ratio": 0.1538,
+    "churn_rate": 0.05,
+    "median_post_review_hours": 567.64,
+    "priority_score": 0.7692,
+    "quadrant": "P1 隐性流失地雷(低频+高弃坑)"
+  },
+  {
+    "appid": "230410",
+    "aspect_name": "运营与定价",
+    "hardcore_neg_count": 11,
+    "mention_ratio": 0.0846,
+    "churn_rate": 0.0,
+    "median_post_review_hours": 275.85,
+    "priority_score": 0.0,
+    "quadrant": "P3 次要观察项(低频+低弃坑)"
+  },
+  {
+    "appid": "2357570",
+    "aspect_name": "剧情与本地化",
+    "hardcore_neg_count": 3,
+    "mention_ratio": 0.0508,
+    "churn_rate": 0.0,
+    "median_post_review_hours": 288.27,
+    "priority_score": 0.0,
+    "quadrant": "P3 次要观察项(低频+低弃坑)"
+  },
+  {
+    "appid": "2357570",
+    "aspect_name": "性能优化",
+    "hardcore_neg_count": 5,
+    "mention_ratio": 0.0847,
+    "churn_rate": 0.0,
+    "median_post_review_hours": 92.87,
+    "priority_score": 0.0,
+    "quadrant": "P3 次要观察项(低频+低弃坑)"
+  },
+  {
+    "appid": "2357570",
+    "aspect_name": "数值与平衡",
+    "hardcore_neg_count": 39,
+    "mention_ratio": 0.661,
+    "churn_rate": 0.0513,
+    "median_post_review_hours": 113.83,
+    "priority_score": 3.3898,
+    "quadrant": "P0 致命核心痛点(高频+高弃坑)"
+  },
+  {
+    "appid": "2357570",
+    "aspect_name": "玩法与内容",
+    "hardcore_neg_count": 3,
+    "mention_ratio": 0.0508,
+    "churn_rate": 0.0,
+    "median_post_review_hours": 49.08,
+    "priority_score": 0.0,
+    "quadrant": "P3 次要观察项(低频+低弃坑)"
+  },
+  {
+    "appid": "2357570",
+    "aspect_name": "联机与反作弊",
+    "hardcore_neg_count": 6,
+    "mention_ratio": 0.1017,
+    "churn_rate": 0.1667,
+    "median_post_review_hours": 239.04,
+    "priority_score": 1.6949,
+    "quadrant": "P1 隐性流失地雷(低频+高弃坑)"
+  },
+  {
+    "appid": "2357570",
+    "aspect_name": "运营与定价",
+    "hardcore_neg_count": 3,
+    "mention_ratio": 0.0508,
+    "churn_rate": 0.3333,
+    "median_post_review_hours": 279.13,
+    "priority_score": 1.6949,
+    "quadrant": "P1 隐性流失地雷(低频+高弃坑)"
+  },
+  {
+    "appid": "2358720",
+    "aspect_name": "剧情与本地化",
+    "hardcore_neg_count": 98,
+    "mention_ratio": 0.1398,
+    "churn_rate": 0.4286,
+    "median_post_review_hours": 0.93,
+    "priority_score": 5.9914,
+    "quadrant": "P3 次要观察项(低频+低弃坑)"
+  },
+  {
+    "appid": "2358720",
+    "aspect_name": "性能优化",
+    "hardcore_neg_count": 112,
+    "mention_ratio": 0.1598,
+    "churn_rate": 0.4732,
+    "median_post_review_hours": 0.56,
+    "priority_score": 7.5606,
+    "quadrant": "P1 隐性流失地雷(低频+高弃坑)"
+  },
+  {
+    "appid": "2358720",
+    "aspect_name": "数值与平衡",
+    "hardcore_neg_count": 225,
+    "mention_ratio": 0.321,
+    "churn_rate": 0.4711,
+    "median_post_review_hours": 0.18,
+    "priority_score": 15.1213,
+    "quadrant": "P2 高频嘴硬吐槽(高频+低弃坑)"
+  },
+  {
+    "appid": "2358720",
+    "aspect_name": "玩法与内容",
+    "hardcore_neg_count": 153,
+    "mention_ratio": 0.2183,
+    "churn_rate": 0.4967,
+    "median_post_review_hours": 0.15,
+    "priority_score": 10.8417,
+    "quadrant": "P0 致命核心痛点(高频+高弃坑)"
+  },
+  {
+    "appid": "2358720",
+    "aspect_name": "联机与反作弊",
+    "hardcore_neg_count": 59,
+    "mention_ratio": 0.0842,
+    "churn_rate": 0.4237,
+    "median_post_review_hours": 0.73,
+    "priority_score": 3.5663,
+    "quadrant": "P3 次要观察项(低频+低弃坑)"
+  },
+  {
+    "appid": "2358720",
+    "aspect_name": "运营与定价",
+    "hardcore_neg_count": 54,
+    "mention_ratio": 0.077,
+    "churn_rate": 0.537,
+    "median_post_review_hours": 0.12,
+    "priority_score": 4.1369,
+    "quadrant": "P1 隐性流失地雷(低频+高弃坑)"
+  },
+  {
+    "appid": "275850",
+    "aspect_name": "剧情与本地化",
+    "hardcore_neg_count": 60,
+    "mention_ratio": 0.1422,
+    "churn_rate": 0.2,
+    "median_post_review_hours": 16.99,
+    "priority_score": 2.8436,
+    "quadrant": "P3 次要观察项(低频+低弃坑)"
+  },
+  {
+    "appid": "275850",
+    "aspect_name": "性能优化",
+    "hardcore_neg_count": 137,
+    "mention_ratio": 0.3246,
+    "churn_rate": 0.2044,
+    "median_post_review_hours": 9.9,
+    "priority_score": 6.6351,
+    "quadrant": "P0 致命核心痛点(高频+高弃坑)"
+  },
+  {
+    "appid": "275850",
+    "aspect_name": "数值与平衡",
+    "hardcore_neg_count": 36,
+    "mention_ratio": 0.0853,
+    "churn_rate": 0.3333,
+    "median_post_review_hours": 3.52,
+    "priority_score": 2.8436,
+    "quadrant": "P1 隐性流失地雷(低频+高弃坑)"
+  },
+  {
+    "appid": "275850",
+    "aspect_name": "玩法与内容",
+    "hardcore_neg_count": 149,
+    "mention_ratio": 0.3531,
+    "churn_rate": 0.4295,
+    "median_post_review_hours": 1.23,
+    "priority_score": 15.1659,
+    "quadrant": "P0 致命核心痛点(高频+高弃坑)"
+  },
+  {
+    "appid": "275850",
+    "aspect_name": "联机与反作弊",
+    "hardcore_neg_count": 26,
+    "mention_ratio": 0.0616,
+    "churn_rate": 0.1923,
+    "median_post_review_hours": 8.49,
+    "priority_score": 1.1848,
+    "quadrant": "P3 次要观察项(低频+低弃坑)"
+  },
+  {
+    "appid": "275850",
+    "aspect_name": "运营与定价",
+    "hardcore_neg_count": 14,
+    "mention_ratio": 0.0332,
+    "churn_rate": 0.0714,
+    "median_post_review_hours": 5.67,
+    "priority_score": 0.237,
+    "quadrant": "P3 次要观察项(低频+低弃坑)"
+  },
+  {
+    "appid": "292030",
+    "aspect_name": "剧情与本地化",
+    "hardcore_neg_count": 104,
+    "mention_ratio": 0.1405,
+    "churn_rate": 0.4423,
+    "median_post_review_hours": 0.19,
+    "priority_score": 6.2162,
+    "quadrant": "P1 隐性流失地雷(低频+高弃坑)"
+  },
+  {
+    "appid": "292030",
+    "aspect_name": "性能优化",
+    "hardcore_neg_count": 369,
+    "mention_ratio": 0.4986,
+    "churn_rate": 0.2168,
+    "median_post_review_hours": 6.75,
+    "priority_score": 10.8108,
+    "quadrant": "P2 高频嘴硬吐槽(高频+低弃坑)"
+  },
+  {
+    "appid": "292030",
+    "aspect_name": "数值与平衡",
+    "hardcore_neg_count": 28,
+    "mention_ratio": 0.0378,
+    "churn_rate": 0.4286,
+    "median_post_review_hours": 0.35,
+    "priority_score": 1.6216,
+    "quadrant": "P3 次要观察项(低频+低弃坑)"
+  },
+  {
+    "appid": "292030",
+    "aspect_name": "玩法与内容",
+    "hardcore_neg_count": 126,
+    "mention_ratio": 0.1703,
+    "churn_rate": 0.4444,
+    "median_post_review_hours": 0.47,
+    "priority_score": 7.5676,
+    "quadrant": "P0 致命核心痛点(高频+高弃坑)"
+  },
+  {
+    "appid": "292030",
+    "aspect_name": "联机与反作弊",
+    "hardcore_neg_count": 48,
+    "mention_ratio": 0.0649,
+    "churn_rate": 0.4167,
+    "median_post_review_hours": 0.44,
+    "priority_score": 2.7027,
+    "quadrant": "P3 次要观察项(低频+低弃坑)"
+  },
+  {
+    "appid": "292030",
+    "aspect_name": "运营与定价",
+    "hardcore_neg_count": 65,
+    "mention_ratio": 0.0878,
+    "churn_rate": 0.4923,
+    "median_post_review_hours": 0.3,
+    "priority_score": 4.3243,
+    "quadrant": "P1 隐性流失地雷(低频+高弃坑)"
+  },
+  {
+    "appid": "367520",
+    "aspect_name": "剧情与本地化",
+    "hardcore_neg_count": 45,
+    "mention_ratio": 0.1692,
+    "churn_rate": 0.2889,
+    "median_post_review_hours": 3.12,
+    "priority_score": 4.8872,
+    "quadrant": "P0 致命核心痛点(高频+高弃坑)"
+  },
+  {
+    "appid": "367520",
+    "aspect_name": "性能优化",
+    "hardcore_neg_count": 21,
+    "mention_ratio": 0.0789,
+    "churn_rate": 0.1905,
+    "median_post_review_hours": 5.05,
+    "priority_score": 1.5038,
+    "quadrant": "P3 次要观察项(低频+低弃坑)"
+  },
+  {
+    "appid": "367520",
+    "aspect_name": "数值与平衡",
+    "hardcore_neg_count": 88,
+    "mention_ratio": 0.3308,
+    "churn_rate": 0.3182,
+    "median_post_review_hours": 3.15,
+    "priority_score": 10.5263,
+    "quadrant": "P0 致命核心痛点(高频+高弃坑)"
+  },
+  {
+    "appid": "367520",
+    "aspect_name": "玩法与内容",
+    "hardcore_neg_count": 54,
+    "mention_ratio": 0.203,
+    "churn_rate": 0.2778,
+    "median_post_review_hours": 1.87,
+    "priority_score": 5.6391,
+    "quadrant": "P0 致命核心痛点(高频+高弃坑)"
+  },
+  {
+    "appid": "367520",
+    "aspect_name": "联机与反作弊",
+    "hardcore_neg_count": 29,
+    "mention_ratio": 0.109,
+    "churn_rate": 0.1724,
+    "median_post_review_hours": 7.97,
+    "priority_score": 1.8797,
+    "quadrant": "P3 次要观察项(低频+低弃坑)"
+  },
+  {
+    "appid": "367520",
+    "aspect_name": "运营与定价",
+    "hardcore_neg_count": 29,
+    "mention_ratio": 0.109,
+    "churn_rate": 0.1379,
+    "median_post_review_hours": 6.77,
+    "priority_score": 1.5038,
+    "quadrant": "P3 次要观察项(低频+低弃坑)"
+  },
+  {
+    "appid": "413150",
+    "aspect_name": "剧情与本地化",
+    "hardcore_neg_count": 12,
+    "mention_ratio": 0.1519,
+    "churn_rate": 0.4167,
+    "median_post_review_hours": 8.24,
+    "priority_score": 6.3291,
+    "quadrant": "P1 隐性流失地雷(低频+高弃坑)"
+  },
+  {
+    "appid": "413150",
+    "aspect_name": "性能优化",
+    "hardcore_neg_count": 11,
+    "mention_ratio": 0.1392,
+    "churn_rate": 0.2727,
+    "median_post_review_hours": 1.33,
+    "priority_score": 3.7975,
+    "quadrant": "P3 次要观察项(低频+低弃坑)"
+  },
+  {
+    "appid": "413150",
+    "aspect_name": "数值与平衡",
+    "hardcore_neg_count": 11,
+    "mention_ratio": 0.1392,
+    "churn_rate": 0.5455,
+    "median_post_review_hours": 0.0,
+    "priority_score": 7.5949,
+    "quadrant": "P1 隐性流失地雷(低频+高弃坑)"
+  },
+  {
+    "appid": "413150",
+    "aspect_name": "玩法与内容",
+    "hardcore_neg_count": 18,
+    "mention_ratio": 0.2278,
+    "churn_rate": 0.3889,
+    "median_post_review_hours": 3.04,
+    "priority_score": 8.8608,
+    "quadrant": "P0 致命核心痛点(高频+高弃坑)"
+  },
+  {
+    "appid": "413150",
+    "aspect_name": "联机与反作弊",
+    "hardcore_neg_count": 18,
+    "mention_ratio": 0.2278,
+    "churn_rate": 0.2778,
+    "median_post_review_hours": 7.22,
+    "priority_score": 6.3291,
+    "quadrant": "P2 高频嘴硬吐槽(高频+低弃坑)"
+  },
+  {
+    "appid": "413150",
+    "aspect_name": "运营与定价",
+    "hardcore_neg_count": 9,
+    "mention_ratio": 0.1139,
+    "churn_rate": 0.3333,
+    "median_post_review_hours": 7.7,
+    "priority_score": 3.7975,
+    "quadrant": "P3 次要观察项(低频+低弃坑)"
+  },
+  {
+    "appid": "553850",
+    "aspect_name": "剧情与本地化",
+    "hardcore_neg_count": 303,
+    "mention_ratio": 0.0298,
+    "churn_rate": 0.1155,
+    "median_post_review_hours": 32.25,
+    "priority_score": 0.3438,
+    "quadrant": "P3 次要观察项(低频+低弃坑)"
+  },
+  {
+    "appid": "553850",
+    "aspect_name": "性能优化",
+    "hardcore_neg_count": 3187,
+    "mention_ratio": 0.3131,
+    "churn_rate": 0.1409,
+    "median_post_review_hours": 22.05,
+    "priority_score": 4.4106,
+    "quadrant": "P2 高频嘴硬吐槽(高频+低弃坑)"
+  },
+  {
+    "appid": "553850",
+    "aspect_name": "数值与平衡",
+    "hardcore_neg_count": 2868,
+    "mention_ratio": 0.2817,
+    "churn_rate": 0.4979,
+    "median_post_review_hours": 0.1,
+    "priority_score": 14.0275,
+    "quadrant": "P0 致命核心痛点(高频+高弃坑)"
+  },
+  {
+    "appid": "553850",
+    "aspect_name": "玩法与内容",
+    "hardcore_neg_count": 1399,
+    "mention_ratio": 0.1374,
+    "churn_rate": 0.2974,
+    "median_post_review_hours": 4.98,
+    "priority_score": 4.0864,
+    "quadrant": "P1 隐性流失地雷(低频+高弃坑)"
+  },
+  {
+    "appid": "553850",
+    "aspect_name": "联机与反作弊",
+    "hardcore_neg_count": 1718,
+    "mention_ratio": 0.1688,
+    "churn_rate": 0.1461,
+    "median_post_review_hours": 16.17,
+    "priority_score": 2.4656,
+    "quadrant": "P2 高频嘴硬吐槽(高频+低弃坑)"
+  },
+  {
+    "appid": "553850",
+    "aspect_name": "运营与定价",
+    "hardcore_neg_count": 705,
+    "mention_ratio": 0.0693,
+    "churn_rate": 0.2241,
+    "median_post_review_hours": 15.15,
+    "priority_score": 1.5521,
+    "quadrant": "P1 隐性流失地雷(低频+高弃坑)"
+  },
+  {
+    "appid": "570",
+    "aspect_name": "剧情与本地化",
+    "hardcore_neg_count": 4,
+    "mention_ratio": 0.0143,
+    "churn_rate": 0.0,
+    "median_post_review_hours": 863.93,
+    "priority_score": 0.0,
+    "quadrant": "P1 隐性流失地雷(低频+高弃坑)"
+  },
+  {
+    "appid": "570",
+    "aspect_name": "性能优化",
+    "hardcore_neg_count": 27,
+    "mention_ratio": 0.0968,
+    "churn_rate": 0.0,
+    "median_post_review_hours": 856.52,
+    "priority_score": 0.0,
+    "quadrant": "P1 隐性流失地雷(低频+高弃坑)"
+  },
+  {
+    "appid": "570",
+    "aspect_name": "数值与平衡",
+    "hardcore_neg_count": 183,
+    "mention_ratio": 0.6559,
+    "churn_rate": 0.0601,
+    "median_post_review_hours": 755.22,
+    "priority_score": 3.9427,
+    "quadrant": "P0 致命核心痛点(高频+高弃坑)"
+  },
+  {
+    "appid": "570",
+    "aspect_name": "玩法与内容",
+    "hardcore_neg_count": 13,
+    "mention_ratio": 0.0466,
+    "churn_rate": 0.0769,
+    "median_post_review_hours": 668.9,
+    "priority_score": 0.3584,
+    "quadrant": "P1 隐性流失地雷(低频+高弃坑)"
+  },
+  {
+    "appid": "570",
+    "aspect_name": "联机与反作弊",
+    "hardcore_neg_count": 37,
+    "mention_ratio": 0.1326,
+    "churn_rate": 0.0,
+    "median_post_review_hours": 776.52,
+    "priority_score": 0.0,
+    "quadrant": "P1 隐性流失地雷(低频+高弃坑)"
+  },
+  {
+    "appid": "570",
+    "aspect_name": "运营与定价",
+    "hardcore_neg_count": 15,
+    "mention_ratio": 0.0538,
+    "churn_rate": 0.0,
+    "median_post_review_hours": 1542.8,
+    "priority_score": 0.0,
+    "quadrant": "P1 隐性流失地雷(低频+高弃坑)"
+  },
+  {
+    "appid": "578080",
+    "aspect_name": "剧情与本地化",
+    "hardcore_neg_count": 224,
+    "mention_ratio": 0.0513,
+    "churn_rate": 0.1205,
+    "median_post_review_hours": 37.72,
+    "priority_score": 0.6187,
+    "quadrant": "P1 隐性流失地雷(低频+高弃坑)"
+  },
+  {
+    "appid": "578080",
+    "aspect_name": "性能优化",
+    "hardcore_neg_count": 659,
+    "mention_ratio": 0.151,
+    "churn_rate": 0.091,
+    "median_post_review_hours": 102.85,
+    "priority_score": 1.3749,
+    "quadrant": "P3 次要观察项(低频+低弃坑)"
+  },
+  {
+    "appid": "578080",
+    "aspect_name": "数值与平衡",
+    "hardcore_neg_count": 367,
+    "mention_ratio": 0.0841,
+    "churn_rate": 0.2861,
+    "median_post_review_hours": 11.32,
+    "priority_score": 2.406,
+    "quadrant": "P1 隐性流失地雷(低频+高弃坑)"
+  },
+  {
+    "appid": "578080",
+    "aspect_name": "玩法与内容",
+    "hardcore_neg_count": 152,
+    "mention_ratio": 0.0348,
+    "churn_rate": 0.0921,
+    "median_post_review_hours": 102.64,
+    "priority_score": 0.3208,
+    "quadrant": "P3 次要观察项(低频+低弃坑)"
+  },
+  {
+    "appid": "578080",
+    "aspect_name": "联机与反作弊",
+    "hardcore_neg_count": 2379,
+    "mention_ratio": 0.5451,
+    "churn_rate": 0.1114,
+    "median_post_review_hours": 111.95,
+    "priority_score": 6.0724,
+    "quadrant": "P2 高频嘴硬吐槽(高频+低弃坑)"
+  },
+  {
+    "appid": "578080",
+    "aspect_name": "运营与定价",
+    "hardcore_neg_count": 583,
+    "mention_ratio": 0.1336,
+    "churn_rate": 0.1527,
+    "median_post_review_hours": 89.98,
+    "priority_score": 2.0394,
+    "quadrant": "P1 隐性流失地雷(低频+高弃坑)"
+  },
+  {
+    "appid": "582010",
+    "aspect_name": "剧情与本地化",
+    "hardcore_neg_count": 190,
+    "mention_ratio": 0.1767,
+    "churn_rate": 0.2,
+    "median_post_review_hours": 13.46,
+    "priority_score": 3.5349,
+    "quadrant": "P2 高频嘴硬吐槽(高频+低弃坑)"
+  },
+  {
+    "appid": "582010",
+    "aspect_name": "性能优化",
+    "hardcore_neg_count": 111,
+    "mention_ratio": 0.1033,
+    "churn_rate": 0.2162,
+    "median_post_review_hours": 10.97,
+    "priority_score": 2.2326,
+    "quadrant": "P1 隐性流失地雷(低频+高弃坑)"
+  },
+  {
+    "appid": "582010",
+    "aspect_name": "数值与平衡",
+    "hardcore_neg_count": 182,
+    "mention_ratio": 0.1693,
+    "churn_rate": 0.2033,
+    "median_post_review_hours": 15.12,
+    "priority_score": 3.4419,
+    "quadrant": "P0 致命核心痛点(高频+高弃坑)"
+  },
+  {
+    "appid": "582010",
+    "aspect_name": "玩法与内容",
+    "hardcore_neg_count": 247,
+    "mention_ratio": 0.2298,
+    "churn_rate": 0.1822,
+    "median_post_review_hours": 30.17,
+    "priority_score": 4.186,
+    "quadrant": "P2 高频嘴硬吐槽(高频+低弃坑)"
+  },
+  {
+    "appid": "582010",
+    "aspect_name": "联机与反作弊",
+    "hardcore_neg_count": 217,
+    "mention_ratio": 0.2019,
+    "churn_rate": 0.1106,
+    "median_post_review_hours": 34.45,
+    "priority_score": 2.2326,
+    "quadrant": "P2 高频嘴硬吐槽(高频+低弃坑)"
+  },
+  {
+    "appid": "582010",
+    "aspect_name": "运营与定价",
+    "hardcore_neg_count": 128,
+    "mention_ratio": 0.1191,
+    "churn_rate": 0.2344,
+    "median_post_review_hours": 24.32,
+    "priority_score": 2.7907,
+    "quadrant": "P1 隐性流失地雷(低频+高弃坑)"
+  },
+  {
+    "appid": "730",
+    "aspect_name": "剧情与本地化",
+    "hardcore_neg_count": 307,
+    "mention_ratio": 0.0872,
+    "churn_rate": 0.0228,
+    "median_post_review_hours": 99.13,
+    "priority_score": 0.1988,
+    "quadrant": "P3 次要观察项(低频+低弃坑)"
+  },
+  {
+    "appid": "730",
+    "aspect_name": "性能优化",
+    "hardcore_neg_count": 506,
+    "mention_ratio": 0.1437,
+    "churn_rate": 0.087,
+    "median_post_review_hours": 20.89,
+    "priority_score": 1.2496,
+    "quadrant": "P1 隐性流失地雷(低频+高弃坑)"
+  },
+  {
+    "appid": "730",
+    "aspect_name": "数值与平衡",
+    "hardcore_neg_count": 572,
+    "mention_ratio": 0.1625,
+    "churn_rate": 0.1469,
+    "median_post_review_hours": 8.08,
+    "priority_score": 2.3857,
+    "quadrant": "P1 隐性流失地雷(低频+高弃坑)"
+  },
+  {
+    "appid": "730",
+    "aspect_name": "玩法与内容",
+    "hardcore_neg_count": 160,
+    "mention_ratio": 0.0454,
+    "churn_rate": 0.1125,
+    "median_post_review_hours": 21.67,
+    "priority_score": 0.5112,
+    "quadrant": "P1 隐性流失地雷(低频+高弃坑)"
+  },
+  {
+    "appid": "730",
+    "aspect_name": "联机与反作弊",
+    "hardcore_neg_count": 1591,
+    "mention_ratio": 0.4519,
+    "churn_rate": 0.0836,
+    "median_post_review_hours": 20.63,
+    "priority_score": 3.7773,
+    "quadrant": "P2 高频嘴硬吐槽(高频+低弃坑)"
+  },
+  {
+    "appid": "730",
+    "aspect_name": "运营与定价",
+    "hardcore_neg_count": 385,
+    "mention_ratio": 0.1093,
+    "churn_rate": 0.0779,
+    "median_post_review_hours": 20.23,
+    "priority_score": 0.852,
+    "quadrant": "P3 次要观察项(低频+低弃坑)"
+  },
+  {
+    "appid": "814380",
+    "aspect_name": "剧情与本地化",
+    "hardcore_neg_count": 38,
+    "mention_ratio": 0.1631,
+    "churn_rate": 0.3421,
+    "median_post_review_hours": 1.58,
+    "priority_score": 5.5794,
+    "quadrant": "P1 隐性流失地雷(低频+高弃坑)"
+  },
+  {
+    "appid": "814380",
+    "aspect_name": "性能优化",
+    "hardcore_neg_count": 23,
+    "mention_ratio": 0.0987,
+    "churn_rate": 0.2174,
+    "median_post_review_hours": 10.13,
+    "priority_score": 2.1459,
+    "quadrant": "P1 隐性流失地雷(低频+高弃坑)"
+  },
+  {
+    "appid": "814380",
+    "aspect_name": "数值与平衡",
+    "hardcore_neg_count": 86,
+    "mention_ratio": 0.3691,
+    "churn_rate": 0.3488,
+    "median_post_review_hours": 1.12,
+    "priority_score": 12.8755,
+    "quadrant": "P0 致命核心痛点(高频+高弃坑)"
+  },
+  {
+    "appid": "814380",
+    "aspect_name": "玩法与内容",
+    "hardcore_neg_count": 35,
+    "mention_ratio": 0.1502,
+    "churn_rate": 0.2,
+    "median_post_review_hours": 4.5,
+    "priority_score": 3.0043,
+    "quadrant": "P3 次要观察项(低频+低弃坑)"
+  },
+  {
+    "appid": "814380",
+    "aspect_name": "联机与反作弊",
+    "hardcore_neg_count": 32,
+    "mention_ratio": 0.1373,
+    "churn_rate": 0.1875,
+    "median_post_review_hours": 9.88,
+    "priority_score": 2.5751,
+    "quadrant": "P3 次要观察项(低频+低弃坑)"
+  },
+  {
+    "appid": "814380",
+    "aspect_name": "运营与定价",
+    "hardcore_neg_count": 19,
+    "mention_ratio": 0.0815,
+    "churn_rate": 0.1053,
+    "median_post_review_hours": 17.1,
+    "priority_score": 0.8584,
+    "quadrant": "P3 次要观察项(低频+低弃坑)"
+  },
+  {
+    "appid": "949230",
+    "aspect_name": "剧情与本地化",
+    "hardcore_neg_count": 144,
+    "mention_ratio": 0.0545,
+    "churn_rate": 0.0694,
+    "median_post_review_hours": 76.22,
+    "priority_score": 0.3784,
+    "quadrant": "P1 隐性流失地雷(低频+高弃坑)"
+  },
+  {
+    "appid": "949230",
+    "aspect_name": "性能优化",
+    "hardcore_neg_count": 1219,
+    "mention_ratio": 0.4612,
+    "churn_rate": 0.0476,
+    "median_post_review_hours": 79.62,
+    "priority_score": 2.1945,
+    "quadrant": "P2 高频嘴硬吐槽(高频+低弃坑)"
+  },
+  {
+    "appid": "949230",
+    "aspect_name": "数值与平衡",
+    "hardcore_neg_count": 170,
+    "mention_ratio": 0.0643,
+    "churn_rate": 0.2529,
+    "median_post_review_hours": 13.62,
+    "priority_score": 1.6269,
+    "quadrant": "P1 隐性流失地雷(低频+高弃坑)"
+  },
+  {
+    "appid": "949230",
+    "aspect_name": "玩法与内容",
+    "hardcore_neg_count": 695,
+    "mention_ratio": 0.263,
+    "churn_rate": 0.0345,
+    "median_post_review_hours": 67.47,
+    "priority_score": 0.9081,
+    "quadrant": "P2 高频嘴硬吐槽(高频+低弃坑)"
+  },
+  {
+    "appid": "949230",
+    "aspect_name": "联机与反作弊",
+    "hardcore_neg_count": 196,
+    "mention_ratio": 0.0742,
+    "churn_rate": 0.0204,
+    "median_post_review_hours": 79.25,
+    "priority_score": 0.1513,
+    "quadrant": "P3 次要观察项(低频+低弃坑)"
+  },
+  {
+    "appid": "949230",
+    "aspect_name": "运营与定价",
+    "hardcore_neg_count": 219,
+    "mention_ratio": 0.0829,
+    "churn_rate": 0.1005,
+    "median_post_review_hours": 44.27,
+    "priority_score": 0.8324,
+    "quadrant": "P1 隐性流失地雷(低频+高弃坑)"
+  }
+]

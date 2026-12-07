@@ -1,0 +1,28 @@
+{
+  "formats": {
+    "raw_jsonl": {
+      "hdfs_path": "hdfs://master:9000/steam/ods/reviews/ods_reviews_all.jsonl",
+      "size_bytes": 402866191,
+      "size_mb": 384.2,
+      "query_seconds": 10.265,
+      "result_rows": 5
+    },
+    "parquet_unpartitioned": {
+      "hdfs_path": "hdfs://master:9000/steam/dwd/reviews_clean_nopart",
+      "size_bytes": 136428333,
+      "size_mb": 130.11,
+      "query_seconds": 2.211,
+      "result_rows": 5
+    },
+    "parquet_partitioned": {
+      "hdfs_path": "hdfs://master:9000/steam/dwd/reviews_clean",
+      "size_bytes": 140353483,
+      "size_mb": 133.85,
+      "query_seconds": 2.034,
+      "result_rows": 5
+    }
+  },
+  "compression_ratio_vs_raw": 0.3484,
+  "space_saving_pct": 65.16,
+  "query_speedup_partitioned_vs_raw": 5.05
+}

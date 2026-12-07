@@ -1,0 +1,5762 @@
+[
+  {
+    "appid": "ALL",
+    "language": "ALL",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 4968,
+    "share_pct": 8.46,
+    "avg_severity": 0.3487
+  },
+  {
+    "appid": "ALL",
+    "language": "ALL",
+    "aspect_name": "性能优化",
+    "mention_count": 14665,
+    "share_pct": 24.97,
+    "avg_severity": 0.3928
+  },
+  {
+    "appid": "ALL",
+    "language": "ALL",
+    "aspect_name": "数值与平衡",
+    "mention_count": 8984,
+    "share_pct": 15.3,
+    "avg_severity": 0.4945
+  },
+  {
+    "appid": "ALL",
+    "language": "ALL",
+    "aspect_name": "玩法与内容",
+    "mention_count": 9352,
+    "share_pct": 15.92,
+    "avg_severity": 0.4787
+  },
+  {
+    "appid": "ALL",
+    "language": "ALL",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 12799,
+    "share_pct": 21.79,
+    "avg_severity": 0.3076
+  },
+  {
+    "appid": "ALL",
+    "language": "ALL",
+    "aspect_name": "运营与定价",
+    "mention_count": 7962,
+    "share_pct": 13.56,
+    "avg_severity": 0.3268
+  },
+  {
+    "appid": "ALL",
+    "language": "english",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 199,
+    "share_pct": 2.03,
+    "avg_severity": 0.627
+  },
+  {
+    "appid": "ALL",
+    "language": "english",
+    "aspect_name": "性能优化",
+    "mention_count": 1523,
+    "share_pct": 15.52,
+    "avg_severity": 0.5436
+  },
+  {
+    "appid": "ALL",
+    "language": "english",
+    "aspect_name": "数值与平衡",
+    "mention_count": 5197,
+    "share_pct": 52.95,
+    "avg_severity": 0.4551
+  },
+  {
+    "appid": "ALL",
+    "language": "english",
+    "aspect_name": "玩法与内容",
+    "mention_count": 1272,
+    "share_pct": 12.96,
+    "avg_severity": 0.7056
+  },
+  {
+    "appid": "ALL",
+    "language": "english",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 998,
+    "share_pct": 10.17,
+    "avg_severity": 0.4405
+  },
+  {
+    "appid": "ALL",
+    "language": "english",
+    "aspect_name": "运营与定价",
+    "mention_count": 625,
+    "share_pct": 6.37,
+    "avg_severity": 0.4968
+  },
+  {
+    "appid": "ALL",
+    "language": "japanese",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 2301,
+    "share_pct": 51.04,
+    "avg_severity": 0.3499
+  },
+  {
+    "appid": "ALL",
+    "language": "japanese",
+    "aspect_name": "性能优化",
+    "mention_count": 593,
+    "share_pct": 13.15,
+    "avg_severity": 0.5757
+  },
+  {
+    "appid": "ALL",
+    "language": "japanese",
+    "aspect_name": "数值与平衡",
+    "mention_count": 656,
+    "share_pct": 14.55,
+    "avg_severity": 0.5911
+  },
+  {
+    "appid": "ALL",
+    "language": "japanese",
+    "aspect_name": "玩法与内容",
+    "mention_count": 470,
+    "share_pct": 10.43,
+    "avg_severity": 0.7126
+  },
+  {
+    "appid": "ALL",
+    "language": "japanese",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 246,
+    "share_pct": 5.46,
+    "avg_severity": 0.5058
+  },
+  {
+    "appid": "ALL",
+    "language": "japanese",
+    "aspect_name": "运营与定价",
+    "mention_count": 242,
+    "share_pct": 5.37,
+    "avg_severity": 0.5163
+  },
+  {
+    "appid": "ALL",
+    "language": "koreana",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 21,
+    "share_pct": 2.76,
+    "avg_severity": 0.5012
+  },
+  {
+    "appid": "ALL",
+    "language": "koreana",
+    "aspect_name": "性能优化",
+    "mention_count": 53,
+    "share_pct": 6.96,
+    "avg_severity": 0.5244
+  },
+  {
+    "appid": "ALL",
+    "language": "koreana",
+    "aspect_name": "数值与平衡",
+    "mention_count": 63,
+    "share_pct": 8.28,
+    "avg_severity": 0.3985
+  },
+  {
+    "appid": "ALL",
+    "language": "koreana",
+    "aspect_name": "玩法与内容",
+    "mention_count": 15,
+    "share_pct": 1.97,
+    "avg_severity": 0.6682
+  },
+  {
+    "appid": "ALL",
+    "language": "koreana",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 497,
+    "share_pct": 65.31,
+    "avg_severity": 0.2951
+  },
+  {
+    "appid": "ALL",
+    "language": "koreana",
+    "aspect_name": "运营与定价",
+    "mention_count": 112,
+    "share_pct": 14.72,
+    "avg_severity": 0.319
+  },
+  {
+    "appid": "ALL",
+    "language": "schinese",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 2346,
+    "share_pct": 5.55,
+    "avg_severity": 0.3239
+  },
+  {
+    "appid": "ALL",
+    "language": "schinese",
+    "aspect_name": "性能优化",
+    "mention_count": 12079,
+    "share_pct": 28.56,
+    "avg_severity": 0.3655
+  },
+  {
+    "appid": "ALL",
+    "language": "schinese",
+    "aspect_name": "数值与平衡",
+    "mention_count": 2940,
+    "share_pct": 6.95,
+    "avg_severity": 0.5425
+  },
+  {
+    "appid": "ALL",
+    "language": "schinese",
+    "aspect_name": "玩法与内容",
+    "mention_count": 7432,
+    "share_pct": 17.57,
+    "avg_severity": 0.4271
+  },
+  {
+    "appid": "ALL",
+    "language": "schinese",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 10758,
+    "share_pct": 25.43,
+    "avg_severity": 0.2913
+  },
+  {
+    "appid": "ALL",
+    "language": "schinese",
+    "aspect_name": "运营与定价",
+    "mention_count": 6742,
+    "share_pct": 15.94,
+    "avg_severity": 0.3051
+  },
+  {
+    "appid": "ALL",
+    "language": "tchinese",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 101,
+    "share_pct": 7.48,
+    "avg_severity": 0.3205
+  },
+  {
+    "appid": "ALL",
+    "language": "tchinese",
+    "aspect_name": "性能优化",
+    "mention_count": 417,
+    "share_pct": 30.89,
+    "avg_severity": 0.3549
+  },
+  {
+    "appid": "ALL",
+    "language": "tchinese",
+    "aspect_name": "数值与平衡",
+    "mention_count": 128,
+    "share_pct": 9.48,
+    "avg_severity": 0.546
+  },
+  {
+    "appid": "ALL",
+    "language": "tchinese",
+    "aspect_name": "玩法与内容",
+    "mention_count": 163,
+    "share_pct": 12.07,
+    "avg_severity": 0.3685
+  },
+  {
+    "appid": "ALL",
+    "language": "tchinese",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 300,
+    "share_pct": 22.22,
+    "avg_severity": 0.3084
+  },
+  {
+    "appid": "ALL",
+    "language": "tchinese",
+    "aspect_name": "运营与定价",
+    "mention_count": 241,
+    "share_pct": 17.85,
+    "avg_severity": 0.3067
+  },
+  {
+    "appid": "1085660",
+    "language": "ALL",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 323,
+    "share_pct": 8.65,
+    "avg_severity": 0.2888
+  },
+  {
+    "appid": "1085660",
+    "language": "ALL",
+    "aspect_name": "性能优化",
+    "mention_count": 642,
+    "share_pct": 17.19,
+    "avg_severity": 0.2291
+  },
+  {
+    "appid": "1085660",
+    "language": "ALL",
+    "aspect_name": "数值与平衡",
+    "mention_count": 421,
+    "share_pct": 11.27,
+    "avg_severity": 0.4707
+  },
+  {
+    "appid": "1085660",
+    "language": "ALL",
+    "aspect_name": "玩法与内容",
+    "mention_count": 573,
+    "share_pct": 15.35,
+    "avg_severity": 0.3491
+  },
+  {
+    "appid": "1085660",
+    "language": "ALL",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 964,
+    "share_pct": 25.82,
+    "avg_severity": 0.2514
+  },
+  {
+    "appid": "1085660",
+    "language": "ALL",
+    "aspect_name": "运营与定价",
+    "mention_count": 811,
+    "share_pct": 21.72,
+    "avg_severity": 0.2585
+  },
+  {
+    "appid": "1085660",
+    "language": "english",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 7,
+    "share_pct": 3.0,
+    "avg_severity": 0.5688
+  },
+  {
+    "appid": "1085660",
+    "language": "english",
+    "aspect_name": "性能优化",
+    "mention_count": 15,
+    "share_pct": 6.44,
+    "avg_severity": 0.3885
+  },
+  {
+    "appid": "1085660",
+    "language": "english",
+    "aspect_name": "数值与平衡",
+    "mention_count": 141,
+    "share_pct": 60.52,
+    "avg_severity": 0.3654
+  },
+  {
+    "appid": "1085660",
+    "language": "english",
+    "aspect_name": "玩法与内容",
+    "mention_count": 31,
+    "share_pct": 13.3,
+    "avg_severity": 0.6798
+  },
+  {
+    "appid": "1085660",
+    "language": "english",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 14,
+    "share_pct": 6.01,
+    "avg_severity": 0.4711
+  },
+  {
+    "appid": "1085660",
+    "language": "english",
+    "aspect_name": "运营与定价",
+    "mention_count": 25,
+    "share_pct": 10.73,
+    "avg_severity": 0.4453
+  },
+  {
+    "appid": "1085660",
+    "language": "japanese",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 23,
+    "share_pct": 44.23,
+    "avg_severity": 0.2367
+  },
+  {
+    "appid": "1085660",
+    "language": "japanese",
+    "aspect_name": "性能优化",
+    "mention_count": 3,
+    "share_pct": 5.77,
+    "avg_severity": 0.45
+  },
+  {
+    "appid": "1085660",
+    "language": "japanese",
+    "aspect_name": "数值与平衡",
+    "mention_count": 17,
+    "share_pct": 32.69,
+    "avg_severity": 0.5471
+  },
+  {
+    "appid": "1085660",
+    "language": "japanese",
+    "aspect_name": "玩法与内容",
+    "mention_count": 3,
+    "share_pct": 5.77,
+    "avg_severity": 0.6531
+  },
+  {
+    "appid": "1085660",
+    "language": "japanese",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 3,
+    "share_pct": 5.77,
+    "avg_severity": 0.5533
+  },
+  {
+    "appid": "1085660",
+    "language": "japanese",
+    "aspect_name": "运营与定价",
+    "mention_count": 3,
+    "share_pct": 5.77,
+    "avg_severity": 0.5367
+  },
+  {
+    "appid": "1085660",
+    "language": "schinese",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 293,
+    "share_pct": 8.5,
+    "avg_severity": 0.2862
+  },
+  {
+    "appid": "1085660",
+    "language": "schinese",
+    "aspect_name": "性能优化",
+    "mention_count": 624,
+    "share_pct": 18.09,
+    "avg_severity": 0.2242
+  },
+  {
+    "appid": "1085660",
+    "language": "schinese",
+    "aspect_name": "数值与平衡",
+    "mention_count": 263,
+    "share_pct": 7.63,
+    "avg_severity": 0.5222
+  },
+  {
+    "appid": "1085660",
+    "language": "schinese",
+    "aspect_name": "玩法与内容",
+    "mention_count": 539,
+    "share_pct": 15.63,
+    "avg_severity": 0.3283
+  },
+  {
+    "appid": "1085660",
+    "language": "schinese",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 947,
+    "share_pct": 27.46,
+    "avg_severity": 0.2472
+  },
+  {
+    "appid": "1085660",
+    "language": "schinese",
+    "aspect_name": "运营与定价",
+    "mention_count": 783,
+    "share_pct": 22.7,
+    "avg_severity": 0.2514
+  },
+  {
+    "appid": "1086940",
+    "language": "ALL",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 67,
+    "share_pct": 24.54,
+    "avg_severity": 0.5469
+  },
+  {
+    "appid": "1086940",
+    "language": "ALL",
+    "aspect_name": "性能优化",
+    "mention_count": 73,
+    "share_pct": 26.74,
+    "avg_severity": 0.4874
+  },
+  {
+    "appid": "1086940",
+    "language": "ALL",
+    "aspect_name": "数值与平衡",
+    "mention_count": 38,
+    "share_pct": 13.92,
+    "avg_severity": 0.5835
+  },
+  {
+    "appid": "1086940",
+    "language": "ALL",
+    "aspect_name": "玩法与内容",
+    "mention_count": 62,
+    "share_pct": 22.71,
+    "avg_severity": 0.532
+  },
+  {
+    "appid": "1086940",
+    "language": "ALL",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 19,
+    "share_pct": 6.96,
+    "avg_severity": 0.3088
+  },
+  {
+    "appid": "1086940",
+    "language": "ALL",
+    "aspect_name": "运营与定价",
+    "mention_count": 14,
+    "share_pct": 5.13,
+    "avg_severity": 0.2712
+  },
+  {
+    "appid": "1086940",
+    "language": "english",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 3,
+    "share_pct": 10.34,
+    "avg_severity": 0.6706
+  },
+  {
+    "appid": "1086940",
+    "language": "english",
+    "aspect_name": "性能优化",
+    "mention_count": 5,
+    "share_pct": 17.24,
+    "avg_severity": 0.5886
+  },
+  {
+    "appid": "1086940",
+    "language": "english",
+    "aspect_name": "数值与平衡",
+    "mention_count": 17,
+    "share_pct": 58.62,
+    "avg_severity": 0.462
+  },
+  {
+    "appid": "1086940",
+    "language": "english",
+    "aspect_name": "玩法与内容",
+    "mention_count": 3,
+    "share_pct": 10.34,
+    "avg_severity": 0.8425
+  },
+  {
+    "appid": "1086940",
+    "language": "english",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 1,
+    "share_pct": 3.45,
+    "avg_severity": 0.15
+  },
+  {
+    "appid": "1086940",
+    "language": "japanese",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 33,
+    "share_pct": 67.35,
+    "avg_severity": 0.5146
+  },
+  {
+    "appid": "1086940",
+    "language": "japanese",
+    "aspect_name": "性能优化",
+    "mention_count": 4,
+    "share_pct": 8.16,
+    "avg_severity": 0.6508
+  },
+  {
+    "appid": "1086940",
+    "language": "japanese",
+    "aspect_name": "数值与平衡",
+    "mention_count": 6,
+    "share_pct": 12.24,
+    "avg_severity": 0.5737
+  },
+  {
+    "appid": "1086940",
+    "language": "japanese",
+    "aspect_name": "玩法与内容",
+    "mention_count": 6,
+    "share_pct": 12.24,
+    "avg_severity": 0.7832
+  },
+  {
+    "appid": "1086940",
+    "language": "schinese",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 31,
+    "share_pct": 15.9,
+    "avg_severity": 0.5694
+  },
+  {
+    "appid": "1086940",
+    "language": "schinese",
+    "aspect_name": "性能优化",
+    "mention_count": 64,
+    "share_pct": 32.82,
+    "avg_severity": 0.4693
+  },
+  {
+    "appid": "1086940",
+    "language": "schinese",
+    "aspect_name": "数值与平衡",
+    "mention_count": 15,
+    "share_pct": 7.69,
+    "avg_severity": 0.725
+  },
+  {
+    "appid": "1086940",
+    "language": "schinese",
+    "aspect_name": "玩法与内容",
+    "mention_count": 53,
+    "share_pct": 27.18,
+    "avg_severity": 0.486
+  },
+  {
+    "appid": "1086940",
+    "language": "schinese",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 18,
+    "share_pct": 9.23,
+    "avg_severity": 0.3177
+  },
+  {
+    "appid": "1086940",
+    "language": "schinese",
+    "aspect_name": "运营与定价",
+    "mention_count": 14,
+    "share_pct": 7.18,
+    "avg_severity": 0.2712
+  },
+  {
+    "appid": "1091500",
+    "language": "ALL",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 160,
+    "share_pct": 21.16,
+    "avg_severity": 0.4947
+  },
+  {
+    "appid": "1091500",
+    "language": "ALL",
+    "aspect_name": "性能优化",
+    "mention_count": 276,
+    "share_pct": 36.51,
+    "avg_severity": 0.4946
+  },
+  {
+    "appid": "1091500",
+    "language": "ALL",
+    "aspect_name": "数值与平衡",
+    "mention_count": 80,
+    "share_pct": 10.58,
+    "avg_severity": 0.5307
+  },
+  {
+    "appid": "1091500",
+    "language": "ALL",
+    "aspect_name": "玩法与内容",
+    "mention_count": 134,
+    "share_pct": 17.72,
+    "avg_severity": 0.5844
+  },
+  {
+    "appid": "1091500",
+    "language": "ALL",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 48,
+    "share_pct": 6.35,
+    "avg_severity": 0.314
+  },
+  {
+    "appid": "1091500",
+    "language": "ALL",
+    "aspect_name": "运营与定价",
+    "mention_count": 58,
+    "share_pct": 7.67,
+    "avg_severity": 0.4063
+  },
+  {
+    "appid": "1091500",
+    "language": "english",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 11,
+    "share_pct": 7.33,
+    "avg_severity": 0.7569
+  },
+  {
+    "appid": "1091500",
+    "language": "english",
+    "aspect_name": "性能优化",
+    "mention_count": 51,
+    "share_pct": 34.0,
+    "avg_severity": 0.5592
+  },
+  {
+    "appid": "1091500",
+    "language": "english",
+    "aspect_name": "数值与平衡",
+    "mention_count": 59,
+    "share_pct": 39.33,
+    "avg_severity": 0.4999
+  },
+  {
+    "appid": "1091500",
+    "language": "english",
+    "aspect_name": "玩法与内容",
+    "mention_count": 18,
+    "share_pct": 12.0,
+    "avg_severity": 0.7013
+  },
+  {
+    "appid": "1091500",
+    "language": "english",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 3,
+    "share_pct": 2.0,
+    "avg_severity": 0.7052
+  },
+  {
+    "appid": "1091500",
+    "language": "english",
+    "aspect_name": "运营与定价",
+    "mention_count": 8,
+    "share_pct": 5.33,
+    "avg_severity": 0.3985
+  },
+  {
+    "appid": "1091500",
+    "language": "japanese",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 77,
+    "share_pct": 58.33,
+    "avg_severity": 0.3651
+  },
+  {
+    "appid": "1091500",
+    "language": "japanese",
+    "aspect_name": "性能优化",
+    "mention_count": 24,
+    "share_pct": 18.18,
+    "avg_severity": 0.5393
+  },
+  {
+    "appid": "1091500",
+    "language": "japanese",
+    "aspect_name": "数值与平衡",
+    "mention_count": 9,
+    "share_pct": 6.82,
+    "avg_severity": 0.5888
+  },
+  {
+    "appid": "1091500",
+    "language": "japanese",
+    "aspect_name": "玩法与内容",
+    "mention_count": 10,
+    "share_pct": 7.58,
+    "avg_severity": 0.6695
+  },
+  {
+    "appid": "1091500",
+    "language": "japanese",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 1,
+    "share_pct": 0.76,
+    "avg_severity": 0.15
+  },
+  {
+    "appid": "1091500",
+    "language": "japanese",
+    "aspect_name": "运营与定价",
+    "mention_count": 11,
+    "share_pct": 8.33,
+    "avg_severity": 0.6165
+  },
+  {
+    "appid": "1091500",
+    "language": "koreana",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 2,
+    "share_pct": 8.33,
+    "avg_severity": 0.6
+  },
+  {
+    "appid": "1091500",
+    "language": "koreana",
+    "aspect_name": "性能优化",
+    "mention_count": 2,
+    "share_pct": 8.33,
+    "avg_severity": 0.4447
+  },
+  {
+    "appid": "1091500",
+    "language": "koreana",
+    "aspect_name": "玩法与内容",
+    "mention_count": 2,
+    "share_pct": 8.33,
+    "avg_severity": 0.6
+  },
+  {
+    "appid": "1091500",
+    "language": "koreana",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 15,
+    "share_pct": 62.5,
+    "avg_severity": 0.2918
+  },
+  {
+    "appid": "1091500",
+    "language": "koreana",
+    "aspect_name": "运营与定价",
+    "mention_count": 3,
+    "share_pct": 12.5,
+    "avg_severity": 0.3881
+  },
+  {
+    "appid": "1091500",
+    "language": "schinese",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 67,
+    "share_pct": 16.38,
+    "avg_severity": 0.5785
+  },
+  {
+    "appid": "1091500",
+    "language": "schinese",
+    "aspect_name": "性能优化",
+    "mention_count": 182,
+    "share_pct": 44.5,
+    "avg_severity": 0.4755
+  },
+  {
+    "appid": "1091500",
+    "language": "schinese",
+    "aspect_name": "数值与平衡",
+    "mention_count": 10,
+    "share_pct": 2.44,
+    "avg_severity": 0.6461
+  },
+  {
+    "appid": "1091500",
+    "language": "schinese",
+    "aspect_name": "玩法与内容",
+    "mention_count": 96,
+    "share_pct": 23.47,
+    "avg_severity": 0.5672
+  },
+  {
+    "appid": "1091500",
+    "language": "schinese",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 25,
+    "share_pct": 6.11,
+    "avg_severity": 0.2839
+  },
+  {
+    "appid": "1091500",
+    "language": "schinese",
+    "aspect_name": "运营与定价",
+    "mention_count": 29,
+    "share_pct": 7.09,
+    "avg_severity": 0.3536
+  },
+  {
+    "appid": "1091500",
+    "language": "tchinese",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 3,
+    "share_pct": 7.32,
+    "avg_severity": 0.9154
+  },
+  {
+    "appid": "1091500",
+    "language": "tchinese",
+    "aspect_name": "性能优化",
+    "mention_count": 17,
+    "share_pct": 41.46,
+    "avg_severity": 0.4483
+  },
+  {
+    "appid": "1091500",
+    "language": "tchinese",
+    "aspect_name": "数值与平衡",
+    "mention_count": 2,
+    "share_pct": 4.88,
+    "avg_severity": 0.6
+  },
+  {
+    "appid": "1091500",
+    "language": "tchinese",
+    "aspect_name": "玩法与内容",
+    "mention_count": 8,
+    "share_pct": 19.51,
+    "avg_severity": 0.4182
+  },
+  {
+    "appid": "1091500",
+    "language": "tchinese",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 4,
+    "share_pct": 9.76,
+    "avg_severity": 0.3337
+  },
+  {
+    "appid": "1091500",
+    "language": "tchinese",
+    "aspect_name": "运营与定价",
+    "mention_count": 7,
+    "share_pct": 17.07,
+    "avg_severity": 0.3112
+  },
+  {
+    "appid": "1142710",
+    "language": "ALL",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 89,
+    "share_pct": 3.02,
+    "avg_severity": 0.265
+  },
+  {
+    "appid": "1142710",
+    "language": "ALL",
+    "aspect_name": "性能优化",
+    "mention_count": 765,
+    "share_pct": 25.93,
+    "avg_severity": 0.3773
+  },
+  {
+    "appid": "1142710",
+    "language": "ALL",
+    "aspect_name": "数值与平衡",
+    "mention_count": 304,
+    "share_pct": 10.31,
+    "avg_severity": 0.4936
+  },
+  {
+    "appid": "1142710",
+    "language": "ALL",
+    "aspect_name": "玩法与内容",
+    "mention_count": 386,
+    "share_pct": 13.08,
+    "avg_severity": 0.3843
+  },
+  {
+    "appid": "1142710",
+    "language": "ALL",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 218,
+    "share_pct": 7.39,
+    "avg_severity": 0.2295
+  },
+  {
+    "appid": "1142710",
+    "language": "ALL",
+    "aspect_name": "运营与定价",
+    "mention_count": 1188,
+    "share_pct": 40.27,
+    "avg_severity": 0.3213
+  },
+  {
+    "appid": "1142710",
+    "language": "english",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 1,
+    "share_pct": 0.34,
+    "avg_severity": 0.6
+  },
+  {
+    "appid": "1142710",
+    "language": "english",
+    "aspect_name": "性能优化",
+    "mention_count": 62,
+    "share_pct": 20.95,
+    "avg_severity": 0.5111
+  },
+  {
+    "appid": "1142710",
+    "language": "english",
+    "aspect_name": "数值与平衡",
+    "mention_count": 137,
+    "share_pct": 46.28,
+    "avg_severity": 0.4846
+  },
+  {
+    "appid": "1142710",
+    "language": "english",
+    "aspect_name": "玩法与内容",
+    "mention_count": 36,
+    "share_pct": 12.16,
+    "avg_severity": 0.5852
+  },
+  {
+    "appid": "1142710",
+    "language": "english",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 2,
+    "share_pct": 0.68,
+    "avg_severity": 0.5869
+  },
+  {
+    "appid": "1142710",
+    "language": "english",
+    "aspect_name": "运营与定价",
+    "mention_count": 58,
+    "share_pct": 19.59,
+    "avg_severity": 0.6007
+  },
+  {
+    "appid": "1142710",
+    "language": "schinese",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 82,
+    "share_pct": 3.1,
+    "avg_severity": 0.2551
+  },
+  {
+    "appid": "1142710",
+    "language": "schinese",
+    "aspect_name": "性能优化",
+    "mention_count": 699,
+    "share_pct": 26.47,
+    "avg_severity": 0.3649
+  },
+  {
+    "appid": "1142710",
+    "language": "schinese",
+    "aspect_name": "数值与平衡",
+    "mention_count": 165,
+    "share_pct": 6.25,
+    "avg_severity": 0.4998
+  },
+  {
+    "appid": "1142710",
+    "language": "schinese",
+    "aspect_name": "玩法与内容",
+    "mention_count": 350,
+    "share_pct": 13.25,
+    "avg_severity": 0.3637
+  },
+  {
+    "appid": "1142710",
+    "language": "schinese",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 216,
+    "share_pct": 8.18,
+    "avg_severity": 0.2262
+  },
+  {
+    "appid": "1142710",
+    "language": "schinese",
+    "aspect_name": "运营与定价",
+    "mention_count": 1129,
+    "share_pct": 42.75,
+    "avg_severity": 0.3069
+  },
+  {
+    "appid": "1172470",
+    "language": "ALL",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 13,
+    "share_pct": 4.8,
+    "avg_severity": 0.25
+  },
+  {
+    "appid": "1172470",
+    "language": "ALL",
+    "aspect_name": "性能优化",
+    "mention_count": 40,
+    "share_pct": 14.76,
+    "avg_severity": 0.3014
+  },
+  {
+    "appid": "1172470",
+    "language": "ALL",
+    "aspect_name": "数值与平衡",
+    "mention_count": 95,
+    "share_pct": 35.06,
+    "avg_severity": 0.2622
+  },
+  {
+    "appid": "1172470",
+    "language": "ALL",
+    "aspect_name": "玩法与内容",
+    "mention_count": 13,
+    "share_pct": 4.8,
+    "avg_severity": 0.4594
+  },
+  {
+    "appid": "1172470",
+    "language": "ALL",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 87,
+    "share_pct": 32.1,
+    "avg_severity": 0.3527
+  },
+  {
+    "appid": "1172470",
+    "language": "ALL",
+    "aspect_name": "运营与定价",
+    "mention_count": 23,
+    "share_pct": 8.49,
+    "avg_severity": 0.338
+  },
+  {
+    "appid": "1172470",
+    "language": "english",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 2,
+    "share_pct": 1.2,
+    "avg_severity": 0.375
+  },
+  {
+    "appid": "1172470",
+    "language": "english",
+    "aspect_name": "性能优化",
+    "mention_count": 20,
+    "share_pct": 12.05,
+    "avg_severity": 0.3648
+  },
+  {
+    "appid": "1172470",
+    "language": "english",
+    "aspect_name": "数值与平衡",
+    "mention_count": 90,
+    "share_pct": 54.22,
+    "avg_severity": 0.2563
+  },
+  {
+    "appid": "1172470",
+    "language": "english",
+    "aspect_name": "玩法与内容",
+    "mention_count": 7,
+    "share_pct": 4.22,
+    "avg_severity": 0.5696
+  },
+  {
+    "appid": "1172470",
+    "language": "english",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 37,
+    "share_pct": 22.29,
+    "avg_severity": 0.4145
+  },
+  {
+    "appid": "1172470",
+    "language": "english",
+    "aspect_name": "运营与定价",
+    "mention_count": 10,
+    "share_pct": 6.02,
+    "avg_severity": 0.4467
+  },
+  {
+    "appid": "1172470",
+    "language": "schinese",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 3,
+    "share_pct": 3.26,
+    "avg_severity": 0.3
+  },
+  {
+    "appid": "1172470",
+    "language": "schinese",
+    "aspect_name": "性能优化",
+    "mention_count": 19,
+    "share_pct": 20.65,
+    "avg_severity": 0.2427
+  },
+  {
+    "appid": "1172470",
+    "language": "schinese",
+    "aspect_name": "数值与平衡",
+    "mention_count": 4,
+    "share_pct": 4.35,
+    "avg_severity": 0.4241
+  },
+  {
+    "appid": "1172470",
+    "language": "schinese",
+    "aspect_name": "玩法与内容",
+    "mention_count": 6,
+    "share_pct": 6.52,
+    "avg_severity": 0.3307
+  },
+  {
+    "appid": "1172470",
+    "language": "schinese",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 47,
+    "share_pct": 51.09,
+    "avg_severity": 0.293
+  },
+  {
+    "appid": "1172470",
+    "language": "schinese",
+    "aspect_name": "运营与定价",
+    "mention_count": 13,
+    "share_pct": 14.13,
+    "avg_severity": 0.2543
+  },
+  {
+    "appid": "1174180",
+    "language": "ALL",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 63,
+    "share_pct": 17.6,
+    "avg_severity": 0.5095
+  },
+  {
+    "appid": "1174180",
+    "language": "ALL",
+    "aspect_name": "性能优化",
+    "mention_count": 83,
+    "share_pct": 23.18,
+    "avg_severity": 0.4361
+  },
+  {
+    "appid": "1174180",
+    "language": "ALL",
+    "aspect_name": "数值与平衡",
+    "mention_count": 18,
+    "share_pct": 5.03,
+    "avg_severity": 0.6523
+  },
+  {
+    "appid": "1174180",
+    "language": "ALL",
+    "aspect_name": "玩法与内容",
+    "mention_count": 64,
+    "share_pct": 17.88,
+    "avg_severity": 0.4992
+  },
+  {
+    "appid": "1174180",
+    "language": "ALL",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 99,
+    "share_pct": 27.65,
+    "avg_severity": 0.3655
+  },
+  {
+    "appid": "1174180",
+    "language": "ALL",
+    "aspect_name": "运营与定价",
+    "mention_count": 31,
+    "share_pct": 8.66,
+    "avg_severity": 0.3199
+  },
+  {
+    "appid": "1174180",
+    "language": "japanese",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 30,
+    "share_pct": 48.39,
+    "avg_severity": 0.3937
+  },
+  {
+    "appid": "1174180",
+    "language": "japanese",
+    "aspect_name": "性能优化",
+    "mention_count": 11,
+    "share_pct": 17.74,
+    "avg_severity": 0.6103
+  },
+  {
+    "appid": "1174180",
+    "language": "japanese",
+    "aspect_name": "数值与平衡",
+    "mention_count": 4,
+    "share_pct": 6.45,
+    "avg_severity": 0.7
+  },
+  {
+    "appid": "1174180",
+    "language": "japanese",
+    "aspect_name": "玩法与内容",
+    "mention_count": 5,
+    "share_pct": 8.06,
+    "avg_severity": 0.739
+  },
+  {
+    "appid": "1174180",
+    "language": "japanese",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 10,
+    "share_pct": 16.13,
+    "avg_severity": 0.5871
+  },
+  {
+    "appid": "1174180",
+    "language": "japanese",
+    "aspect_name": "运营与定价",
+    "mention_count": 2,
+    "share_pct": 3.23,
+    "avg_severity": 0.375
+  },
+  {
+    "appid": "1174180",
+    "language": "schinese",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 32,
+    "share_pct": 11.35,
+    "avg_severity": 0.6027
+  },
+  {
+    "appid": "1174180",
+    "language": "schinese",
+    "aspect_name": "性能优化",
+    "mention_count": 69,
+    "share_pct": 24.47,
+    "avg_severity": 0.4064
+  },
+  {
+    "appid": "1174180",
+    "language": "schinese",
+    "aspect_name": "数值与平衡",
+    "mention_count": 7,
+    "share_pct": 2.48,
+    "avg_severity": 0.634
+  },
+  {
+    "appid": "1174180",
+    "language": "schinese",
+    "aspect_name": "玩法与内容",
+    "mention_count": 56,
+    "share_pct": 19.86,
+    "avg_severity": 0.4604
+  },
+  {
+    "appid": "1174180",
+    "language": "schinese",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 89,
+    "share_pct": 31.56,
+    "avg_severity": 0.3406
+  },
+  {
+    "appid": "1174180",
+    "language": "schinese",
+    "aspect_name": "运营与定价",
+    "mention_count": 29,
+    "share_pct": 10.28,
+    "avg_severity": 0.3161
+  },
+  {
+    "appid": "1203220",
+    "language": "ALL",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 207,
+    "share_pct": 4.09,
+    "avg_severity": 0.2084
+  },
+  {
+    "appid": "1203220",
+    "language": "ALL",
+    "aspect_name": "性能优化",
+    "mention_count": 1095,
+    "share_pct": 21.65,
+    "avg_severity": 0.2837
+  },
+  {
+    "appid": "1203220",
+    "language": "ALL",
+    "aspect_name": "数值与平衡",
+    "mention_count": 423,
+    "share_pct": 8.36,
+    "avg_severity": 0.4132
+  },
+  {
+    "appid": "1203220",
+    "language": "ALL",
+    "aspect_name": "玩法与内容",
+    "mention_count": 305,
+    "share_pct": 6.03,
+    "avg_severity": 0.2561
+  },
+  {
+    "appid": "1203220",
+    "language": "ALL",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 1996,
+    "share_pct": 39.47,
+    "avg_severity": 0.2885
+  },
+  {
+    "appid": "1203220",
+    "language": "ALL",
+    "aspect_name": "运营与定价",
+    "mention_count": 1031,
+    "share_pct": 20.39,
+    "avg_severity": 0.2979
+  },
+  {
+    "appid": "1203220",
+    "language": "english",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 11,
+    "share_pct": 3.16,
+    "avg_severity": 0.464
+  },
+  {
+    "appid": "1203220",
+    "language": "english",
+    "aspect_name": "性能优化",
+    "mention_count": 52,
+    "share_pct": 14.94,
+    "avg_severity": 0.32
+  },
+  {
+    "appid": "1203220",
+    "language": "english",
+    "aspect_name": "数值与平衡",
+    "mention_count": 167,
+    "share_pct": 47.99,
+    "avg_severity": 0.3786
+  },
+  {
+    "appid": "1203220",
+    "language": "english",
+    "aspect_name": "玩法与内容",
+    "mention_count": 14,
+    "share_pct": 4.02,
+    "avg_severity": 0.5557
+  },
+  {
+    "appid": "1203220",
+    "language": "english",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 77,
+    "share_pct": 22.13,
+    "avg_severity": 0.4509
+  },
+  {
+    "appid": "1203220",
+    "language": "english",
+    "aspect_name": "运营与定价",
+    "mention_count": 27,
+    "share_pct": 7.76,
+    "avg_severity": 0.3319
+  },
+  {
+    "appid": "1203220",
+    "language": "japanese",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 14,
+    "share_pct": 34.15,
+    "avg_severity": 0.216
+  },
+  {
+    "appid": "1203220",
+    "language": "japanese",
+    "aspect_name": "性能优化",
+    "mention_count": 4,
+    "share_pct": 9.76,
+    "avg_severity": 0.3617
+  },
+  {
+    "appid": "1203220",
+    "language": "japanese",
+    "aspect_name": "数值与平衡",
+    "mention_count": 7,
+    "share_pct": 17.07,
+    "avg_severity": 0.4845
+  },
+  {
+    "appid": "1203220",
+    "language": "japanese",
+    "aspect_name": "玩法与内容",
+    "mention_count": 2,
+    "share_pct": 4.88,
+    "avg_severity": 0.6
+  },
+  {
+    "appid": "1203220",
+    "language": "japanese",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 6,
+    "share_pct": 14.63,
+    "avg_severity": 0.5927
+  },
+  {
+    "appid": "1203220",
+    "language": "japanese",
+    "aspect_name": "运营与定价",
+    "mention_count": 8,
+    "share_pct": 19.51,
+    "avg_severity": 0.1658
+  },
+  {
+    "appid": "1203220",
+    "language": "schinese",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 182,
+    "share_pct": 3.9,
+    "avg_severity": 0.1924
+  },
+  {
+    "appid": "1203220",
+    "language": "schinese",
+    "aspect_name": "性能优化",
+    "mention_count": 1039,
+    "share_pct": 22.26,
+    "avg_severity": 0.2816
+  },
+  {
+    "appid": "1203220",
+    "language": "schinese",
+    "aspect_name": "数值与平衡",
+    "mention_count": 249,
+    "share_pct": 5.33,
+    "avg_severity": 0.4344
+  },
+  {
+    "appid": "1203220",
+    "language": "schinese",
+    "aspect_name": "玩法与内容",
+    "mention_count": 289,
+    "share_pct": 6.19,
+    "avg_severity": 0.2392
+  },
+  {
+    "appid": "1203220",
+    "language": "schinese",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 1913,
+    "share_pct": 40.98,
+    "avg_severity": 0.281
+  },
+  {
+    "appid": "1203220",
+    "language": "schinese",
+    "aspect_name": "运营与定价",
+    "mention_count": 996,
+    "share_pct": 21.34,
+    "avg_severity": 0.2981
+  },
+  {
+    "appid": "1245620",
+    "language": "ALL",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 227,
+    "share_pct": 21.42,
+    "avg_severity": 0.3447
+  },
+  {
+    "appid": "1245620",
+    "language": "ALL",
+    "aspect_name": "性能优化",
+    "mention_count": 93,
+    "share_pct": 8.77,
+    "avg_severity": 0.3649
+  },
+  {
+    "appid": "1245620",
+    "language": "ALL",
+    "aspect_name": "数值与平衡",
+    "mention_count": 309,
+    "share_pct": 29.15,
+    "avg_severity": 0.5706
+  },
+  {
+    "appid": "1245620",
+    "language": "ALL",
+    "aspect_name": "玩法与内容",
+    "mention_count": 162,
+    "share_pct": 15.28,
+    "avg_severity": 0.5525
+  },
+  {
+    "appid": "1245620",
+    "language": "ALL",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 129,
+    "share_pct": 12.17,
+    "avg_severity": 0.2974
+  },
+  {
+    "appid": "1245620",
+    "language": "ALL",
+    "aspect_name": "运营与定价",
+    "mention_count": 140,
+    "share_pct": 13.21,
+    "avg_severity": 0.4405
+  },
+  {
+    "appid": "1245620",
+    "language": "english",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 4,
+    "share_pct": 2.3,
+    "avg_severity": 0.9289
+  },
+  {
+    "appid": "1245620",
+    "language": "english",
+    "aspect_name": "性能优化",
+    "mention_count": 11,
+    "share_pct": 6.32,
+    "avg_severity": 0.3005
+  },
+  {
+    "appid": "1245620",
+    "language": "english",
+    "aspect_name": "数值与平衡",
+    "mention_count": 121,
+    "share_pct": 69.54,
+    "avg_severity": 0.4862
+  },
+  {
+    "appid": "1245620",
+    "language": "english",
+    "aspect_name": "玩法与内容",
+    "mention_count": 8,
+    "share_pct": 4.6,
+    "avg_severity": 0.7554
+  },
+  {
+    "appid": "1245620",
+    "language": "english",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 6,
+    "share_pct": 3.45,
+    "avg_severity": 0.2587
+  },
+  {
+    "appid": "1245620",
+    "language": "english",
+    "aspect_name": "运营与定价",
+    "mention_count": 24,
+    "share_pct": 13.79,
+    "avg_severity": 0.5616
+  },
+  {
+    "appid": "1245620",
+    "language": "japanese",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 158,
+    "share_pct": 49.22,
+    "avg_severity": 0.3167
+  },
+  {
+    "appid": "1245620",
+    "language": "japanese",
+    "aspect_name": "性能优化",
+    "mention_count": 11,
+    "share_pct": 3.43,
+    "avg_severity": 0.5092
+  },
+  {
+    "appid": "1245620",
+    "language": "japanese",
+    "aspect_name": "数值与平衡",
+    "mention_count": 78,
+    "share_pct": 24.3,
+    "avg_severity": 0.6564
+  },
+  {
+    "appid": "1245620",
+    "language": "japanese",
+    "aspect_name": "玩法与内容",
+    "mention_count": 33,
+    "share_pct": 10.28,
+    "avg_severity": 0.7061
+  },
+  {
+    "appid": "1245620",
+    "language": "japanese",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 3,
+    "share_pct": 0.93,
+    "avg_severity": 0.6488
+  },
+  {
+    "appid": "1245620",
+    "language": "japanese",
+    "aspect_name": "运营与定价",
+    "mention_count": 38,
+    "share_pct": 11.84,
+    "avg_severity": 0.5843
+  },
+  {
+    "appid": "1245620",
+    "language": "koreana",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 4,
+    "share_pct": 11.76,
+    "avg_severity": 0.375
+  },
+  {
+    "appid": "1245620",
+    "language": "koreana",
+    "aspect_name": "性能优化",
+    "mention_count": 1,
+    "share_pct": 2.94,
+    "avg_severity": 0.9738
+  },
+  {
+    "appid": "1245620",
+    "language": "koreana",
+    "aspect_name": "数值与平衡",
+    "mention_count": 2,
+    "share_pct": 5.88,
+    "avg_severity": 0.6706
+  },
+  {
+    "appid": "1245620",
+    "language": "koreana",
+    "aspect_name": "玩法与内容",
+    "mention_count": 1,
+    "share_pct": 2.94,
+    "avg_severity": 0.6
+  },
+  {
+    "appid": "1245620",
+    "language": "koreana",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 18,
+    "share_pct": 52.94,
+    "avg_severity": 0.2838
+  },
+  {
+    "appid": "1245620",
+    "language": "koreana",
+    "aspect_name": "运营与定价",
+    "mention_count": 8,
+    "share_pct": 23.53,
+    "avg_severity": 0.2719
+  },
+  {
+    "appid": "1245620",
+    "language": "schinese",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 54,
+    "share_pct": 11.09,
+    "avg_severity": 0.3948
+  },
+  {
+    "appid": "1245620",
+    "language": "schinese",
+    "aspect_name": "性能优化",
+    "mention_count": 62,
+    "share_pct": 12.73,
+    "avg_severity": 0.3583
+  },
+  {
+    "appid": "1245620",
+    "language": "schinese",
+    "aspect_name": "数值与平衡",
+    "mention_count": 104,
+    "share_pct": 21.36,
+    "avg_severity": 0.6067
+  },
+  {
+    "appid": "1245620",
+    "language": "schinese",
+    "aspect_name": "玩法与内容",
+    "mention_count": 113,
+    "share_pct": 23.2,
+    "avg_severity": 0.5101
+  },
+  {
+    "appid": "1245620",
+    "language": "schinese",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 93,
+    "share_pct": 19.1,
+    "avg_severity": 0.2929
+  },
+  {
+    "appid": "1245620",
+    "language": "schinese",
+    "aspect_name": "运营与定价",
+    "mention_count": 61,
+    "share_pct": 12.53,
+    "avg_severity": 0.3568
+  },
+  {
+    "appid": "1245620",
+    "language": "tchinese",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 7,
+    "share_pct": 15.91,
+    "avg_severity": 0.2391
+  },
+  {
+    "appid": "1245620",
+    "language": "tchinese",
+    "aspect_name": "性能优化",
+    "mention_count": 8,
+    "share_pct": 18.18,
+    "avg_severity": 0.2306
+  },
+  {
+    "appid": "1245620",
+    "language": "tchinese",
+    "aspect_name": "数值与平衡",
+    "mention_count": 4,
+    "share_pct": 9.09,
+    "avg_severity": 0.4589
+  },
+  {
+    "appid": "1245620",
+    "language": "tchinese",
+    "aspect_name": "玩法与内容",
+    "mention_count": 7,
+    "share_pct": 15.91,
+    "avg_severity": 0.2731
+  },
+  {
+    "appid": "1245620",
+    "language": "tchinese",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 9,
+    "share_pct": 20.45,
+    "avg_severity": 0.2797
+  },
+  {
+    "appid": "1245620",
+    "language": "tchinese",
+    "aspect_name": "运营与定价",
+    "mention_count": 9,
+    "share_pct": 20.45,
+    "avg_severity": 0.2272
+  },
+  {
+    "appid": "1366540",
+    "language": "ALL",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 22,
+    "share_pct": 11.06,
+    "avg_severity": 0.3253
+  },
+  {
+    "appid": "1366540",
+    "language": "ALL",
+    "aspect_name": "性能优化",
+    "mention_count": 31,
+    "share_pct": 15.58,
+    "avg_severity": 0.4952
+  },
+  {
+    "appid": "1366540",
+    "language": "ALL",
+    "aspect_name": "数值与平衡",
+    "mention_count": 51,
+    "share_pct": 25.63,
+    "avg_severity": 0.5839
+  },
+  {
+    "appid": "1366540",
+    "language": "ALL",
+    "aspect_name": "玩法与内容",
+    "mention_count": 65,
+    "share_pct": 32.66,
+    "avg_severity": 0.4475
+  },
+  {
+    "appid": "1366540",
+    "language": "ALL",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 20,
+    "share_pct": 10.05,
+    "avg_severity": 0.2606
+  },
+  {
+    "appid": "1366540",
+    "language": "ALL",
+    "aspect_name": "运营与定价",
+    "mention_count": 10,
+    "share_pct": 5.03,
+    "avg_severity": 0.3675
+  },
+  {
+    "appid": "1366540",
+    "language": "english",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 2,
+    "share_pct": 2.86,
+    "avg_severity": 0.6666
+  },
+  {
+    "appid": "1366540",
+    "language": "english",
+    "aspect_name": "性能优化",
+    "mention_count": 8,
+    "share_pct": 11.43,
+    "avg_severity": 0.6225
+  },
+  {
+    "appid": "1366540",
+    "language": "english",
+    "aspect_name": "数值与平衡",
+    "mention_count": 43,
+    "share_pct": 61.43,
+    "avg_severity": 0.5623
+  },
+  {
+    "appid": "1366540",
+    "language": "english",
+    "aspect_name": "玩法与内容",
+    "mention_count": 15,
+    "share_pct": 21.43,
+    "avg_severity": 0.645
+  },
+  {
+    "appid": "1366540",
+    "language": "english",
+    "aspect_name": "运营与定价",
+    "mention_count": 2,
+    "share_pct": 2.86,
+    "avg_severity": 0.5575
+  },
+  {
+    "appid": "1366540",
+    "language": "schinese",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 12,
+    "share_pct": 10.0,
+    "avg_severity": 0.1936
+  },
+  {
+    "appid": "1366540",
+    "language": "schinese",
+    "aspect_name": "性能优化",
+    "mention_count": 22,
+    "share_pct": 18.33,
+    "avg_severity": 0.4489
+  },
+  {
+    "appid": "1366540",
+    "language": "schinese",
+    "aspect_name": "数值与平衡",
+    "mention_count": 8,
+    "share_pct": 6.67,
+    "avg_severity": 0.7
+  },
+  {
+    "appid": "1366540",
+    "language": "schinese",
+    "aspect_name": "玩法与内容",
+    "mention_count": 50,
+    "share_pct": 41.67,
+    "avg_severity": 0.3883
+  },
+  {
+    "appid": "1366540",
+    "language": "schinese",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 20,
+    "share_pct": 16.67,
+    "avg_severity": 0.2606
+  },
+  {
+    "appid": "1366540",
+    "language": "schinese",
+    "aspect_name": "运营与定价",
+    "mention_count": 8,
+    "share_pct": 6.67,
+    "avg_severity": 0.32
+  },
+  {
+    "appid": "1468810",
+    "language": "ALL",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 148,
+    "share_pct": 6.5,
+    "avg_severity": 0.4383
+  },
+  {
+    "appid": "1468810",
+    "language": "ALL",
+    "aspect_name": "性能优化",
+    "mention_count": 452,
+    "share_pct": 19.86,
+    "avg_severity": 0.3437
+  },
+  {
+    "appid": "1468810",
+    "language": "ALL",
+    "aspect_name": "数值与平衡",
+    "mention_count": 305,
+    "share_pct": 13.4,
+    "avg_severity": 0.4188
+  },
+  {
+    "appid": "1468810",
+    "language": "ALL",
+    "aspect_name": "玩法与内容",
+    "mention_count": 850,
+    "share_pct": 37.35,
+    "avg_severity": 0.4977
+  },
+  {
+    "appid": "1468810",
+    "language": "ALL",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 272,
+    "share_pct": 11.95,
+    "avg_severity": 0.237
+  },
+  {
+    "appid": "1468810",
+    "language": "ALL",
+    "aspect_name": "运营与定价",
+    "mention_count": 249,
+    "share_pct": 10.94,
+    "avg_severity": 0.3637
+  },
+  {
+    "appid": "1468810",
+    "language": "english",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 19,
+    "share_pct": 4.97,
+    "avg_severity": 0.4879
+  },
+  {
+    "appid": "1468810",
+    "language": "english",
+    "aspect_name": "性能优化",
+    "mention_count": 56,
+    "share_pct": 14.66,
+    "avg_severity": 0.323
+  },
+  {
+    "appid": "1468810",
+    "language": "english",
+    "aspect_name": "数值与平衡",
+    "mention_count": 204,
+    "share_pct": 53.4,
+    "avg_severity": 0.3429
+  },
+  {
+    "appid": "1468810",
+    "language": "english",
+    "aspect_name": "玩法与内容",
+    "mention_count": 62,
+    "share_pct": 16.23,
+    "avg_severity": 0.5084
+  },
+  {
+    "appid": "1468810",
+    "language": "english",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 12,
+    "share_pct": 3.14,
+    "avg_severity": 0.251
+  },
+  {
+    "appid": "1468810",
+    "language": "english",
+    "aspect_name": "运营与定价",
+    "mention_count": 29,
+    "share_pct": 7.59,
+    "avg_severity": 0.3527
+  },
+  {
+    "appid": "1468810",
+    "language": "schinese",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 126,
+    "share_pct": 6.7,
+    "avg_severity": 0.4375
+  },
+  {
+    "appid": "1468810",
+    "language": "schinese",
+    "aspect_name": "性能优化",
+    "mention_count": 396,
+    "share_pct": 21.06,
+    "avg_severity": 0.3467
+  },
+  {
+    "appid": "1468810",
+    "language": "schinese",
+    "aspect_name": "数值与平衡",
+    "mention_count": 101,
+    "share_pct": 5.37,
+    "avg_severity": 0.5719
+  },
+  {
+    "appid": "1468810",
+    "language": "schinese",
+    "aspect_name": "玩法与内容",
+    "mention_count": 785,
+    "share_pct": 41.76,
+    "avg_severity": 0.4968
+  },
+  {
+    "appid": "1468810",
+    "language": "schinese",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 260,
+    "share_pct": 13.83,
+    "avg_severity": 0.2364
+  },
+  {
+    "appid": "1468810",
+    "language": "schinese",
+    "aspect_name": "运营与定价",
+    "mention_count": 212,
+    "share_pct": 11.28,
+    "avg_severity": 0.3714
+  },
+  {
+    "appid": "1517290",
+    "language": "ALL",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 219,
+    "share_pct": 8.61,
+    "avg_severity": 0.2815
+  },
+  {
+    "appid": "1517290",
+    "language": "ALL",
+    "aspect_name": "性能优化",
+    "mention_count": 463,
+    "share_pct": 18.21,
+    "avg_severity": 0.3942
+  },
+  {
+    "appid": "1517290",
+    "language": "ALL",
+    "aspect_name": "数值与平衡",
+    "mention_count": 263,
+    "share_pct": 10.34,
+    "avg_severity": 0.4772
+  },
+  {
+    "appid": "1517290",
+    "language": "ALL",
+    "aspect_name": "玩法与内容",
+    "mention_count": 234,
+    "share_pct": 9.2,
+    "avg_severity": 0.431
+  },
+  {
+    "appid": "1517290",
+    "language": "ALL",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 1147,
+    "share_pct": 45.1,
+    "avg_severity": 0.3789
+  },
+  {
+    "appid": "1517290",
+    "language": "ALL",
+    "aspect_name": "运营与定价",
+    "mention_count": 217,
+    "share_pct": 8.53,
+    "avg_severity": 0.4118
+  },
+  {
+    "appid": "1517290",
+    "language": "english",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 3,
+    "share_pct": 0.91,
+    "avg_severity": 0.3806
+  },
+  {
+    "appid": "1517290",
+    "language": "english",
+    "aspect_name": "性能优化",
+    "mention_count": 44,
+    "share_pct": 13.41,
+    "avg_severity": 0.5124
+  },
+  {
+    "appid": "1517290",
+    "language": "english",
+    "aspect_name": "数值与平衡",
+    "mention_count": 193,
+    "share_pct": 58.84,
+    "avg_severity": 0.4517
+  },
+  {
+    "appid": "1517290",
+    "language": "english",
+    "aspect_name": "玩法与内容",
+    "mention_count": 32,
+    "share_pct": 9.76,
+    "avg_severity": 0.7666
+  },
+  {
+    "appid": "1517290",
+    "language": "english",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 36,
+    "share_pct": 10.98,
+    "avg_severity": 0.6402
+  },
+  {
+    "appid": "1517290",
+    "language": "english",
+    "aspect_name": "运营与定价",
+    "mention_count": 20,
+    "share_pct": 6.1,
+    "avg_severity": 0.5759
+  },
+  {
+    "appid": "1517290",
+    "language": "japanese",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 160,
+    "share_pct": 62.5,
+    "avg_severity": 0.2709
+  },
+  {
+    "appid": "1517290",
+    "language": "japanese",
+    "aspect_name": "性能优化",
+    "mention_count": 24,
+    "share_pct": 9.38,
+    "avg_severity": 0.557
+  },
+  {
+    "appid": "1517290",
+    "language": "japanese",
+    "aspect_name": "数值与平衡",
+    "mention_count": 23,
+    "share_pct": 8.98,
+    "avg_severity": 0.5587
+  },
+  {
+    "appid": "1517290",
+    "language": "japanese",
+    "aspect_name": "玩法与内容",
+    "mention_count": 5,
+    "share_pct": 1.95,
+    "avg_severity": 0.5584
+  },
+  {
+    "appid": "1517290",
+    "language": "japanese",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 37,
+    "share_pct": 14.45,
+    "avg_severity": 0.5878
+  },
+  {
+    "appid": "1517290",
+    "language": "japanese",
+    "aspect_name": "运营与定价",
+    "mention_count": 7,
+    "share_pct": 2.73,
+    "avg_severity": 0.6055
+  },
+  {
+    "appid": "1517290",
+    "language": "schinese",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 56,
+    "share_pct": 2.86,
+    "avg_severity": 0.3065
+  },
+  {
+    "appid": "1517290",
+    "language": "schinese",
+    "aspect_name": "性能优化",
+    "mention_count": 395,
+    "share_pct": 20.16,
+    "avg_severity": 0.3712
+  },
+  {
+    "appid": "1517290",
+    "language": "schinese",
+    "aspect_name": "数值与平衡",
+    "mention_count": 47,
+    "share_pct": 2.4,
+    "avg_severity": 0.5422
+  },
+  {
+    "appid": "1517290",
+    "language": "schinese",
+    "aspect_name": "玩法与内容",
+    "mention_count": 197,
+    "share_pct": 10.06,
+    "avg_severity": 0.3733
+  },
+  {
+    "appid": "1517290",
+    "language": "schinese",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 1074,
+    "share_pct": 54.82,
+    "avg_severity": 0.3629
+  },
+  {
+    "appid": "1517290",
+    "language": "schinese",
+    "aspect_name": "运营与定价",
+    "mention_count": 190,
+    "share_pct": 9.7,
+    "avg_severity": 0.3874
+  },
+  {
+    "appid": "1623730",
+    "language": "ALL",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 178,
+    "share_pct": 22.62,
+    "avg_severity": 0.3515
+  },
+  {
+    "appid": "1623730",
+    "language": "ALL",
+    "aspect_name": "性能优化",
+    "mention_count": 197,
+    "share_pct": 25.03,
+    "avg_severity": 0.4028
+  },
+  {
+    "appid": "1623730",
+    "language": "ALL",
+    "aspect_name": "数值与平衡",
+    "mention_count": 115,
+    "share_pct": 14.61,
+    "avg_severity": 0.5829
+  },
+  {
+    "appid": "1623730",
+    "language": "ALL",
+    "aspect_name": "玩法与内容",
+    "mention_count": 115,
+    "share_pct": 14.61,
+    "avg_severity": 0.5399
+  },
+  {
+    "appid": "1623730",
+    "language": "ALL",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 142,
+    "share_pct": 18.04,
+    "avg_severity": 0.3733
+  },
+  {
+    "appid": "1623730",
+    "language": "ALL",
+    "aspect_name": "运营与定价",
+    "mention_count": 40,
+    "share_pct": 5.08,
+    "avg_severity": 0.3298
+  },
+  {
+    "appid": "1623730",
+    "language": "english",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 3,
+    "share_pct": 4.48,
+    "avg_severity": 0.8921
+  },
+  {
+    "appid": "1623730",
+    "language": "english",
+    "aspect_name": "性能优化",
+    "mention_count": 11,
+    "share_pct": 16.42,
+    "avg_severity": 0.5076
+  },
+  {
+    "appid": "1623730",
+    "language": "english",
+    "aspect_name": "数值与平衡",
+    "mention_count": 38,
+    "share_pct": 56.72,
+    "avg_severity": 0.5149
+  },
+  {
+    "appid": "1623730",
+    "language": "english",
+    "aspect_name": "玩法与内容",
+    "mention_count": 12,
+    "share_pct": 17.91,
+    "avg_severity": 0.7916
+  },
+  {
+    "appid": "1623730",
+    "language": "english",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 2,
+    "share_pct": 2.99,
+    "avg_severity": 0.6775
+  },
+  {
+    "appid": "1623730",
+    "language": "english",
+    "aspect_name": "运营与定价",
+    "mention_count": 1,
+    "share_pct": 1.49,
+    "avg_severity": 0.79
+  },
+  {
+    "appid": "1623730",
+    "language": "japanese",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 131,
+    "share_pct": 65.83,
+    "avg_severity": 0.3912
+  },
+  {
+    "appid": "1623730",
+    "language": "japanese",
+    "aspect_name": "性能优化",
+    "mention_count": 17,
+    "share_pct": 8.54,
+    "avg_severity": 0.5915
+  },
+  {
+    "appid": "1623730",
+    "language": "japanese",
+    "aspect_name": "数值与平衡",
+    "mention_count": 17,
+    "share_pct": 8.54,
+    "avg_severity": 0.6174
+  },
+  {
+    "appid": "1623730",
+    "language": "japanese",
+    "aspect_name": "玩法与内容",
+    "mention_count": 22,
+    "share_pct": 11.06,
+    "avg_severity": 0.6691
+  },
+  {
+    "appid": "1623730",
+    "language": "japanese",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 11,
+    "share_pct": 5.53,
+    "avg_severity": 0.6945
+  },
+  {
+    "appid": "1623730",
+    "language": "japanese",
+    "aspect_name": "运营与定价",
+    "mention_count": 1,
+    "share_pct": 0.5,
+    "avg_severity": 0.4219
+  },
+  {
+    "appid": "1623730",
+    "language": "koreana",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 2,
+    "share_pct": 10.0,
+    "avg_severity": 0.4197
+  },
+  {
+    "appid": "1623730",
+    "language": "koreana",
+    "aspect_name": "性能优化",
+    "mention_count": 1,
+    "share_pct": 5.0,
+    "avg_severity": 0.6
+  },
+  {
+    "appid": "1623730",
+    "language": "koreana",
+    "aspect_name": "玩法与内容",
+    "mention_count": 1,
+    "share_pct": 5.0,
+    "avg_severity": 1.0
+  },
+  {
+    "appid": "1623730",
+    "language": "koreana",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 14,
+    "share_pct": 70.0,
+    "avg_severity": 0.3267
+  },
+  {
+    "appid": "1623730",
+    "language": "koreana",
+    "aspect_name": "运营与定价",
+    "mention_count": 2,
+    "share_pct": 10.0,
+    "avg_severity": 0.2816
+  },
+  {
+    "appid": "1623730",
+    "language": "schinese",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 38,
+    "share_pct": 8.15,
+    "avg_severity": 0.1896
+  },
+  {
+    "appid": "1623730",
+    "language": "schinese",
+    "aspect_name": "性能优化",
+    "mention_count": 158,
+    "share_pct": 33.91,
+    "avg_severity": 0.3785
+  },
+  {
+    "appid": "1623730",
+    "language": "schinese",
+    "aspect_name": "数值与平衡",
+    "mention_count": 57,
+    "share_pct": 12.23,
+    "avg_severity": 0.6251
+  },
+  {
+    "appid": "1623730",
+    "language": "schinese",
+    "aspect_name": "玩法与内容",
+    "mention_count": 75,
+    "share_pct": 16.09,
+    "avg_severity": 0.4752
+  },
+  {
+    "appid": "1623730",
+    "language": "schinese",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 107,
+    "share_pct": 22.96,
+    "avg_severity": 0.3407
+  },
+  {
+    "appid": "1623730",
+    "language": "schinese",
+    "aspect_name": "运营与定价",
+    "mention_count": 31,
+    "share_pct": 6.65,
+    "avg_severity": 0.3249
+  },
+  {
+    "appid": "1623730",
+    "language": "tchinese",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 4,
+    "share_pct": 11.43,
+    "avg_severity": 0.15
+  },
+  {
+    "appid": "1623730",
+    "language": "tchinese",
+    "aspect_name": "性能优化",
+    "mention_count": 10,
+    "share_pct": 28.57,
+    "avg_severity": 0.3314
+  },
+  {
+    "appid": "1623730",
+    "language": "tchinese",
+    "aspect_name": "数值与平衡",
+    "mention_count": 3,
+    "share_pct": 8.57,
+    "avg_severity": 0.4485
+  },
+  {
+    "appid": "1623730",
+    "language": "tchinese",
+    "aspect_name": "玩法与内容",
+    "mention_count": 5,
+    "share_pct": 14.29,
+    "avg_severity": 0.2475
+  },
+  {
+    "appid": "1623730",
+    "language": "tchinese",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 8,
+    "share_pct": 22.86,
+    "avg_severity": 0.3735
+  },
+  {
+    "appid": "1623730",
+    "language": "tchinese",
+    "aspect_name": "运营与定价",
+    "mention_count": 5,
+    "share_pct": 14.29,
+    "avg_severity": 0.2692
+  },
+  {
+    "appid": "1716740",
+    "language": "ALL",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 404,
+    "share_pct": 13.53,
+    "avg_severity": 0.4862
+  },
+  {
+    "appid": "1716740",
+    "language": "ALL",
+    "aspect_name": "性能优化",
+    "mention_count": 640,
+    "share_pct": 21.44,
+    "avg_severity": 0.4865
+  },
+  {
+    "appid": "1716740",
+    "language": "ALL",
+    "aspect_name": "数值与平衡",
+    "mention_count": 349,
+    "share_pct": 11.69,
+    "avg_severity": 0.575
+  },
+  {
+    "appid": "1716740",
+    "language": "ALL",
+    "aspect_name": "玩法与内容",
+    "mention_count": 1210,
+    "share_pct": 40.54,
+    "avg_severity": 0.5621
+  },
+  {
+    "appid": "1716740",
+    "language": "ALL",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 135,
+    "share_pct": 4.52,
+    "avg_severity": 0.2601
+  },
+  {
+    "appid": "1716740",
+    "language": "ALL",
+    "aspect_name": "运营与定价",
+    "mention_count": 247,
+    "share_pct": 8.27,
+    "avg_severity": 0.3714
+  },
+  {
+    "appid": "1716740",
+    "language": "english",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 42,
+    "share_pct": 6.57,
+    "avg_severity": 0.7781
+  },
+  {
+    "appid": "1716740",
+    "language": "english",
+    "aspect_name": "性能优化",
+    "mention_count": 102,
+    "share_pct": 15.96,
+    "avg_severity": 0.6272
+  },
+  {
+    "appid": "1716740",
+    "language": "english",
+    "aspect_name": "数值与平衡",
+    "mention_count": 242,
+    "share_pct": 37.87,
+    "avg_severity": 0.5534
+  },
+  {
+    "appid": "1716740",
+    "language": "english",
+    "aspect_name": "玩法与内容",
+    "mention_count": 219,
+    "share_pct": 34.27,
+    "avg_severity": 0.7672
+  },
+  {
+    "appid": "1716740",
+    "language": "english",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 8,
+    "share_pct": 1.25,
+    "avg_severity": 0.5752
+  },
+  {
+    "appid": "1716740",
+    "language": "english",
+    "aspect_name": "运营与定价",
+    "mention_count": 26,
+    "share_pct": 4.07,
+    "avg_severity": 0.6132
+  },
+  {
+    "appid": "1716740",
+    "language": "japanese",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 187,
+    "share_pct": 52.38,
+    "avg_severity": 0.5201
+  },
+  {
+    "appid": "1716740",
+    "language": "japanese",
+    "aspect_name": "性能优化",
+    "mention_count": 11,
+    "share_pct": 3.08,
+    "avg_severity": 0.7691
+  },
+  {
+    "appid": "1716740",
+    "language": "japanese",
+    "aspect_name": "数值与平衡",
+    "mention_count": 23,
+    "share_pct": 6.44,
+    "avg_severity": 0.7022
+  },
+  {
+    "appid": "1716740",
+    "language": "japanese",
+    "aspect_name": "玩法与内容",
+    "mention_count": 120,
+    "share_pct": 33.61,
+    "avg_severity": 0.7506
+  },
+  {
+    "appid": "1716740",
+    "language": "japanese",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 1,
+    "share_pct": 0.28,
+    "avg_severity": 0.435
+  },
+  {
+    "appid": "1716740",
+    "language": "japanese",
+    "aspect_name": "运营与定价",
+    "mention_count": 15,
+    "share_pct": 4.2,
+    "avg_severity": 0.7279
+  },
+  {
+    "appid": "1716740",
+    "language": "schinese",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 175,
+    "share_pct": 8.8,
+    "avg_severity": 0.3798
+  },
+  {
+    "appid": "1716740",
+    "language": "schinese",
+    "aspect_name": "性能优化",
+    "mention_count": 527,
+    "share_pct": 26.5,
+    "avg_severity": 0.4533
+  },
+  {
+    "appid": "1716740",
+    "language": "schinese",
+    "aspect_name": "数值与平衡",
+    "mention_count": 84,
+    "share_pct": 4.22,
+    "avg_severity": 0.6024
+  },
+  {
+    "appid": "1716740",
+    "language": "schinese",
+    "aspect_name": "玩法与内容",
+    "mention_count": 871,
+    "share_pct": 43.79,
+    "avg_severity": 0.4846
+  },
+  {
+    "appid": "1716740",
+    "language": "schinese",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 126,
+    "share_pct": 6.33,
+    "avg_severity": 0.2387
+  },
+  {
+    "appid": "1716740",
+    "language": "schinese",
+    "aspect_name": "运营与定价",
+    "mention_count": 206,
+    "share_pct": 10.36,
+    "avg_severity": 0.3149
+  },
+  {
+    "appid": "2054970",
+    "language": "ALL",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 295,
+    "share_pct": 12.96,
+    "avg_severity": 0.4371
+  },
+  {
+    "appid": "2054970",
+    "language": "ALL",
+    "aspect_name": "性能优化",
+    "mention_count": 517,
+    "share_pct": 22.72,
+    "avg_severity": 0.4693
+  },
+  {
+    "appid": "2054970",
+    "language": "ALL",
+    "aspect_name": "数值与平衡",
+    "mention_count": 247,
+    "share_pct": 10.85,
+    "avg_severity": 0.617
+  },
+  {
+    "appid": "2054970",
+    "language": "ALL",
+    "aspect_name": "玩法与内容",
+    "mention_count": 724,
+    "share_pct": 31.81,
+    "avg_severity": 0.5604
+  },
+  {
+    "appid": "2054970",
+    "language": "ALL",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 116,
+    "share_pct": 5.1,
+    "avg_severity": 0.2587
+  },
+  {
+    "appid": "2054970",
+    "language": "ALL",
+    "aspect_name": "运营与定价",
+    "mention_count": 377,
+    "share_pct": 16.56,
+    "avg_severity": 0.4711
+  },
+  {
+    "appid": "2054970",
+    "language": "english",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 7,
+    "share_pct": 3.7,
+    "avg_severity": 0.6914
+  },
+  {
+    "appid": "2054970",
+    "language": "english",
+    "aspect_name": "性能优化",
+    "mention_count": 50,
+    "share_pct": 26.46,
+    "avg_severity": 0.5796
+  },
+  {
+    "appid": "2054970",
+    "language": "english",
+    "aspect_name": "数值与平衡",
+    "mention_count": 69,
+    "share_pct": 36.51,
+    "avg_severity": 0.4768
+  },
+  {
+    "appid": "2054970",
+    "language": "english",
+    "aspect_name": "玩法与内容",
+    "mention_count": 35,
+    "share_pct": 18.52,
+    "avg_severity": 0.7495
+  },
+  {
+    "appid": "2054970",
+    "language": "english",
+    "aspect_name": "运营与定价",
+    "mention_count": 28,
+    "share_pct": 14.81,
+    "avg_severity": 0.6787
+  },
+  {
+    "appid": "2054970",
+    "language": "japanese",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 126,
+    "share_pct": 45.99,
+    "avg_severity": 0.4859
+  },
+  {
+    "appid": "2054970",
+    "language": "japanese",
+    "aspect_name": "性能优化",
+    "mention_count": 38,
+    "share_pct": 13.87,
+    "avg_severity": 0.5723
+  },
+  {
+    "appid": "2054970",
+    "language": "japanese",
+    "aspect_name": "数值与平衡",
+    "mention_count": 18,
+    "share_pct": 6.57,
+    "avg_severity": 0.7122
+  },
+  {
+    "appid": "2054970",
+    "language": "japanese",
+    "aspect_name": "玩法与内容",
+    "mention_count": 69,
+    "share_pct": 25.18,
+    "avg_severity": 0.7718
+  },
+  {
+    "appid": "2054970",
+    "language": "japanese",
+    "aspect_name": "运营与定价",
+    "mention_count": 23,
+    "share_pct": 8.39,
+    "avg_severity": 0.6811
+  },
+  {
+    "appid": "2054970",
+    "language": "schinese",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 162,
+    "share_pct": 8.94,
+    "avg_severity": 0.3881
+  },
+  {
+    "appid": "2054970",
+    "language": "schinese",
+    "aspect_name": "性能优化",
+    "mention_count": 429,
+    "share_pct": 23.66,
+    "avg_severity": 0.4473
+  },
+  {
+    "appid": "2054970",
+    "language": "schinese",
+    "aspect_name": "数值与平衡",
+    "mention_count": 160,
+    "share_pct": 8.83,
+    "avg_severity": 0.6668
+  },
+  {
+    "appid": "2054970",
+    "language": "schinese",
+    "aspect_name": "玩法与内容",
+    "mention_count": 620,
+    "share_pct": 34.2,
+    "avg_severity": 0.5262
+  },
+  {
+    "appid": "2054970",
+    "language": "schinese",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 116,
+    "share_pct": 6.4,
+    "avg_severity": 0.2587
+  },
+  {
+    "appid": "2054970",
+    "language": "schinese",
+    "aspect_name": "运营与定价",
+    "mention_count": 326,
+    "share_pct": 17.98,
+    "avg_severity": 0.4384
+  },
+  {
+    "appid": "2246340",
+    "language": "ALL",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 1018,
+    "share_pct": 11.96,
+    "avg_severity": 0.3343
+  },
+  {
+    "appid": "2246340",
+    "language": "ALL",
+    "aspect_name": "性能优化",
+    "mention_count": 2889,
+    "share_pct": 33.94,
+    "avg_severity": 0.4254
+  },
+  {
+    "appid": "2246340",
+    "language": "ALL",
+    "aspect_name": "数值与平衡",
+    "mention_count": 1074,
+    "share_pct": 12.62,
+    "avg_severity": 0.5424
+  },
+  {
+    "appid": "2246340",
+    "language": "ALL",
+    "aspect_name": "玩法与内容",
+    "mention_count": 1214,
+    "share_pct": 14.26,
+    "avg_severity": 0.4256
+  },
+  {
+    "appid": "2246340",
+    "language": "ALL",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 1031,
+    "share_pct": 12.11,
+    "avg_severity": 0.2963
+  },
+  {
+    "appid": "2246340",
+    "language": "ALL",
+    "aspect_name": "运营与定价",
+    "mention_count": 1287,
+    "share_pct": 15.12,
+    "avg_severity": 0.3307
+  },
+  {
+    "appid": "2246340",
+    "language": "english",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 12,
+    "share_pct": 2.45,
+    "avg_severity": 0.6743
+  },
+  {
+    "appid": "2246340",
+    "language": "english",
+    "aspect_name": "性能优化",
+    "mention_count": 169,
+    "share_pct": 34.49,
+    "avg_severity": 0.5506
+  },
+  {
+    "appid": "2246340",
+    "language": "english",
+    "aspect_name": "数值与平衡",
+    "mention_count": 204,
+    "share_pct": 41.63,
+    "avg_severity": 0.4741
+  },
+  {
+    "appid": "2246340",
+    "language": "english",
+    "aspect_name": "玩法与内容",
+    "mention_count": 41,
+    "share_pct": 8.37,
+    "avg_severity": 0.7004
+  },
+  {
+    "appid": "2246340",
+    "language": "english",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 18,
+    "share_pct": 3.67,
+    "avg_severity": 0.4081
+  },
+  {
+    "appid": "2246340",
+    "language": "english",
+    "aspect_name": "运营与定价",
+    "mention_count": 46,
+    "share_pct": 9.39,
+    "avg_severity": 0.6262
+  },
+  {
+    "appid": "2246340",
+    "language": "japanese",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 551,
+    "share_pct": 49.95,
+    "avg_severity": 0.3598
+  },
+  {
+    "appid": "2246340",
+    "language": "japanese",
+    "aspect_name": "性能优化",
+    "mention_count": 272,
+    "share_pct": 24.66,
+    "avg_severity": 0.6095
+  },
+  {
+    "appid": "2246340",
+    "language": "japanese",
+    "aspect_name": "数值与平衡",
+    "mention_count": 161,
+    "share_pct": 14.6,
+    "avg_severity": 0.6715
+  },
+  {
+    "appid": "2246340",
+    "language": "japanese",
+    "aspect_name": "玩法与内容",
+    "mention_count": 78,
+    "share_pct": 7.07,
+    "avg_severity": 0.6877
+  },
+  {
+    "appid": "2246340",
+    "language": "japanese",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 8,
+    "share_pct": 0.73,
+    "avg_severity": 0.4352
+  },
+  {
+    "appid": "2246340",
+    "language": "japanese",
+    "aspect_name": "运营与定价",
+    "mention_count": 33,
+    "share_pct": 2.99,
+    "avg_severity": 0.6123
+  },
+  {
+    "appid": "2246340",
+    "language": "koreana",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 8,
+    "share_pct": 4.68,
+    "avg_severity": 0.5298
+  },
+  {
+    "appid": "2246340",
+    "language": "koreana",
+    "aspect_name": "性能优化",
+    "mention_count": 22,
+    "share_pct": 12.87,
+    "avg_severity": 0.6272
+  },
+  {
+    "appid": "2246340",
+    "language": "koreana",
+    "aspect_name": "数值与平衡",
+    "mention_count": 7,
+    "share_pct": 4.09,
+    "avg_severity": 0.5944
+  },
+  {
+    "appid": "2246340",
+    "language": "koreana",
+    "aspect_name": "玩法与内容",
+    "mention_count": 7,
+    "share_pct": 4.09,
+    "avg_severity": 0.6146
+  },
+  {
+    "appid": "2246340",
+    "language": "koreana",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 96,
+    "share_pct": 56.14,
+    "avg_severity": 0.2733
+  },
+  {
+    "appid": "2246340",
+    "language": "koreana",
+    "aspect_name": "运营与定价",
+    "mention_count": 31,
+    "share_pct": 18.13,
+    "avg_severity": 0.2548
+  },
+  {
+    "appid": "2246340",
+    "language": "schinese",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 405,
+    "share_pct": 6.37,
+    "avg_severity": 0.2855
+  },
+  {
+    "appid": "2246340",
+    "language": "schinese",
+    "aspect_name": "性能优化",
+    "mention_count": 2317,
+    "share_pct": 36.44,
+    "avg_severity": 0.3925
+  },
+  {
+    "appid": "2246340",
+    "language": "schinese",
+    "aspect_name": "数值与平衡",
+    "mention_count": 665,
+    "share_pct": 10.46,
+    "avg_severity": 0.5306
+  },
+  {
+    "appid": "2246340",
+    "language": "schinese",
+    "aspect_name": "玩法与内容",
+    "mention_count": 1031,
+    "share_pct": 16.22,
+    "avg_severity": 0.3983
+  },
+  {
+    "appid": "2246340",
+    "language": "schinese",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 862,
+    "share_pct": 13.56,
+    "avg_severity": 0.2967
+  },
+  {
+    "appid": "2246340",
+    "language": "schinese",
+    "aspect_name": "运营与定价",
+    "mention_count": 1078,
+    "share_pct": 16.96,
+    "avg_severity": 0.3068
+  },
+  {
+    "appid": "2246340",
+    "language": "tchinese",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 42,
+    "share_pct": 10.74,
+    "avg_severity": 0.3358
+  },
+  {
+    "appid": "2246340",
+    "language": "tchinese",
+    "aspect_name": "性能优化",
+    "mention_count": 109,
+    "share_pct": 27.88,
+    "avg_severity": 0.4306
+  },
+  {
+    "appid": "2246340",
+    "language": "tchinese",
+    "aspect_name": "数值与平衡",
+    "mention_count": 37,
+    "share_pct": 9.46,
+    "avg_severity": 0.5592
+  },
+  {
+    "appid": "2246340",
+    "language": "tchinese",
+    "aspect_name": "玩法与内容",
+    "mention_count": 57,
+    "share_pct": 14.58,
+    "avg_severity": 0.3401
+  },
+  {
+    "appid": "2246340",
+    "language": "tchinese",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 47,
+    "share_pct": 12.02,
+    "avg_severity": 0.2703
+  },
+  {
+    "appid": "2246340",
+    "language": "tchinese",
+    "aspect_name": "运营与定价",
+    "mention_count": 99,
+    "share_pct": 25.32,
+    "avg_severity": 0.384
+  },
+  {
+    "appid": "230410",
+    "language": "ALL",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 3,
+    "share_pct": 2.31,
+    "avg_severity": 0.2617
+  },
+  {
+    "appid": "230410",
+    "language": "ALL",
+    "aspect_name": "性能优化",
+    "mention_count": 22,
+    "share_pct": 16.92,
+    "avg_severity": 0.457
+  },
+  {
+    "appid": "230410",
+    "language": "ALL",
+    "aspect_name": "数值与平衡",
+    "mention_count": 37,
+    "share_pct": 28.46,
+    "avg_severity": 0.3579
+  },
+  {
+    "appid": "230410",
+    "language": "ALL",
+    "aspect_name": "玩法与内容",
+    "mention_count": 37,
+    "share_pct": 28.46,
+    "avg_severity": 0.4249
+  },
+  {
+    "appid": "230410",
+    "language": "ALL",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 20,
+    "share_pct": 15.38,
+    "avg_severity": 0.3091
+  },
+  {
+    "appid": "230410",
+    "language": "ALL",
+    "aspect_name": "运营与定价",
+    "mention_count": 11,
+    "share_pct": 8.46,
+    "avg_severity": 0.3166
+  },
+  {
+    "appid": "230410",
+    "language": "english",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 1,
+    "share_pct": 1.22,
+    "avg_severity": 0.285
+  },
+  {
+    "appid": "230410",
+    "language": "english",
+    "aspect_name": "性能优化",
+    "mention_count": 15,
+    "share_pct": 18.29,
+    "avg_severity": 0.4925
+  },
+  {
+    "appid": "230410",
+    "language": "english",
+    "aspect_name": "数值与平衡",
+    "mention_count": 29,
+    "share_pct": 35.37,
+    "avg_severity": 0.3038
+  },
+  {
+    "appid": "230410",
+    "language": "english",
+    "aspect_name": "玩法与内容",
+    "mention_count": 29,
+    "share_pct": 35.37,
+    "avg_severity": 0.4337
+  },
+  {
+    "appid": "230410",
+    "language": "english",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 4,
+    "share_pct": 4.88,
+    "avg_severity": 0.2908
+  },
+  {
+    "appid": "230410",
+    "language": "english",
+    "aspect_name": "运营与定价",
+    "mention_count": 4,
+    "share_pct": 4.88,
+    "avg_severity": 0.3311
+  },
+  {
+    "appid": "230410",
+    "language": "schinese",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 1,
+    "share_pct": 2.13,
+    "avg_severity": 0.15
+  },
+  {
+    "appid": "230410",
+    "language": "schinese",
+    "aspect_name": "性能优化",
+    "mention_count": 7,
+    "share_pct": 14.89,
+    "avg_severity": 0.3808
+  },
+  {
+    "appid": "230410",
+    "language": "schinese",
+    "aspect_name": "数值与平衡",
+    "mention_count": 8,
+    "share_pct": 17.02,
+    "avg_severity": 0.5541
+  },
+  {
+    "appid": "230410",
+    "language": "schinese",
+    "aspect_name": "玩法与内容",
+    "mention_count": 8,
+    "share_pct": 17.02,
+    "avg_severity": 0.3927
+  },
+  {
+    "appid": "230410",
+    "language": "schinese",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 16,
+    "share_pct": 34.04,
+    "avg_severity": 0.3137
+  },
+  {
+    "appid": "230410",
+    "language": "schinese",
+    "aspect_name": "运营与定价",
+    "mention_count": 7,
+    "share_pct": 14.89,
+    "avg_severity": 0.3083
+  },
+  {
+    "appid": "2357570",
+    "language": "ALL",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 3,
+    "share_pct": 5.08,
+    "avg_severity": 0.15
+  },
+  {
+    "appid": "2357570",
+    "language": "ALL",
+    "aspect_name": "性能优化",
+    "mention_count": 5,
+    "share_pct": 8.47,
+    "avg_severity": 0.2015
+  },
+  {
+    "appid": "2357570",
+    "language": "ALL",
+    "aspect_name": "数值与平衡",
+    "mention_count": 39,
+    "share_pct": 66.1,
+    "avg_severity": 0.2613
+  },
+  {
+    "appid": "2357570",
+    "language": "ALL",
+    "aspect_name": "玩法与内容",
+    "mention_count": 3,
+    "share_pct": 5.08,
+    "avg_severity": 0.25
+  },
+  {
+    "appid": "2357570",
+    "language": "ALL",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 6,
+    "share_pct": 10.17,
+    "avg_severity": 0.3641
+  },
+  {
+    "appid": "2357570",
+    "language": "ALL",
+    "aspect_name": "运营与定价",
+    "mention_count": 3,
+    "share_pct": 5.08,
+    "avg_severity": 0.4856
+  },
+  {
+    "appid": "2357570",
+    "language": "english",
+    "aspect_name": "性能优化",
+    "mention_count": 1,
+    "share_pct": 2.17,
+    "avg_severity": 0.4075
+  },
+  {
+    "appid": "2357570",
+    "language": "english",
+    "aspect_name": "数值与平衡",
+    "mention_count": 37,
+    "share_pct": 80.43,
+    "avg_severity": 0.2503
+  },
+  {
+    "appid": "2357570",
+    "language": "english",
+    "aspect_name": "玩法与内容",
+    "mention_count": 1,
+    "share_pct": 2.17,
+    "avg_severity": 0.2938
+  },
+  {
+    "appid": "2357570",
+    "language": "english",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 5,
+    "share_pct": 10.87,
+    "avg_severity": 0.3169
+  },
+  {
+    "appid": "2357570",
+    "language": "english",
+    "aspect_name": "运营与定价",
+    "mention_count": 2,
+    "share_pct": 4.35,
+    "avg_severity": 0.6534
+  },
+  {
+    "appid": "2358720",
+    "language": "ALL",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 98,
+    "share_pct": 13.98,
+    "avg_severity": 0.5389
+  },
+  {
+    "appid": "2358720",
+    "language": "ALL",
+    "aspect_name": "性能优化",
+    "mention_count": 112,
+    "share_pct": 15.98,
+    "avg_severity": 0.5002
+  },
+  {
+    "appid": "2358720",
+    "language": "ALL",
+    "aspect_name": "数值与平衡",
+    "mention_count": 225,
+    "share_pct": 32.1,
+    "avg_severity": 0.6862
+  },
+  {
+    "appid": "2358720",
+    "language": "ALL",
+    "aspect_name": "玩法与内容",
+    "mention_count": 153,
+    "share_pct": 21.83,
+    "avg_severity": 0.566
+  },
+  {
+    "appid": "2358720",
+    "language": "ALL",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 59,
+    "share_pct": 8.42,
+    "avg_severity": 0.3015
+  },
+  {
+    "appid": "2358720",
+    "language": "ALL",
+    "aspect_name": "运营与定价",
+    "mention_count": 54,
+    "share_pct": 7.7,
+    "avg_severity": 0.4171
+  },
+  {
+    "appid": "2358720",
+    "language": "english",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 8,
+    "share_pct": 5.37,
+    "avg_severity": 0.6054
+  },
+  {
+    "appid": "2358720",
+    "language": "english",
+    "aspect_name": "性能优化",
+    "mention_count": 16,
+    "share_pct": 10.74,
+    "avg_severity": 0.5198
+  },
+  {
+    "appid": "2358720",
+    "language": "english",
+    "aspect_name": "数值与平衡",
+    "mention_count": 110,
+    "share_pct": 73.83,
+    "avg_severity": 0.642
+  },
+  {
+    "appid": "2358720",
+    "language": "english",
+    "aspect_name": "玩法与内容",
+    "mention_count": 6,
+    "share_pct": 4.03,
+    "avg_severity": 0.9151
+  },
+  {
+    "appid": "2358720",
+    "language": "english",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 3,
+    "share_pct": 2.01,
+    "avg_severity": 0.15
+  },
+  {
+    "appid": "2358720",
+    "language": "english",
+    "aspect_name": "运营与定价",
+    "mention_count": 6,
+    "share_pct": 4.03,
+    "avg_severity": 0.2786
+  },
+  {
+    "appid": "2358720",
+    "language": "japanese",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 16,
+    "share_pct": 37.21,
+    "avg_severity": 0.4575
+  },
+  {
+    "appid": "2358720",
+    "language": "japanese",
+    "aspect_name": "性能优化",
+    "mention_count": 6,
+    "share_pct": 13.95,
+    "avg_severity": 0.6317
+  },
+  {
+    "appid": "2358720",
+    "language": "japanese",
+    "aspect_name": "数值与平衡",
+    "mention_count": 10,
+    "share_pct": 23.26,
+    "avg_severity": 0.8
+  },
+  {
+    "appid": "2358720",
+    "language": "japanese",
+    "aspect_name": "玩法与内容",
+    "mention_count": 11,
+    "share_pct": 25.58,
+    "avg_severity": 0.7818
+  },
+  {
+    "appid": "2358720",
+    "language": "koreana",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 2,
+    "share_pct": 8.7,
+    "avg_severity": 0.675
+  },
+  {
+    "appid": "2358720",
+    "language": "koreana",
+    "aspect_name": "性能优化",
+    "mention_count": 1,
+    "share_pct": 4.35,
+    "avg_severity": 1.0
+  },
+  {
+    "appid": "2358720",
+    "language": "koreana",
+    "aspect_name": "数值与平衡",
+    "mention_count": 5,
+    "share_pct": 21.74,
+    "avg_severity": 0.506
+  },
+  {
+    "appid": "2358720",
+    "language": "koreana",
+    "aspect_name": "玩法与内容",
+    "mention_count": 1,
+    "share_pct": 4.35,
+    "avg_severity": 0.6
+  },
+  {
+    "appid": "2358720",
+    "language": "koreana",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 11,
+    "share_pct": 47.83,
+    "avg_severity": 0.3675
+  },
+  {
+    "appid": "2358720",
+    "language": "koreana",
+    "aspect_name": "运营与定价",
+    "mention_count": 3,
+    "share_pct": 13.04,
+    "avg_severity": 0.3498
+  },
+  {
+    "appid": "2358720",
+    "language": "schinese",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 63,
+    "share_pct": 14.0,
+    "avg_severity": 0.5565
+  },
+  {
+    "appid": "2358720",
+    "language": "schinese",
+    "aspect_name": "性能优化",
+    "mention_count": 83,
+    "share_pct": 18.44,
+    "avg_severity": 0.4876
+  },
+  {
+    "appid": "2358720",
+    "language": "schinese",
+    "aspect_name": "数值与平衡",
+    "mention_count": 97,
+    "share_pct": 21.56,
+    "avg_severity": 0.7325
+  },
+  {
+    "appid": "2358720",
+    "language": "schinese",
+    "aspect_name": "玩法与内容",
+    "mention_count": 127,
+    "share_pct": 28.22,
+    "avg_severity": 0.5213
+  },
+  {
+    "appid": "2358720",
+    "language": "schinese",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 44,
+    "share_pct": 9.78,
+    "avg_severity": 0.2861
+  },
+  {
+    "appid": "2358720",
+    "language": "schinese",
+    "aspect_name": "运营与定价",
+    "mention_count": 36,
+    "share_pct": 8.0,
+    "avg_severity": 0.4295
+  },
+  {
+    "appid": "2358720",
+    "language": "tchinese",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 9,
+    "share_pct": 25.0,
+    "avg_severity": 0.4709
+  },
+  {
+    "appid": "2358720",
+    "language": "tchinese",
+    "aspect_name": "性能优化",
+    "mention_count": 6,
+    "share_pct": 16.67,
+    "avg_severity": 0.4065
+  },
+  {
+    "appid": "2358720",
+    "language": "tchinese",
+    "aspect_name": "数值与平衡",
+    "mention_count": 3,
+    "share_pct": 8.33,
+    "avg_severity": 0.7333
+  },
+  {
+    "appid": "2358720",
+    "language": "tchinese",
+    "aspect_name": "玩法与内容",
+    "mention_count": 8,
+    "share_pct": 22.22,
+    "avg_severity": 0.7116
+  },
+  {
+    "appid": "2358720",
+    "language": "tchinese",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 1,
+    "share_pct": 2.78,
+    "avg_severity": 0.7063
+  },
+  {
+    "appid": "2358720",
+    "language": "tchinese",
+    "aspect_name": "运营与定价",
+    "mention_count": 9,
+    "share_pct": 25.0,
+    "avg_severity": 0.4823
+  },
+  {
+    "appid": "275850",
+    "language": "ALL",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 60,
+    "share_pct": 14.22,
+    "avg_severity": 0.4668
+  },
+  {
+    "appid": "275850",
+    "language": "ALL",
+    "aspect_name": "性能优化",
+    "mention_count": 137,
+    "share_pct": 32.46,
+    "avg_severity": 0.5113
+  },
+  {
+    "appid": "275850",
+    "language": "ALL",
+    "aspect_name": "数值与平衡",
+    "mention_count": 36,
+    "share_pct": 8.53,
+    "avg_severity": 0.4983
+  },
+  {
+    "appid": "275850",
+    "language": "ALL",
+    "aspect_name": "玩法与内容",
+    "mention_count": 149,
+    "share_pct": 35.31,
+    "avg_severity": 0.6634
+  },
+  {
+    "appid": "275850",
+    "language": "ALL",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 26,
+    "share_pct": 6.16,
+    "avg_severity": 0.3262
+  },
+  {
+    "appid": "275850",
+    "language": "ALL",
+    "aspect_name": "运营与定价",
+    "mention_count": 14,
+    "share_pct": 3.32,
+    "avg_severity": 0.2968
+  },
+  {
+    "appid": "275850",
+    "language": "english",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 2,
+    "share_pct": 2.56,
+    "avg_severity": 0.8
+  },
+  {
+    "appid": "275850",
+    "language": "english",
+    "aspect_name": "性能优化",
+    "mention_count": 24,
+    "share_pct": 30.77,
+    "avg_severity": 0.666
+  },
+  {
+    "appid": "275850",
+    "language": "english",
+    "aspect_name": "数值与平衡",
+    "mention_count": 22,
+    "share_pct": 28.21,
+    "avg_severity": 0.4468
+  },
+  {
+    "appid": "275850",
+    "language": "english",
+    "aspect_name": "玩法与内容",
+    "mention_count": 28,
+    "share_pct": 35.9,
+    "avg_severity": 0.8021
+  },
+  {
+    "appid": "275850",
+    "language": "english",
+    "aspect_name": "运营与定价",
+    "mention_count": 2,
+    "share_pct": 2.56,
+    "avg_severity": 0.15
+  },
+  {
+    "appid": "275850",
+    "language": "japanese",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 48,
+    "share_pct": 55.81,
+    "avg_severity": 0.4581
+  },
+  {
+    "appid": "275850",
+    "language": "japanese",
+    "aspect_name": "性能优化",
+    "mention_count": 8,
+    "share_pct": 9.3,
+    "avg_severity": 0.5598
+  },
+  {
+    "appid": "275850",
+    "language": "japanese",
+    "aspect_name": "数值与平衡",
+    "mention_count": 9,
+    "share_pct": 10.47,
+    "avg_severity": 0.5296
+  },
+  {
+    "appid": "275850",
+    "language": "japanese",
+    "aspect_name": "玩法与内容",
+    "mention_count": 20,
+    "share_pct": 23.26,
+    "avg_severity": 0.7691
+  },
+  {
+    "appid": "275850",
+    "language": "japanese",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 1,
+    "share_pct": 1.16,
+    "avg_severity": 1.0
+  },
+  {
+    "appid": "275850",
+    "language": "schinese",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 10,
+    "share_pct": 3.88,
+    "avg_severity": 0.4419
+  },
+  {
+    "appid": "275850",
+    "language": "schinese",
+    "aspect_name": "性能优化",
+    "mention_count": 105,
+    "share_pct": 40.7,
+    "avg_severity": 0.4722
+  },
+  {
+    "appid": "275850",
+    "language": "schinese",
+    "aspect_name": "数值与平衡",
+    "mention_count": 5,
+    "share_pct": 1.94,
+    "avg_severity": 0.6686
+  },
+  {
+    "appid": "275850",
+    "language": "schinese",
+    "aspect_name": "玩法与内容",
+    "mention_count": 101,
+    "share_pct": 39.15,
+    "avg_severity": 0.604
+  },
+  {
+    "appid": "275850",
+    "language": "schinese",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 25,
+    "share_pct": 9.69,
+    "avg_severity": 0.2993
+  },
+  {
+    "appid": "275850",
+    "language": "schinese",
+    "aspect_name": "运营与定价",
+    "mention_count": 12,
+    "share_pct": 4.65,
+    "avg_severity": 0.3213
+  },
+  {
+    "appid": "292030",
+    "language": "ALL",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 104,
+    "share_pct": 14.05,
+    "avg_severity": 0.5537
+  },
+  {
+    "appid": "292030",
+    "language": "ALL",
+    "aspect_name": "性能优化",
+    "mention_count": 369,
+    "share_pct": 49.86,
+    "avg_severity": 0.4542
+  },
+  {
+    "appid": "292030",
+    "language": "ALL",
+    "aspect_name": "数值与平衡",
+    "mention_count": 28,
+    "share_pct": 3.78,
+    "avg_severity": 0.5984
+  },
+  {
+    "appid": "292030",
+    "language": "ALL",
+    "aspect_name": "玩法与内容",
+    "mention_count": 126,
+    "share_pct": 17.03,
+    "avg_severity": 0.5547
+  },
+  {
+    "appid": "292030",
+    "language": "ALL",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 48,
+    "share_pct": 6.49,
+    "avg_severity": 0.3409
+  },
+  {
+    "appid": "292030",
+    "language": "ALL",
+    "aspect_name": "运营与定价",
+    "mention_count": 65,
+    "share_pct": 8.78,
+    "avg_severity": 0.4635
+  },
+  {
+    "appid": "292030",
+    "language": "english",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 4,
+    "share_pct": 12.9,
+    "avg_severity": 0.6819
+  },
+  {
+    "appid": "292030",
+    "language": "english",
+    "aspect_name": "性能优化",
+    "mention_count": 8,
+    "share_pct": 25.81,
+    "avg_severity": 0.5616
+  },
+  {
+    "appid": "292030",
+    "language": "english",
+    "aspect_name": "数值与平衡",
+    "mention_count": 9,
+    "share_pct": 29.03,
+    "avg_severity": 0.408
+  },
+  {
+    "appid": "292030",
+    "language": "english",
+    "aspect_name": "玩法与内容",
+    "mention_count": 7,
+    "share_pct": 22.58,
+    "avg_severity": 0.7929
+  },
+  {
+    "appid": "292030",
+    "language": "english",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 2,
+    "share_pct": 6.45,
+    "avg_severity": 0.93
+  },
+  {
+    "appid": "292030",
+    "language": "english",
+    "aspect_name": "运营与定价",
+    "mention_count": 1,
+    "share_pct": 3.23,
+    "avg_severity": 0.8688
+  },
+  {
+    "appid": "292030",
+    "language": "japanese",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 30,
+    "share_pct": 48.39,
+    "avg_severity": 0.5209
+  },
+  {
+    "appid": "292030",
+    "language": "japanese",
+    "aspect_name": "性能优化",
+    "mention_count": 11,
+    "share_pct": 17.74,
+    "avg_severity": 0.6043
+  },
+  {
+    "appid": "292030",
+    "language": "japanese",
+    "aspect_name": "数值与平衡",
+    "mention_count": 3,
+    "share_pct": 4.84,
+    "avg_severity": 0.8667
+  },
+  {
+    "appid": "292030",
+    "language": "japanese",
+    "aspect_name": "玩法与内容",
+    "mention_count": 11,
+    "share_pct": 17.74,
+    "avg_severity": 0.8398
+  },
+  {
+    "appid": "292030",
+    "language": "japanese",
+    "aspect_name": "运营与定价",
+    "mention_count": 7,
+    "share_pct": 11.29,
+    "avg_severity": 0.7143
+  },
+  {
+    "appid": "292030",
+    "language": "schinese",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 70,
+    "share_pct": 10.82,
+    "avg_severity": 0.5605
+  },
+  {
+    "appid": "292030",
+    "language": "schinese",
+    "aspect_name": "性能优化",
+    "mention_count": 350,
+    "share_pct": 54.1,
+    "avg_severity": 0.4471
+  },
+  {
+    "appid": "292030",
+    "language": "schinese",
+    "aspect_name": "数值与平衡",
+    "mention_count": 16,
+    "share_pct": 2.47,
+    "avg_severity": 0.6553
+  },
+  {
+    "appid": "292030",
+    "language": "schinese",
+    "aspect_name": "玩法与内容",
+    "mention_count": 108,
+    "share_pct": 16.69,
+    "avg_severity": 0.5103
+  },
+  {
+    "appid": "292030",
+    "language": "schinese",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 46,
+    "share_pct": 7.11,
+    "avg_severity": 0.3153
+  },
+  {
+    "appid": "292030",
+    "language": "schinese",
+    "aspect_name": "运营与定价",
+    "mention_count": 57,
+    "share_pct": 8.81,
+    "avg_severity": 0.4256
+  },
+  {
+    "appid": "367520",
+    "language": "ALL",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 45,
+    "share_pct": 16.92,
+    "avg_severity": 0.3902
+  },
+  {
+    "appid": "367520",
+    "language": "ALL",
+    "aspect_name": "性能优化",
+    "mention_count": 21,
+    "share_pct": 7.89,
+    "avg_severity": 0.2275
+  },
+  {
+    "appid": "367520",
+    "language": "ALL",
+    "aspect_name": "数值与平衡",
+    "mention_count": 88,
+    "share_pct": 33.08,
+    "avg_severity": 0.5286
+  },
+  {
+    "appid": "367520",
+    "language": "ALL",
+    "aspect_name": "玩法与内容",
+    "mention_count": 54,
+    "share_pct": 20.3,
+    "avg_severity": 0.4977
+  },
+  {
+    "appid": "367520",
+    "language": "ALL",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 29,
+    "share_pct": 10.9,
+    "avg_severity": 0.2089
+  },
+  {
+    "appid": "367520",
+    "language": "ALL",
+    "aspect_name": "运营与定价",
+    "mention_count": 29,
+    "share_pct": 10.9,
+    "avg_severity": 0.2199
+  },
+  {
+    "appid": "367520",
+    "language": "english",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 3,
+    "share_pct": 7.32,
+    "avg_severity": 0.8087
+  },
+  {
+    "appid": "367520",
+    "language": "english",
+    "aspect_name": "性能优化",
+    "mention_count": 1,
+    "share_pct": 2.44,
+    "avg_severity": 0.15
+  },
+  {
+    "appid": "367520",
+    "language": "english",
+    "aspect_name": "数值与平衡",
+    "mention_count": 32,
+    "share_pct": 78.05,
+    "avg_severity": 0.3154
+  },
+  {
+    "appid": "367520",
+    "language": "english",
+    "aspect_name": "玩法与内容",
+    "mention_count": 1,
+    "share_pct": 2.44,
+    "avg_severity": 0.6763
+  },
+  {
+    "appid": "367520",
+    "language": "english",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 1,
+    "share_pct": 2.44,
+    "avg_severity": 0.15
+  },
+  {
+    "appid": "367520",
+    "language": "english",
+    "aspect_name": "运营与定价",
+    "mention_count": 3,
+    "share_pct": 7.32,
+    "avg_severity": 0.1979
+  },
+  {
+    "appid": "367520",
+    "language": "japanese",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 16,
+    "share_pct": 50.0,
+    "avg_severity": 0.4713
+  },
+  {
+    "appid": "367520",
+    "language": "japanese",
+    "aspect_name": "数值与平衡",
+    "mention_count": 10,
+    "share_pct": 31.25,
+    "avg_severity": 0.7999
+  },
+  {
+    "appid": "367520",
+    "language": "japanese",
+    "aspect_name": "玩法与内容",
+    "mention_count": 6,
+    "share_pct": 18.75,
+    "avg_severity": 0.7333
+  },
+  {
+    "appid": "367520",
+    "language": "schinese",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 26,
+    "share_pct": 13.47,
+    "avg_severity": 0.292
+  },
+  {
+    "appid": "367520",
+    "language": "schinese",
+    "aspect_name": "性能优化",
+    "mention_count": 20,
+    "share_pct": 10.36,
+    "avg_severity": 0.2314
+  },
+  {
+    "appid": "367520",
+    "language": "schinese",
+    "aspect_name": "数值与平衡",
+    "mention_count": 46,
+    "share_pct": 23.83,
+    "avg_severity": 0.618
+  },
+  {
+    "appid": "367520",
+    "language": "schinese",
+    "aspect_name": "玩法与内容",
+    "mention_count": 47,
+    "share_pct": 24.35,
+    "avg_severity": 0.4638
+  },
+  {
+    "appid": "367520",
+    "language": "schinese",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 28,
+    "share_pct": 14.51,
+    "avg_severity": 0.211
+  },
+  {
+    "appid": "367520",
+    "language": "schinese",
+    "aspect_name": "运营与定价",
+    "mention_count": 26,
+    "share_pct": 13.47,
+    "avg_severity": 0.2225
+  },
+  {
+    "appid": "413150",
+    "language": "ALL",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 12,
+    "share_pct": 15.19,
+    "avg_severity": 0.422
+  },
+  {
+    "appid": "413150",
+    "language": "ALL",
+    "aspect_name": "性能优化",
+    "mention_count": 11,
+    "share_pct": 13.92,
+    "avg_severity": 0.2745
+  },
+  {
+    "appid": "413150",
+    "language": "ALL",
+    "aspect_name": "数值与平衡",
+    "mention_count": 11,
+    "share_pct": 13.92,
+    "avg_severity": 0.5558
+  },
+  {
+    "appid": "413150",
+    "language": "ALL",
+    "aspect_name": "玩法与内容",
+    "mention_count": 18,
+    "share_pct": 22.78,
+    "avg_severity": 0.5401
+  },
+  {
+    "appid": "413150",
+    "language": "ALL",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 18,
+    "share_pct": 22.78,
+    "avg_severity": 0.3503
+  },
+  {
+    "appid": "413150",
+    "language": "ALL",
+    "aspect_name": "运营与定价",
+    "mention_count": 9,
+    "share_pct": 11.39,
+    "avg_severity": 0.3247
+  },
+  {
+    "appid": "413150",
+    "language": "schinese",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 5,
+    "share_pct": 9.09,
+    "avg_severity": 0.2979
+  },
+  {
+    "appid": "413150",
+    "language": "schinese",
+    "aspect_name": "性能优化",
+    "mention_count": 10,
+    "share_pct": 18.18,
+    "avg_severity": 0.2313
+  },
+  {
+    "appid": "413150",
+    "language": "schinese",
+    "aspect_name": "数值与平衡",
+    "mention_count": 1,
+    "share_pct": 1.82,
+    "avg_severity": 0.6
+  },
+  {
+    "appid": "413150",
+    "language": "schinese",
+    "aspect_name": "玩法与内容",
+    "mention_count": 15,
+    "share_pct": 27.27,
+    "avg_severity": 0.5014
+  },
+  {
+    "appid": "413150",
+    "language": "schinese",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 15,
+    "share_pct": 27.27,
+    "avg_severity": 0.3449
+  },
+  {
+    "appid": "413150",
+    "language": "schinese",
+    "aspect_name": "运营与定价",
+    "mention_count": 9,
+    "share_pct": 16.36,
+    "avg_severity": 0.3247
+  },
+  {
+    "appid": "553850",
+    "language": "ALL",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 303,
+    "share_pct": 2.98,
+    "avg_severity": 0.2881
+  },
+  {
+    "appid": "553850",
+    "language": "ALL",
+    "aspect_name": "性能优化",
+    "mention_count": 3187,
+    "share_pct": 31.31,
+    "avg_severity": 0.4277
+  },
+  {
+    "appid": "553850",
+    "language": "ALL",
+    "aspect_name": "数值与平衡",
+    "mention_count": 2868,
+    "share_pct": 28.17,
+    "avg_severity": 0.5369
+  },
+  {
+    "appid": "553850",
+    "language": "ALL",
+    "aspect_name": "玩法与内容",
+    "mention_count": 1399,
+    "share_pct": 13.74,
+    "avg_severity": 0.557
+  },
+  {
+    "appid": "553850",
+    "language": "ALL",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 1718,
+    "share_pct": 16.88,
+    "avg_severity": 0.3224
+  },
+  {
+    "appid": "553850",
+    "language": "ALL",
+    "aspect_name": "运营与定价",
+    "mention_count": 705,
+    "share_pct": 6.93,
+    "avg_severity": 0.3576
+  },
+  {
+    "appid": "553850",
+    "language": "english",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 24,
+    "share_pct": 0.7,
+    "avg_severity": 0.7001
+  },
+  {
+    "appid": "553850",
+    "language": "english",
+    "aspect_name": "性能优化",
+    "mention_count": 474,
+    "share_pct": 13.73,
+    "avg_severity": 0.6847
+  },
+  {
+    "appid": "553850",
+    "language": "english",
+    "aspect_name": "数值与平衡",
+    "mention_count": 2128,
+    "share_pct": 61.63,
+    "avg_severity": 0.5366
+  },
+  {
+    "appid": "553850",
+    "language": "english",
+    "aspect_name": "玩法与内容",
+    "mention_count": 557,
+    "share_pct": 16.13,
+    "avg_severity": 0.7467
+  },
+  {
+    "appid": "553850",
+    "language": "english",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 146,
+    "share_pct": 4.23,
+    "avg_severity": 0.6018
+  },
+  {
+    "appid": "553850",
+    "language": "english",
+    "aspect_name": "运营与定价",
+    "mention_count": 124,
+    "share_pct": 3.59,
+    "avg_severity": 0.6741
+  },
+  {
+    "appid": "553850",
+    "language": "japanese",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 103,
+    "share_pct": 33.44,
+    "avg_severity": 0.2613
+  },
+  {
+    "appid": "553850",
+    "language": "japanese",
+    "aspect_name": "性能优化",
+    "mention_count": 37,
+    "share_pct": 12.01,
+    "avg_severity": 0.5492
+  },
+  {
+    "appid": "553850",
+    "language": "japanese",
+    "aspect_name": "数值与平衡",
+    "mention_count": 123,
+    "share_pct": 39.94,
+    "avg_severity": 0.5802
+  },
+  {
+    "appid": "553850",
+    "language": "japanese",
+    "aspect_name": "玩法与内容",
+    "mention_count": 8,
+    "share_pct": 2.6,
+    "avg_severity": 0.5497
+  },
+  {
+    "appid": "553850",
+    "language": "japanese",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 4,
+    "share_pct": 1.3,
+    "avg_severity": 0.4777
+  },
+  {
+    "appid": "553850",
+    "language": "japanese",
+    "aspect_name": "运营与定价",
+    "mention_count": 33,
+    "share_pct": 10.71,
+    "avg_severity": 0.501
+  },
+  {
+    "appid": "553850",
+    "language": "koreana",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 3,
+    "share_pct": 0.96,
+    "avg_severity": 0.4656
+  },
+  {
+    "appid": "553850",
+    "language": "koreana",
+    "aspect_name": "性能优化",
+    "mention_count": 18,
+    "share_pct": 5.75,
+    "avg_severity": 0.4734
+  },
+  {
+    "appid": "553850",
+    "language": "koreana",
+    "aspect_name": "数值与平衡",
+    "mention_count": 29,
+    "share_pct": 9.27,
+    "avg_severity": 0.4703
+  },
+  {
+    "appid": "553850",
+    "language": "koreana",
+    "aspect_name": "玩法与内容",
+    "mention_count": 2,
+    "share_pct": 0.64,
+    "avg_severity": 1.0
+  },
+  {
+    "appid": "553850",
+    "language": "koreana",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 215,
+    "share_pct": 68.69,
+    "avg_severity": 0.2618
+  },
+  {
+    "appid": "553850",
+    "language": "koreana",
+    "aspect_name": "运营与定价",
+    "mention_count": 46,
+    "share_pct": 14.7,
+    "avg_severity": 0.4241
+  },
+  {
+    "appid": "553850",
+    "language": "schinese",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 149,
+    "share_pct": 2.67,
+    "avg_severity": 0.2372
+  },
+  {
+    "appid": "553850",
+    "language": "schinese",
+    "aspect_name": "性能优化",
+    "mention_count": 2436,
+    "share_pct": 43.67,
+    "avg_severity": 0.3828
+  },
+  {
+    "appid": "553850",
+    "language": "schinese",
+    "aspect_name": "数值与平衡",
+    "mention_count": 517,
+    "share_pct": 9.27,
+    "avg_severity": 0.5309
+  },
+  {
+    "appid": "553850",
+    "language": "schinese",
+    "aspect_name": "玩法与内容",
+    "mention_count": 772,
+    "share_pct": 13.84,
+    "avg_severity": 0.431
+  },
+  {
+    "appid": "553850",
+    "language": "schinese",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 1262,
+    "share_pct": 22.62,
+    "avg_severity": 0.3005
+  },
+  {
+    "appid": "553850",
+    "language": "schinese",
+    "aspect_name": "运营与定价",
+    "mention_count": 442,
+    "share_pct": 7.92,
+    "avg_severity": 0.2608
+  },
+  {
+    "appid": "553850",
+    "language": "tchinese",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 24,
+    "share_pct": 4.55,
+    "avg_severity": 0.2847
+  },
+  {
+    "appid": "553850",
+    "language": "tchinese",
+    "aspect_name": "性能优化",
+    "mention_count": 222,
+    "share_pct": 42.05,
+    "avg_severity": 0.3476
+  },
+  {
+    "appid": "553850",
+    "language": "tchinese",
+    "aspect_name": "数值与平衡",
+    "mention_count": 71,
+    "share_pct": 13.45,
+    "avg_severity": 0.543
+  },
+  {
+    "appid": "553850",
+    "language": "tchinese",
+    "aspect_name": "玩法与内容",
+    "mention_count": 60,
+    "share_pct": 11.36,
+    "avg_severity": 0.4046
+  },
+  {
+    "appid": "553850",
+    "language": "tchinese",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 91,
+    "share_pct": 17.23,
+    "avg_severity": 0.3139
+  },
+  {
+    "appid": "553850",
+    "language": "tchinese",
+    "aspect_name": "运营与定价",
+    "mention_count": 60,
+    "share_pct": 11.36,
+    "avg_severity": 0.2861
+  },
+  {
+    "appid": "570",
+    "language": "ALL",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 4,
+    "share_pct": 1.43,
+    "avg_severity": 0.2175
+  },
+  {
+    "appid": "570",
+    "language": "ALL",
+    "aspect_name": "性能优化",
+    "mention_count": 27,
+    "share_pct": 9.68,
+    "avg_severity": 0.2908
+  },
+  {
+    "appid": "570",
+    "language": "ALL",
+    "aspect_name": "数值与平衡",
+    "mention_count": 183,
+    "share_pct": 65.59,
+    "avg_severity": 0.2442
+  },
+  {
+    "appid": "570",
+    "language": "ALL",
+    "aspect_name": "玩法与内容",
+    "mention_count": 13,
+    "share_pct": 4.66,
+    "avg_severity": 0.4161
+  },
+  {
+    "appid": "570",
+    "language": "ALL",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 37,
+    "share_pct": 13.26,
+    "avg_severity": 0.3403
+  },
+  {
+    "appid": "570",
+    "language": "ALL",
+    "aspect_name": "运营与定价",
+    "mention_count": 15,
+    "share_pct": 5.38,
+    "avg_severity": 0.1741
+  },
+  {
+    "appid": "570",
+    "language": "english",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 2,
+    "share_pct": 0.75,
+    "avg_severity": 0.285
+  },
+  {
+    "appid": "570",
+    "language": "english",
+    "aspect_name": "性能优化",
+    "mention_count": 25,
+    "share_pct": 9.43,
+    "avg_severity": 0.302
+  },
+  {
+    "appid": "570",
+    "language": "english",
+    "aspect_name": "数值与平衡",
+    "mention_count": 183,
+    "share_pct": 69.06,
+    "avg_severity": 0.2442
+  },
+  {
+    "appid": "570",
+    "language": "english",
+    "aspect_name": "玩法与内容",
+    "mention_count": 11,
+    "share_pct": 4.15,
+    "avg_severity": 0.4634
+  },
+  {
+    "appid": "570",
+    "language": "english",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 33,
+    "share_pct": 12.45,
+    "avg_severity": 0.3552
+  },
+  {
+    "appid": "570",
+    "language": "english",
+    "aspect_name": "运营与定价",
+    "mention_count": 11,
+    "share_pct": 4.15,
+    "avg_severity": 0.167
+  },
+  {
+    "appid": "578080",
+    "language": "ALL",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 224,
+    "share_pct": 5.13,
+    "avg_severity": 0.2292
+  },
+  {
+    "appid": "578080",
+    "language": "ALL",
+    "aspect_name": "性能优化",
+    "mention_count": 659,
+    "share_pct": 15.1,
+    "avg_severity": 0.2924
+  },
+  {
+    "appid": "578080",
+    "language": "ALL",
+    "aspect_name": "数值与平衡",
+    "mention_count": 367,
+    "share_pct": 8.41,
+    "avg_severity": 0.3356
+  },
+  {
+    "appid": "578080",
+    "language": "ALL",
+    "aspect_name": "玩法与内容",
+    "mention_count": 152,
+    "share_pct": 3.48,
+    "avg_severity": 0.287
+  },
+  {
+    "appid": "578080",
+    "language": "ALL",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 2379,
+    "share_pct": 54.51,
+    "avg_severity": 0.3168
+  },
+  {
+    "appid": "578080",
+    "language": "ALL",
+    "aspect_name": "运营与定价",
+    "mention_count": 583,
+    "share_pct": 13.36,
+    "avg_severity": 0.3001
+  },
+  {
+    "appid": "578080",
+    "language": "english",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 12,
+    "share_pct": 1.79,
+    "avg_severity": 0.288
+  },
+  {
+    "appid": "578080",
+    "language": "english",
+    "aspect_name": "性能优化",
+    "mention_count": 98,
+    "share_pct": 14.63,
+    "avg_severity": 0.4034
+  },
+  {
+    "appid": "578080",
+    "language": "english",
+    "aspect_name": "数值与平衡",
+    "mention_count": 288,
+    "share_pct": 42.99,
+    "avg_severity": 0.342
+  },
+  {
+    "appid": "578080",
+    "language": "english",
+    "aspect_name": "玩法与内容",
+    "mention_count": 20,
+    "share_pct": 2.99,
+    "avg_severity": 0.5298
+  },
+  {
+    "appid": "578080",
+    "language": "english",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 201,
+    "share_pct": 30.0,
+    "avg_severity": 0.4276
+  },
+  {
+    "appid": "578080",
+    "language": "english",
+    "aspect_name": "运营与定价",
+    "mention_count": 51,
+    "share_pct": 7.61,
+    "avg_severity": 0.273
+  },
+  {
+    "appid": "578080",
+    "language": "japanese",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 151,
+    "share_pct": 53.93,
+    "avg_severity": 0.2402
+  },
+  {
+    "appid": "578080",
+    "language": "japanese",
+    "aspect_name": "性能优化",
+    "mention_count": 24,
+    "share_pct": 8.57,
+    "avg_severity": 0.453
+  },
+  {
+    "appid": "578080",
+    "language": "japanese",
+    "aspect_name": "数值与平衡",
+    "mention_count": 13,
+    "share_pct": 4.64,
+    "avg_severity": 0.3843
+  },
+  {
+    "appid": "578080",
+    "language": "japanese",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 71,
+    "share_pct": 25.36,
+    "avg_severity": 0.493
+  },
+  {
+    "appid": "578080",
+    "language": "japanese",
+    "aspect_name": "运营与定价",
+    "mention_count": 21,
+    "share_pct": 7.5,
+    "avg_severity": 0.3387
+  },
+  {
+    "appid": "578080",
+    "language": "schinese",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 61,
+    "share_pct": 1.79,
+    "avg_severity": 0.1905
+  },
+  {
+    "appid": "578080",
+    "language": "schinese",
+    "aspect_name": "性能优化",
+    "mention_count": 537,
+    "share_pct": 15.73,
+    "avg_severity": 0.2649
+  },
+  {
+    "appid": "578080",
+    "language": "schinese",
+    "aspect_name": "数值与平衡",
+    "mention_count": 66,
+    "share_pct": 1.93,
+    "avg_severity": 0.2984
+  },
+  {
+    "appid": "578080",
+    "language": "schinese",
+    "aspect_name": "玩法与内容",
+    "mention_count": 132,
+    "share_pct": 3.87,
+    "avg_severity": 0.2502
+  },
+  {
+    "appid": "578080",
+    "language": "schinese",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 2107,
+    "share_pct": 61.72,
+    "avg_severity": 0.3003
+  },
+  {
+    "appid": "578080",
+    "language": "schinese",
+    "aspect_name": "运营与定价",
+    "mention_count": 511,
+    "share_pct": 14.97,
+    "avg_severity": 0.3013
+  },
+  {
+    "appid": "582010",
+    "language": "ALL",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 190,
+    "share_pct": 17.67,
+    "avg_severity": 0.3277
+  },
+  {
+    "appid": "582010",
+    "language": "ALL",
+    "aspect_name": "性能优化",
+    "mention_count": 111,
+    "share_pct": 10.33,
+    "avg_severity": 0.3045
+  },
+  {
+    "appid": "582010",
+    "language": "ALL",
+    "aspect_name": "数值与平衡",
+    "mention_count": 182,
+    "share_pct": 16.93,
+    "avg_severity": 0.5443
+  },
+  {
+    "appid": "582010",
+    "language": "ALL",
+    "aspect_name": "玩法与内容",
+    "mention_count": 247,
+    "share_pct": 22.98,
+    "avg_severity": 0.4226
+  },
+  {
+    "appid": "582010",
+    "language": "ALL",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 217,
+    "share_pct": 20.19,
+    "avg_severity": 0.2837
+  },
+  {
+    "appid": "582010",
+    "language": "ALL",
+    "aspect_name": "运营与定价",
+    "mention_count": 128,
+    "share_pct": 11.91,
+    "avg_severity": 0.3003
+  },
+  {
+    "appid": "582010",
+    "language": "english",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 1,
+    "share_pct": 1.3,
+    "avg_severity": 0.6675
+  },
+  {
+    "appid": "582010",
+    "language": "english",
+    "aspect_name": "性能优化",
+    "mention_count": 6,
+    "share_pct": 7.79,
+    "avg_severity": 0.2348
+  },
+  {
+    "appid": "582010",
+    "language": "english",
+    "aspect_name": "数值与平衡",
+    "mention_count": 48,
+    "share_pct": 62.34,
+    "avg_severity": 0.3635
+  },
+  {
+    "appid": "582010",
+    "language": "english",
+    "aspect_name": "玩法与内容",
+    "mention_count": 11,
+    "share_pct": 14.29,
+    "avg_severity": 0.6623
+  },
+  {
+    "appid": "582010",
+    "language": "english",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 4,
+    "share_pct": 5.19,
+    "avg_severity": 0.2427
+  },
+  {
+    "appid": "582010",
+    "language": "english",
+    "aspect_name": "运营与定价",
+    "mention_count": 7,
+    "share_pct": 9.09,
+    "avg_severity": 0.5274
+  },
+  {
+    "appid": "582010",
+    "language": "japanese",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 73,
+    "share_pct": 62.93,
+    "avg_severity": 0.4085
+  },
+  {
+    "appid": "582010",
+    "language": "japanese",
+    "aspect_name": "性能优化",
+    "mention_count": 6,
+    "share_pct": 5.17,
+    "avg_severity": 0.5009
+  },
+  {
+    "appid": "582010",
+    "language": "japanese",
+    "aspect_name": "数值与平衡",
+    "mention_count": 26,
+    "share_pct": 22.41,
+    "avg_severity": 0.6495
+  },
+  {
+    "appid": "582010",
+    "language": "japanese",
+    "aspect_name": "玩法与内容",
+    "mention_count": 7,
+    "share_pct": 6.03,
+    "avg_severity": 0.6787
+  },
+  {
+    "appid": "582010",
+    "language": "japanese",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 1,
+    "share_pct": 0.86,
+    "avg_severity": 0.15
+  },
+  {
+    "appid": "582010",
+    "language": "japanese",
+    "aspect_name": "运营与定价",
+    "mention_count": 3,
+    "share_pct": 2.59,
+    "avg_severity": 0.435
+  },
+  {
+    "appid": "582010",
+    "language": "schinese",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 116,
+    "share_pct": 13.15,
+    "avg_severity": 0.274
+  },
+  {
+    "appid": "582010",
+    "language": "schinese",
+    "aspect_name": "性能优化",
+    "mention_count": 99,
+    "share_pct": 11.22,
+    "avg_severity": 0.2968
+  },
+  {
+    "appid": "582010",
+    "language": "schinese",
+    "aspect_name": "数值与平衡",
+    "mention_count": 108,
+    "share_pct": 12.24,
+    "avg_severity": 0.5994
+  },
+  {
+    "appid": "582010",
+    "language": "schinese",
+    "aspect_name": "玩法与内容",
+    "mention_count": 229,
+    "share_pct": 25.96,
+    "avg_severity": 0.4033
+  },
+  {
+    "appid": "582010",
+    "language": "schinese",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 212,
+    "share_pct": 24.04,
+    "avg_severity": 0.2851
+  },
+  {
+    "appid": "582010",
+    "language": "schinese",
+    "aspect_name": "运营与定价",
+    "mention_count": 118,
+    "share_pct": 13.38,
+    "avg_severity": 0.2834
+  },
+  {
+    "appid": "730",
+    "language": "ALL",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 307,
+    "share_pct": 8.72,
+    "avg_severity": 0.1929
+  },
+  {
+    "appid": "730",
+    "language": "ALL",
+    "aspect_name": "性能优化",
+    "mention_count": 506,
+    "share_pct": 14.37,
+    "avg_severity": 0.257
+  },
+  {
+    "appid": "730",
+    "language": "ALL",
+    "aspect_name": "数值与平衡",
+    "mention_count": 572,
+    "share_pct": 16.25,
+    "avg_severity": 0.2712
+  },
+  {
+    "appid": "730",
+    "language": "ALL",
+    "aspect_name": "玩法与内容",
+    "mention_count": 160,
+    "share_pct": 4.54,
+    "avg_severity": 0.2707
+  },
+  {
+    "appid": "730",
+    "language": "ALL",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 1591,
+    "share_pct": 45.19,
+    "avg_severity": 0.3278
+  },
+  {
+    "appid": "730",
+    "language": "ALL",
+    "aspect_name": "运营与定价",
+    "mention_count": 385,
+    "share_pct": 10.93,
+    "avg_severity": 0.2012
+  },
+  {
+    "appid": "730",
+    "language": "english",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 10,
+    "share_pct": 1.0,
+    "avg_severity": 0.3616
+  },
+  {
+    "appid": "730",
+    "language": "english",
+    "aspect_name": "性能优化",
+    "mention_count": 89,
+    "share_pct": 8.92,
+    "avg_severity": 0.3371
+  },
+  {
+    "appid": "730",
+    "language": "english",
+    "aspect_name": "数值与平衡",
+    "mention_count": 429,
+    "share_pct": 42.99,
+    "avg_severity": 0.2608
+  },
+  {
+    "appid": "730",
+    "language": "english",
+    "aspect_name": "玩法与内容",
+    "mention_count": 20,
+    "share_pct": 2.0,
+    "avg_severity": 0.533
+  },
+  {
+    "appid": "730",
+    "language": "english",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 373,
+    "share_pct": 37.37,
+    "avg_severity": 0.3852
+  },
+  {
+    "appid": "730",
+    "language": "english",
+    "aspect_name": "运营与定价",
+    "mention_count": 77,
+    "share_pct": 7.72,
+    "avg_severity": 0.23
+  },
+  {
+    "appid": "730",
+    "language": "japanese",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 218,
+    "share_pct": 52.66,
+    "avg_severity": 0.1948
+  },
+  {
+    "appid": "730",
+    "language": "japanese",
+    "aspect_name": "性能优化",
+    "mention_count": 21,
+    "share_pct": 5.07,
+    "avg_severity": 0.3671
+  },
+  {
+    "appid": "730",
+    "language": "japanese",
+    "aspect_name": "数值与平衡",
+    "mention_count": 73,
+    "share_pct": 17.63,
+    "avg_severity": 0.2793
+  },
+  {
+    "appid": "730",
+    "language": "japanese",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 84,
+    "share_pct": 20.29,
+    "avg_severity": 0.4437
+  },
+  {
+    "appid": "730",
+    "language": "japanese",
+    "aspect_name": "运营与定价",
+    "mention_count": 18,
+    "share_pct": 4.35,
+    "avg_severity": 0.175
+  },
+  {
+    "appid": "730",
+    "language": "koreana",
+    "aspect_name": "性能优化",
+    "mention_count": 8,
+    "share_pct": 4.55,
+    "avg_severity": 0.251
+  },
+  {
+    "appid": "730",
+    "language": "koreana",
+    "aspect_name": "数值与平衡",
+    "mention_count": 20,
+    "share_pct": 11.36,
+    "avg_severity": 0.1716
+  },
+  {
+    "appid": "730",
+    "language": "koreana",
+    "aspect_name": "玩法与内容",
+    "mention_count": 1,
+    "share_pct": 0.57,
+    "avg_severity": 0.32
+  },
+  {
+    "appid": "730",
+    "language": "koreana",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 128,
+    "share_pct": 72.73,
+    "avg_severity": 0.3597
+  },
+  {
+    "appid": "730",
+    "language": "koreana",
+    "aspect_name": "运营与定价",
+    "mention_count": 19,
+    "share_pct": 10.8,
+    "avg_severity": 0.177
+  },
+  {
+    "appid": "730",
+    "language": "schinese",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 67,
+    "share_pct": 4.03,
+    "avg_severity": 0.1639
+  },
+  {
+    "appid": "730",
+    "language": "schinese",
+    "aspect_name": "性能优化",
+    "mention_count": 345,
+    "share_pct": 20.77,
+    "avg_severity": 0.2377
+  },
+  {
+    "appid": "730",
+    "language": "schinese",
+    "aspect_name": "数值与平衡",
+    "mention_count": 42,
+    "share_pct": 2.53,
+    "avg_severity": 0.3659
+  },
+  {
+    "appid": "730",
+    "language": "schinese",
+    "aspect_name": "玩法与内容",
+    "mention_count": 122,
+    "share_pct": 7.34,
+    "avg_severity": 0.233
+  },
+  {
+    "appid": "730",
+    "language": "schinese",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 866,
+    "share_pct": 52.14,
+    "avg_severity": 0.2896
+  },
+  {
+    "appid": "730",
+    "language": "schinese",
+    "aspect_name": "运营与定价",
+    "mention_count": 219,
+    "share_pct": 13.18,
+    "avg_severity": 0.2029
+  },
+  {
+    "appid": "730",
+    "language": "tchinese",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 12,
+    "share_pct": 4.41,
+    "avg_severity": 0.1812
+  },
+  {
+    "appid": "730",
+    "language": "tchinese",
+    "aspect_name": "性能优化",
+    "mention_count": 43,
+    "share_pct": 15.81,
+    "avg_severity": 0.1941
+  },
+  {
+    "appid": "730",
+    "language": "tchinese",
+    "aspect_name": "数值与平衡",
+    "mention_count": 8,
+    "share_pct": 2.94,
+    "avg_severity": 0.5071
+  },
+  {
+    "appid": "730",
+    "language": "tchinese",
+    "aspect_name": "玩法与内容",
+    "mention_count": 17,
+    "share_pct": 6.25,
+    "avg_severity": 0.2297
+  },
+  {
+    "appid": "730",
+    "language": "tchinese",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 140,
+    "share_pct": 51.47,
+    "avg_severity": 0.3122
+  },
+  {
+    "appid": "730",
+    "language": "tchinese",
+    "aspect_name": "运营与定价",
+    "mention_count": 52,
+    "share_pct": 19.12,
+    "avg_severity": 0.1694
+  },
+  {
+    "appid": "814380",
+    "language": "ALL",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 38,
+    "share_pct": 16.31,
+    "avg_severity": 0.417
+  },
+  {
+    "appid": "814380",
+    "language": "ALL",
+    "aspect_name": "性能优化",
+    "mention_count": 23,
+    "share_pct": 9.87,
+    "avg_severity": 0.2871
+  },
+  {
+    "appid": "814380",
+    "language": "ALL",
+    "aspect_name": "数值与平衡",
+    "mention_count": 86,
+    "share_pct": 36.91,
+    "avg_severity": 0.6003
+  },
+  {
+    "appid": "814380",
+    "language": "ALL",
+    "aspect_name": "玩法与内容",
+    "mention_count": 35,
+    "share_pct": 15.02,
+    "avg_severity": 0.4337
+  },
+  {
+    "appid": "814380",
+    "language": "ALL",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 32,
+    "share_pct": 13.73,
+    "avg_severity": 0.2463
+  },
+  {
+    "appid": "814380",
+    "language": "ALL",
+    "aspect_name": "运营与定价",
+    "mention_count": 19,
+    "share_pct": 8.15,
+    "avg_severity": 0.2094
+  },
+  {
+    "appid": "814380",
+    "language": "english",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 2,
+    "share_pct": 5.88,
+    "avg_severity": 0.5641
+  },
+  {
+    "appid": "814380",
+    "language": "english",
+    "aspect_name": "数值与平衡",
+    "mention_count": 26,
+    "share_pct": 76.47,
+    "avg_severity": 0.4865
+  },
+  {
+    "appid": "814380",
+    "language": "english",
+    "aspect_name": "玩法与内容",
+    "mention_count": 2,
+    "share_pct": 5.88,
+    "avg_severity": 1.0
+  },
+  {
+    "appid": "814380",
+    "language": "english",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 3,
+    "share_pct": 8.82,
+    "avg_severity": 0.2067
+  },
+  {
+    "appid": "814380",
+    "language": "english",
+    "aspect_name": "运营与定价",
+    "mention_count": 1,
+    "share_pct": 2.94,
+    "avg_severity": 0.15
+  },
+  {
+    "appid": "814380",
+    "language": "japanese",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 12,
+    "share_pct": 46.15,
+    "avg_severity": 0.5833
+  },
+  {
+    "appid": "814380",
+    "language": "japanese",
+    "aspect_name": "性能优化",
+    "mention_count": 2,
+    "share_pct": 7.69,
+    "avg_severity": 0.6
+  },
+  {
+    "appid": "814380",
+    "language": "japanese",
+    "aspect_name": "数值与平衡",
+    "mention_count": 9,
+    "share_pct": 34.62,
+    "avg_severity": 0.6889
+  },
+  {
+    "appid": "814380",
+    "language": "japanese",
+    "aspect_name": "玩法与内容",
+    "mention_count": 3,
+    "share_pct": 11.54,
+    "avg_severity": 0.6
+  },
+  {
+    "appid": "814380",
+    "language": "schinese",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 24,
+    "share_pct": 13.87,
+    "avg_severity": 0.3216
+  },
+  {
+    "appid": "814380",
+    "language": "schinese",
+    "aspect_name": "性能优化",
+    "mention_count": 21,
+    "share_pct": 12.14,
+    "avg_severity": 0.2574
+  },
+  {
+    "appid": "814380",
+    "language": "schinese",
+    "aspect_name": "数值与平衡",
+    "mention_count": 51,
+    "share_pct": 29.48,
+    "avg_severity": 0.6427
+  },
+  {
+    "appid": "814380",
+    "language": "schinese",
+    "aspect_name": "玩法与内容",
+    "mention_count": 30,
+    "share_pct": 17.34,
+    "avg_severity": 0.3794
+  },
+  {
+    "appid": "814380",
+    "language": "schinese",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 29,
+    "share_pct": 16.76,
+    "avg_severity": 0.2504
+  },
+  {
+    "appid": "814380",
+    "language": "schinese",
+    "aspect_name": "运营与定价",
+    "mention_count": 18,
+    "share_pct": 10.4,
+    "avg_severity": 0.2127
+  },
+  {
+    "appid": "949230",
+    "language": "ALL",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 144,
+    "share_pct": 5.45,
+    "avg_severity": 0.2925
+  },
+  {
+    "appid": "949230",
+    "language": "ALL",
+    "aspect_name": "性能优化",
+    "mention_count": 1219,
+    "share_pct": 46.12,
+    "avg_severity": 0.4081
+  },
+  {
+    "appid": "949230",
+    "language": "ALL",
+    "aspect_name": "数值与平衡",
+    "mention_count": 170,
+    "share_pct": 6.43,
+    "avg_severity": 0.4573
+  },
+  {
+    "appid": "949230",
+    "language": "ALL",
+    "aspect_name": "玩法与内容",
+    "mention_count": 695,
+    "share_pct": 26.3,
+    "avg_severity": 0.4234
+  },
+  {
+    "appid": "949230",
+    "language": "ALL",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 196,
+    "share_pct": 7.42,
+    "avg_severity": 0.2075
+  },
+  {
+    "appid": "949230",
+    "language": "ALL",
+    "aspect_name": "运营与定价",
+    "mention_count": 219,
+    "share_pct": 8.29,
+    "avg_severity": 0.386
+  },
+  {
+    "appid": "949230",
+    "language": "english",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 2,
+    "share_pct": 0.66,
+    "avg_severity": 0.5694
+  },
+  {
+    "appid": "949230",
+    "language": "english",
+    "aspect_name": "性能优化",
+    "mention_count": 106,
+    "share_pct": 35.1,
+    "avg_severity": 0.4955
+  },
+  {
+    "appid": "949230",
+    "language": "english",
+    "aspect_name": "数值与平衡",
+    "mention_count": 115,
+    "share_pct": 38.08,
+    "avg_severity": 0.4486
+  },
+  {
+    "appid": "949230",
+    "language": "english",
+    "aspect_name": "玩法与内容",
+    "mention_count": 43,
+    "share_pct": 14.24,
+    "avg_severity": 0.5376
+  },
+  {
+    "appid": "949230",
+    "language": "english",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 4,
+    "share_pct": 1.32,
+    "avg_severity": 0.3608
+  },
+  {
+    "appid": "949230",
+    "language": "english",
+    "aspect_name": "运营与定价",
+    "mention_count": 32,
+    "share_pct": 10.6,
+    "avg_severity": 0.6269
+  },
+  {
+    "appid": "949230",
+    "language": "japanese",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 109,
+    "share_pct": 47.39,
+    "avg_severity": 0.2896
+  },
+  {
+    "appid": "949230",
+    "language": "japanese",
+    "aspect_name": "性能优化",
+    "mention_count": 53,
+    "share_pct": 23.04,
+    "avg_severity": 0.5813
+  },
+  {
+    "appid": "949230",
+    "language": "japanese",
+    "aspect_name": "数值与平衡",
+    "mention_count": 13,
+    "share_pct": 5.65,
+    "avg_severity": 0.5176
+  },
+  {
+    "appid": "949230",
+    "language": "japanese",
+    "aspect_name": "玩法与内容",
+    "mention_count": 45,
+    "share_pct": 19.57,
+    "avg_severity": 0.591
+  },
+  {
+    "appid": "949230",
+    "language": "japanese",
+    "aspect_name": "运营与定价",
+    "mention_count": 10,
+    "share_pct": 4.35,
+    "avg_severity": 0.5786
+  },
+  {
+    "appid": "949230",
+    "language": "schinese",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 33,
+    "share_pct": 1.56,
+    "avg_severity": 0.2851
+  },
+  {
+    "appid": "949230",
+    "language": "schinese",
+    "aspect_name": "性能优化",
+    "mention_count": 1060,
+    "share_pct": 50.21,
+    "avg_severity": 0.3907
+  },
+  {
+    "appid": "949230",
+    "language": "schinese",
+    "aspect_name": "数值与平衡",
+    "mention_count": 42,
+    "share_pct": 1.99,
+    "avg_severity": 0.4624
+  },
+  {
+    "appid": "949230",
+    "language": "schinese",
+    "aspect_name": "玩法与内容",
+    "mention_count": 607,
+    "share_pct": 28.75,
+    "avg_severity": 0.4029
+  },
+  {
+    "appid": "949230",
+    "language": "schinese",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 192,
+    "share_pct": 9.1,
+    "avg_severity": 0.2043
+  },
+  {
+    "appid": "949230",
+    "language": "schinese",
+    "aspect_name": "运营与定价",
+    "mention_count": 177,
+    "share_pct": 8.38,
+    "avg_severity": 0.3316
+  }
+]

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Steam 玩家口碑与痛点分析平台</title>
+  <link rel="stylesheet" href="/static/style.css" />
+  {% if has_local_echarts %}
+  <script src="/static/echarts.min.js"></script>
+  {% else %}
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+  {% endif %}
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>Steam 玩家口碑与痛点分析平台</h1>
+      <div class="sub">
+        <span>基于 371,097 条五语区真实玩家评测</span>
+        <span id="source-pill" class="source-pill pill-local">数据源检测中…</span>
+        <button id="btn-reload-source" class="btn-mini-refresh" type="button" onclick="reloadDataSource()" title="立即重新拉取最新聚合数据">刷新</button>
+      </div>
+    </div>
+    <nav class="nav-tabs">
+      <button class="tab-btn active" data-tab="overview" onclick="switchTab('overview')">口碑总览</button>
+      <button class="tab-btn" data-tab="painpoints" onclick="switchTab('painpoints')">痛点与预警</button>
+      <button class="tab-btn" data-tab="predict" onclick="switchTab('predict')">在线鉴评</button>
+      <button class="tab-btn" data-tab="rag" onclick="switchTab('rag')">决策简报</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- Tab 1：口碑总览（3 业务 KPI + 2 张核心图） -->
+    <section id="tab-overview" class="tab-pane active">
+      <section class="kpi-row">
+        <div class="kpi-card" style="border-top-color:#2563eb;">
+          <div class="kpi-label">真实评测总量</div>
+          <div class="kpi-val" id="kpi-raw">371,097</div>
+          <div class="kpi-sub" id="kpi-clean">清洗保留 367,646 条有效评论 (99.07%)</div>
+        </div>
+        <div class="kpi-card" style="border-top-color:#e11d48;">
+          <div class="kpi-label">30h+ 硬核差评</div>
+          <div class="kpi-val" id="kpi-hc">58,708</div>
+          <div class="kpi-sub">深入挖掘老玩家真正痛点原因</div>
+        </div>
+        <div class="kpi-card" style="border-top-color:#d97706;">
+          <div class="kpi-label">头号弃坑痛点</div>
+          <div class="kpi-val">数值与平衡 · 32.4%</div>
+          <div class="kpi-sub">评后永久弃坑率最高（性能优化仅 13.9%）</div>
+        </div>
+      </section>
+
+      <div class="toolbar">
+        <div class="toolbar-left">
+          <div>
+            <label for="game-select">分析游戏筛选：</label>
+            <select id="game-select" onchange="onGameChange('overview')">
+              <option value="ALL">全部 29 款代表作总览 (ALL)</option>
+            </select>
+          </div>
+          <label class="switch-wrap">
+            <input type="checkbox" id="toggle-debiased" checked onchange="renderOverviewCharts()" />
+            <span>显示脱水口径</span>
+          </label>
+        </div>
+        <div id="selected-game-meta" class="toolbar-meta">当前视图：全站 29 款游戏聚合统计</div>
+      </div>
+
+      <div class="grid-2">
+        <div class="panel">
+          <div class="panel-title">
+            <span>口碑脱水对比（原始好评 vs 真实好评）</span>
+            <span class="panel-sub">剔除刷屏与低时长水分</span>
+          </div>
+          <div id="chart-scissors" class="chart-box-tall"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-title">
+            <span id="title-lang-delta">跨语区评价差异（简中 vs 英文）</span>
+            <span class="panel-sub">同款游戏跨语区好评率差值</span>
+          </div>
+          <div id="chart-lang-delta" class="chart-box-tall"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 2：痛点与预警（左四象限图 + 右预警简表） -->
+    <section id="tab-painpoints" class="tab-pane">
+      <div class="toolbar">
+        <div class="toolbar-left">
+          <div>
+            <label for="pain-game-select">痛点分析标的：</label>
+            <select id="pain-game-select" onchange="onGameChange('painpoints')">
+              <option value="ALL">全部 29 款代表作综合 (ALL)</option>
+            </select>
+          </div>
+        </div>
+        <div class="toolbar-meta">核心发现：右上/左上象限为真正导致老玩家退坑的致命问题</div>
+      </div>
+
+      <div class="grid-2" style="align-items:stretch;">
+        <div class="panel">
+          <div class="panel-title">
+            <span>6 大痛点 × 老玩家弃坑率（四象限）</span>
+            <span class="panel-sub">气泡越大表示硬核差评越多</span>
+          </div>
+          <div id="chart-churn-quad" class="chart-box-quad"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-title">
+            <span>近期突发留存危机预警（6h 滑窗）</span>
+            <span class="panel-sub">集中爆发 30h+ 老玩家差评时段</span>
+          </div>
+          <table class="clean-tbl">
+            <thead>
+              <tr>
+                <th>时间</th>
+                <th>游戏</th>
+                <th style="text-align:right;">30h+差评</th>
+                <th style="text-align:right;">差评率</th>
+              </tr>
+            </thead>
+            <tbody id="alerts-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 3：在线鉴评（1 屏双栏） -->
+    <section id="tab-predict" class="tab-pane">
+      <div class="grid-2" style="align-items:start;">
+        <div class="panel">
+          <div class="panel-title">
+            <span>评论含金量实时诊断</span>
+            <span class="badge badge-teal">毫秒级在线识别</span>
+          </div>
+
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;">
+            <button class="btn-chip" onclick="loadSampleReview(0)">硬核痛点</button>
+            <button class="btn-chip" onclick="loadSampleReview(1)">闪退短评</button>
+            <button class="btn-chip" onclick="loadSampleReview(2)">刷屏噪声</button>
+            <button class="btn-chip" onclick="loadSampleReview(3)">英文好评</button>
+          </div>
+
+          <div class="form-grid-2" style="align-items:end;">
+            <div>
+              <label class="field-lbl" for="pred-lang">语区</label>
+              <select id="pred-lang" style="width:100%;">
+                <option value="schinese">简体中文 (schinese)</option>
+                <option value="english">英文 (english)</option>
+                <option value="japanese">日文 (japanese)</option>
+                <option value="koreana">韩文 (koreana)</option>
+                <option value="tchinese">繁体中文 (tchinese)</option>
+              </select>
+            </div>
+            <div>
+              <label class="switch-wrap" style="width:100%;justify-content:center;">
+                <input type="checkbox" id="pred-noleak" checked onchange="toggleLeakInputs()" />
+                <span>防泄露（不依赖时长/点赞）</span>
+              </label>
+            </div>
+          </div>
+
+          <div id="leak-extra-row" class="form-grid-2" style="display:none;">
+            <div>
+              <label class="field-lbl" for="pred-hours">游玩小时数</label>
+              <input id="pred-hours" type="number" value="85" style="width:100%;" />
+            </div>
+            <div>
+              <label class="field-lbl" for="pred-votes">获赞数</label>
+              <input id="pred-votes" type="number" value="24" style="width:100%;" />
+            </div>
+          </div>
+
+          <label class="field-lbl" for="pred-text">评论内容</label>
+          <textarea id="pred-text" rows="4" style="width:100%;margin-bottom:12px;">玩了一百多个小时整体底子很扎实，但这次大更新之后主城和多人联机频繁掉帧闪退，延迟经常飙到200ms以上，官方再不修好性能优化和反作弊真的玩不下去了。</textarea>
+
+          <div style="display:flex;gap:18px;margin-bottom:14px;font-size:13px;color:#334155;">
+            <label><input type="checkbox" id="pred-purchase" checked /> Steam 直购</label>
+            <label><input type="checkbox" id="pred-refund" /> 已退款</label>
+          </div>
+
+          <button class="btn-primary" style="width:100%;" onclick="runPredict()">开始诊断</button>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title">
+            <span>诊断结果与相似玩家原声</span>
+            <span id="pred-latency-badge" class="badge badge-blue">耗时 -- ms</span>
+          </div>
+
+          <div id="pred-verdict-box" class="verdict-box">
+            <div class="verdict-head">
+              <div class="verdict-title" id="pred-result-badge">判定：待诊断</div>
+              <span class="badge badge-teal" id="pred-valid-badge">有效含金量 --%</span>
+            </div>
+            <div id="pred-aspects-row"></div>
+          </div>
+
+          <div id="chart-pred-probs" style="width:100%;height:185px;margin-bottom:12px;"></div>
+
+          <div style="font-size:13px;font-weight:800;color:#0f172a;margin-bottom:8px;">最相似的历史硬核差评（Top 2）</div>
+          <div id="pred-sim-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 4：决策简报（左选游戏+3条原声，右清晰白底简报） -->
+    <section id="tab-rag" class="tab-pane">
+      <div class="grid-2" style="align-items:start;">
+        <div class="panel">
+          <div class="panel-title">
+            <span>版本诊断提问与原声检索</span>
+            <span class="badge badge-amber" id="rag-mode-badge">实数溯源引擎</span>
+          </div>
+
+          <label class="field-lbl" for="rag-appid">选择分析游戏</label>
+          <select id="rag-appid" style="width:100%;margin-bottom:10px;"></select>
+
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">
+            <button class="btn-chip" onclick="setRagPreset('2246340','为什么《怪物猎人：荒野》简中区好评率大幅落后英文区，核心劝退痛点是什么？')">《荒野》跨语区痛点</button>
+            <button class="btn-chip" onclick="setRagPreset('553850','《绝地潜兵 2》30小时以上硬核玩家主要因为什么痛点永久弃坑？')">《绝地潜兵2》弃坑归因</button>
+            <button class="btn-chip" onclick="setRagPreset('1091500','《赛博朋克 2077》老玩家当前还集中吐槽哪些机制与性能遗留问题？')">《2077》长线改进</button>
+            <button class="btn-chip" onclick="setRagPreset('2054970','为什么《龙之信条 2》媒体评分88分但玩家脱水率仅60%？')">《龙信2》口碑差</button>
+          </div>
+
+          <label class="field-lbl" for="rag-question">想重点排查的问题</label>
+          <textarea id="rag-question" rows="2" style="width:100%;margin-bottom:12px;">为什么该游戏的高时长老玩家集中打差评？核心改进优先级是什么？</textarea>
+          <button class="btn-primary" style="width:100%;margin-bottom:14px;" onclick="runRagBrief()">生成决策简报</button>
+
+          <div style="font-size:13px;font-weight:800;color:#0f172a;margin-bottom:8px;">高时长玩家原声佐证（Top 3）</div>
+          <div id="rag-quotes-box"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title">
+            <span>版本口碑诊断与研发迭代简报</span>
+            <span id="rag-latency-badge" class="badge badge-blue">耗时 -- ms</span>
+          </div>
+          <div id="rag-brief-output" class="rag-brief-box">点击左侧“生成决策简报”，即可结合真实统计数据与玩家原声输出可执行建议。</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

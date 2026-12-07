@@ -1,0 +1,90 @@
+<Slide style={{ width: 1280, height: 720, background: '#F7F4EC', padding: '60px 60px', fontFamily: 'Microsoft YaHei', display: 'flex', flexDirection: 'column' }}>
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', height: 24 }}>
+        <Text style={{ fontSize: 14, color: '#6E695E', letterSpacing: 1, lineHeight: 1.4 }}>01　/　数据集采集与预处理方法</Text>
+        <Text style={{ fontSize: 14, color: '#6E695E', fontFamily: 'Georgia', lineHeight: 1.4 }}>03 / 11</Text>
+    </Box>
+    <Box style={{ height: 1, background: '#D9D3C4', width: '100%', marginTop: 14, marginBottom: 26 }} />
+
+    <Text style={{ fontSize: 36, color: '#26241F', lineHeight: 1.25, fontWeight: 400 }}>数据集来源、多语区采集策略与存储格式</Text>
+    <Text style={{ fontSize: 18, color: '#6E695E', lineHeight: 1.5, marginTop: 12, marginBottom: 26 }}>基于 Steam 官方免登录公开接口双机零重叠异步采集，30 款代表作覆盖五语区，共 371,097 条（384.20 MB）。</Text>
+
+    <Box style={{ flex: 1, flexDirection: 'row', gap: 40 }}>
+        <Box style={{ width: 540, flexDirection: 'column' }}>
+            <Text style={{ fontSize: 22, color: '#26241F', lineHeight: 1.35, marginBottom: 12 }}>一、多源采集接口与工程规范</Text>
+
+            <Box style={{ flexDirection: 'column', justifyContent: 'center', height: 62, borderBottom: '1px solid #D9D3C4' }}>
+                <Text style={{ fontSize: 17, color: '#26241F', lineHeight: 1.4 }}>1　评论主表 ods_reviews</Text>
+                <Text style={{ fontSize: 15, color: '#6E695E', lineHeight: 1.4 }}>GetAppReviews/v1 cursor 分页，原生含 language / last_played / refunded</Text>
+            </Box>
+            <Box style={{ flexDirection: 'column', justifyContent: 'center', height: 62, borderBottom: '1px solid #D9D3C4' }}>
+                <Text style={{ fontSize: 17, color: '#26241F', lineHeight: 1.4 }}>2　游戏静态维表 dim_games</Text>
+                <Text style={{ fontSize: 15, color: '#6E695E', lineHeight: 1.4 }}>appdetails 串行限流，取价格 / 折扣 / Tags / Metacritic 评分（30 款）</Text>
+            </Box>
+            <Box style={{ flexDirection: 'column', justifyContent: 'center', height: 62, borderBottom: '1px solid #D9D3C4' }}>
+                <Text style={{ fontSize: 17, color: '#26241F', lineHeight: 1.4 }}>3　官方补丁流 dim_patches</Text>
+                <Text style={{ fontSize: 15, color: '#6E695E', lineHeight: 1.4 }}>ISteamNews 拉取历次版本更新公告时间戳（2,477 条）</Text>
+            </Box>
+            <Box style={{ flexDirection: 'column', justifyContent: 'center', height: 62, borderBottom: '1px solid #D9D3C4' }}>
+                <Text style={{ fontSize: 17, color: '#26241F', lineHeight: 1.4 }}>4　在线人数快照 dim_ccu</Text>
+                <Text style={{ fontSize: 15, color: '#6E695E', lineHeight: 1.4 }}>GetNumberOfCurrentPlayers 取 30 款游戏并发在线基线</Text>
+            </Box>
+
+            <Box style={{ height: 1, background: '#D9D3C4', width: '100%', marginTop: 12 }} />
+            <Text style={{ fontSize: 16, color: '#26241F', lineHeight: 1.4, marginTop: 10 }}>工程硬规范：全程 UTF-8 JSONL</Text>
+            <Text style={{ fontSize: 15, color: '#6E695E', lineHeight: 1.45, marginTop: 4 }}>评论含换行、引号、日韩假名与 4 字节 Emoji，转 CSV 会使 Spark 列错位；双机分片零重叠 + SHA-256 脱敏。</Text>
+        </Box>
+
+        <Box style={{ flex: 1, flexDirection: 'column' }}>
+            <Text style={{ fontSize: 22, color: '#26241F', lineHeight: 1.35, marginBottom: 12 }}>二、全量实采规模与五语区定向配比</Text>
+
+            <Box style={{ flexDirection: 'row', alignItems: 'center', height: 34, borderBottom: '1px solid #26241F' }}>
+                <Text style={{ width: 180, fontSize: 15, fontWeight: 'bold', color: '#26241F', lineHeight: 1.4 }}>语区</Text>
+                <Text style={{ width: 110, fontSize: 15, fontWeight: 'bold', color: '#26241F', lineHeight: 1.4 }}>实采条数</Text>
+                <Text style={{ width: 80, fontSize: 15, fontWeight: 'bold', color: '#26241F', lineHeight: 1.4 }}>占比</Text>
+                <Text style={{ flex: 1, fontSize: 15, fontWeight: 'bold', color: '#26241F', lineHeight: 1.4 }}>采集定位</Text>
+            </Box>
+            <Box style={{ flexDirection: 'row', alignItems: 'center', height: 38, borderBottom: '1px solid #D9D3C4' }}>
+                <Text style={{ width: 180, fontSize: 15, color: '#26241F', lineHeight: 1.4 }}>schinese 简中</Text>
+                <Text style={{ width: 110, fontSize: 15, color: '#26241F', lineHeight: 1.4 }}>249,333</Text>
+                <Text style={{ width: 80, fontSize: 15, color: '#C15B3C', lineHeight: 1.4 }}>67.19%</Text>
+                <Text style={{ flex: 1, fontSize: 15, color: '#6E695E', lineHeight: 1.4 }}>主分析语区</Text>
+            </Box>
+            <Box style={{ flexDirection: 'row', alignItems: 'center', height: 38, borderBottom: '1px solid #D9D3C4' }}>
+                <Text style={{ width: 180, fontSize: 15, color: '#26241F', lineHeight: 1.4 }}>english 英文</Text>
+                <Text style={{ width: 110, fontSize: 15, color: '#26241F', lineHeight: 1.4 }}>85,662</Text>
+                <Text style={{ width: 80, fontSize: 15, color: '#C15B3C', lineHeight: 1.4 }}>23.08%</Text>
+                <Text style={{ flex: 1, fontSize: 15, color: '#6E695E', lineHeight: 1.4 }}>跨语区对比基线</Text>
+            </Box>
+            <Box style={{ flexDirection: 'row', alignItems: 'center', height: 38, borderBottom: '1px solid #D9D3C4' }}>
+                <Text style={{ width: 180, fontSize: 15, color: '#26241F', lineHeight: 1.4 }}>japanese 日文</Text>
+                <Text style={{ width: 110, fontSize: 15, color: '#26241F', lineHeight: 1.4 }}>24,875</Text>
+                <Text style={{ width: 80, fontSize: 15, color: '#C15B3C', lineHeight: 1.4 }}>6.70%</Text>
+                <Text style={{ flex: 1, fontSize: 15, color: '#6E695E', lineHeight: 1.4 }}>东亚严格评价对照</Text>
+            </Box>
+            <Box style={{ flexDirection: 'row', alignItems: 'center', height: 38, borderBottom: '1px solid #D9D3C4' }}>
+                <Text style={{ width: 180, fontSize: 15, color: '#26241F', lineHeight: 1.4 }}>koreana 韩文</Text>
+                <Text style={{ width: 110, fontSize: 15, color: '#26241F', lineHeight: 1.4 }}>5,624</Text>
+                <Text style={{ width: 80, fontSize: 15, color: '#C15B3C', lineHeight: 1.4 }}>1.52%</Text>
+                <Text style={{ flex: 1, fontSize: 15, color: '#6E695E', lineHeight: 1.4 }}>补充东亚样本</Text>
+            </Box>
+            <Box style={{ flexDirection: 'row', alignItems: 'center', height: 38, borderBottom: '1px solid #D9D3C4' }}>
+                <Text style={{ width: 180, fontSize: 15, color: '#26241F', lineHeight: 1.4 }}>tchinese 繁中</Text>
+                <Text style={{ width: 110, fontSize: 15, color: '#26241F', lineHeight: 1.4 }}>5,603</Text>
+                <Text style={{ width: 80, fontSize: 15, color: '#C15B3C', lineHeight: 1.4 }}>1.51%</Text>
+                <Text style={{ flex: 1, fontSize: 15, color: '#6E695E', lineHeight: 1.4 }}>中文变体对照</Text>
+            </Box>
+            <Box style={{ flexDirection: 'row', alignItems: 'center', height: 38, borderBottom: '1px solid #D9D3C4' }}>
+                <Text style={{ width: 180, fontSize: 15, fontWeight: 'bold', color: '#26241F', lineHeight: 1.4 }}>全量合计（30 款）</Text>
+                <Text style={{ width: 110, fontSize: 15, fontWeight: 'bold', color: '#C15B3C', lineHeight: 1.4 }}>371,097</Text>
+                <Text style={{ width: 80, fontSize: 15, fontWeight: 'bold', color: '#C15B3C', lineHeight: 1.4 }}>100.0%</Text>
+                <Text style={{ flex: 1, fontSize: 15, color: '#6E695E', lineHeight: 1.4 }}>384.20 MB（0 重复）</Text>
+            </Box>
+
+            <Box style={{ height: 1, background: '#D9D3C4', width: '100%', marginTop: 14 }} />
+            <Text style={{ fontSize: 15, color: '#6E695E', lineHeight: 1.5, marginTop: 10 }}>避免 language=all 让英文挤占中文样本；同时保留 12 万+ 英 / 日 / 韩对照样本，支撑跨语区好评率偏差分析。</Text>
+        </Box>
+    </Box>
+
+    <Box style={{ height: 1, background: '#D9D3C4', width: '100%', marginTop: 20 }} />
+    <Text style={{ fontSize: 14, color: '#6E695E', lineHeight: 1.4, marginTop: 12 }}>Steam 游戏评论多源大数据平台　·　第一次答辩</Text>
+</Slide>

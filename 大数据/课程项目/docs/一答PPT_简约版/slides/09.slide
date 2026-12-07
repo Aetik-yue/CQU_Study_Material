@@ -1,0 +1,54 @@
+<Slide style={{ width: 1280, height: 720, background: '#F7F4EC', padding: '60px 60px', fontFamily: 'Microsoft YaHei', display: 'flex', flexDirection: 'column' }}>
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', height: 24 }}>
+        <Text style={{ fontSize: 14, color: '#6E695E', letterSpacing: 1, lineHeight: 1.4 }}>02　/　系统安装部署情况</Text>
+        <Text style={{ fontSize: 14, color: '#6E695E', fontFamily: 'Georgia', lineHeight: 1.4 }}>09 / 11</Text>
+    </Box>
+    <Box style={{ height: 1, background: '#D9D3C4', width: '100%', marginTop: 14, marginBottom: 26 }} />
+
+    <Text style={{ fontSize: 36, color: '#26241F', lineHeight: 1.25, fontWeight: 400 }}>两组全量实测，验证部署是否真的有效</Text>
+    <Text style={{ fontSize: 18, color: '#6E695E', lineHeight: 1.5, marginTop: 12, marginBottom: 26 }}>全部数字来自同一批 371,097 条全量评论，不做抽样外推。</Text>
+
+    <Box style={{ flex: 1, flexDirection: 'row', gap: 60 }}>
+        <Box style={{ width: 700, flexDirection: 'column' }}>
+            <Text style={{ fontSize: 22, color: '#26241F', lineHeight: 1.35, marginBottom: 18 }}>存储　·　Raw JSONL vs 分区 Snappy Parquet</Text>
+            <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 14, marginBottom: 12 }}>
+                <Text style={{ width: 132, fontSize: 16, color: '#6E695E', lineHeight: 1.4 }}>Raw JSONL</Text>
+                <Box style={{ width: 420, height: 20, background: '#E3DED3' }} />
+                <Text style={{ fontSize: 16, color: '#26241F', lineHeight: 1.4 }}>384.20 MB</Text>
+            </Box>
+            <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 14, marginBottom: 14 }}>
+                <Text style={{ width: 132, fontSize: 16, color: '#6E695E', lineHeight: 1.4 }}>分区 Parquet</Text>
+                <Box style={{ width: 146, height: 20, background: '#C15B3C' }} />
+                <Text style={{ fontSize: 16, color: '#26241F', lineHeight: 1.4 }}>133.85 MB</Text>
+            </Box>
+            <Text style={{ fontSize: 17, color: '#6E695E', lineHeight: 1.5 }}>省 65.16% 空间；单游戏聚合 10.265 s → 2.034 s，快 5.05 倍。</Text>
+
+            <Box style={{ height: 1, background: '#D9D3C4', width: '100%', marginTop: 24, marginBottom: 24 }} />
+
+            <Text style={{ fontSize: 22, color: '#26241F', lineHeight: 1.35, marginBottom: 18 }}>计算　·　local[1] vs 双节点集群（同为 1 Core）</Text>
+            <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 14, marginBottom: 12 }}>
+                <Text style={{ width: 132, fontSize: 16, color: '#6E695E', lineHeight: 1.4 }}>local[1]</Text>
+                <Box style={{ width: 420, height: 20, background: '#E3DED3' }} />
+                <Text style={{ fontSize: 16, color: '#26241F', lineHeight: 1.4 }}>1406.93 s</Text>
+            </Box>
+            <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 14, marginBottom: 14 }}>
+                <Text style={{ width: 132, fontSize: 16, color: '#6E695E', lineHeight: 1.4 }}>集群模式</Text>
+                <Box style={{ width: 34, height: 20, background: '#C15B3C' }} />
+                <Text style={{ fontSize: 16, color: '#26241F', lineHeight: 1.4 }}>115.33 s</Text>
+            </Box>
+            <Text style={{ fontSize: 17, color: '#6E695E', lineHeight: 1.5 }}>快 12.20 倍，且集群模式所有产出数字与单机完全一致。</Text>
+        </Box>
+
+        <Box style={{ flex: 1, flexDirection: 'column' }}>
+            <Text style={{ fontSize: 72, color: '#C15B3C', fontFamily: 'Georgia', lineHeight: 1.05 }}>12.20×</Text>
+            <Text style={{ fontSize: 17, color: '#26241F', lineHeight: 1.5, marginTop: 6 }}>同为 1 Core 跑 371,097 条全量清洗的加速比</Text>
+            <Box style={{ height: 1, background: '#D9D3C4', width: '100%', marginTop: 20, marginBottom: 20 }} />
+            <Text style={{ fontSize: 17, color: '#6E695E', lineHeight: 1.55 }}>差别来自把计算调度到数据所在的 slave01，而不是把 384 MB 数据跨公网拉回 Master。</Text>
+            <Image src="assets/shot_spark_submit.png" style={{ width: 380, height: 102, objectFit: 'contain', border: '1px solid #D9D3C4', marginTop: 14 }} />
+            <Text style={{ fontSize: 14, color: '#6E695E', lineHeight: 1.45, marginTop: 6, width: 380 }}>图 10　·　spark-submit：spark://master:7077，1 core / 1 g。</Text>
+        </Box>
+    </Box>
+
+    <Box style={{ height: 1, background: '#D9D3C4', width: '100%', marginTop: 20 }} />
+    <Text style={{ fontSize: 14, color: '#6E695E', lineHeight: 1.4, marginTop: 12 }}>Steam 游戏评论多源大数据平台　·　第一次答辩</Text>
+</Slide>

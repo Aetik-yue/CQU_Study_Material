@@ -1,0 +1,702 @@
+[
+  {
+    "sample_id": 1,
+    "recommendationid": "145740876",
+    "stratum": "stratum_2_pos_deep",
+    "weak_label_4cls": 2,
+    "weak_label_2cls": 1
+  },
+  {
+    "sample_id": 2,
+    "recommendationid": "227069715",
+    "stratum": "stratum_0_noise",
+    "weak_label_4cls": 0,
+    "weak_label_2cls": 0
+  },
+  {
+    "sample_id": 3,
+    "recommendationid": "125561867",
+    "stratum": "stratum_0_noise",
+    "weak_label_4cls": 0,
+    "weak_label_2cls": 0
+  },
+  {
+    "sample_id": 4,
+    "recommendationid": "149573971",
+    "stratum": "stratum_1_shallow",
+    "weak_label_4cls": 1,
+    "weak_label_2cls": 0
+  },
+  {
+    "sample_id": 5,
+    "recommendationid": "148841115",
+    "stratum": "stratum_1_shallow",
+    "weak_label_4cls": 1,
+    "weak_label_2cls": 0
+  },
+  {
+    "sample_id": 6,
+    "recommendationid": "236951358",
+    "stratum": "stratum_2_pos_deep",
+    "weak_label_4cls": 2,
+    "weak_label_2cls": 1
+  },
+  {
+    "sample_id": 7,
+    "recommendationid": "227605278",
+    "stratum": "stratum_3_neg_hardcore",
+    "weak_label_4cls": 3,
+    "weak_label_2cls": 1
+  },
+  {
+    "sample_id": 8,
+    "recommendationid": "200228923",
+    "stratum": "stratum_0_noise",
+    "weak_label_4cls": 0,
+    "weak_label_2cls": 0
+  },
+  {
+    "sample_id": 9,
+    "recommendationid": "174033790",
+    "stratum": "stratum_2_pos_deep",
+    "weak_label_4cls": 2,
+    "weak_label_2cls": 1
+  },
+  {
+    "sample_id": 10,
+    "recommendationid": "156088488",
+    "stratum": "stratum_0_noise",
+    "weak_label_4cls": 0,
+    "weak_label_2cls": 0
+  },
+  {
+    "sample_id": 11,
+    "recommendationid": "30120547",
+    "stratum": "stratum_0_noise",
+    "weak_label_4cls": 0,
+    "weak_label_2cls": 0
+  },
+  {
+    "sample_id": 12,
+    "recommendationid": "143378308",
+    "stratum": "stratum_0_noise",
+    "weak_label_4cls": 0,
+    "weak_label_2cls": 0
+  },
+  {
+    "sample_id": 13,
+    "recommendationid": "177751574",
+    "stratum": "stratum_3_neg_hardcore",
+    "weak_label_4cls": 3,
+    "weak_label_2cls": 1
+  },
+  {
+    "sample_id": 14,
+    "recommendationid": "191823895",
+    "stratum": "stratum_0_noise",
+    "weak_label_4cls": 0,
+    "weak_label_2cls": 0
+  },
+  {
+    "sample_id": 15,
+    "recommendationid": "240894677",
+    "stratum": "stratum_0_noise",
+    "weak_label_4cls": 0,
+    "weak_label_2cls": 0
+  },
+  {
+    "sample_id": 16,
+    "recommendationid": "226309868",
+    "stratum": "stratum_0_noise",
+    "weak_label_4cls": 0,
+    "weak_label_2cls": 0
+  },
+  {
+    "sample_id": 17,
+    "recommendationid": "185775376",
+    "stratum": "stratum_2_pos_deep",
+    "weak_label_4cls": 2,
+    "weak_label_2cls": 1
+  },
+  {
+    "sample_id": 18,
+    "recommendationid": "238795068",
+    "stratum": "stratum_1_shallow",
+    "weak_label_4cls": 1,
+    "weak_label_2cls": 0
+  },
+  {
+    "sample_id": 19,
+    "recommendationid": "233897909",
+    "stratum": "stratum_3_neg_hardcore",
+    "weak_label_4cls": 3,
+    "weak_label_2cls": 1
+  },
+  {
+    "sample_id": 20,
+    "recommendationid": "142758640",
+    "stratum": "stratum_3_neg_hardcore",
+    "weak_label_4cls": 3,
+    "weak_label_2cls": 1
+  },
+  {
+    "sample_id": 21,
+    "recommendationid": "145742168",
+    "stratum": "stratum_1_shallow",
+    "weak_label_4cls": 1,
+    "weak_label_2cls": 0
+  },
+  {
+    "sample_id": 22,
+    "recommendationid": "211803670",
+    "stratum": "stratum_1_shallow",
+    "weak_label_4cls": 1,
+    "weak_label_2cls": 0
+  },
+  {
+    "sample_id": 23,
+    "recommendationid": "229403850",
+    "stratum": "stratum_3_neg_hardcore",
+    "weak_label_4cls": 3,
+    "weak_label_2cls": 1
+  },
+  {
+    "sample_id": 24,
+    "recommendationid": "235091944",
+    "stratum": "stratum_0_noise",
+    "weak_label_4cls": 0,
+    "weak_label_2cls": 0
+  },
+  {
+    "sample_id": 25,
+    "recommendationid": "55667916",
+    "stratum": "stratum_0_noise",
+    "weak_label_4cls": 0,
+    "weak_label_2cls": 0
+  },
+  {
+    "sample_id": 26,
+    "recommendationid": "207168369",
+    "stratum": "stratum_1_shallow",
+    "weak_label_4cls": 1,
+    "weak_label_2cls": 0
+  },
+  {
+    "sample_id": 27,
+    "recommendationid": "192617862",
+    "stratum": "stratum_1_shallow",
+    "weak_label_4cls": 1,
+    "weak_label_2cls": 0
+  },
+  {
+    "sample_id": 28,
+    "recommendationid": "238656822",
+    "stratum": "stratum_2_pos_deep",
+    "weak_label_4cls": 2,
+    "weak_label_2cls": 1
+  },
+  {
+    "sample_id": 29,
+    "recommendationid": "213733459",
+    "stratum": "stratum_3_neg_hardcore",
+    "weak_label_4cls": 3,
+    "weak_label_2cls": 1
+  },
+  {
+    "sample_id": 30,
+    "recommendationid": "154709692",
+    "stratum": "stratum_1_shallow",
+    "weak_label_4cls": 1,
+    "weak_label_2cls": 0
+  },
+  {
+    "sample_id": 31,
+    "recommendationid": "145861551",
+    "stratum": "stratum_3_neg_hardcore",
+    "weak_label_4cls": 3,
+    "weak_label_2cls": 1
+  },
+  {
+    "sample_id": 32,
+    "recommendationid": "148848531",
+    "stratum": "stratum_1_shallow",
+    "weak_label_4cls": 1,
+    "weak_label_2cls": 0
+  },
+  {
+    "sample_id": 33,
+    "recommendationid": "135300164",
+    "stratum": "stratum_1_shallow",
+    "weak_label_4cls": 1,
+    "weak_label_2cls": 0
+  },
+  {
+    "sample_id": 34,
+    "recommendationid": "80206708",
+    "stratum": "stratum_3_neg_hardcore",
+    "weak_label_4cls": 3,
+    "weak_label_2cls": 1
+  },
+  {
+    "sample_id": 35,
+    "recommendationid": "77678104",
+    "stratum": "stratum_3_neg_hardcore",
+    "weak_label_4cls": 3,
+    "weak_label_2cls": 1
+  },
+  {
+    "sample_id": 36,
+    "recommendationid": "193381877",
+    "stratum": "stratum_3_neg_hardcore",
+    "weak_label_4cls": 3,
+    "weak_label_2cls": 1
+  },
+  {
+    "sample_id": 37,
+    "recommendationid": "162278167",
+    "stratum": "stratum_0_noise",
+    "weak_label_4cls": 0,
+    "weak_label_2cls": 0
+  },
+  {
+    "sample_id": 38,
+    "recommendationid": "146440503",
+    "stratum": "stratum_1_shallow",
+    "weak_label_4cls": 1,
+    "weak_label_2cls": 0
+  },
+  {
+    "sample_id": 39,
+    "recommendationid": "205525332",
+    "stratum": "stratum_3_neg_hardcore",
+    "weak_label_4cls": 3,
+    "weak_label_2cls": 1
+  },
+  {
+    "sample_id": 40,
+    "recommendationid": "221886367",
+    "stratum": "stratum_3_neg_hardcore",
+    "weak_label_4cls": 3,
+    "weak_label_2cls": 1
+  },
+  {
+    "sample_id": 41,
+    "recommendationid": "241315457",
+    "stratum": "stratum_1_shallow",
+    "weak_label_4cls": 1,
+    "weak_label_2cls": 0
+  },
+  {
+    "sample_id": 42,
+    "recommendationid": "218082468",
+    "stratum": "stratum_1_shallow",
+    "weak_label_4cls": 1,
+    "weak_label_2cls": 0
+  },
+  {
+    "sample_id": 43,
+    "recommendationid": "203424255",
+    "stratum": "stratum_3_neg_hardcore",
+    "weak_label_4cls": 3,
+    "weak_label_2cls": 1
+  },
+  {
+    "sample_id": 44,
+    "recommendationid": "225022619",
+    "stratum": "stratum_2_pos_deep",
+    "weak_label_4cls": 2,
+    "weak_label_2cls": 1
+  },
+  {
+    "sample_id": 45,
+    "recommendationid": "196133441",
+    "stratum": "stratum_1_shallow",
+    "weak_label_4cls": 1,
+    "weak_label_2cls": 0
+  },
+  {
+    "sample_id": 46,
+    "recommendationid": "240565594",
+    "stratum": "stratum_1_shallow",
+    "weak_label_4cls": 1,
+    "weak_label_2cls": 0
+  },
+  {
+    "sample_id": 47,
+    "recommendationid": "236959424",
+    "stratum": "stratum_3_neg_hardcore",
+    "weak_label_4cls": 3,
+    "weak_label_2cls": 1
+  },
+  {
+    "sample_id": 48,
+    "recommendationid": "102165042",
+    "stratum": "stratum_0_noise",
+    "weak_label_4cls": 0,
+    "weak_label_2cls": 0
+  },
+  {
+    "sample_id": 49,
+    "recommendationid": "162523097",
+    "stratum": "stratum_0_noise",
+    "weak_label_4cls": 0,
+    "weak_label_2cls": 0
+  },
+  {
+    "sample_id": 50,
+    "recommendationid": "230570677",
+    "stratum": "stratum_3_neg_hardcore",
+    "weak_label_4cls": 3,
+    "weak_label_2cls": 1
+  },
+  {
+    "sample_id": 51,
+    "recommendationid": "182730465",
+    "stratum": "stratum_0_noise",
+    "weak_label_4cls": 0,
+    "weak_label_2cls": 0
+  },
+  {
+    "sample_id": 52,
+    "recommendationid": "212403278",
+    "stratum": "stratum_0_noise",
+    "weak_label_4cls": 0,
+    "weak_label_2cls": 0
+  },
+  {
+    "sample_id": 53,
+    "recommendationid": "61625418",
+    "stratum": "stratum_0_noise",
+    "weak_label_4cls": 0,
+    "weak_label_2cls": 0
+  },
+  {
+    "sample_id": 54,
+    "recommendationid": "237507421",
+    "stratum": "stratum_2_pos_deep",
+    "weak_label_4cls": 2,
+    "weak_label_2cls": 1
+  },
+  {
+    "sample_id": 55,
+    "recommendationid": "240698907",
+    "stratum": "stratum_3_neg_hardcore",
+    "weak_label_4cls": 3,
+    "weak_label_2cls": 1
+  },
+  {
+    "sample_id": 56,
+    "recommendationid": "147426485",
+    "stratum": "stratum_0_noise",
+    "weak_label_4cls": 0,
+    "weak_label_2cls": 0
+  },
+  {
+    "sample_id": 57,
+    "recommendationid": "29436816",
+    "stratum": "stratum_0_noise",
+    "weak_label_4cls": 0,
+    "weak_label_2cls": 0
+  },
+  {
+    "sample_id": 58,
+    "recommendationid": "182965005",
+    "stratum": "stratum_2_pos_deep",
+    "weak_label_4cls": 2,
+    "weak_label_2cls": 1
+  },
+  {
+    "sample_id": 59,
+    "recommendationid": "140949462",
+    "stratum": "stratum_0_noise",
+    "weak_label_4cls": 0,
+    "weak_label_2cls": 0
+  },
+  {
+    "sample_id": 60,
+    "recommendationid": "241135277",
+    "stratum": "stratum_2_pos_deep",
+    "weak_label_4cls": 2,
+    "weak_label_2cls": 1
+  },
+  {
+    "sample_id": 61,
+    "recommendationid": "161730184",
+    "stratum": "stratum_3_neg_hardcore",
+    "weak_label_4cls": 3,
+    "weak_label_2cls": 1
+  },
+  {
+    "sample_id": 62,
+    "recommendationid": "225668357",
+    "stratum": "stratum_2_pos_deep",
+    "weak_label_4cls": 2,
+    "weak_label_2cls": 1
+  },
+  {
+    "sample_id": 63,
+    "recommendationid": "228311187",
+    "stratum": "stratum_2_pos_deep",
+    "weak_label_4cls": 2,
+    "weak_label_2cls": 1
+  },
+  {
+    "sample_id": 64,
+    "recommendationid": "218672165",
+    "stratum": "stratum_2_pos_deep",
+    "weak_label_4cls": 2,
+    "weak_label_2cls": 1
+  },
+  {
+    "sample_id": 65,
+    "recommendationid": "148797798",
+    "stratum": "stratum_1_shallow",
+    "weak_label_4cls": 1,
+    "weak_label_2cls": 0
+  },
+  {
+    "sample_id": 66,
+    "recommendationid": "209999755",
+    "stratum": "stratum_2_pos_deep",
+    "weak_label_4cls": 2,
+    "weak_label_2cls": 1
+  },
+  {
+    "sample_id": 67,
+    "recommendationid": "100602905",
+    "stratum": "stratum_3_neg_hardcore",
+    "weak_label_4cls": 3,
+    "weak_label_2cls": 1
+  },
+  {
+    "sample_id": 68,
+    "recommendationid": "148882140",
+    "stratum": "stratum_0_noise",
+    "weak_label_4cls": 0,
+    "weak_label_2cls": 0
+  },
+  {
+    "sample_id": 69,
+    "recommendationid": "198440757",
+    "stratum": "stratum_1_shallow",
+    "weak_label_4cls": 1,
+    "weak_label_2cls": 0
+  },
+  {
+    "sample_id": 70,
+    "recommendationid": "199987705",
+    "stratum": "stratum_2_pos_deep",
+    "weak_label_4cls": 2,
+    "weak_label_2cls": 1
+  },
+  {
+    "sample_id": 71,
+    "recommendationid": "219776688",
+    "stratum": "stratum_3_neg_hardcore",
+    "weak_label_4cls": 3,
+    "weak_label_2cls": 1
+  },
+  {
+    "sample_id": 72,
+    "recommendationid": "210023411",
+    "stratum": "stratum_2_pos_deep",
+    "weak_label_4cls": 2,
+    "weak_label_2cls": 1
+  },
+  {
+    "sample_id": 73,
+    "recommendationid": "142384593",
+    "stratum": "stratum_0_noise",
+    "weak_label_4cls": 0,
+    "weak_label_2cls": 0
+  },
+  {
+    "sample_id": 74,
+    "recommendationid": "203306936",
+    "stratum": "stratum_1_shallow",
+    "weak_label_4cls": 1,
+    "weak_label_2cls": 0
+  },
+  {
+    "sample_id": 75,
+    "recommendationid": "231034657",
+    "stratum": "stratum_1_shallow",
+    "weak_label_4cls": 1,
+    "weak_label_2cls": 0
+  },
+  {
+    "sample_id": 76,
+    "recommendationid": "229851545",
+    "stratum": "stratum_1_shallow",
+    "weak_label_4cls": 1,
+    "weak_label_2cls": 0
+  },
+  {
+    "sample_id": 77,
+    "recommendationid": "145784756",
+    "stratum": "stratum_2_pos_deep",
+    "weak_label_4cls": 2,
+    "weak_label_2cls": 1
+  },
+  {
+    "sample_id": 78,
+    "recommendationid": "133785774",
+    "stratum": "stratum_0_noise",
+    "weak_label_4cls": 0,
+    "weak_label_2cls": 0
+  },
+  {
+    "sample_id": 79,
+    "recommendationid": "192425188",
+    "stratum": "stratum_2_pos_deep",
+    "weak_label_4cls": 2,
+    "weak_label_2cls": 1
+  },
+  {
+    "sample_id": 80,
+    "recommendationid": "124058842",
+    "stratum": "stratum_0_noise",
+    "weak_label_4cls": 0,
+    "weak_label_2cls": 0
+  },
+  {
+    "sample_id": 81,
+    "recommendationid": "74286680",
+    "stratum": "stratum_3_neg_hardcore",
+    "weak_label_4cls": 3,
+    "weak_label_2cls": 1
+  },
+  {
+    "sample_id": 82,
+    "recommendationid": "163976555",
+    "stratum": "stratum_1_shallow",
+    "weak_label_4cls": 1,
+    "weak_label_2cls": 0
+  },
+  {
+    "sample_id": 83,
+    "recommendationid": "184929531",
+    "stratum": "stratum_2_pos_deep",
+    "weak_label_4cls": 2,
+    "weak_label_2cls": 1
+  },
+  {
+    "sample_id": 84,
+    "recommendationid": "161333803",
+    "stratum": "stratum_2_pos_deep",
+    "weak_label_4cls": 2,
+    "weak_label_2cls": 1
+  },
+  {
+    "sample_id": 85,
+    "recommendationid": "236736106",
+    "stratum": "stratum_1_shallow",
+    "weak_label_4cls": 1,
+    "weak_label_2cls": 0
+  },
+  {
+    "sample_id": 86,
+    "recommendationid": "195638559",
+    "stratum": "stratum_1_shallow",
+    "weak_label_4cls": 1,
+    "weak_label_2cls": 0
+  },
+  {
+    "sample_id": 87,
+    "recommendationid": "241594607",
+    "stratum": "stratum_2_pos_deep",
+    "weak_label_4cls": 2,
+    "weak_label_2cls": 1
+  },
+  {
+    "sample_id": 88,
+    "recommendationid": "237713801",
+    "stratum": "stratum_2_pos_deep",
+    "weak_label_4cls": 2,
+    "weak_label_2cls": 1
+  },
+  {
+    "sample_id": 89,
+    "recommendationid": "147429082",
+    "stratum": "stratum_3_neg_hardcore",
+    "weak_label_4cls": 3,
+    "weak_label_2cls": 1
+  },
+  {
+    "sample_id": 90,
+    "recommendationid": "240571338",
+    "stratum": "stratum_2_pos_deep",
+    "weak_label_4cls": 2,
+    "weak_label_2cls": 1
+  },
+  {
+    "sample_id": 91,
+    "recommendationid": "188673062",
+    "stratum": "stratum_2_pos_deep",
+    "weak_label_4cls": 2,
+    "weak_label_2cls": 1
+  },
+  {
+    "sample_id": 92,
+    "recommendationid": "238094332",
+    "stratum": "stratum_1_shallow",
+    "weak_label_4cls": 1,
+    "weak_label_2cls": 0
+  },
+  {
+    "sample_id": 93,
+    "recommendationid": "112031515",
+    "stratum": "stratum_2_pos_deep",
+    "weak_label_4cls": 2,
+    "weak_label_2cls": 1
+  },
+  {
+    "sample_id": 94,
+    "recommendationid": "238163788",
+    "stratum": "stratum_3_neg_hardcore",
+    "weak_label_4cls": 3,
+    "weak_label_2cls": 1
+  },
+  {
+    "sample_id": 95,
+    "recommendationid": "221038630",
+    "stratum": "stratum_1_shallow",
+    "weak_label_4cls": 1,
+    "weak_label_2cls": 0
+  },
+  {
+    "sample_id": 96,
+    "recommendationid": "238173218",
+    "stratum": "stratum_3_neg_hardcore",
+    "weak_label_4cls": 3,
+    "weak_label_2cls": 1
+  },
+  {
+    "sample_id": 97,
+    "recommendationid": "119920640",
+    "stratum": "stratum_3_neg_hardcore",
+    "weak_label_4cls": 3,
+    "weak_label_2cls": 1
+  },
+  {
+    "sample_id": 98,
+    "recommendationid": "237113970",
+    "stratum": "stratum_3_neg_hardcore",
+    "weak_label_4cls": 3,
+    "weak_label_2cls": 1
+  },
+  {
+    "sample_id": 99,
+    "recommendationid": "145763697",
+    "stratum": "stratum_2_pos_deep",
+    "weak_label_4cls": 2,
+    "weak_label_2cls": 1
+  },
+  {
+    "sample_id": 100,
+    "recommendationid": "85869680",
+    "stratum": "stratum_0_noise",
+    "weak_label_4cls": 0,
+    "weak_label_2cls": 0
+  }
+]
