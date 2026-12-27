@@ -1,0 +1,380 @@
+\reportchapter{系统实现过程}
+\label{chap:implementation}
+
+本章严格基于独立工作副本 \code{work_uniproton} 中落盘的构建日志、SHA-256 校验值、设备树导出与 QEMU 实测输出，按“环境与版本—关键设计实现—受控对照测试—结果分析—已知限制”的顺序记录全部 8 个实验（\code{lab1}、\code{lab2}、\code{lab4}、\code{lab5}、\code{lab6}、\code{lab7}、\code{lab8}、\code{lab10}）及跨平台适配过程。
+
+\section{实验环境与复现方式}
+\subsection{软硬件配置与源码版本}
+表\ref{tab:environment}记录了本组实际运行环境的全部关键参数（证据见图\ref{fig:s01}与图\ref{fig:s02}）。
+
+\begin{table}[htbp]
+\caption{本组可复现环境记录}
+\label{tab:environment}
+\centering\zihao{5}
+\begin{tabularx}{\linewidth}{@{}P{3.4cm}Y@{}}
+\toprule
+项目 & 实际配置\\
+\midrule
+主机系统与架构 & Windows 11 x86\_64 + WSL2 Ubuntu 24.04.4 LTS（\code{Linux 6.18.33.2-microsoft-standard-WSL2 x86_64}）\\
+模拟平台 & \ExperimentPlatform\\
+容器／工作目录差异 & 未使用课程 Docker 镜像，改用 WSL2 本地官方工具链并将 \code{work_uniproton} 软链至 \code{/home/uniproton}（原始仓库零改动）\\
+交叉工具链 & \code{aarch64-none-elf-gcc 10.3.1}（\code{gcc-arm-10.3-2021.07 (arm-10.29)}）、\code{GNU ld 2.36.1.20210621}\cite{ref6}，安装于 \code{/opt/buildtools/}\\
+CMake／Python／GDB & \code{CMake 3.28.3}、\code{Python 3.12.3}、\code{GNU gdb 15.1}（Ubuntu 15.1-1ubuntu1\textasciitilde 24.04.1）\\
+源码版本 & \SourceVersion（压缩包无 Git 元数据，以 SHA-256 固化基线产物）\\
+仿真串口参数 & QEMU \code{-nographic} 标准输入/输出绑定 PL011 UART0（\code{0x09000000}，SPI 1 $\to$ IRQ \code{33}，8N1，115200 bps）\\
+下载／加载方式 & 通过 QEMU \code{-kernel build_*/miniEuler.elf} 直接加载至 \code{0x40100000}；未涉及物理网卡/FTP 烧录\\
+编译选项 & CMake \code{Generic/aarch64}；新增 \code{-DTARGET_QEMU=ON}、\code{-Wl,-Map} 及各实验对照宏（如 \code{LAB10_ENHANCED}）\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\evidence[0.95\linewidth]{images/s01-host.png}{主机 WSL2 Ubuntu 24.04 与 QEMU 8.2.2 仿真环境实测输出（S01）}{fig:s01}{展示主机内核、工具版本与工作副本软链路径。}
+\evidence[0.95\linewidth]{images/s02-toolchain.png}{官方 AArch64 交叉工具链（10.3-2021.07）与工作副本挂载校验（S02）}{fig:s02}{展示 gcc/ld/cmake/python 版本与 lab1 CMake 配置。}
+
+与原始 \code{README.md} 相比，本组未拉取华为云容器镜像 \code{uniproton:v004}，而是在 WSL2 Ubuntu 24.04.4 中直接部署完全同版本的 Arm 官方交叉工具链 \code{gcc-arm-10.3-2021.07}\cite{ref6} 与 \code{QEMU 8.2.2}\cite{ref5}，并通过软链 \code{/home/uniproton -> work_uniproton} 保持路径语义一致。此举避免了容器内网与镜像依赖，同时完整保留了原始压缩包目录 \code{os2024_exp_redo_kp-master} 的只读状态。由于压缩包不含 \code{.git} 元数据，本组不虚构提交号，而是以全部构建产物的 SHA-256 摘要作为版本凭据。
+
+\subsection{构建与产物检查}
+以 \code{lab1} 为例，基线与 QEMU 适配版均可通过统一 CMake 入口构建：
+\begin{lstlisting}[language=bash,caption={lab1 基线与 QEMU 适配构建命令（已实际执行）},label={lst:build}]
+# 1. 原版鲲鹏 Pro 基线构建 (aarch64-kp.ld, Entry=0x29000000)
+cd /home/uniproton/lab1
+cmake -S src -B build && cmake --build build
+aarch64-none-elf-readelf -h build/miniEuler.elf
+sha256sum build/miniEuler.elf build/miniEuler.bin
+
+# 2. QEMU 适配构建 (aarch64-qemu.ld, Entry=0x40100000)
+cmake -S src -B build_qemu_base -DTARGET_QEMU=ON && cmake --build build_qemu_base
+sha256sum build_qemu_base/miniEuler.elf build_qemu_base/miniEuler.bin
+\end{lstlisting}
+
+\code{src/CMakeLists.txt} 配置无宿主 OS 的裸机环境（\code{CMAKE_SYSTEM_NAME="Generic"}），调用 \code{aarch64-none-elf-gcc} 编译并由链接脚本控制段地址与入口符号，随后经 \code{aarch64-none-elf-objcopy -O binary} 提取纯二进制镜像 \code{miniEuler.bin}。图\ref{fig:s03}展示了基线与 QEMU 构建的退出状态、文件大小、SHA-256 与 ELF 头对比：二者均为 \code{ELF64 / little endian / EXEC / AArch64}，但入口地址由 \code{0x29000000}（23 节）适配为 \code{0x40100000}（24 节）。
+
+一个值得注意的底层细节是：基线 \code{lab1} 的真实代码段（\code{.start_bspinit}+\code{.start_text}+\code{.text}）仅 \code{0xF0}（240）字节，但 \code{miniEuler.bin} 高达 \code{129 KiB}（见表\ref{tab:artifacts}）。检查 \code{lab1/logs/baseline_sections.txt} 可知，\code{.heap}（\code{0x10000}，\code{NOBITS}）与 \code{.stack}（\code{0x10000}，\code{NOBITS}）被夹在 \code{.eh_frame}（\code{0x290000f0}）和 \code{.percpu.data}/\code{.data}（\code{0x29020118}）两个 \code{PROGBITS} 加载段之间，导致 \code{objcopy} 为保持相对偏移而向中间填充了 128 KiB 全零字节。
+
+\evidence[0.98\linewidth]{images/s03-build.png}{lab1 基线板级构建与 QEMU 适配构建产物、ELF 头及 SHA-256 对比（S03）}{fig:s03}{展示两套构建成功输出、文件大小、SHA-256 和 AArch64 ELF 头信息。}
+
+\begin{table}[htbp]
+\caption{关键构建产物与 SHA-256 摘要（均来自各实验 \code{logs/*sha256.txt}）}
+\label{tab:artifacts}
+\centering\zihao{5}
+\begin{tabularx}{\linewidth}{@{}P{2.8cm}P{1.9cm}Y P{3.3cm}@{}}
+\toprule
+构建目标 & 文件类型 & SHA-256 摘要 & 入口／用途\\
+\midrule
+lab1 原版基线 & ELF (199K) & \code{d2dde5f8bb49d4dd42508efd2757eb297ce2667a0aa9805cf4f6272936025a42} & \code{0x29000000}（鲲鹏 Pro 对照）\\
+lab1 原版基线 & BIN (129K) & \code{6358a17601184ebe9e37c18a620784bec0a7f0b36ee5a1efdd3a65acd5f1b6c3} & 含 128 KiB 零填充对照\\
+lab1 QEMU 基线 & ELF / BIN & \code{c8d0893a...6dfbc0af} / \code{886ab919...8aadbef} & \code{0x40100000}，L1-01 测试\\
+lab1 QEMU 标记 & ELF / BIN & \code{4071673b...81e91284} / \code{736918c9...918c6307} & L1-02/L1-03 测试\\
+lab2 QEMU & ELF / BIN & \code{b03ca7d3...5ea829e} / \code{3188cdaf...c2b17ba9} & 格式化与 511 B 截断测试\\
+lab4 QEMU & ELF / BIN & \code{56dafae8...981b4265} / \code{7ad3b475...fd9ded7b} & 已知/未知 SVC 异常测试\\
+lab5 1000 Hz & ELF / BIN & \code{24baa705...0cb21ce} / \code{de7d1ef2...e85502c} & Tick 测频基准实验\\
+lab5 200 Hz & ELF / BIN & \code{ccb908b3...afd6a58} / \code{65cd49fd...e3b65c} & Tick 受控对照实验\\
+lab6 基线/交换 & ELF & \code{70dc01c5...81727d70} / \code{381b0cef...049808e} & 30/35 与 35/30 对照\\
+lab7 init=0/1 & ELF & \code{6d8e1522...29ba201a} / \code{7b86773f...ff5d41a1} & P/V 抢占与 B1--B8 边界\\
+lab8 QEMU & ELF / BIN & \code{257399b6...82d4d78} / \code{2297a9d1...c1dde9} & 混合粒度页表与双源互验\\
+lab10 基线版 & ELF / BIN & \code{10f9d5cd...97327b2} / \code{0741fdad...dbf1ae629} & \code{LAB10_ENHANCED=OFF}\\
+lab10 增强版 & ELF / BIN & \code{2341333b...432c6f0bd} / \code{336048f7...dd835276} & \code{LAB10_ENHANCED=ON}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{物理开发板签名、连线与烧录说明}
+原课程模板包含鲲鹏 Pro 实物开发板专属的镜像签名脚本（\code{sign_image.sh}）、FTP/UEFI 下载连线与 \code{emmc} 写入步骤（对应原占位图 S04、S05、S06）。本阶段全部验证工作均在 QEMU 8.2.2 仿真平台下完成，\textbf{未执行物理开发板签名烧录与双串口连线}，故按实验诚信原则移除 S04、S05、S06 三幅物理板卡占位图，不在报告中伪造实板截图。若后续具备鲲鹏 Pro 硬件环境，只需将 CMake 参数切回 \code{-DTARGET_QEMU=OFF} 生成 \code{0x29000000} 镜像，再按 \code{README.md} 调用 \code{sign_image.sh}（原地加头，切勿对已签名 \code{Image} 重复签名）并经 UEFI/FTP 写入即可。
+
+\section{lab1：裸机启动与最小输出}
+\subsection{实验目的与代码路径}
+基线 \code{lab1/src/main.c} 向鲲鹏 Pro 板级串口地址 \code{0xC4010000} 逐字符写入 \code{AArch64 Bare Metal}；QEMU 适配后通过 \code{PLATFORM_QEMU} 切换至 PL011 UART0 基址 \code{0x09000000}\cite{ref4}，并在每次写 \code{UARTDR} 前轮询 \code{UARTFR.TXFF}（bit 5），使用 \code{volatile} 修饰寄存器指针防止编译器将连续 MMIO 写操作合并或优化掉。启动路径上，\code{aarch64-qemu.ld} 将 \code{.start_bspinit} 置于 \code{0x40100000}，\code{start.S} 负责 EL2$\to$EL1h 降级、使能 FPU、建立栈指针并清零 \code{.bss} 后跳入 \code{main()}。
+
+\subsection{本组实现与测试}
+本组保留原字符串循环语义并新增 \code{LAB1_CUSTOM_TAG} 开关：在 L1-01（关闭开关）中重现基线 \code{for (i = 0; i < sizeof(out_str); i++)} 导致的末尾 \code{0x00} 发送现象；在 L1-02（开启开关）中改为遇到 \texttt{\textquotesingle\textbackslash 0\textquotesingle} 终止并附加本组标记 \texttt{[UniProton-Lab1-QEMU-v1.0] AArch64 Bare Metal\textbackslash r\textbackslash n}；在 L1-03 中开启 QEMU \code{virtualization=on} 模拟 EL2 上电，验证 \code{OsEl2Entry} $\to$ \code{ERET} 降级至 EL1h 的完整性。测试结果见表\ref{tab:lab1} 与图\ref{fig:s07}。
+
+\begin{table}[htbp]
+\caption{lab1 测试记录}
+\label{tab:lab1}
+\centering\zihao{5}
+\begin{tabularx}{\linewidth}{@{}P{1.4cm}Y Y P{1.5cm}@{}}
+\toprule
+编号 & 操作与预期 & 实际结果及证据日志 & 结论\\
+\midrule
+L1-01 & \code{LAB1_CUSTOM_TAG=OFF}，预期输出字符串且末尾含 \code{0x00} & \code{qemu_l1_01_hex.txt}：精确 \code{19} 字节（\code{0x13}），末字节确为 \code{00} & 通过\\
+L1-02 & \code{LAB1_CUSTOM_TAG=ON}，跳过 NUL 输出版本标记与 CRLF & \code{qemu_l1_02_hex.txt}：精确 \code{47} 字节（\code{0x2f}），末尾为 \code{0d 0a}，无 \code{0x00} & 通过\\
+L1-03 & QEMU 追加 \code{virtualization=on}，EL2 上电经降级启动 & \code{qemu_l1_02_el2_raw.bin}：完整 47 字节输出标记与字符串 & 通过\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\evidence[0.95\linewidth]{images/s07-lab1.png}{lab1 裸机启动、十六进制 NUL 对比与 EL2$\to$EL1 降级实测证据（S07）}{fig:s07}{展示 L1-01 含 0x00、L1-02 去 NUL 与 L1-03 EL2 降级结果。}
+
+在实板调试中仅看到下载成功不能证明启动路径正确——镜像可能仍停留在旧版本或卡死在早期汇编。通过 \code{L1-02} 引入唯一版本标记并逐字节校验十六进制输出，可同时证明链接地址、入口符号、栈/BSS 初始化及 MMIO 写入链路全部生效。
+
+\section{lab2：串口封装与格式化输出}
+\subsection{原理与实现}
+\code{lab2} 在 \code{src/bsp/print.c} 中通过 \code{PRT_Printf} $\to$ \code{TryPrintf} $\to$ \code{vsnprintf_s} 格式化至长度固定为 \code{OS_MAX_SHOW_LEN = 0x200}（512 字节）的栈缓冲区，再逐字符调用 \code{uart_poll_send()} 输出，遇到 \texttt{\textquotesingle\textbackslash n\textquotesingle} 自动补发 \texttt{\textquotesingle\textbackslash r\textquotesingle}。本组将基线 64 位写及固定空转忙等（\code{time=1000}）替换为符合 PL011 规范的 32 位 \code{UARTFR.TXFF} 轮询与 \code{UARTDR} 写入，并保持简化版 \code{PRT_Printf} 返回状态码 \code{OS_OK (0)}（而非标准 C 库 \code{printf} 的输出字节数）。
+
+\subsection{测试与结果分析}
+表\ref{tab:lab2} 与图\ref{fig:s08}展示了格式解析、边界值、返回值与超长截断的实测结果（自动化脚本校验自 \code{lab2/logs/qemu_lab2_raw.log}）。
+
+\begin{table}[htbp]
+\caption{lab2 格式与边界测试}
+\label{tab:lab2}
+\centering\zihao{5}
+\begin{tabularx}{\linewidth}{@{}P{2.5cm}Y Y@{}}
+\toprule
+测试内容 & 输入与预期 & 实际结果及解释\\
+\midrule
+整数／十六进制 & \code{12345/0/-42/INT_MIN}、\code{UINT_MAX}、\code{\%x/\%X/\%lx} & 全部精确输出：\code{d_min=-2147483648}、\code{u_max=4294967295}、\code{lx64=0x123456789abcdef0}\\
+指针／字符串 & \code{\%p}、正常串、空串与 \code{NULL} 指针 & \code{ptr=00000000401000e0}、\code{empty=''}、\code{null='(NULL)'}，未解引用空指针\\
+换行补发 & 统计输出中 \code{0x0A 0x0D}（\texttt{\textbackslash n\textbackslash r}）序列 & \code{qemu_lab2_verify.txt}：共精确捕获 \code{19} 处 \code{0x0A 0x0D}\\
+超长字符串 & 传入 600 字节串（\code{> 512}），预期安全截断且不越界 & 实测输出段长精确为 \code{511} 字节（\code{OS_MAX_SHOW_LEN-1}），尾段 \code{BCDEF[500]LMNOPQ}，\code{ret=0}\\
+返回值语义 & 检查 \code{PRT_Printf} 返回值 & 返回 \code{0}（\code{OS_OK=0}），明确不同于标准库返回字节数\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\evidence[0.95\linewidth]{images/s08-lab2.png}{lab2 格式化输出、OS\_OK 返回语义与 511 字节缓冲截断实测（S08）}{fig:s08}{展示短格式测试、换行计数与 511 字节截断结果。}
+
+本实现为简化内核格式化器，不支持浮点（\code{\%f}）、动态内存分配或任意长度输出，超出 511 字节的内容被静默截断。
+
+\section{lab4：异常处理与 SVC 演示}
+\subsection{异常入口、现场与调用约定}
+主程序先通过 \code{ERET} 切入演示用 EL0 代码（\code{EL0Entry=0x40102098}），随后连续执行两次 \code{SVC} 指令：第一次置 \code{x8=1}、\code{x0=\&Test_SVC_str} 并执行 \code{SVC \#0}；第二次置 \code{x8=99}、\code{x0=0x123456789abcde00} 并执行 \code{SVC \#0x12}。两次调用均触发 \code{OsVectorTable} 偏移 \code{0x400}（低 EL AArch64 同步异常，\code{vec=8}），经 \code{OsExcDispatchFromLowEl} 保存 \code{ExcRegInfo} 帧后进入 \code{OsExcHandleFromLowElEntry()}。由于 \code{SAVE_EXC_REGS} 按 \code{x0} 在高地址、\code{x30} 在低地址逆序压栈，读取调用号与第 0 个参数需采用下标 \code{xregs[(XREGS_NUM-1)-8]} 与 \code{xregs[(XREGS_NUM-1)-0]}，返回时将结果写回 \code{x0} 槽位。
+
+根据 ARMv8-A 规范\cite{ref2}，异常综合寄存器 \code{ESR_EL1} 的高 6 位编码异常类（EC），低 25 位为指令相关综合征（ISS）：
+\begin{equation}
+\mathrm{EC}= (\mathrm{ESR\_EL1}\gg26)\mathbin{\&}\mathrm{0x3f}.
+\label{eq:ec}
+\end{equation}
+对于第一次实测值 \code{ESR=0x56000000}，右移 26 位得 \code{0x15}（AArch64 \code{SVC} 指令执行），\code{ISS=0x0}；第二次 \code{ESR=0x56000012} 对应相同 \code{EC=0x15} 且 \code{ISS=0x12}，与指令立即数 \code{\#0x12} 精确吻合。对于 \code{SVC} 类异常，\code{FAR_EL1} 不代表故障地址，仅数据/指令中止异常时 \code{FAR_EL1} 才具地址语义。
+
+\subsection{测试、结果与扩展}
+本组将 \code{prt_exc.c} 中寄存器与 \code{param0} 打印格式由 32 位 \code{\%x} 升级为完整 64 位 \code{0x\%lx}，并增加未知调用号返回 \code{-1} 与返回 EL0 后二次触发测试。实测记录见表\ref{tab:lab4} 与图\ref{fig:s09}。
+
+\begin{table}[htbp]
+\caption{lab4 异常与调用号测试}
+\label{tab:lab4}
+\centering\zihao{5}
+\begin{tabularx}{\linewidth}{@{}P{2.5cm}Y Y@{}}
+\toprule
+用例 & 输入与预期 & 实际现象与证据\\
+\midrule
+已知调用号（L4-01） & \code{x8=1, x0=0x40104a44, SVC \#0}；打印目标串并返回 \code{0} & \code{vec=8, EC=0x15, ISS=0x0, ESR=0x56000000, ELR=0x401020a4, SPSR=0x0}；输出 \code{Hello, my first system call!}\\
+未知调用号（L4-02） & \code{eret} 返回后继续执行 \code{x8=99, x0=0x123456789abcde00, SVC \#0x12} & \code{ELR=0x401020b4}（精准前进 16 B），\code{ESR=0x56000012}（\code{ISS=0x12}），完整 64 位 \code{param 0} 无截断，提示 \code{Unimplemented syscall (num=99), returning -1 in x0}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\evidence[0.95\linewidth]{images/s09-lab4.png}{lab4 异常向量、SVC 已知/未知调用号与 64 位寄存器现场实测（S09）}{fig:s09}{展示两次 SVC 的完整 64 位寄存器现场与关键符号地址。}
+
+\textbf{局限说明}：该演示尚非完整用户态隔离进程环境——未为 EL0 配置独立合法的用户栈（\code{SP_EL0}）、未校验用户态传入指针 \code{param0} 的地址边界（内核直接解引用可能触发越权或页故障）、未开启页表 \code{U/S} 隔离权限，也不具备多用户进程地址空间切换能力。
+
+\section{lab5：定时器、GIC 与 Tick}
+\subsection{初始化与中断链}
+\code{lab5} 使用 Arm Generic Timer 的非安全物理定时器（PPI \code{TEST_CLK_INT=30}），配合修正后的 GICv3 驱动（\code{GICD=0x08000000}、\code{GICR=0x080A0000}、修正 \code{sicdM = intId/32}\cite{ref3}）。系统读取 \code{CNTFRQ_EL0 = 62,500,000 Hz}（62.5 MHz），按式\ref{eq:tick}计算重装周期值并写入 \code{CNTP_TVAL_EL0}：
+\begin{equation}
+N_{\mathrm{reload}}=\left\lfloor\frac{f_{\mathrm{timer}}}{f_{\mathrm{tick}}}\right\rfloor,
+\qquad \Delta t\approx\frac{\Delta\mathrm{tick}}{f_{\mathrm{tick}}}.
+\label{eq:tick}
+\end{equation}
+在 \code{1000 Hz} 下 $N_{\mathrm{reload}} = 62500$（理论周期 1.000 ms）；在 \code{200 Hz} 下 $N_{\mathrm{reload}} = 312500$（理论周期 5.000 ms）。该公式隐含“软件每次几乎零延迟重装定时器”的理想假设，若采用相对倒计时 \code{CNTP_TVAL_EL0}，实际平均周期为 $(N_{\mathrm{reload}} + \delta_{\mathrm{lat}}) / f_{\mathrm{timer}}$，中断延迟 $\delta_{\mathrm{lat}}$ 会被逐次累积。
+
+\subsection{验证方法与结果}
+为避免用 Tick 自证自身准确性，本组将 \code{main.c} 中接收变量修正为 \code{U64}（杜绝基线 \code{U32} 截断隐患），并直接读取独立硬件计数器 \code{CNTPCT_EL0} 构建 500 ms 绝对时间窗口。通过 \code{LAB5_TICK_HZ} 参数仅改变 Tick 频率执行受控对照，结果见表\ref{tab:lab5} 与图\ref{fig:s10}。
+
+\begin{table}[htbp]
+\caption{lab5 Tick 与独立硬件时钟基准对照记录}
+\label{tab:lab5}
+\centering\zihao{5}
+\begin{tabularx}{\linewidth}{@{}P{2.5cm}Y Y@{}}
+\toprule
+记录项 & 1000 Hz（\code{reload=62500}） & 200 Hz（\code{reload=312500}）\\
+\midrule
+10 次连续采样 & 单调不回退：\code{55}\,$\to$\,\code{60}\,$\to$\,\code{64}\,$\to$\,\dots\,$\to$\,\code{130}（366 ms） & 单调不回退：\code{27}\,$\to$\,\code{29}\,$\to$\,\code{32}\,$\to$\,\dots\,$\to$\,\code{60}（474 ms）\\
+独立 500 ms 窗口 & \code{hw_window=500026 us}，\code{start=140, end=573} & \code{hw_window=500032 us}，\code{start=63, end=157}\\
+实测 / 期望 $\Delta\mathrm{tick}$ & \code{433 / 500}（频率偏移 \textbf{$-13.4\%$}） & \code{94 / 100}（频率偏移 \textbf{$-6.0\%$}）\\
+实测平均周期 & \code{1.155 ms/tick}（超理论 +0.155 ms） & \code{5.319 ms/tick}（超理论 +0.319 ms）\\
+测量扰动与局限 & 串口输出本身耗时显著，且 QEMU TCG 非周期精确模型；单次窗口仅代表本机当前负载下的仿真漂移趋势 & 同左；绝对单拍开销略大可能源于 TCG 宿主调度抖动，但相对周期占比显著降低\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\evidence[0.98\linewidth]{images/s10-lab5.png}{lab5 实测日志与独立硬件基准（CNTPCT\_EL0）1000 Hz vs 200 Hz 测频对照（S10）}{fig:s10}{左栏为真实串口日志，右栏为 500 ms 窗口期望与实测增量及负偏移率对比。}
+
+\section{lab6：任务创建与优先级调度}
+\subsection{任务生命周期和上下文}
+\code{PRT_TaskCreate()} 分配 TCB 与 4 KiB 栈块、在栈顶初始化伪造异常帧并将任务置于挂起态（\code{SUSPEND|INUSE}）；\code{PRT_TaskResume()} 清除挂起标志并挂入对应优先级的就绪队列（\code{READY}）；调用 \code{OsActivate()} $\to$ \code{OsFirstTimeSwitch()} 后，调度器选出最高优先级任务交由 \code{OsTskContextLoad} 恢复执行。任务函数正常返回时跳转至 \code{OsTaskExit()}，将自身移出就绪链并切换次高优先级任务，最终落入优先级 \code{63} 的 \code{IdleTask}。
+
+本组新增 \code{LAB6_SWAP_PRIO} 与 \code{LAB6_EQUAL_PRIO} 构建开关，完成三组受控对照（表\ref{tab:lab6} 与图\ref{fig:s11}）。
+
+\begin{table}[htbp]
+\caption{lab6 优先级对照测试（均在 QEMU 实测）}
+\label{tab:lab6}
+\centering\zihao{5}
+\begin{tabularx}{\linewidth}{@{}P{2.2cm}P{2.5cm}Y Y@{}}
+\toprule
+配置 & task1／task2 & 预测顺序及原因 & 实测顺序与 Tick 标记\\
+\midrule
+基线（L6-01） & 30／35 & task1 优先级更高，应完整跑完 10 轮退出后再切 task2 & task1（\code{tick=45}，10..1）$\to$ exit $\to$ task2（\code{tick=86}，10..1）$\to$ exit $\to$ IDLE\\
+交换（L6-02） & 35／30 & 交换后 task2 最高，应先跑完 10 轮退出后再切 task1 & task2（\code{tick=43}，10..1）$\to$ exit $\to$ task1（\code{tick=64}，10..1）$\to$ exit $\to$ IDLE\\
+同级（L6-03） & 30／30 & 无时间片轮转，先入队者 task1 应独占 CPU 至退出 & 历经约 \textbf{39 次 Tick}（\code{58}\,$\to$\,\code{97}），task1 仍连续跑完 10 轮后才切 task2 $\to$ IDLE\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\evidence[0.98\linewidth]{images/s11-lab6.png}{lab6 优先级抢占（30/35、35/30）与同优先级无时间片（30/30）三组对照（S11）}{fig:s11}{展示三组配置下创建、就绪、运行 Tick、退出与 IDLE 全流程。}
+
+\subsection{调度边界与资源限制}
+\code{lab6} 实验直接证明了“按数值最小优先的固定优先级首次选优与退出后切换”以及“同优先级无时间片轮转（FIFO 独占）”，但\textbf{尚不能证明}主动阻塞、高优先级唤醒抢占及中断返回处抢占（分别在 \code{lab7} 与 \code{lab10} 中验证）。此外，基线静态内存池仅含 20 块 4 KiB 内存、\code{PRT_TaskDelay} 仅声明未实现，且 \code{OsTaskExit} 未回收栈与 TCB（在 \code{lab10} 增强版 C2/C3 中彻底解决）。
+
+\section{lab7：信号量阻塞与唤醒}
+\subsection{初始状态与事件推演}
+基线 \code{lab7} 设置 \code{task2} 优先级 \code{30}（高于 \code{task1} 的 \code{35}），共享信号量初始计数为 \code{0}。\code{task2} 首先执行 \code{PRT_SemPend(sem, OS_WAIT_FOREVER)} 并在无资源时阻塞挂入等待链，让出 CPU 给 \code{task1}；\code{task1} 调用 \code{PRT_SemPost()} 唤醒 \code{task2}，立即触发高优先级抢占\cite{ref7}。表\ref{tab:lab7} 按事件序记录了 \code{init_count=0} 的完整状态迁移。
+
+\begin{table}[htbp]
+\caption{lab7 事件与状态记录（\code{init_count=0}，日志 \code{qemu_lab7_cnt0.log}）}
+\label{tab:lab7}
+\centering\zihao{5}
+\begin{tabularx}{\linewidth}{@{}P{1.1cm}Y P{2.6cm}Y@{}}
+\toprule
+事件 & 执行点／操作 & 计数与返回值 & 队列和运行状态\\
+\midrule
+E1 & \code{task2(30)} 执行 \code{Pend(FOREVER)} 前 & \code{sem_cnt=0} & task2 运行，task1 就绪\\
+E2 & 无资源，\code{task2} 阻塞让出 CPU & 入队等待，未返回 & task2 挂入 sem 等待链；task1 切为运行\\
+E3 & \code{task1(35)} 执行 \code{Post} 前 & \code{sem_cnt=0} & task1 运行，task2 在等待链首\\
+E4 & \code{Post} 唤醒 \code{task2} 并立即抢占 & \code{ret=0x0, sem_cnt=0} & task2 连续跑完 5 轮并 \code{exit}\\
+E5 & \code{task1(35)} 在 \code{Post} 返回后继续 & \code{ret=0x0, sem_cnt=0} & task1 跑完 5 轮并 \code{exit}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{对照、错误路径与实现限制}
+本组通过 \code{LAB7_INIT_COUNT=1} 进行受控对照：此时 \code{task2} 在 E1 读到 \code{sem_cnt=1}，直接获取资源而不阻塞，连续跑完 5 轮退出后 \code{task1} 才运行并 \code{Post} 使计数回到 \code{1}（E1$\to$E4$\to$exit$\to$E3$\to$E5）。
+
+同时，本组修复了基线 \code{prt_sem.c} 中“有限超时先调用 \code{OsSemPendListPut()} 篡改任务队列、后返回 \code{OS_ERRNO_SEM_FUNC_NOT_SUPPORT}”的严重一致性缺陷，并新增 \code{PRT_SemGetCount()} 与 \code{PRT_SemDelete()}（有等待者时拒绝删除返回 \code{0x200070a}；成功删除后尾插空闲链以延缓复用）。独立测试 \code{B1}--\code{B8} 实测结果如图\ref{fig:s13} 所示：
+\begin{itemize}
+  \item \code{B1} 创建 \code{sem_del_test=1}（\code{ret=0x0}）；\code{B2} 非阻塞 \code{Pend(0)} 返回 \code{0x2000705}（\code{UNAVAILABLE}）；
+  \item \code{B3} 有限超时 \code{Pend(10)} 安全拒绝返回 \code{0x2000712}（\code{FUNC_NOT_SUPPORT}）且当前任务队列完好；
+  \item \code{B4} 越界句柄 \code{0xFFFF} 返回 \code{0x2000702}（\code{INVALID}）；
+  \item \code{B5} 等待者（\code{prio=38}）挂起时调用 \code{Delete(1)} 返回 \code{0x200070a}（\code{PENDED}）；
+  \item \code{B6}--\code{B8} 等待者唤醒退出后 \code{Delete(1)=0x0}；再访问已删句柄 \code{1} 报 \code{0x2000702}；重新创建分配新句柄 \code{2}（非立即重用 \code{1}），验证尾插延迟复用降低 ABA 风险。
+\end{itemize}
+
+\evidence[0.98\linewidth]{images/s13-lab7.png}{lab7 P/V 抢占对照（init=0 vs init=1）及 B1--B8 边界与删除复用实测（S13）}{fig:s13}{左栏为初始计数 0/1 对照，右栏为 B1--B8 错误码与复用验证。}
+
+\section{lab8：页表、MMU 与 Cache}
+\subsection{映射方案与初始化}
+\code{lab8} 在 \code{start.S} 清零 \code{.bss} 后调用 \code{mmu_init()} 并增加 \code{CBNZ x0, OsMmuFail} 返回值保护。表项生成采用 4 KiB 粒度（\code{T0SZ=32}，起始 L1，\code{TTBR0_EL1=0x40900000}，\code{MAIR_EL1=0xff440c0400}），覆盖 QEMU 三大地址区域（表\ref{tab:mmu}），总计分配 4 张 4 KiB 页表（16 KiB），随后完成 TLB/I-Cache 失效并置位 \code{SCTLR_EL1} 的 \code{M/C/I} 位。
+
+\begin{table}[htbp]
+\caption{lab8 / 增强版 lab10 实际地址映射表（恒等映射 VA=PA）}
+\label{tab:mmu}
+\centering\zihao{5}
+\begin{tabularx}{\linewidth}{@{}P{2.2cm}P{3.6cm}Y Y@{}}
+\toprule
+区域 & VA／PA／大小 & 粒度与属性 & \code{AT S1E1R} 实测证据\\
+\midrule
+RAM（代码／堆／栈／页表） & \code{0x40000000..0x40FFFFFF}（16 MiB，含页表池 \code{0x40900000}） & L2 2 MiB Block；Normal WBWA（\code{ATTR=0xff, SH=3}） & \code{F=0}, \code{PTE=0x...40000711} / \code{0x...40800711}\\
+GICv3（GICD／GICR） & \code{0x08000000..0x08FFFFFF}（16 MiB） & L2 2 MiB Block；Device-nGnRnE（\code{ATTR=0x00, SH=2}）+ \code{PXN/UXN} & \code{F=0}, \code{PTE=0x0060000008000401}\\
+PL011 UART0 & \code{0x09000000..0x09001FFF}（8 KiB） & L3 4 KiB Page；Device-nGnRnE（\code{ATTR=0x00, SH=2}）+ \code{PXN/UXN} & \code{F=0}, \code{PTE=0x0060000009000403}\\
+未映射探测区 & \code{0x50000000}（测试点） & 无有效描述符 & \code{F=1, FST=0x06, PAR=0x80d}（L2 转换故障）\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{验证和局限}
+仅观察到旧任务继续打印不足以证明页表结构正确。本组采用\textbf{双源互验}（图\ref{fig:s14}）：
+\begin{enumerate}
+  \item \textbf{内核内硬件转换}：\code{OsDumpMmuInfo()} 读出 \code{SCTLR_EL1=0xc5183d (M=1, C=1, I=1)}、\code{TCR_EL1=0x80003520}，并对 CODE、STACK、PGTABLE、GICD、UART0 与未映射 \code{0x50000000} 逐一执行 \code{AT S1E1R}，6 项返回均与表\ref{tab:mmu} 精确匹配；
+  \item \textbf{外部 QEMU HMP Monitor 独立核验}：在 \code{qemu_lab8_monitor.txt} 中执行 \code{gva2gpa} 得到 \code{0x40100000}\,$\to$\,\code{0x40100000}、\code{0x08000000}\,$\to$\,\code{0x8000000}、\code{0x09000000}\,$\to$\,\code{0x9000000}、\code{0x50000000}\,$\to$\,\code{Unmapped}；执行 \code{xp /4gx 0x40900000} 读出 L1 根页表前两项为 \code{0x40902003} 与 \code{0x40901003}（低两位 \code{0b11} 表征合法 Table 描述符），与内核报告 100\% 一致。
+\end{enumerate}
+
+\evidence[0.98\linewidth]{images/s14-lab8.png}{lab8 内核 AT S1E1R 六区翻译与 QEMU Monitor 外部双源互验（S14）}{fig:s14}{左栏为串口硬件翻译输出，右栏为 Monitor gva2gpa 与物理页表内容。}
+
+需明确的是，当前映射仍为低地址恒等映射，尚未拆分 \code{TTBR1} 高半空间内核与代码/数据细粒度 \code{RO/X} 与 \code{RW/NX} 权限隔离。
+
+\section{lab10：中断驱动 Shell}
+\subsection{通道配置与物理接线说明}
+基线鲲鹏 Pro 板级代码中，调试输出（\code{PRT_Printf}，\code{0xC4010000}）与交互通道 UART2（\code{UartPrintf}，\code{0x82230000}，IRQ \code{0xcb}）分离。QEMU \code{virt} 仅提供单路 PL011 UART0（\code{0x09000000}，IRQ \code{33}），本组在 \code{PLATFORM_QEMU} 分支下将其统一承载日志与交互，并屏蔽鲲鹏 GPIO 复用寄存器写操作（表\ref{tab:uart-ch}）。由于未涉及实物 USB 转 TTL 接线，原模板中 \code{s15-uart2.png} 物理接线占位图予以移除。同时，本组核查并修复了 \code{pl011.c}:48--51 中 \code{UART_LCR_H} 误置 \code{PEN (1U<<1)} 校验位与“8N1 无校验”注释相矛盾的缺陷（改为 \code{0U<<1}）。
+
+\begin{table}[htbp]
+\caption{lab10 输出与交互通道配置对比}
+\label{tab:uart-ch}
+\centering\zihao{5}
+\begin{tabularx}{\linewidth}{@{}P{2.2cm}P{5.0cm}Y@{}}
+\toprule
+通道 & 基线鲲鹏 Pro 实现 & 本组 QEMU 适配配置与用途\\
+\midrule
+调试输出 & \code{PRT_Printf}，\code{0xC4010000} & 统一路由至 PL011 UART0（\code{0x09000000}），输出启动/异常/MMU 日志\\
+交互串口 & UART2（\code{0x82230000}，IRQ \code{0xcb}），需外接 USB-TTL & PL011 UART0（\code{0x09000000}，IRQ \code{33}），8N1（修复 \code{PEN=0}），绑定 \code{-nographic} 终端\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{生产、通知、消费与边界测试}
+基线 \code{lab10} 中虽然保留了 \code{mmu.c}，但 \code{start.S} 注释了 \code{mmu_init} 调用，故基线实际运行于 \code{MMU=0} 状态。本组构建了 \code{LAB10_ENHANCED=OFF}（基线对照）与 \code{LAB10_ENHANCED=ON}（增强版）两份镜像。在增强版中，\code{ShellCB.shellBuf[272]} 采用留 1 槽判满设计，实际最大未读字节容量为 \code{271}；行结束处理兼容 \code{CR}、\code{LF} 与 \code{CRLF} 去重；退格键（\code{0x7f/0x08}）回显 \texttt{\textbackslash b \textbackslash b} 并回退缓冲下标；超长输入触发告警并安全丢弃直至行尾。图\ref{fig:s16} 与表\ref{tab:lab10-tests} 汇总了增强版 Steps 1--15 实测结果。
+
+\begin{table}[htbp]
+\caption{lab10 基线与增强版交互及边界测试对比}
+\label{tab:lab10-tests}
+\centering\zihao{5}
+\begin{tabularx}{\linewidth}{@{}P{2.2cm}Y Y Y@{}}
+\toprule
+测试用例 & 输入与前提 & 基线（\code{ENHANCED=OFF}） & 增强版（\code{ENHANCED=ON}）\\
+\midrule
+启动 MMU & 上电检查横幅状态 & \texttt{MMU=0 D-Cache=0 I-Cache=0} & \texttt{MMU=1 D-Cache=1 I-Cache=1}（\code{SCTLR=0xc5183d}）\\
+正常命令 & \code{top} 与两次间隔 \code{tick} & 正常（\code{tick}: 1199$\to$3243） & 正常（\code{tick}: 1787$\to$2330）\\
+前缀／未知 & \code{topxxx}、\code{foobar} & \code{topxxx} 误匹配执行 \code{top}；\code{foobar} 静默无反馈 & 均明确提示 \texttt{Unknown command... Type \textquotesingle help\textquotesingle}（Steps 5--6）\\
+行尾／CRLF & 空行、\code{LF}、\texttt{top\textbackslash r\textbackslash n} 后紧跟 \texttt{tick\textbackslash r} & 残留 \texttt{\textbackslash n} 污染导致后续 \code{tick} 失效 & 空行忽略、\code{LF} 有效、CRLF 后 \code{tick=5047} 正常（Steps 7--10）\\
+退格编辑 & 输入 \texttt{toz\textbackslash x7fp\textbackslash r} & 原始字节 \code{0x7f} 未处理，命令失效 & 回显 \texttt{\textbackslash b \textbackslash b} 正确解析为 \code{top}（Step 11）\\
+长度边界 & 310 字节 \code{'A'} 突发粘贴后接 \code{tick} & 无保护易破坏行状态 & 精确截断于 \code{271} 字符并告警，随后 \code{tick=20245} 立即恢复（Steps 12--13）\\
+扩展命令 & \code{help/ps/mem/clear} & 不支持 & \code{ps} 显 2/24 活跃任务；\code{mem} 显 4/20 块、\code{drop=0} 及 6 区 \code{AT} 通过（Steps 1,14,15）\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\evidence[0.98\linewidth]{images/s16-lab10.png}{lab10 增强版 Shell 基础与扩展命令、CRLF 去重、退格与 271 B 截断实测（S16）}{fig:s16}{左栏为 Steps 1--13 交互与边界，右栏为 Steps 14--15 ps/mem 与 MMU 实时硬件验证。}
+
+\section{优化与创新}
+\subsection{基线问题与优化目标（C1--C5）}
+针对基线在中断调度、时间管理、内存回收、串口健壮性与分页状态方面的真实缺陷，本组在 \code{lab10} 中实施了 5 项受控可开关的系统级优化创新（表\ref{tab:changes}）。
+
+\begin{table}[htbp]
+\caption{本组 C1--C5 优化创新与验证对应表}
+\label{tab:changes}
+\centering\zihao{5}
+\begin{tabularx}{\linewidth}{@{}P{0.9cm}Y P{3.6cm}P{2.8cm}@{}}
+\toprule
+编号 & 基线缺陷与本组改动 & 关键文件／接口 & 对应测试与证据\\
+\midrule
+C1 & ISR 未置 \code{OS_FLG_HWI_ACTIVE} 致 EOI 前切走；新增伪中断过滤与 EOI 后检查 \code{0x1002} 的统一返回点抢占调度 & \code{prt_exc.c}、\code{prt_vector.S} & L10-E1--E5 连续运行无挂死（图\ref{fig:s17}、\ref{fig:s19}）\\
+C2 & 无延时链与有限超时；新增升序 \code{g_tskDelayList}、\code{OsTaskScan()}、完整 \code{PRT_TaskDelay} 与 \code{OS_ERRNO_SEM_TIMEOUT} & \code{prt_task.c}、\code{prt_tick.c}、\code{prt_sem.c} & \code{delaytest}（+40/+65 ticks）、\code{semtest}（50 ticks）\\
+C3 & 20 块静态栈池只分不收；新增 \code{OsMemFreeAlign()} 与 \code{g_tskRecyleList} 延迟回收及 \code{PRT_SemDelete} & \code{prt_task.c}、\code{prt_task_init.c}、\code{prt_sem.c} & \code{stress} 25/25 回收零泄漏（\code{alloc=31, free=27}）\\
+C4 & \code{PEN=1} 矛盾、先开中断竞态、无满检与解析缺陷；修复 8N1、先建信号量、满检丢弃计 \code{rxDropCnt}、精确匹配与返回值修复 & \code{pl011.c}、\code{prt_shell.h}、\code{shmsg.c}、\code{main.c} & Steps 1--13、\code{ring_drop_bytes=0}（图\ref{fig:s16}）\\
+C5 & \code{lab10} 关闭 MMU 且仅有 \code{top/tick}；核对映射重开 MMU/Cache 并新增 \code{help/ps/mem/delaytest/semtest/stress/clear} & \code{start.S}、\code{mmu.c}、\code{shmsg.c} & \code{SCTLR=0xc5183d}（\code{M=C=I=1}）+ 6 区 AT 自检\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{实现依据与对照结果}
+图\ref{fig:s17} 左栏展示了基线镜像 \code{LAB10_ENHANCED=OFF}（8 步）稳定复现全部 5 类缺陷的原始输出，右栏展示了增强版 Steps 16--19 的实测结果：
+\begin{itemize}
+  \item \textbf{并发延时（\code{delaytest}，C2）}：\code{DelayWorker-1}（睡 40 ticks）在 \code{21776 / 21816 / 21856 / 21896} 精确唤醒并结束；\code{DelayWorker-2}（睡 65 ticks）在 \code{21776 / 21841 / 21906 / 21971} 精确唤醒并结束；退出后 \code{recycled_total=2}。
+  \item \textbf{有限超时与删除复用（\code{semtest}，C2/C3）}：\code{Create(0)} 得句柄 \code{2}；\code{Pend(0)} 报 \code{0x2000705}；\code{Pend(50)} 实测精确耗时 \code{50 ticks} 返回 \code{0x2000708}；\code{Delete(2)=0x0} 后 \code{Post(2)} 报 \code{0x2000702}；重新创建分配句柄 \code{3}（尾插避开立即复用 \code{2}），验证 \code{Pend(20)=0x0} 并清理完毕。
+  \item \textbf{突破静态池上限压测（\code{stress} + \code{mem}，C3）}：连续创建/运行/退出/回收 \code{25} 个任务（超过静态池 \code{20} 块上限），报告 \code{executed=25/25, pool_alloc_delta=25, pool_free_delta=25}；压测后立即执行 \code{mem}，常驻内存仍为 \code{used=4 / 20 blocks}（\code{alloc_total=31, free_total=27, recycled_tasks=27}），差值 $31 - 27 = 4$ 精确吻合系统初始常驻任务占用，实现\textbf{零泄漏}。
+\end{itemize}
+
+\evidence[0.98\linewidth]{images/s17-improvement.png}{lab10 优化前基线缺陷复现与优化后增强版（C1--C5）综合对照（S17）}{fig:s17}{左栏为 OFF 基线 5 类缺陷复现，右栏为 ON 增强版 delaytest/semtest/stress 实测。}
+
+\subsection{效果、成本与剩余问题}
+本组优化属于\textbf{功能完备性与系统健壮性提升}，未开展面向吞吐率或延迟微基准的“加速比”测试，故不声称任何性能加速百分比。所引入的代价可控：\code{g_tskDelayList} 扫描在无到期节点时为 $O(1)$ 头部比较，新增 \code{rxTotalCnt/rxDropCnt} 等诊断统计仅占用十余字节内存；开启 MMU 额外占用 \code{16 KiB} 页表池（位于独立的 \code{0x40900000} 区域）。剩余边界包括：并发活跃任务仍受 20 块池上限约束、\code{stress} 为串行/短生命周期回收而非 25 并发同时存活、Shell 尚未支持命令历史与参数解析框架。
+
+\section{平台适配与跨平台验证}
+本组基于 \code{qemu-system-aarch64 8.2.2}\cite{ref5} 实际导出的设备树（\code{dumpdtb=qemu_virt.dtb}，见 \code{logs/qemu_virt_dtb_summary.txt}）完成了全部 8 个实验的 QEMU \code{virt,gic-version=3} 平台适配，并通过 \code{PLATFORM_QEMU} 条件宏严格隔离平台差异。图\ref{fig:s18} 展示了设备树关键节点原始摘要以及鲲鹏 Pro 与 QEMU \code{virt} 在链接入口、页表池、UART 基址/中断号、GICD/GICR 偏移及 GPIO 复用等方面的完整映射关系。
+
+\begin{lstlisting}[language=bash,caption={统一 QEMU 启动与验证命令（以增强版 lab10 为例）},label={lst:qemu}]
+qemu-system-aarch64 -machine virt,gic-version=3 -cpu cortex-a53 -m 512M \
+    -nographic -kernel /home/uniproton/lab10/build_qemu_enhanced/miniEuler.elf
+\end{lstlisting}
+
+\evidence[0.86\linewidth]{images/s18-qemu.png}{QEMU virt 设备树解析证据与鲲鹏 Pro $\to$ QEMU 跨平台适配映射（S18）}{fig:s18}{展示导出 DTB 摘要与两平台硬件地址/中断对照表。}
+
+全部 8 个实验（含多组受控对照镜像）已在 QEMU \code{virt} 上构建并实测通过；鲲鹏 Pro 物理开发板的编译分支已保留但尚未实板烧录回归。两平台构建目录与日志严格分离，不存在跨平台截图混用情况。

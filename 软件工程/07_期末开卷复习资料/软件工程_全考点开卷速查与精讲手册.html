@@ -1,0 +1,1467 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>软件工程（2026期末开卷）全考点速查与精讲手册</title>
+<style>
+:root {
+  --ink: #0f172a;
+  --ink-muted: #475569;
+  --bg: #eef2f7;
+  --paper: #ffffff;
+  --border: #cbd5e1;
+  --border-dark: #94a3b8;
+  --navy: #1e3a8a;
+  --blue: #1d4ed8;
+  --blue-soft: #eff6ff;
+  --red: #b91c1c;
+  --red-soft: #fef2f2;
+  --amber: #b45309;
+  --amber-soft: #fffbeb;
+  --green: #047857;
+  --green-soft: #ecfdf5;
+  --slate-soft: #f8fafc;
+}
+* { box-sizing: border-box; }
+html { font-size: 13.5px; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", "Segoe UI", sans-serif;
+  line-height: 1.48;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.screen-bar {
+  position: sticky; top: 0; z-index: 100;
+  background: #0f172a; color: #f8fafc;
+  padding: 8px 16px; display: flex; align-items: center; justify-content: space-between;
+  gap: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.2); font-size: 12.5px;
+}
+.screen-bar .nav-links { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.screen-bar a, .screen-bar button {
+  background: #1e293b; color: #f8fafc; border: 1px solid #475569;
+  padding: 4px 9px; border-radius: 5px; cursor: pointer; font-size: 11.5px;
+  text-decoration: none; font-family: inherit;
+}
+.screen-bar a:hover, .screen-bar button:hover { border-color: #60a5fa; color: #93c5fd; }
+.screen-bar button.primary { background: #2563eb; border-color: #2563eb; font-weight: 700; }
+
+.doc-sheet {
+  max-width: 960px; margin: 16px auto 36px; background: var(--paper);
+  padding: 22px 26px 30px; border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(15,23,42,0.08);
+}
+
+.cover-box {
+  border: 2px solid var(--navy); border-radius: 7px; overflow: hidden; margin-bottom: 12px;
+}
+.cover-top {
+  background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 70%, #0f4c81 100%);
+  color: #fff; padding: 13px 18px 11px;
+}
+.cover-top h1 { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: 0.01em; }
+.cover-top .sub { margin-top: 4px; font-size: 12px; opacity: 0.95; }
+.cover-meta {
+  background: var(--blue-soft); padding: 8px 16px; font-size: 11.5px;
+  border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px 16px;
+}
+.cover-meta strong { color: var(--navy); }
+
+.part-banner {
+  background: var(--navy); color: #fff; padding: 6px 12px; border-radius: 5px;
+  margin: 14px 0 8px; display: flex; justify-content: space-between; align-items: center;
+  break-after: avoid; page-break-after: avoid;
+}
+.part-banner h2 { margin: 0; font-size: 14.5px; font-weight: 800; }
+.part-banner .tag {
+  font-size: 10.5px; background: rgba(255,255,255,0.2); padding: 2px 8px; border-radius: 999px; font-weight: 600;
+}
+
+.ch-header {
+  border-left: 5px solid var(--navy); background: var(--slate-soft);
+  border-top: 1px solid var(--border); border-right: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  padding: 6px 11px; margin: 12px 0 7px;
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;
+  break-after: avoid; page-break-after: avoid;
+}
+.ch-header h3 { margin: 0; font-size: 13.5px; font-weight: 800; color: var(--navy); }
+.ch-loc { font-size: 10.5px; color: var(--ink-muted); font-weight: 600; }
+
+h4.sec-title {
+  margin: 9px 0 4px; font-size: 12px; font-weight: 800; color: #0f172a;
+  border-bottom: 1.5px solid #cbd5e1; padding-bottom: 2px;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  break-after: avoid; page-break-after: avoid;
+}
+h4.sec-title .loc-pill {
+  font-size: 10px; font-weight: 600; color: var(--ink-muted);
+  background: #f1f5f9; border: 1px solid #cbd5e1; padding: 1px 6px; border-radius: 4px;
+  white-space: nowrap;
+}
+
+.badge {
+  display: inline-block; font-size: 10px; font-weight: 700; padding: 1px 5px;
+  border-radius: 3px; vertical-align: middle; margin-right: 4px;
+}
+.b-key { background: var(--red-soft); color: var(--red); border: 1px solid #fca5a5; }
+.b-ppt { background: var(--amber-soft); color: var(--amber); border: 1px solid #fcd34d; }
+.b-norm { background: var(--blue-soft); color: var(--blue); border: 1px solid #93c5fd; }
+.b-skip { background: #f1f5f9; color: #64748b; border: 1px solid #cbd5e1; text-decoration: line-through; }
+.b-ok { background: var(--green-soft); color: var(--green); border: 1px solid #6ee7b7; }
+
+table {
+  width: 100%; border-collapse: collapse; margin: 5px 0 9px; font-size: 11.2px;
+}
+th, td {
+  border: 1px solid var(--border); padding: 4px 6px; vertical-align: top; text-align: left;
+}
+th {
+  background: #f1f5f9; color: var(--navy); font-weight: 700;
+}
+tr.row-key { background: #fff7ed; }
+tr.row-skip { background: #f8fafc; color: #94a3b8; }
+tr.row-skip td:nth-child(2) { text-decoration: line-through; }
+tr { break-inside: avoid; page-break-inside: avoid; }
+
+.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 5px 0 8px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 5px 0 8px; }
+.card {
+  border: 1px solid var(--border); border-radius: 5px; padding: 7px 9px; background: #fff;
+  break-inside: avoid; page-break-inside: avoid;
+}
+.card-key { border-left: 4px solid var(--red); background: #fffafa; }
+.card-tip { border-left: 4px solid var(--amber); background: var(--amber-soft); }
+.card-blue { border-left: 4px solid var(--blue); background: var(--blue-soft); }
+.card-green { border-left: 4px solid var(--green); background: var(--green-soft); }
+.card-title { font-weight: 800; font-size: 11.5px; margin-bottom: 3px; color: var(--navy); }
+.card-key .card-title { color: var(--red); }
+.card-tip .card-title { color: var(--amber); }
+.card-green .card-title { color: var(--green); }
+
+ul, ol { margin: 3px 0 5px; padding-left: 17px; }
+li { margin-bottom: 2px; }
+p { margin: 3px 0 5px; }
+code, .mono {
+  font-family: "Cascadia Code", "Consolas", "Courier New", monospace;
+  font-size: 10.8px; background: #f1f5f9; padding: 0 4px; border-radius: 3px; border: 1px solid #e2e8f0;
+}
+.formula {
+  font-family: "Cascadia Code", "Consolas", monospace;
+  font-weight: 700; color: var(--navy); background: var(--blue-soft);
+  border: 1px solid #bfdbfe; padding: 3px 8px; border-radius: 4px; display: inline-block; margin: 2px 0;
+}
+.svg-wrap {
+  border: 1px solid var(--border); border-radius: 5px; padding: 6px; background: #fff;
+  text-align: center; margin: 5px 0; break-inside: avoid; page-break-inside: avoid;
+}
+.page-break { page-break-before: always; break-before: page; }
+
+@media print {
+  @page { size: A4 portrait; margin: 8.5mm 8.5mm 10mm 8.5mm; }
+  body { background: #fff; font-size: 9pt; line-height: 1.38; }
+  .screen-bar { display: none !important; }
+  .doc-sheet { max-width: none; margin: 0; padding: 0; box-shadow: none; border-radius: 0; }
+  table { font-size: 8.2pt; margin: 4px 0 6px; }
+  th, td { padding: 2.5px 4.5px; }
+  h4.sec-title { font-size: 9.8pt; margin: 6px 0 3px; }
+  .ch-header { margin: 8px 0 5px; padding: 4px 9px; }
+  .ch-header h3 { font-size: 10.8pt; }
+  .part-banner { margin: 8px 0 6px; padding: 5px 10px; }
+  .part-banner h2 { font-size: 11.2pt; }
+  .card { padding: 5px 7px; }
+  table.compact-table { font-size: 7.7pt; line-height: 1.28; }
+  table.compact-table th, table.compact-table td { padding: 1.8px 4px; }
+  .sa-grid { gap: 5px; }
+  .sa-grid .card { padding: 3.5px 6px; font-size: 8.1pt; line-height: 1.3; }
+  .sa-grid .card-title { font-size: 8.7pt; margin-bottom: 1.5px; }
+  .sa-grid ul { margin: 1px 0 1px; padding-left: 14px; }
+  .sa-grid li { margin-bottom: 1px; }
+}
+</style>
+</head>
+<body>
+
+<div class="screen-bar">
+  <div><strong>《软件工程》2026期末开卷 · 全考点速查与精讲手册</strong>（Ch.1–Ch.13 全覆盖）</div>
+  <div class="nav-links">
+    <a href="#loc-a">速查表A(页码)</a>
+    <a href="#loc-b">速查表B(题型)</a>
+    <a href="#ch1">Ch1-3</a>
+    <a href="#ch4">Ch4-6</a>
+    <a href="#ch7">Ch7-9</a>
+    <a href="#ch10">Ch10-13</a>
+    <a href="#templates">9大应用题模板</a>
+    <a href="#traps">18组排雷</a>
+    <a href="#defs">概念定义词典</a>
+    <a href="#short-answers">24道简答模板</a>
+    <button class="primary" onclick="window.print()">打印 / 导出 PDF</button>
+  </div>
+</div>
+
+<div class="doc-sheet">
+
+<div class="cover-box">
+  <div class="cover-top">
+    <h1>《软件工程：理论与实践》2026 期末开卷 · 全考点速查与精讲手册</h1>
+    <div class="sub">依据《2026教材目录（划掉/加粗重点版）》《软件工程复习2026课程组.ppt》、毛新军教材第1–13章及全套SE101讲义编制</div>
+  </div>
+  <div class="cover-meta">
+    <div><strong>试卷结构（满分100分，占总评60%）：</strong>单选 15×2=30分 ｜ 判断 10×2=20分 ｜ 简答 3×5=15分 ｜ 应用分析 3题=35分</div>
+    <div><strong>考试形式与范围：</strong>开卷（课程组PPT规定只允许带教材和PPT；范围：第1章～第13章）｜ <strong>书页换算：</strong><code>教材印刷页 = PDF页 - 24</code></div>
+    <div><strong>应用分析9大出题池（35分必出3题）：</strong>①DFD图 ②用例图 ③类图 ④顺序图 ⑤状态图 ⑥活动图(泳道) ⑦白盒测试 ⑧黑盒测试 ⑨软件设计</div>
+    <div><strong>不考章节（已划掉）：</strong>2.4–2.6 ｜ 4.7 ｜ 7.7 ｜ 第11章整章 ｜ 12.1–12.3, 12.6–12.7 ｜ 13.5 ｜ 第14–16章（注：1.7、3.3教材标“略”）</div>
+  </div>
+</div>
+
+<div class="part-banner" id="loc-a">
+  <h2>Part 0 · 考场 10 秒极速定位总表（速查表 A：教材章节 × 书页 × PDF页 × PPT课件）</h2>
+  <span class="tag">开卷翻书翻PPT第一页</span>
+</div>
+<p><strong>用法：</strong>看到考题关键词，先在本表定位章节，直接翻到<strong>教材印刷页（纸质书左下/右下角页码）</strong>或对应<strong>PPT页码（Slide）</strong>。标 <span class="badge b-key">★重点</span> 为考纲加粗核心；标 <span class="badge b-ppt">PPT考核</span> 为课件特别强调；标 <span class="badge b-skip">划掉不考</span> 考场直接跳过。</p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="width:8%">章节</th>
+      <th style="width:27%">教材小节名称（依2026考纲目录）</th>
+      <th style="width:11%">考纲状态</th>
+      <th style="width:12%">教材印刷页<br>(PDF页-24)</th>
+      <th style="width:10%">教材PDF页</th>
+      <th style="width:32%">对应PPT课件文件与页码（01_课件与讲义）</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>1.1–1.2</td><td>何为程序、程序质量（内外部质量）</td><td><span class="badge b-norm">考纲</span></td><td>书 P.3–5</td><td>PDF P.27–29</td><td><code>SE101-13.1 软件质量保证方法</code> S.6–10</td></tr>
+    <tr><td>1.3</td><td>程序质量保证（编码风格/设计/重用/结对）</td><td><span class="badge b-norm">考纲</span></td><td>书 P.6–11</td><td>PDF P.30–35</td><td><code>SE101-13.1</code> S.13–40；<code>SE101-00.0</code> S.1–14</td></tr>
+    <tr><td>1.4–1.5</td><td>质量分析（人工审查/自动化/测试）、编码问题</td><td><span class="badge b-norm">考纲</span></td><td>书 P.12–16</td><td>PDF P.36–40</td><td><code>SE101-13.1</code> S.41–52（SonarQube/技术评审）</td></tr>
+    <tr><td>1.6.1</td><td>软件的概念（程序+数据+文档、驻留环境）</td><td><span class="badge b-norm">考纲</span></td><td>书 P.17–21</td><td>PDF P.41–45</td><td><code>SE101-03.2</code> S.1（软件=程序+文档）</td></tr>
+    <tr class="row-key"><td><strong>1.6.2</strong></td><td><strong>软件生存周期（6阶段、软硬件维护区别）</strong></td><td><span class="badge b-key">★重点</span></td><td><strong>书 P.21–23</strong></td><td>PDF P.45–47</td><td><code>SE101-03.2</code> S.3（无Ch1单独PPT，重点看教材）</td></tr>
+    <tr><td>1.6.3–1.6.4</td><td>软件特点（5大特点）、软件分类（应用/系统/支撑）</td><td><span class="badge b-norm">考纲</span></td><td>书 P.23–26</td><td>PDF P.47–50</td><td>教材图1.11 / 表1.1（重点背易变性/复杂性/隐蔽性）</td></tr>
+    <tr class="row-skip"><td>1.7</td><td>开源软件（教材目录标“略”）</td><td><span class="badge b-skip">略(不重点)</span></td><td>书 P.27–40</td><td>PDF P.51–64</td><td>见 <code>SE101-03.3(略 自学)</code></td></tr>
+    <tr><td>1.8–1.11</td><td>软件质量（McCall/ISO 9126/10大因素）、演化形态与案例</td><td><span class="badge b-norm">考纲</span></td><td>书 P.40–52</td><td>PDF P.64–76</td><td><code>SE101-13.1</code> S.11–12（Safety vs Security）</td></tr>
+
+    <tr><td>2.1</td><td>软件工程产生背景、软件危机（1968 NATO）</td><td><span class="badge b-norm">考纲</span></td><td>书 P.61–65</td><td>PDF P.85–89</td><td><code>SE101-02.0 软件工程概述</code> S.10–21</td></tr>
+    <tr><td>2.2.1</td><td>何为软件工程（IEEE 93定义）</td><td><span class="badge b-norm">考纲</span></td><td>书 P.66</td><td>PDF P.90</td><td><code>SE101-02.0</code> S.20</td></tr>
+    <tr class="row-key"><td><strong>2.2.2</strong></td><td><strong>软件工程的三要素（过程、方法学、工具）</strong></td><td><span class="badge b-key">★重点</span></td><td><strong>书 P.67–68</strong></td><td>PDF P.91–92</td><td><code>SE101-02.0</code> S.22–24</td></tr>
+    <tr><td>2.2.3–2.3.2</td><td>目标、5大原则、开发范式、CASE工具与环境</td><td><span class="badge b-norm">考纲</span></td><td>书 P.68–80</td><td>PDF P.92–104</td><td><code>SE101-02.0</code> S.25–33</td></tr>
+    <tr class="row-skip"><td>2.4–2.6</td><td>软件创作与生产、软件工程发展、软件工程教育</td><td><span class="badge b-skip">划掉不考</span></td><td>书 P.80–106</td><td>PDF P.104–130</td><td><code>SE101-02.0</code> S.34–46（跳过）</td></tr>
+
+    <tr><td>3.1</td><td>软件过程模型（7大代表模型、重型化特点、选型）</td><td><span class="badge b-norm">考纲</span></td><td>书 P.113–126</td><td>PDF P.137–150</td><td><code>SE101-03.1 软件过程模型</code> S.1–34（含V模型）</td></tr>
+    <tr><td>3.2</td><td>敏捷方法（宣言4值12则、XP、Scrum、TDD）</td><td><span class="badge b-norm">考纲</span></td><td>书 P.126–138</td><td>PDF P.150–162</td><td><code>SE101-03.2</code> S.5–25；<code>SE101-03.4</code> S.7–14</td></tr>
+    <tr class="row-key"><td><strong>03.4(PPT)</strong></td><td><strong>敏捷DevOps开发方法（看板、CI/CD、华为CodeArts）</strong></td><td><span class="badge b-ppt">PPT考核</span></td><td>教材未单列</td><td>—</td><td><code>SE101-03.4 敏捷DevOps开发方法(考试及实验)</code> S.1–30</td></tr>
+    <tr class="row-skip"><td>3.3</td><td>群体化开发方法（教材目录标“略”）</td><td><span class="badge b-skip">略(自学)</span></td><td>书 P.138–153</td><td>PDF P.162–177</td><td><code>SE101-03.3(略 自学)</code></td></tr>
+
+    <tr><td>4.1–4.2</td><td>软件需求（类别/特点/7+1质量/重要性）、需求工程</td><td><span class="badge b-norm">考纲</span></td><td>书 P.159–174</td><td>PDF P.183–198</td><td><code>SE101-04.0 软件需求分析基础</code> S.5–36</td></tr>
+    <tr class="row-key"><td><strong>4.3</strong></td><td><strong>结构化需求分析（SA、DFD 4元素、DD、父子平衡）</strong></td><td><span class="badge b-ppt">应用9选</span></td><td><strong>书 P.174–181</strong></td><td>PDF P.198–205</td><td><code>SE101-04.0</code> S.37；<code>SE101-07.1 结构化</code> S.1–15</td></tr>
+    <tr><td>4.4–4.6</td><td>面向对象分析、UML 5视图9图、CASE、制品与评审</td><td><span class="badge b-norm">考纲</span></td><td>书 P.181–194</td><td>PDF P.205–218</td><td><code>SE101-04.0</code> S.38–57；<code>UML.ppt</code> S.1–28</td></tr>
+    <tr class="row-skip"><td>4.7</td><td>软件需求变更管理</td><td><span class="badge b-skip">划掉不考</span></td><td>—</td><td>—</td><td>跳过</td></tr>
+
+    <tr><td>5.1–5.4</td><td>需求获取概述(5W1H)、方法(访谈/原型/JAD)、导出构思</td><td><span class="badge b-norm">考纲</span></td><td>书 P.199–216</td><td>PDF P.223–240</td><td><code>SE101-05.0 获取软件需求</code> S.1–27</td></tr>
+    <tr><td>5.5.1–5.5.2</td><td>自然语言描述、软件原型描述、撰写文档(5.5.5)</td><td><span class="badge b-norm">考纲</span></td><td>书 P.216–218</td><td>PDF P.240–242</td><td><code>SE101-05.0</code> S.28–30, 43–44</td></tr>
+    <tr class="row-key"><td><strong>5.5.3–5.5.4</strong></td><td><strong>UML用例图（执行者/用例/4种关系）、用例图描述(规约)</strong></td><td><span class="badge b-key">★重点</span></td><td><strong>书 P.218–227</strong></td><td>PDF P.242–251</td><td><code>SE101-05.0</code> S.31–42；<code>UML.ppt</code> S.29–47</td></tr>
+    <tr><td>5.6</td><td>评审初步软件需求、可行性分析（技术/经济等）</td><td><span class="badge b-norm">考纲</span></td><td>书 P.227–232</td><td>PDF P.251–256</td><td><code>SE101-05.0</code> S.45</td></tr>
+
+    <tr><td>6.1, 6.2.1</td><td>分析软件需求概述、软件需求模型</td><td><span class="badge b-norm">考纲</span></td><td>书 P.237–241</td><td>PDF P.261–265</td><td><code>SE101-06.0 分析软件需求</code> S.5–15</td></tr>
+    <tr class="row-key"><td><strong>6.2.2</strong></td><td><strong>交互图（顺序图、通信图/合作图及等价转换）</strong></td><td><span class="badge b-key">★重点</span></td><td><strong>书 P.241–244</strong></td><td>PDF P.265–268</td><td><code>SE101-06.0</code> S.16–25；<code>UML.ppt</code> S.75–90</td></tr>
+    <tr class="row-key"><td><strong>6.2.3</strong></td><td><strong>类图（可见性、多重性、聚合/组合/泛化/实现/依赖）</strong></td><td><span class="badge b-key">★重点</span></td><td><strong>书 P.244–247</strong></td><td>PDF P.268–271</td><td><code>SE101-06.0</code> S.34–49；<code>UML.ppt</code> S.48–66</td></tr>
+    <tr class="row-key"><td><strong>6.2.4</strong></td><td><strong>状态图（初/终/中间态、entry/do/exit、AND/OR、迁移）</strong></td><td><span class="badge b-key">★重点</span></td><td><strong>书 P.247–249</strong></td><td>PDF P.271–273</td><td><code>SE101-06.0</code> S.26–32；<code>UML.ppt</code> S.78–84</td></tr>
+    <tr><td>6.3–6.7</td><td>分析过程、优先级、三类分析类(边界/控制/实体)、SRS、确认与验证</td><td><span class="badge b-norm">考纲</span></td><td>书 P.249–275</td><td>PDF P.273–299</td><td><code>SE101-06.0</code> S.50–83</td></tr>
+
+    <tr><td>7.1–7.2</td><td>软件设计模型、设计过程、6大原则、内聚7级与耦合7级</td><td><span class="badge b-norm">考纲</span></td><td>书 P.281–291</td><td>PDF P.305–315</td><td><code>SE101-07.0 软件设计基础</code> S.4–45</td></tr>
+    <tr class="row-key"><td><strong>7.3</strong></td><td><strong>结构化软件设计（SC图、变换型映射、事务型映射、优化）</strong></td><td><span class="badge b-ppt">应用9选</span></td><td><strong>书 P.292–300</strong></td><td>PDF P.316–324</td><td><code>SE101-07.1 结构化程序设计方法</code> S.16–21</td></tr>
+    <tr class="row-key"><td><strong>7.4(7.4.2)</strong></td><td><strong>面向对象设计方法学、6大设计原则（SRP/OCP/LSP/ISP/DIP/LoD）</strong></td><td><span class="badge b-key">★重点</span></td><td><strong>书 P.300–307</strong></td><td>PDF P.324–331</td><td><code>SE101-07.0</code> S.46–50；<code>SE101-10.0</code> S.62–65</td></tr>
+    <tr><td>7.5–7.6</td><td>设计CASE工具、设计制品、设计缺陷与评审</td><td><span class="badge b-norm">考纲</span></td><td>书 P.307–311</td><td>PDF P.331–335</td><td><code>SE101-07.0</code> S.51–53</td></tr>
+    <tr class="row-skip"><td>7.7</td><td>软件设计管理</td><td><span class="badge b-skip">划掉不考</span></td><td>书 P.311–314</td><td>PDF P.335–338</td><td>跳过</td></tr>
+
+    <tr><td>8.1.1–8.1.3</td><td>软件体系结构概念（构件/连接子/约束）、5种视图(4+1)</td><td><span class="badge b-norm">考纲</span></td><td>书 P.317–321</td><td>PDF P.341–345</td><td><code>SE101-08.0 软件体系结构设计</code> S.5–31</td></tr>
+    <tr class="row-key"><td><strong>8.1.4</strong></td><td><strong>软件体系结构风格（管道过滤/层次/MVC/SOA/总线/黑板）</strong></td><td><span class="badge b-key">★重点</span></td><td><strong>书 P.321–325</strong></td><td>PDF P.345–349</td><td><code>SE101-08.0</code> S.34–49</td></tr>
+    <tr><td>8.1.5–8.9</td><td>重要性、包图/部署图/构件图、初步设计/重用/精化/部署/评审</td><td><span class="badge b-norm">考纲</span></td><td>书 P.325–350</td><td>PDF P.349–374</td><td><code>SE101-08.0</code> S.16–29, 50–77；<code>UML.ppt</code> S.67–74</td></tr>
+
+    <tr><td>9.1–9.8</td><td>用户界面设计（GUI 4元素、跳转顺序图、黄金3原则+7原则、评审）</td><td><span class="badge b-norm">考纲</span></td><td>书 P.355–373</td><td>PDF P.379–397</td><td><code>SE101-09.0 用户界面设计</code> S.1–36</td></tr>
+
+    <tr><td>10.1–10.2</td><td>详细设计概述、详细设计UML表示（<strong>活动图与泳道图</strong>）</td><td><span class="badge b-ppt">应用9选</span></td><td>书 P.379–382</td><td>PDF P.403–406</td><td><code>SE101-10.0</code> S.3–13；<code>UML.ppt</code> S.91–96</td></tr>
+    <tr class="row-key"><td><strong>10.3</strong></td><td><strong>面向对象设计模式（3类23种；单例/代理/观察者/策略/工厂/适配器）</strong></td><td><span class="badge b-key">★重点</span></td><td><strong>书 P.382–387</strong></td><td>PDF P.406–411</td><td><code>SE101-00.0</code> S.10–14</td></tr>
+    <tr class="row-key"><td><strong>10.4(10.4.3)</strong></td><td><strong>用例设计、分析类→设计类、构造设计类图</strong></td><td><span class="badge b-key">★重点</span></td><td><strong>书 P.387–395</strong></td><td>PDF P.411–419</td><td><code>SE101-10.0</code> S.15–30</td></tr>
+    <tr class="row-key"><td><strong>10.5(10.5.3/6)</strong></td><td><strong>类设计、精化类间关系(强弱顺序)、构造类对象状态图</strong></td><td><span class="badge b-key">★重点</span></td><td><strong>书 P.395–404</strong></td><td>PDF P.419–428</td><td><code>SE101-10.0</code> S.46–65</td></tr>
+    <tr><td>10.6–10.8</td><td>数据设计（关系表映射1:1/1:N/M:N/继承）、子系统与构件、评审</td><td><span class="badge b-norm">考纲</span></td><td>书 P.404–412</td><td>PDF P.428–436</td><td><code>SE101-10.0</code> S.31–44, 66–84</td></tr>
+
+    <tr class="row-skip"><td>第11章</td><td>软件实现基础（11.1–11.5 整章划掉）</td><td><span class="badge b-skip">整章不考</span></td><td>书 P.415–434</td><td>PDF P.439–458</td><td><code>SE101-11.0(略 自学)</code></td></tr>
+
+    <tr class="row-skip"><td>12.1–12.3</td><td>编写代码任务、基于设计编写代码、代码片段重用</td><td><span class="badge b-skip">划掉不考</span></td><td>书 P.437–448</td><td>PDF P.461–472</td><td><code>SE101-12.0</code> S.3–11（跳过）</td></tr>
+    <tr><td><strong>12.4–12.5</strong></td><td><strong>软件缺陷(Fault/Error/Failure/9状态/4指标公式)、程序调试</strong></td><td><span class="badge b-norm">考纲</span></td><td><strong>书 P.448–454</strong></td><td>PDF P.472–478</td><td><code>SE101-12.0 编写代码</code> S.12–19</td></tr>
+    <tr class="row-skip"><td>12.6–12.7</td><td>基于群智知识解决编程调试、编写代码输出</td><td><span class="badge b-skip">划掉不考</span></td><td>书 P.454–458</td><td>PDF P.478–482</td><td><code>SE101-12.0</code> S.20–26（跳过）</td></tr>
+
+    <tr><td>13.1</td><td>软件测试概述（目的、思想、测试用例9要素）</td><td><span class="badge b-norm">考纲</span></td><td>书 P.461–468</td><td>PDF P.485–492</td><td><code>SE101-13.2 软件测试策略</code> S.11–21, 46–47</td></tr>
+    <tr><td>13.2</td><td>测试过程和策略（单元AIR/桩驱动、集成、确认α/β、系统、回归）</td><td><span class="badge b-norm">考纲</span></td><td>书 P.468–475</td><td>PDF P.492–499</td><td><code>SE101-13.2</code> S.22–45；<code>SE101-13.3</code> S.4–22</td></tr>
+    <tr class="row-key"><td><strong>13.3.1</strong></td><td><strong>白盒测试（CFG、圈复杂度3公式、基本路径、逻辑覆盖、循环）</strong></td><td><span class="badge b-key">★重点</span></td><td><strong>书 P.475–480</strong></td><td>PDF P.499–504</td><td><code>SE101-13.3 软件测试技术</code> S.24–48</td></tr>
+    <tr class="row-key"><td><strong>13.3.2</strong></td><td><strong>黑盒测试（等价类6原则、边界值4n+1/6n+1、因果图/判定表）</strong></td><td><span class="badge b-key">★重点</span></td><td><strong>书 P.480–483</strong></td><td>PDF P.504–507</td><td><code>SE101-13.3</code> S.49–61, 68–70</td></tr>
+    <tr><td>13.3.3–13.4,13.6</td><td>非功能测试(压力/兼容/安全等)、面向对象测试(交互/继承)、测试输出</td><td><span class="badge b-norm">考纲</span></td><td>书 P.483–488</td><td>PDF P.507–512</td><td><code>SE101-13.2</code> S.41–43；<code>SE101-13.3</code> S.62–67</td></tr>
+    <tr class="row-skip"><td>13.5, 第14–16章</td><td>测试计划制订、软件部署、维护演化、项目管理</td><td><span class="badge b-skip">划掉不考</span></td><td>书 P.486起</td><td>PDF P.510起</td><td>跳过（仅注：14章标“根据进度”，复习PPT明确范围Ch1–13）</td></tr>
+  </tbody>
+</table>
+
+<div class="part-banner" id="loc-b">
+  <h2>速查表 B：9 大应用分析题型 & 高频概念 10 秒反查索引</h2>
+  <span class="tag">考场按题型秒翻</span>
+</div>
+<table>
+  <thead>
+    <tr>
+      <th style="width:18%">题型 / 高频关键词</th>
+      <th style="width:40%">核心考点与考场秒解口诀</th>
+      <th style="width:20%">本手册定位</th>
+      <th style="width:22%">教材 & PPT 原文位置</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>① DFD 数据流图</strong></td><td>4符号(实体/加工/流/存储)；<strong>父子平衡</strong>(输入输出流名与个数等价)；不可实体直连存储/实体直连实体；数据字典 <code>+ [] {}</code></td><td>4.3节 + 模板①</td><td>书P.174–181 ｜ <code>07.1</code> S.4–15</td></tr>
+    <tr><td><strong>② 用例图 & 规约</strong></td><td><code>&lt;&lt;include&gt;&gt;</code>基础→公共必选；<code>&lt;&lt;extend&gt;&gt;</code>扩展→基础(条件触发)；泛化实线空心三角→一般；用例规约6要素</td><td>5.5节 + 模板②</td><td>书P.218–227 ｜ <code>05.0</code> S.31–42</td></tr>
+    <tr><td><strong>③ 类图(分析/设计)</strong></td><td>关系强弱：<strong>泛化/实现 &gt; 组合(实菱向整体) &gt; 聚合(空菱向整体) &gt; 关联 &gt; 依赖</strong>；关联类破除M:N属性</td><td>6.2.3/10.4–5 + 模板③</td><td>书P.244,392 ｜ <code>06.0</code> S.34–49</td></tr>
+    <tr><td><strong>④ 顺序图 & 通信图</strong></td><td>左到右：执行者→边界→控制→实体；激活框、同步(实线实心三角)/异步(开箭头)/返回(虚线)；<code>alt/opt/loop</code>；通信图编号转顺序图</td><td>6.2.2节 + 模板④</td><td>书P.241–244 ｜ <code>06.0</code> S.16–25</td></tr>
+    <tr><td><strong>⑤ 状态图(状态机)</strong></td><td>单对象生命周期；<code>事件[监护条件]/动作</code>；内部<code>entry/do/exit</code>；AND虚线并发/OR互斥；覆盖全部迁移最短序列</td><td>6.2.4/10.5.6 + 模板⑤</td><td>书P.247,402 ｜ <code>06.0</code> S.26–32</td></tr>
+    <tr><td><strong>⑥ 活动图 & 泳道图</strong></td><td>泳道=职责部门/对象；<strong>粗黑条(Fork分叉/Join同步并发)</strong> vs <strong>菱形(决策互斥分支/普通合并)</strong>；不可混淆合并与同步！</td><td>10.2节 + 模板⑥</td><td>书P.381 ｜ <code>10.0</code> S.9–13 ｜ <code>UML</code> S.91</td></tr>
+    <tr><td><strong>⑦ 软件设计综合</strong></td><td><strong>结构化SD</strong>(变换映射 vs 事务映射 + SC优化)；<strong>SOLID六原则</strong> + <strong>设计模式</strong>重构；<strong>架构风格</strong>+包/构件/部署图；<strong>UI黄金三原则</strong></td><td>Ch7–10 + 模板⑦</td><td>书P.292–411 ｜ <code>07.0/08.0/09.0/10.0</code></td></tr>
+    <tr><td><strong>⑧ 白盒测试</strong></td><td><code>V(G)=E-N+2=P+1=区域数</code>；复合条件<code>and/or</code>拆单判定；<strong>短路求值</strong>不计未执行子条件；逻辑覆盖7级强弱；简单/嵌套循环</td><td>13.3.1节 + 模板⑧</td><td>书P.475–480 ｜ <code>13.3</code> S.24–48</td></tr>
+    <tr><td><strong>⑨ 黑盒测试 & 指标</strong></td><td>等价类6原则(单无效隔离)；边界<code>4n+1 / 6n+1 / 7^n</code>(去重)；因果判定表<code>2^n</code>；性能<code>吞吐=成功或总/时间, 错误率&lt;阈值</code></td><td>13.3.2节 + 模板⑨</td><td>书P.480–483 ｜ <code>13.3</code> S.49–70</td></tr>
+    <tr><td><strong>DevOps / Scrum / 看板</strong></td><td>Scrum <strong>3角色3工件5事件1合约5价值观</strong>；看板 <strong>WIP在制品上限+下游拉动</strong>；CI→CD(交付)→CD(部署)；华为CodeArts 6域</td><td>3.2 + 03.4节</td><td>书P.126–138 ｜ <code>03.4</code> S.1–29</td></tr>
+    <tr><td><strong>缺陷指标 / 调试</strong></td><td><strong>Fault(静态缺陷)→Error(内部状态错)→Failure(外部失效)</strong>；9状态；<code>DD/DDE/DRE/DP</code>；测试找错 vs 调试定位 vs 排错改错</td><td>12.4–12.5节</td><td>书P.448–454 ｜ <code>12.0</code> S.12–19</td></tr>
+  </tbody>
+</table>
+
+<div class="part-banner page-break" id="ch1">
+  <h2>Part 1 · 第 1 章 ～ 第 6 章全考点精讲（基础理论与需求工程）</h2>
+  <span class="tag">单选 · 判断 · 简答 · 用例/DFD/类/顺序/状态大题</span>
+</div>
+
+<!-- ==================== 第1章 ==================== -->
+<div class="ch-header">
+  <h3>第 1 章 从程序到软件</h3>
+  <span class="ch-loc">教材 书P.3–56 ｜ PDF P.27–80 ｜ 课件：SE101-13.1 S.6–52（无01.0）</span>
+</div>
+
+<h4 class="sec-title"><span>1.1–1.5 程序、程序质量及其保证与分析方法</span><span class="loc-pill">书P.3–16 ｜ PDF P.27–40 ｜ 13.1 S.6–52</span></h4>
+<div class="grid-2">
+  <div class="card">
+    <div class="card-title">1. 程序与程序质量（1.1–1.2）</div>
+    <ul>
+      <li><strong>程序：</strong>程序设计语言描述的、计算机可理解处理的语句序列，含<strong>源代码</strong>（不可直接运行）和<strong>目标代码</strong>（编译生成的二进制/中间码，需部署在特定计算环境运行）。</li>
+      <li><strong>外部质量（用户视角）：</strong>功能正确、响应快、界面美观便捷、不崩溃死机。</li>
+      <li><strong>内部质量（程序员/维护者视角）：</strong>代码结构清晰、可读性好、可理解、易修改扩展、低复杂度（直接决定维护成本）。</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="card-title">2. 保证方法(预防) vs 分析方法(检查)（1.3–1.4）</div>
+    <ul>
+      <li><strong>质量保证方法（编写时预防）：</strong>①编码风格（命名望文生义、缩进、注释说明“做什么/为什么/注意事项”、减少嵌套）②程序设计方法（语句规范、模块化）③代码重用（代码片段/函数库/类库/构件/开源软件）④<strong>结对编程</strong>（<em>领航员/驾驶员</em>写代码，<em>观察者</em>实时复审；每行代码经两双眼审视）。</li>
+      <li><strong>质量分析方法（写后检查）：</strong>①人工代码审查（自我复审、同伴复审、技术评审：计划→准备→评审会议→返工）②自动化静态分析（<code>SonarQube</code>、<code>CheckStyle</code>查编码规范与静态缺陷）③动态测试技术（设计测试用例→运行→比对预期）。</li>
+    </ul>
+  </div>
+</div>
+
+<h4 class="sec-title"><span><span class="badge b-key">★重点</span> 1.6 何为软件 &amp; 1.6.2 软件生存周期</span><span class="loc-pill">书P.17–26 ｜ PDF P.41–50</span></h4>
+<div class="card card-key">
+  <div class="card-title">★ 核心考点：软件概念（1.6.1）与软件生存周期 6 阶段（1.6.2，书P.21–23）</div>
+  <p><strong>软件三要素：</strong><code>软件 = 程序 + 数据 + 文档</code>（缺一不可；运行依赖<strong>驻留/运行环境</strong>如 OS、JVM、Android/iOS、Kubernetes 容器，环境反向约束设计与实现）。</p>
+  <p><strong>软件生存周期（Software Life Cycle）：</strong>软件从提出开发开始，到开发完成交付使用，直至最后退役不再使用的全过程。包含 <strong>6 个阶段</strong>（图 1.11）：</p>
+  <ol>
+    <li><strong>需求分析阶段：</strong>明确功能与非功能需求，输出<em>软件需求模型、软件需求规格说明书(SRS)、确认测试用例</em>等。</li>
+    <li><strong>软件设计阶段：</strong>给出“施工图纸”（体系结构、UI、数据、详细设计），影响软件的“后半生”，输出<em>设计模型、设计文档、集成测试用例</em>。</li>
+    <li><strong>编码实现阶段：</strong>参照设计模型编写代码，编译为目标代码，产生可运行程序。</li>
+    <li><strong>软件测试阶段：</strong>尽早发现和消除隐藏缺陷，投入人力与时间极大，输出<em>软件测试报告</em>等。</li>
+    <li><strong>部署运行阶段：</strong>配置运行环境与参数，部署上线并向用户提供服务。</li>
+    <li><strong>使用维护阶段：</strong>纠错、增强功能、适应新环境（经历需求→设计→编码→测试→部署小周期）。</li>
+  </ol>
+  <p><strong>⚠ 必背简答点——软件维护 vs 硬件维护的根本差异（书P.23）：</strong>①硬件维护通常需停机（使用与维护交替进行），而软件（如7×24小时系统）<strong>在使用中进行维护、在维护中使用软件（并发进行）</strong>；②软件维护形式更多样（不仅纠错，还要增加功能、适应新环境）；③每次维护都会快速迭代经历完整的小周期。</p>
+</div>
+
+<div class="grid-2">
+  <div class="card">
+    <div class="card-title">1.6.3 软件的 5 大特点 &amp; 1.6.4 软件分类</div>
+    <ul>
+      <li><strong>5大特点（书P.23–25）：</strong>①<strong>逻辑性</strong>（无物理磨损老化，只要环境可用就可持久运行）②<strong>生产方式特殊</strong>（设计开发即完成，复制/部署成本极低）③<strong>需求的易变性</strong>（固有特征，应支持适应而非阻止）④<strong>复杂性</strong>（规模庞大+运行状态高度动态复杂）⑤<strong>软件缺陷的隐蔽性</strong>（潜伏在抽象代码和复杂逻辑中，难以完全清除）。</li>
+      <li><strong>三大分类（书P.25–26）：</strong><strong>应用软件</strong>（淘宝、12306、飞控）、<strong>系统软件</strong>（OS、DBMS、编译器、中间件）、<strong>支撑软件</strong>（CASE工具：建模/编码/测试/质量分析）。</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="card-title">1.8 软件质量 &amp; 1.9–1.11 演化与案例（书P.40–52）</div>
+    <ul>
+      <li><strong>McCall质量模型（3视角，书P.41）：</strong>产品修正（可维护/可测试/灵活/可理解）、产品转移（可移植/可重用/互操作）、产品运行（正确/有效/可靠/完整/可用/稳健/安全/可信/持续）。</li>
+      <li><strong>ISO 9126 六大关键属性：</strong>功能性、可靠性、易用性、效率、可维护性、可移植性。</li>
+      <li><strong>10项重要质量因素（书P.41–42）：</strong>正确性、可靠性、稳健性(非法输入不崩溃)、有效性(时间与空间效率常互制约)、<strong>安全性</strong>（<em>系统安全 Safety</em>防人身财产伤害 vs <em>信息安全 Security</em>防非法窃取传播）、可维护性、可移植性、可重用性、可理解性、可信性。</li>
+      <li><strong>软件形态演变（1.9）：</strong>单机→C/S→B/S→移动互联网/云服务/微服务/人机物三元融合。教材三大案例：小米便签 MiNotes、12306、空巢老人看护 ElderCarer。</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ==================== 第2章 ==================== -->
+<div class="ch-header page-break" id="ch2">
+  <h3>第 2 章 软件工程概述（仅考 2.1–2.3，2.4–2.6 划掉不考）</h3>
+  <span class="ch-loc">教材 书P.61–80 ｜ PDF P.85–104 ｜ 课件：SE101-02.0 S.10–33</span>
+</div>
+
+<h4 class="sec-title"><span>2.1 软件危机 &amp; <span class="badge b-key">★重点</span> 2.2.2 软件工程三要素 &amp; 2.2.3–2.3 原则与CASE</span><span class="loc-pill">书P.61–80 ｜ PDF P.85–104 ｜ 02.0 S.10–33</span></h4>
+<div class="grid-2">
+  <div class="card">
+    <div class="card-title">2.1 软件危机（1968年德国NATO会议提出）</div>
+    <ul>
+      <li><strong>主要表现：</strong>开发成本高（软硬件费用比倒挂，如1985年美国空军软件占85%）、进度严重延期、存在大量缺陷、不符合用户需求、文档匮乏难以理解与维护。</li>
+      <li><strong>产生根源：</strong>软件本身逻辑性与复杂性认识不足；软件规模急剧膨胀；仍沿用个体作坊式编程，缺乏系统化、工程化的方法与工具管理。</li>
+    </ul>
+    <div class="card-title" style="margin-top:5px;">2.2.1–2.2.3 定义与目标</div>
+    <ul>
+      <li><strong>IEEE 1993 定义：</strong>将<strong>系统化、规范化、可量化</strong>的方法应用于软件的开发、运行和维护过程，以及对上述方法的研究。</li>
+      <li><strong>目标：</strong>在<strong>成本、进度</strong>等约束下，指导软件开发和运维，开发出<strong>满足用户要求的足够好</strong>的软件（并非追求零缺陷完美无瑕）。</li>
+    </ul>
+  </div>
+  <div class="card card-key">
+    <div class="card-title">★ 2.2.2 软件工程三要素（书P.67–68 ｜ 02.0 S.22–24）</div>
+    <p>三要素从不同视角共同保证<strong>软件质量（SQA）</strong>：</p>
+    <ol>
+      <li><strong>过程（Process）——管理视角：</strong>回答“做哪些工作、按什么步骤与次序、产生什么制品、如何可量化管理”。典型成果：瀑布、增量、迭代、原型、螺旋模型等。</li>
+      <li><strong>方法学（Methodology）——技术视角：</strong>回答“如何做”，提供建模抽象、分析设计测试的技术规则。典型成果：结构化方法、面向对象方法、基于构件方法。</li>
+      <li><strong>工具（Tool）——辅助视角：</strong>“工欲善其事，必先利其器”，自动化/半自动化支撑过程与方法（如 IDE、StarUML、SonarQube、Git）。</li>
+    </ol>
+    <p><strong>2.2.4 五大工程原则：</strong>①抽象与建模 ②软件重用 ③关注点分离（模块化/分治） ④可追踪性（正向追踪影响、反向追踪根源） ⑤工具辅助。</p>
+  </div>
+</div>
+<div class="card">
+  <div class="card-title">2.2.5 软件开发范式 &amp; 2.3 CASE 工具与环境（书P.73–80 ｜ 02.0 S.25）</div>
+  <p><strong>三大开发范式：</strong>结构化范式（功能分解+数据流）、面向对象范式（对象+消息+类+继承）、基于构件/服务范式（复用组装）。<br>
+  <strong>CASE 工具 vs CASE 环境（高频辨析）：</strong><strong>CASE 工具</strong>针对单一活动（具有<strong>单一性</strong>，如编译器、画图工具）；<strong>CASE 环境</strong>将多种工具按统一标准与共享制品库集成（具有<strong>集成性</strong>，如 Visual Studio、华为云 DevCloud）。</p>
+</div>
+
+<!-- ==================== 第3章 ==================== -->
+<div class="ch-header" id="ch3">
+  <h3>第 3 章 软件过程模型和开发方法（含 PPT 03.4 敏捷 DevOps 考试重点）</h3>
+  <span class="ch-loc">教材 书P.113–138 ｜ PDF P.137–162 ｜ 课件：SE101-03.1, 03.2, 03.4(重点)</span>
+</div>
+
+<h4 class="sec-title"><span>3.1 代表性软件过程模型（7大经典模型对比 + 选型决策）</span><span class="loc-pill">书P.114–126 ｜ PDF P.138–150 ｜ 03.1 S.11–28</span></h4>
+<table>
+  <thead>
+    <tr>
+      <th style="width:14%">过程模型</th>
+      <th style="width:28%">核心思想与关键特征</th>
+      <th style="width:26%">优点 / 缺点</th>
+      <th style="width:32%">适用场景（选择题高频）</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>瀑布模型</strong><br>(Waterfall)</td><td>线性顺序：需求→设计→编码→测试→维护；阶段间评审把关，上一阶段输出作为下一阶段输入</td><td>优点：结构清晰、易管理<br>缺点：<strong>两项理想化假设</strong>（阶段无误、初期获完整需求）；用户晚期才见产品，改需求代价极大</td><td><strong>需求明确且稳定、不易变更</strong>、技术成熟或需严格文档审计的传统项目</td></tr>
+    <tr><td><strong>V 模型</strong><br>(03.1 S.11)</td><td>瀑布变种，强调<strong>开发活动与测试级别一一对应</strong>：需求↔验收/确认测试；系统规格↔系统测试；概要设计↔集成测试；详细设计↔单元测试</td><td>优点：测试设计前置，早期规划验证<br>缺点：仍属于重型线性序列，响应变化能力弱</td><td>需求稳定、对安全性/质量与审计追踪要求极高的项目（航空、医疗等）</td></tr>
+    <tr><td><strong>原型模型</strong><br>(Prototype)</td><td>快速构造简化可运行原型→用户试用反馈→澄清需求；分<strong>抛弃型原型</strong>与<strong>演化型原型</strong></td><td>优点：用户早期参与、减少需求理解偏差<br>缺点：易让用户误以为原型即成品、可能忽略架构质量</td><td><strong>需求不明确、用户说不清想要什么</strong>（交互/界面导向系统）</td></tr>
+    <tr><td><strong>增量模型</strong><br>(Incremental)</td><td>先整体需求+概要设计，再分批次交付独立可用功能（增量1、增量2…）</td><td>优点：早期交付可用功能、可并行开发、降低单次失败风险<br>缺点：初期需总体规划、<strong>不允许需求频繁剧变</strong></td><td>需求较明确、功能可模块化拆分、希望分阶段上线交付的项目</td></tr>
+    <tr><td><strong>迭代模型</strong><br>(Iterative)</td><td>多次完整周期（小步快跑），每次迭代覆盖部分确定的需求，从需求→设计→编码→测试→交付逐步求精</td><td>优点：<strong>拥抱需求变化</strong>、持续获得用户反馈、降低风险<br>缺点：管理与架构演进控制难度较高</td><td><strong>需求不确定、持续演化</strong>（如互联网应用微信、12306、淘宝）</td></tr>
+    <tr><td><strong>基于构件</strong></td><td>以软件重用为核心，搜索/选择/构造并组装构件，编写胶水代码</td><td>提高效率与质量、降低成本、缩短交付周期</td><td>存在大量成熟可复用构件或中间件平台（如企业级应用）</td></tr>
+    <tr><td><strong>螺旋模型</strong><br>(Spiral)</td><td>融合瀑布+原型+迭代，每圈包含 4 象限：<strong>制订计划 → 风险分析 → 实施工程 → 客户评估</strong></td><td>优点：<strong>显式引入风险驱动机制</strong><br>缺点：需要高水平风险评估专家、管理成本高</td><td><strong>大规模、高风险、高复杂度</strong>、技术或需求不确定性高的项目</td></tr>
+    <tr><td><strong>统一过程</strong><br>(UP/RUP)</td><td>二维结构：时间上 <strong>4阶段</strong>（初始→细化→构造→发布），内容上 <strong>9核心工作流</strong>（6技术+3支持）；<strong>用例驱动、以体系结构为中心、迭代增量</strong></td><td>集大成但体系庞杂，需要较高项目管理经验</td><td>大型复杂面向对象软件系统</td></tr>
+  </tbody>
+</table>
+<p><strong>重型化过程模型共性（3.1.3，书P.123）：</strong>以<strong>文档为中心</strong>（大量精力写文档、评审文档），需求变更引发连锁修改，导致开发周期长、灵活性差、应对需求变化能力弱。</p>
+
+<h4 class="sec-title"><span>3.2 敏捷方法（价值观、XP、TDD、Scrum）</span><span class="loc-pill">书P.126–138 ｜ PDF P.150–162 ｜ 03.2 &amp; 03.4 S.7–14</span></h4>
+<div class="grid-2">
+  <div class="card">
+    <div class="card-title">敏捷宣言 4 大价值观（2001年）</div>
+    <ol>
+      <li><strong>个体和互动</strong> 高于 流程和工具</li>
+      <li><strong>工作的软件</strong> 高于 详尽的文档</li>
+      <li><strong>客户合作</strong> 高于 合同谈判</li>
+      <li><strong>响应变化</strong> 高于 遵循计划</li>
+    </ol>
+    <p><em>⚠ 排雷：</em>并不是不需要文档/流程/计划，而是“尽管右项有价值，更重视左项”。<strong>敏捷与瀑布最大区别：价值驱动 vs 计划驱动</strong>。</p>
+    <div class="card-title" style="margin-top:4px;">极限编程 XP（Kent Beck）与 TDD</div>
+    <ul>
+      <li><strong>4大核心思想：</strong>沟通、简单、反馈、勇气。</li>
+      <li><strong>典型实践：</strong>计划游戏、小型发布、隐喻、简单设计、测试驱动(TDD)、重构、结对编程、代码集体所有制、持续集成、每周40小时、现场客户、编码标准。</li>
+      <li><strong>TDD（测试驱动开发）：</strong>先写失败的单元测试（<strong>红</strong>）→ 编写最少实现代码使测试通过（<strong>绿</strong>）→ 保持外部行为不变改善代码内部结构（<strong>重构</strong>）。</li>
+    </ul>
+  </div>
+  <div class="card card-blue">
+    <div class="card-title">Scrum 框架全要素（3角色 + 3工件 + 5事件 + 1合约 + 5价值观）</div>
+    <ul>
+      <li><strong>3 角色：</strong>①<strong>Product Owner(PO)</strong>：唯一负责人，管理并排序 Product Backlog、决定价值与ROI；②<strong>Scrum Master</strong>：流程教练，保障遵循Scrum、清除障碍、保护团队不受干扰，<em>不直接管理团队</em>；③<strong>开发团队</strong>：5–9人跨职能、自组织。</li>
+      <li><strong>3 工件：</strong>①<strong>产品待办列表(Product Backlog)</strong>（含用户故事：作为[角色], 我希望[功能], 以便[价值]）②<strong>迭代待办列表(Sprint Backlog)</strong>（细分任务+负责人+工时）③<strong>产品增量(Increment)</strong>（必须满足“完成定义DoD”且潜在可发布）。</li>
+      <li><strong>5 事件 + 1 合约：</strong>①Sprint（1–4周<strong>时间盒 Time-box</strong>，防帕金森定律）②Sprint计划会议（定目标与<strong>迭代合约</strong>）③每日站会（≤15分钟，固定3问：<em>昨天做了什么、今天计划做什么、遇到什么障碍</em>；仅同步信息不现场解Bug）④Sprint评审会议（面向产品增量演示与PO验收）⑤Sprint回顾会议（仅团队内部总结改进协作流程）。</li>
+      <li><strong>燃尽图：</strong>横轴=时间，纵轴=剩余工作量（持续高于理想线说明存在阻塞/估算偏差/范围蔓延）。</li>
+    </ul>
+  </div>
+</div>
+
+<h4 class="sec-title"><span><span class="badge b-ppt">PPT考核及实验</span> SE101-03.4 敏捷 DevOps 与华为云 CodeArts（DevCloud）</span><span class="loc-pill">03.4 S.1–30 ｜ 实验04</span></h4>
+<div class="card card-tip">
+  <div class="card-title">03.4 必背知识点（华为三代演进、看板、CI/CD、HE2E框架）</div>
+  <ul>
+    <li><strong>华为软件工程三代演进（S.2）：</strong>①1998年前“游击队”小作坊 → ②1999年引入 IPD 进入“重型控制时代” → ③2008年引入敏捷进入“特种兵时代”，2015年起广泛部署持续交付与 DevOps。</li>
+    <li><strong>看板方法（Kanban，S.15–16）：</strong>源于丰田精益生产。核心机制：①可视化工作流 ②<strong>限制在制品数量（WIP上限）</strong> ③变 Push（推）为 <strong>Pull（下游向上游拉动）</strong>，动态暴露瓶颈。</li>
+    <li><strong>DevOps 核心与“三步走”概念辨析（S.19–22）：</strong>打破开发(Dev)与运维(Ops)及QA之间的孤岛，通过自动化实现快速、频繁、可靠的端到端交付（<code>计划→编码→构建→测试→发布→部署→运维→反馈</code>）。
+      <ul>
+        <li><strong>持续集成（CI）：</strong>提交新代码后立即自动编译、构建并运行单元测试，验证集成正确性。</li>
+        <li><strong>持续交付（CD）：</strong>CI的延伸，自动部署到类生产环境并通过验收，保证版本<strong>随时可手动批准发布</strong>到生产。</li>
+        <li><strong>持续部署（CD）：</strong>持续交付最高阶段，通过全部门禁后<strong>全自动发布</strong>到生产环境，无需人工干预。</li>
+      </ul>
+    </li>
+    <li><strong>华为云 DevCloud（CodeArts）HE2E DevOps 框架（S.24–27）：</strong>覆盖需求规划（影响地图/故事地图/Feature-Story-Task拆分）→开发集成（Git分支/MR合并请求/同行评审/代码检查）→测试反馈（云测/接口/性能/Alpha-Beta-Gamma）→部署发布（软件包/灰度/全量）→运维监控（拨测/安全审计）。核心服务：项目管理、代码托管、代码检查、云测、编译构建、部署、流水线（Pipeline）、容器镜像与CCE。</li>
+  </ul>
+</div>
+
+<!-- ==================== 第4章 ==================== -->
+<div class="ch-header" id="ch4">
+  <h3>第 4 章 软件需求工程基础（4.7 划掉不考）</h3>
+  <span class="ch-loc">教材 书P.159–194 ｜ PDF P.183–218 ｜ 课件：SE101-04.0 &amp; 07.1</span>
+</div>
+
+<h4 class="sec-title"><span>4.1–4.2 软件需求概念、分类、特点、质量要求与需求工程</span><span class="loc-pill">书P.159–174 ｜ PDF P.183–198 ｜ 04.0 S.10–36</span></h4>
+<div class="grid-2">
+  <div class="card">
+    <div class="card-title">软件需求分类 &amp; 特点（4.1.2–4.1.3）</div>
+    <ul>
+      <li><strong>利益相关方（Stakeholder）：</strong>与软件系统相关或从系统受益的人、组织或其他系统。</li>
+      <li><strong>需求两大类：</strong>
+        <ul>
+          <li><strong>功能性需求：</strong>系统能完成的功能、行为和服务。</li>
+          <li><strong>非功能性需求：</strong>①<strong>软件质量需求</strong>（外部质量：性能/响应时间、可靠性、易用性、安全性；内部质量：可维护性、可扩展性、可理解性、可重用性）②<strong>开发约束性需求</strong>（交付进度、预算成本、运行平台如Android、编程语言如Java、标准规范）。</li>
+        </ul>
+      </li>
+      <li><strong>6 大特点：</strong>隐式性、隐晦性(二义/模糊)、多源性(利益方冲突)、易变性、领域知识相关性、价值不均性。</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="card-title">8 项需求质量要求 &amp; 重要性（4.1.4–4.1.5）</div>
+    <ul>
+      <li><strong>8项质量要求（04.0 S.23）：</strong>有价值(Valuable)、正确(Right)、完整(Complete)、无二义(Unambiguous)、可行(Feasible)、一致(Consistent)、可追踪(Traceable)、可验证(Verifiable)。</li>
+      <li><strong>重要性（双重角色）：</strong>既是软件开发与设计的<strong>基础和前提</strong>，又是软件确认和<strong>验收的标准与依据</strong>。</li>
+      <li><strong>需求工程一般过程（4.2.2）：</strong>获取软件需求 → 分析软件需求 → 文档化软件需求 → 确认和验证（评审）软件需求。</li>
+      <li><strong>三大核心步骤（方法论）：</strong><strong>抽象 → 建模 → 精化</strong>。</li>
+    </ul>
+  </div>
+</div>
+
+<h4 class="sec-title"><span>4.3 结构化需求分析方法学（SA：DFD 数据流图 + DD 数据字典）</span><span class="loc-pill">书P.174–181 ｜ 07.1 S.4–15</span></h4>
+<div class="card card-blue">
+  <div class="card-title">DFD 四大基本元素 &amp; 必守铁律（9大应用题方向①）</div>
+  <div class="svg-wrap">
+    <svg width="620" height="62" viewBox="0 0 620 62" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei, sans-serif" font-size="11">
+      <rect x="8" y="10" width="95" height="32" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+      <text x="55" y="30" text-anchor="middle" font-weight="bold" fill="#1e3a8a">外部实体 (E)</text>
+      <text x="55" y="56" text-anchor="middle" font-size="9.5" fill="#475569">矩形:系统外人/部门/系统</text>
+
+      <rect x="140" y="10" width="110" height="32" rx="12" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
+      <text x="195" y="30" text-anchor="middle" font-weight="bold" fill="#047857">1 加工/处理 (P)</text>
+      <text x="195" y="56" text-anchor="middle" font-size="9.5" fill="#475569">圆角矩形/圆: 编号+动词短语</text>
+
+      <line x1="285" y1="26" x2="405" y2="26" stroke="#0f172a" stroke-width="1.5"/>
+      <polygon points="405,26 396,21 396,31" fill="#0f172a"/>
+      <text x="345" y="19" text-anchor="middle" font-weight="bold">数据流名称</text>
+      <text x="345" y="56" text-anchor="middle" font-size="9.5" fill="#475569">有向箭头: 名词/名词短语(非控制)</text>
+
+      <line x1="440" y1="12" x2="595" y2="12" stroke="#b45309" stroke-width="1.5"/>
+      <line x1="440" y1="40" x2="595" y2="40" stroke="#b45309" stroke-width="1.5"/>
+      <line x1="440" y1="12" x2="440" y2="40" stroke="#b45309" stroke-width="1.5"/>
+      <line x1="470" y1="12" x2="470" y2="40" stroke="#b45309" stroke-width="1.5"/>
+      <text x="455" y="30" text-anchor="middle" font-weight="bold" fill="#b45309">D1</text>
+      <text x="532" y="30" text-anchor="middle" font-weight="bold" fill="#b45309">数据存储 (文件/表)</text>
+      <text x="518" y="56" text-anchor="middle" font-size="9.5" fill="#475569">双线/开口矩形: 持久化数据</text>
+    </svg>
+  </div>
+  <ul>
+    <li><strong>连线五大禁忌（改错必考）：</strong>①外部实体之间不能直接连数据流 ②外部实体与数据存储之间不能直接连（必须经过加工！） ③数据存储之间不能直接连 ④加工不能“有入无出”（黑洞）或“有出无入”（奇迹） ⑤数据流表示<strong>数据流动而非控制流</strong>。</li>
+    <li><strong>分层与父子平衡原则：</strong>顶层图（仅1个系统加工+外部实体）→ 0层图（主要加工+外部实体+数据存储）→ 1层及以下子图（1:5膨胀率，气泡编号<code>1.1, 1.2…</code>）。<strong>父子平衡：</strong>子图所有输入/输出外部数据流（名称、方向、数据内容）必须与父加工端口<strong>完全一致</strong>（子图允许把父流拆细，但内容守恒，且可在DD中证明合并后等价）。</li>
+    <li><strong>数据字典（DD）符号（07.1 S.15）：</strong><code>=</code>定义为；<code>+</code>连接/与；<code>[A|B]</code>或<code>[可选]</code>选择/可选；<code>{ }</code>重复（如<code>1{项}n</code>）；<code>( )</code>可选。加工逻辑用<strong>PSPEC（结构化自然语言/判定表/判定树）</strong>描述。</li>
+  </ul>
+</div>
+
+<h4 class="sec-title"><span>4.4–4.6 面向对象分析、UML 5种视点9种图与需求评审</span><span class="loc-pill">书P.181–194 ｜ 04.0 S.38–57 ｜ UML.ppt S.11–12</span></h4>
+<p><strong>UML 五类视点与九种图（04.0 S.51 &amp; UML.ppt S.12）：</strong>①<strong>用例视图</strong>（用例图：系统外部功能）②<strong>设计/逻辑视图（静态+动态）</strong>（静态图：类图、对象图、包图；行为图：状态图、活动图；交互图：顺序图、通信图/合作图）③<strong>进程/运行视图</strong>（动态并发与线程：交互图、状态图、活动图）④<strong>实现/开发视图</strong>（构件图、包图）⑤<strong>部署/物理视图</strong>（部署图）。<br>
+<strong>需求主要制品：</strong>软件需求模型 + 软件需求规格说明书（SRS）+ 初步确认测试用例。<strong>常见缺陷：</strong>遗漏、不完整、二义、不一致/冲突、不可行、无源头/冗余、不可验证。</p>
+
+<!-- ==================== 第5章 ==================== -->
+<div class="ch-header" id="ch5">
+  <h3>第 5 章 获取软件需求（5.5.3、5.5.4 为加粗重点）</h3>
+  <span class="ch-loc">教材 书P.199–232 ｜ PDF P.223–256 ｜ 课件：SE101-05.0 &amp; UML.ppt S.29–47</span>
+</div>
+
+<h4 class="sec-title"><span>5.1–5.4 获取来源、5W1H、获取方法对比与需求获取过程</span><span class="loc-pill">书P.199–216 ｜ 05.0 S.4–27</span></h4>
+<ul>
+  <li><strong>需求的 6 个来源/5W1H（05.0 S.9）：</strong>Who（利益相关方）、What（需求内涵）、Why（动机与价值）、When（时间约束）、Where（运行环境/地点）、How（交互与方式）。</li>
+  <li><strong>5 大获取方法适用对比：</strong>①<strong>访谈与会议</strong>（面对面深挖业务，适合关键利益相关者）②<strong>调查问卷</strong>（低成本覆盖大量分散用户，适合量化统计）③<strong>阅读业务资料</strong>（规章/表单/旧系统手册，挖掘客观业务规则）④<strong>软件原型法</strong>（可视化交互演示，解决“说不清、易误解”问题）⑤<strong>专题讨论/JAD/头脑风暴</strong>（多方协同解决冲突、激发创意）⑥<strong>现场观察</strong>（发现用户习以为常却未口头提及的<em>隐式需求</em>）。</li>
+  <li><strong>Kano 需求分类（05.0 S.10 / 06.0 S.2）：</strong>基本/正常需求（必须有，没有极不满）、期望需求（越多越满意）、兴奋需求（惊喜加分项）。</li>
+</ul>
+
+<h4 class="sec-title"><span><span class="badge b-key">★重点</span> 5.5.3 UML 用例图 &amp; 5.5.4 用例图描述（用例规约）</span><span class="loc-pill">书P.218–227 ｜ PDF P.242–251 ｜ 05.0 S.31–42</span></h4>
+<div class="grid-2">
+  <div class="card card-key">
+    <div class="card-title">★ 用例图四大元素与四种关系（9大应用题方向②）</div>
+    <ul>
+      <li><strong>系统边界（矩形框）：</strong>划分系统内部功能与外部环境。</li>
+      <li><strong>执行者（Actor，小人图标）：</strong>处于系统之外、与系统交互并触发用例的<strong>角色或外部系统</strong>（<em>识别6问</em>：谁用主要功能？谁需日常服务？谁维护管理？控制什么硬件？与哪些外部系统交互？谁关心输出？）。</li>
+      <li><strong>用例（椭圆）：</strong>系统为执行者提供的相对独立、完整的业务目标（动宾短语，如“申请借用”）。</li>
+      <li><strong>四大关系（箭头方向必考！）：</strong>
+        <ol>
+          <li><strong>关联（实线/带箭头实线）：</strong>执行者 ↔ 用例，表示发起与交互。</li>
+          <li><strong>包含 <code>&lt;&lt;include&gt;&gt;</code>（虚线箭头）：</strong><strong>基础用例 ┈┈▶ 被包含的公共必选用例</strong>。每次执行基础用例<em>必然</em>执行被包含用例（提取公共子功能）。</li>
+          <li><strong>扩展 <code>&lt;&lt;extend&gt;&gt;</code>（虚线箭头）：</strong><strong>扩展用例 ┈┈▶ 基础用例</strong>。基础用例自身完整，仅在<em>特定扩展点条件满足</em>时才插入扩展用例（可注<code>[条件]</code>）。</li>
+          <li><strong>泛化（实线空心三角）：</strong><strong>子执行者/子用例 ──▷ 父执行者/父用例</strong>。特化继承一般者的全部行为并可新增/改写。</li>
+        </ol>
+      </li>
+    </ul>
+    <p><em>⚠ 排雷：</em>用例之间<strong>不能画表示“先后执行顺序”的普通箭头</strong>！先后流程属于活动图/顺序图。</p>
+  </div>
+  <div class="card card-key">
+    <div class="card-title">★ 5.5.4 正式用例规约（描述模板 6 核心要素）</div>
+    <p>每个重点用例需配文本规约，标准结构如下（答题直接套用）：</p>
+    <ul>
+      <li><strong>用例标识与名称：</strong>如 <code>UC-01 申请借用</code></li>
+      <li><strong>参与者（执行者）：</strong>主执行者、副执行者</li>
+      <li><strong>前置条件（Precondition）：</strong>启动用例前系统必须满足的状态（如“已登录且已选器材”）</li>
+      <li><strong>触发条件（Trigger）：</strong>启动用例的外部事件（如“提交借用表单”）</li>
+      <li><strong>事件流（Event Flow）：</strong>
+        <ul>
+          <li><strong>基本流（主成功场景）：</strong>编号 <code>1, 2, 3…</code> 正常顺利完成的步骤。</li>
+          <li><strong>备选流/异常流：</strong>编号 <code>2a, 3a…</code> 对应主流程第2/3步的分支或失败处理（如“2a 资格失败提示终止”“3a 时段冲突允许改选重填”）。</li>
+        </ul>
+      </li>
+      <li><strong>后置条件（Postcondition）：</strong>用例结束后的系统状态（成功时写入记录；失败时保持原状态不变）。</li>
+    </ul>
+    <p><strong>5.6 可行性分析 4 维度：</strong>技术可行性、经济可行性、操作/社会可行性、法律/进度可行性。</p>
+  </div>
+</div>
+
+<!-- ==================== 第6章 ==================== -->
+<div class="ch-header" id="ch6">
+  <h3>第 6 章 分析软件需求（6.2.2 交互图、6.2.3 类图、6.2.4 状态图 为加粗重点）</h3>
+  <span class="ch-loc">教材 书P.237–275 ｜ PDF P.261–299 ｜ 课件：SE101-06.0 &amp; UML.ppt S.48–90</span>
+</div>
+
+<h4 class="sec-title"><span><span class="badge b-key">★重点</span> 6.2.2 交互图：顺序图（Sequence）与通信图（Communication）</span><span class="loc-pill">书P.241–244 ｜ 06.0 S.16–25, 64</span></h4>
+<div class="grid-2">
+  <div class="card card-key">
+    <div class="card-title">★ 顺序图要素、消息箭头与组合片段（9大应用题方向④）</div>
+    <ul>
+      <li><strong>二维坐标：</strong>横轴排列交互对象（标准左到右顺序：<strong>外部执行者 → 边界类 → 控制类 → 实体类</strong>）；纵轴自上而下表示时间流逝。</li>
+      <li><strong>生命线（虚线）与激活期（窄长矩形）：</strong>对象存在时间及方法正在执行期间。对象命名 <code>[对象名] : [类名]</code>。</li>
+      <li><strong>消息类型（箭头区分）：</strong>
+        <ul>
+          <li><strong>同步消息：</strong>实线 + <strong>实心三角箭头</strong>（调用者阻塞等待返回）。</li>
+          <li><strong>异步消息：</strong>实线 + <strong>开箭头（折线箭头）</strong>（发送后不阻塞继续执行）。</li>
+          <li><strong>返回消息：</strong><strong>虚线 + 开箭头</strong>（可附返回值）。</li>
+          <li><strong>创建/销毁对象：</strong><code>&lt;&lt;create&gt;&gt;</code> 虚线指向对象头；生命线末尾 <code>×</code> 表示消亡。</li>
+        </ul>
+      </li>
+      <li><strong>常见组合片段（框左上角标记）：</strong><code>alt</code>（互斥分支，多个 <code>[守卫]</code> 用虚线隔开，只执行其一）；<code>opt</code>（可选，满足条件执行）；<code>loop</code>（循环 <code>loop [条件]</code>）。</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="card-title">通信图（合作图）与顺序图等价转换</div>
+    <ul>
+      <li><strong>特点：</strong>强调对象间的<strong>链接拓扑结构</strong>，无时间轴，通过消息前的<strong>层次编号</strong>（如 <code>1 → 1.1 → 1.1.1 → 1.2</code>）体现调用嵌套与时间先后。</li>
+      <li><strong>互转规则：</strong>两者<strong>语义等价</strong>！通信图中的每条链接对应顺序图中有消息往来的生命线；带小数点的编号（<code>1.1</code>）表示在 <code>1</code> 的激活期内发起的嵌套同步调用，顺序图需展开同步返回箭头。</li>
+    </ul>
+    <div class="card-title" style="margin-top:5px;">6.5.2 三类分析类职责划分（MVC对应）</div>
+    <ul>
+      <li><strong>边界类（Boundary）：</strong>系统与外界（人或外部系统）的接口（界面、硬件接口、API网关）。</li>
+      <li><strong>控制类（Control）：</strong>协调用例业务逻辑、连接边界与实体的指挥者（无持久化状态）。</li>
+      <li><strong>实体类（Entity）：</strong>承载核心业务数据、持久化属性与领域规则（对应数据库表）。</li>
+    </ul>
+  </div>
+</div>
+
+<h4 class="sec-title"><span><span class="badge b-key">★重点</span> 6.2.3 类图：属性操作可见性、多重性与五大关系强度排序</span><span class="loc-pill">书P.244–247 ｜ 06.0 S.34–49 ｜ UML.ppt S.48–66</span></h4>
+<div class="card card-key">
+  <div class="card-title">★ 类图语法、关系图符方向与语义强弱（9大应用题方向③）</div>
+  <p><strong>1. 类框三格：</strong>类名（大写开头，抽象类<em>斜体</em>或标<code>{abstract}</code>，接口标<code>&lt;&lt;interface&gt;&gt;</code>）｜ 属性：<code>[可见性] 名称 : 类型 [= 缺省值] {约束}</code> ｜ 操作：<code>[可见性] 名称(参数表) [: 返回类型]</code>。<br>
+  <strong>2. 可见性符号：</strong><code>+</code> Public（公有） ｜ <code>-</code> Private（私有） ｜ <code>#</code> Protected（保护，本类及子类） ｜ <code>~</code> Package（包内可见）。<br>
+  <strong>3. 多重性（Multiplicity，标在关联两端，表示对端1个对象对应本端多少个对象）：</strong><code>1</code>（恰1个）、<code>0..1</code>（0或1）、<code>*</code> 或 <code>0..*</code>（0或多个）、<code>1..*</code>（至少1个）。</p>
+  <div class="svg-wrap">
+    <svg width="640" height="82" viewBox="0 0 640 82" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei, sans-serif" font-size="10.5">
+      <!-- 1 泛化 -->
+      <line x1="15" y1="25" x2="80" y2="25" stroke="#0f172a" stroke-width="1.5"/>
+      <polygon points="92,25 80,19 80,31" fill="#fff" stroke="#0f172a" stroke-width="1.5"/>
+      <text x="54" y="47" text-anchor="middle" font-weight="bold" fill="#b91c1c">泛化(继承)</text>
+      <text x="54" y="62" text-anchor="middle" font-size="9.5" fill="#475569">实线空心三角→父类</text>
+      <!-- 2 实现 -->
+      <line x1="120" y1="25" x2="185" y2="25" stroke="#0f172a" stroke-width="1.5" stroke-dasharray="4,3"/>
+      <polygon points="197,25 185,19 185,31" fill="#fff" stroke="#0f172a" stroke-width="1.5"/>
+      <text x="158" y="47" text-anchor="middle" font-weight="bold" fill="#b91c1c">实现(接口)</text>
+      <text x="158" y="62" text-anchor="middle" font-size="9.5" fill="#475569">虚线空心三角→接口</text>
+      <!-- 3 组合 -->
+      <line x1="225" y1="25" x2="290" y2="25" stroke="#0f172a" stroke-width="1.5"/>
+      <polygon points="304,25 295,19 286,25 295,31" fill="#0f172a" stroke="#0f172a" stroke-width="1.2"/>
+      <text x="265" y="47" text-anchor="middle" font-weight="bold" fill="#1e3a8a">组合(强整体)</text>
+      <text x="265" y="62" text-anchor="middle" font-size="9.5" fill="#475569">实心菱形→整体(同存亡)</text>
+      <!-- 4 聚合 -->
+      <line x1="332" y1="25" x2="397" y2="25" stroke="#0f172a" stroke-width="1.5"/>
+      <polygon points="411,25 402,19 393,25 402,31" fill="#fff" stroke="#0f172a" stroke-width="1.5"/>
+      <text x="372" y="47" text-anchor="middle" font-weight="bold" fill="#1e3a8a">聚合(弱整体)</text>
+      <text x="372" y="62" text-anchor="middle" font-size="9.5" fill="#475569">空心菱形→整体(可独立)</text>
+      <!-- 5 关联 -->
+      <line x1="438" y1="25" x2="508" y2="25" stroke="#0f172a" stroke-width="1.5"/>
+      <polyline points="500,20 510,25 500,30" fill="none" stroke="#0f172a" stroke-width="1.5"/>
+      <text x="474" y="47" text-anchor="middle" font-weight="bold">关联(导航)</text>
+      <text x="474" y="62" text-anchor="middle" font-size="9.5" fill="#475569">实线(可选开箭头)</text>
+      <!-- 6 依赖 -->
+      <line x1="540" y1="25" x2="610" y2="25" stroke="#0f172a" stroke-width="1.5" stroke-dasharray="4,3"/>
+      <polyline points="602,20 612,25 602,30" fill="none" stroke="#0f172a" stroke-width="1.5"/>
+      <text x="576" y="47" text-anchor="middle" font-weight="bold">依赖(使用)</text>
+      <text x="576" y="62" text-anchor="middle" font-size="9.5" fill="#475569">虚线开箭头→被依赖者</text>
+      <text x="320" y="78" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#b91c1c">语义耦合强度由强到弱：泛化/实现 &gt; 组合(实菱) &gt; 聚合(空菱) &gt; 关联 &gt; 依赖（10.5.3 必考！）</text>
+    </svg>
+  </div>
+  <p><strong>💡 建模技巧（M:N 关联类）：</strong>当“病人”与“床位”多对多且需记录起止时间（不能单属于人或床）时，引入<strong>关联类/记录类</strong>（如“入住记录”），拆成 <code>病人(1) — (0..*)入住记录(0..*) — (1)床位</code>。</p>
+</div>
+
+<h4 class="sec-title"><span><span class="badge b-key">★重点</span> 6.2.4 状态图 &amp; 6.4–6.7 优先级、SRS、确认与验证</span><span class="loc-pill">书P.247–275 ｜ 06.0 S.26–32, 79–80</span></h4>
+<div class="grid-2">
+  <div class="card card-key">
+    <div class="card-title">★ 状态图（State Diagram，9大应用题方向⑤）</div>
+    <ul>
+      <li><strong>对象范围：</strong>描述<strong>单个特定对象</strong>在其生命周期内受事件驱动的所有可能状态及迁移。</li>
+      <li><strong>符号：</strong><strong>初态</strong>（实心黑圆，唯一）｜ <strong>终态</strong>（圆圈套实心黑圆，可多个或无）｜ <strong>中间状态</strong>（圆角矩形，可含内部活动：<code>entry / 动作</code> 进入时执行、<code>do / 活动</code> 处于状态期间执行、<code>exit / 动作</code> 退出时执行）。</li>
+      <li><strong>迁移标注标准格式：</strong><code>事件(参数) [监护条件] / 动作</code>（例：<code>扣费 [新余额&lt;0] / 标记欠费</code>；无事件名表示源状态内部活动完毕自动触发）。</li>
+      <li><strong>复合状态：</strong><strong>OR（或）子状态</strong>（互斥，同一时刻只处其一）；<strong>AND（与）子状态</strong>（用虚线分隔区域，同时处于多个并发子状态）。</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="card-title">6.4–6.7 需求优先级、SRS 与“确认 vs 验证”</div>
+    <ul>
+      <li><strong>优先级划分：</strong>核心需求（高价值/风险/架构影响，最先迭代实现）、一般需求、扩展需求。</li>
+      <li><strong>SRS 评审维度：</strong>内容（完整性/正确性/准确性/一致性/无冗余/可追踪性）+ 文档规范性/UML图符规范性/可读性。</li>
+      <li><strong>⚠ 高频简答/判断——确认(Validation) vs 验证(Verification)：</strong>
+        <ul>
+          <li><strong>需求确认（Validation，“是否做对了事”）：</strong>站在<strong>用户/客户角度</strong>，检查需求是否真实反映其期望（常用需求评审、原型试用）。</li>
+          <li><strong>需求验证（Verification，“是否正确地做事”）：</strong>检查需求制品内部及各阶段模型之间的<strong>一致性、完整性、规范性与可追踪性</strong>（如检查类图与顺序图是否一致）。</li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+</div>
+
+<div class="part-banner page-break" id="ch7">
+  <h2>Part 1 · 第 7 章 ～ 第 9 章全考点精讲（软件设计基础、体系结构与界面）</h2>
+  <span class="tag">结构化SD变换/事务映射 · SOLID原则 · 架构风格 · UI黄金三原则</span>
+</div>
+
+<!-- ==================== 第7章 ==================== -->
+<div class="ch-header">
+  <h3>第 7 章 软件设计基础（7.4/7.4.2 重点；7.7 划掉不考）</h3>
+  <span class="ch-loc">教材 书P.281–311 ｜ PDF P.305–335 ｜ 课件：SE101-07.0 &amp; 07.1</span>
+</div>
+
+<h4 class="sec-title"><span>7.1–7.2 设计顺序、设计原则、模块内聚 7 级与耦合 7 级</span><span class="loc-pill">书P.281–291 ｜ 07.0 S.10–44</span></h4>
+<div class="grid-2">
+  <div class="card">
+    <div class="card-title">设计阶段顺序 &amp; 6 大通用设计原则</div>
+    <ul>
+      <li><strong>设计桥梁与顺序（不可颠倒）：</strong>先<strong>软件体系结构设计</strong>（高层全局）→ 再<strong>用户界面设计</strong> → 再<strong>软件详细设计</strong>（用例/构件/数据/类设计）。</li>
+      <li><strong>6大设计原则（07.0 S.29–44）：</strong>①抽象与求精（架构抽象→类抽象→算法抽象）②模块化（高内聚、低耦合）③信息隐藏（只暴露必要接口、隐藏算法/数据结构实现细节，靠 <code>private</code> 与封装隔离）④关注点分离（分治）⑤软件重用（及<em>重构：不改外部行为仅改善内部结构</em>）⑥可追踪与可验证。</li>
+    </ul>
+  </div>
+  <div class="card card-blue">
+    <div class="card-title">内聚 7 级与耦合 7 级（07.0 S.32–33 必考排序！）</div>
+    <p><strong>内聚（模块内部联系紧密度，越强越好，由高到低）：</strong><br>
+    <code>功能内聚</code>(最强，只做一件事) &gt; <code>信息内聚</code> &gt; <code>通信内聚</code>(共用输入/输出数据) &gt; <code>过程内聚</code>(按特定执行次序) &gt; <code>时间内聚</code>(同时间段执行如初始化) &gt; <code>逻辑内聚</code>(逻辑相似靠开关选择) &gt; <code>巧合/偶然内聚</code>(最弱，毫无关联硬凑)。<br>
+    <em>注：07.0 S.33 指出面向对象类通常在“逻辑上内聚”（同一对象执行相关方法）。</em></p>
+    <p><strong>耦合（模块间依赖程度，越低越好，由低到高）：</strong><br>
+    <code>非直接耦合</code>(最松，互不依赖) &lt; <code>数据耦合</code>(仅传简单数据参数) &lt; <code>特征/印记耦合</code>(传整个数据结构/记录但只用其中部分字段) &lt; <code>控制耦合</code>(传控制标志/开关决定被调模块内部逻辑) &lt; <code>外部耦合</code>(共依外部文件/设备/协议) &lt; <code>公共耦合</code>(共享全局数据区/全局变量) &lt; <code>内容耦合</code>(最紧，直接访问另一模块内部数据或跳转其内部)。</p>
+  </div>
+</div>
+
+<h4 class="sec-title"><span>7.3 结构化软件设计方法学（SD：DFD → 软件结构图 SC 映射）</span><span class="loc-pill">书P.292–300 ｜ 07.1 S.16–21</span></h4>
+<div class="card">
+  <div class="card-title">变换型映射 vs 事务型映射 + SC 图启发式优化（9大应用题方向⑦之一）</div>
+  <div class="grid-2">
+    <div>
+      <p><strong>1. 变换型 DFD（线性流动：输入 → 变换 → 输出）：</strong></p>
+      <ol>
+        <li><strong>确定流界：</strong>从物理输入追踪到数据变为“纯内部逻辑格式”处画<strong>逻辑输入边界</strong>；从变换结果刚产生、尚未格式化输出处画<strong>逻辑输出边界</strong>；中间即为<strong>变换中心</strong>。</li>
+        <li><strong>第一级分解：</strong>设主控模块（顶层），下挂 3 个直接子模块：<code>取得[逻辑输入]</code>、<code>[变换中心]</code>、<code>输出[逻辑输出]</code>。</li>
+        <li><strong>第二级分解：</strong>自顶向下沿输入流、变换中心、输出流将剩余 DFD 加工逐个映射为下层模块（例如输入拆为<code>读文件</code>+<code>校验</code>，输出拆为<code>格式化</code>+<code>写文件</code>）。</li>
+      </ol>
+    </div>
+    <div>
+      <p><strong>2. 事务型 DFD（辐射发散：1输入 → 事务中心 → 多条互斥动作路径）：</strong></p>
+      <ol>
+        <li><strong>找事务中心：</strong>接收输入并分析事务类型/操作码，按类型选一条独立路径分发执行的加工即<strong>事务中心</strong>。</li>
+        <li><strong>第一级分解：</strong>主控下挂<strong>接收分支</strong>（取并分析事务类型）和<strong>发送/调度分支</strong>（事务调度模块，小菱形表示按类型选择调用）。</li>
+        <li><strong>第二级分解：</strong>调度模块下挂各条互斥的<strong>动作路径模块</strong>（动作路径内部若复杂可继续按变换型分解）。</li>
+      </ol>
+    </div>
+  </div>
+  <p><strong>SC 图基本符号与优化规则：</strong>矩形=模块；带箭头连线=调用关系（上调下）；旁侧带空心圆小箭头=数据耦合，带实心圆小箭头=控制耦合；底部小菱形=选择调用；弧线=循环调用。<strong>启发式优化：</strong>高扇入(复用公共底层模块)、合理控制扇出(一般≤5~7)、消除“无用中间传递模块”、减少模块间控制耦合、确保“模块作用范围在控制范围之内”。</p>
+</div>
+
+<h4 class="sec-title"><span><span class="badge b-key">★重点</span> 7.4 面向对象软件设计方法学 &amp; 7.4.2 面向对象六大设计原则</span><span class="loc-pill">书P.300–307 ｜ PDF P.324–331 ｜ 10.0 S.62–65</span></h4>
+<div class="card card-key">
+  <div class="card-title">★ 7.4.2 教材六大设计原则（SOLID + 迪米特法则，简答 &amp; 重构大题必考！）</div>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:18%">原则名称</th>
+        <th style="width:36%">核心思想（教材原话精华）</th>
+        <th style="width:46%">违背信号（考场找错证据）与改进策略</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>1. 单一职责原则<br>(SRP)</strong></td><td>每个类只承担一项职责（职责单一化），提高内聚度，减少变更原因与频率。</td><td><strong>违背：</strong>一个类同时做业务计算 + 拼SQL落库 + 打印UI凭证。<br><strong>改进：</strong>拆分为 <code>计价类</code>、<code>仓储类</code>、<code>打印类</code>。</td></tr>
+      <tr><td><strong>2. 开闭原则<br>(OCP)</strong></td><td><strong>对扩展开放，对修改封闭</strong>。需求变化时通过抽象约束+新增扩展类来实现，不修改原有源码。</td><td><strong>违背：</strong>每加一种会员折扣就要在结算方法里加 <code>if-else / switch</code>。<br><strong>改进：</strong>提取策略接口，新增折扣只需添加新实现类。</td></tr>
+      <tr><td><strong>3. 里氏替换原则<br>(LSP)</strong></td><td>子类必须能替换父类出现的所有地方且不改变父类原有契约/功能（继承的基础，OCP的前提）。</td><td><strong>违背：</strong>子类重写方法抛“不支持异常”或破坏父类承诺（如只读配置继承可写配置并覆盖写方法报错；正方形继承长方形破坏宽高独立性）。<br><strong>改进：</strong>改继承为组合，或提炼共同抽象接口。</td></tr>
+      <tr><td><strong>4. 接口隔离原则<br>(ISP)</strong></td><td>把臃肿庞大接口拆分为更小更具体的专用接口，客户端不应依赖它不需要的方法。</td><td><strong>违背：</strong>大接口含读写删改，只读客户端被迫空实现写删方法。<br><strong>改进：</strong>按使用者角色拆分为多个小接口（如读接口、写接口）。</td></tr>
+      <tr><td><strong>5. 依赖倒置原则<br>(DIP)</strong></td><td>高层模块不依赖底层模块，<strong>两者都应依赖抽象</strong>（接口/抽象类）；抽象不依赖细节，细节依赖抽象。</td><td><strong>违背：</strong>高层业务类直接 <code>new MySQLConnection()</code> 硬编码依赖具体实现类。<br><strong>改进：</strong>高层依赖仓储接口，外部注入具体实现。</td></tr>
+      <tr><td><strong>6. 最少知识原则<br>(LoD / 迪米特)</strong></td><td><strong>只与直接朋友交谈，不与陌生人说话</strong>。一个对象应尽量少了解其他对象内部结构（如经纪人隔离明星与粉丝/媒体）。</td><td><strong>违背：</strong>链式跨层调用 <code>a.getB().getC().doX()</code>。<br><strong>改进：</strong>通过直接协作者提供委托方法封装内部转发（注意：过多中介类会略增复杂度）。</td></tr>
+    </tbody>
+  </table>
+  <p><strong>7.4.3 面向对象设计四大优势（书P.306–307）：</strong>①高层抽象与自然过渡（需求到设计同组概念）②多种形式和粗粒度的软件重用 ③系统化的软件设计（覆盖体系/UI/详细全阶段）④支持软件扩展和变更。 <strong>7.6 评审维度：</strong>正确性、完整性、一致性、可行性、可追踪性、可维护性。</p>
+</div>
+
+<!-- ==================== 第8章 ==================== -->
+<div class="ch-header" id="ch8">
+  <h3>第 8 章 软件体系结构设计（8.1.4 体系结构风格为加粗重点）</h3>
+  <span class="ch-loc">教材 书P.317–350 ｜ PDF P.341–374 ｜ 课件：SE101-08.0 S.1–77</span>
+</div>
+
+<h4 class="sec-title"><span>8.1.1–8.1.3 体系结构概念、5种视图（4+1）与 8.2 三大UML表示图</span><span class="loc-pill">书P.317–331 ｜ 08.0 S.5–31, 51–57</span></h4>
+<div class="grid-2">
+  <div class="card">
+    <div class="card-title">组成三要素 &amp; 五种体系结构视图（08.0 S.14–31）</div>
+    <ul>
+      <li><strong>三要素：</strong><strong>构件</strong>（含接口与实现的物理/逻辑单元）、<strong>连接子</strong>（构件间通信交互桥梁）、<strong>约束</strong>（布局与交互限制）。</li>
+      <li><strong>5种体系结构视图（对应4+1模型）：</strong>
+        <ol>
+          <li><strong>逻辑视图</strong>（功能与类组织 → <em>包图/类图</em>）</li>
+          <li><strong>开发视图</strong>（模块/代码文件组织与依赖 → <em>构件图/包图</em>）</li>
+          <li><strong>部署视图</strong>（可执行工件如何部署到物理节点 → <em>部署图</em>）</li>
+          <li><strong>运行视图</strong>（动态并发进程/线程交互 → <em>交互/活动/状态图</em>）</li>
+          <li><strong>物理视图</strong>（物理硬件与网络拓扑 → <em>部署图</em>）</li>
+        </ol>
+      </li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="card-title">8.2 包图、构件图、部署图核心图符</div>
+    <ul>
+      <li><strong>包图（Package）：</strong>带标签的文件夹框；包间关系主要是<strong>依赖</strong>（虚线箭头，表示使用/导入）和<strong>泛化</strong>；包可见性同类（公/私/保/实现）。</li>
+      <li><strong>构件图（Component）：</strong>右上角双小矩形或标<code>&lt;&lt;component&gt;&gt;</code>；<strong>供给接口</strong>（棒棒糖实心圆 <code>—○</code>）、<strong>需求接口</strong>（半圆插座 <code>—(</code>）、<strong>端口</strong>（边缘小正方形）、依赖关系。</li>
+      <li><strong>部署图（Deployment）：</strong>三维立方体表示<strong>节点（Node）</strong>（如客户端、应用服务器、DB服务器）；内部放<strong>工件 <code>&lt;&lt;artifact&gt;&gt;</code></strong>（如 <code>service.jar</code>）；节点间实线标通信协议（如 <code>HTTPS</code> / <code>JDBC</code>）。</li>
+    </ul>
+  </div>
+</div>
+
+<h4 class="sec-title"><span><span class="badge b-key">★重点</span> 8.1.4 软件体系结构风格（教材5种 + PPT黑板风格）</span><span class="loc-pill">书P.321–325 ｜ PDF P.345–349 ｜ 08.0 S.34–49</span></h4>
+<div class="card card-key">
+  <div class="card-title">★ 六大软件体系结构风格对比表（选型、机制与优缺点）</div>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:16%">风格名称</th>
+        <th style="width:32%">构件、连接子与运行机制</th>
+        <th style="width:26%">优点 / 缺点</th>
+        <th style="width:26%">典型应用与选型信号</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>1. 管道/过滤器</strong><br>(Pipe-Filter)</td><td>构件=过滤器（独立处理步骤）、连接子=管道（数据流）；含数据源/数据汇。<br>3种工作方式：<strong>主动过滤器</strong>(推/拉)、<strong>被动过滤器</strong>、<strong>主动管道</strong>(耦合高)。</td><td>优：可升级替换重组过滤器、支持并发批处理<br>缺：<strong>不适合交互式/事件驱动系统</strong></td><td><strong>编译器</strong>（词法→语法→中间码→优化）、连续批处理流水线（清洗→转换→汇总）</td></tr>
+      <tr><td><strong>2. 层次风格</strong><br>(Layered)</td><td>按抽象级别分层，每层仅<strong>向紧邻上层提供服务、调用紧邻下层服务</strong>（上调下、下通知上）。</td><td>优：松耦合、可替换、可复用、职责清晰<br>缺：多层转发带来<strong>性能开销</strong></td><td>操作系统、网络协议栈、<strong>三层Web架构（表示层/业务层/持久层）</strong></td></tr>
+      <tr><td><strong>3. MVC 风格</strong></td><td><strong>模型M</strong>(数据+业务逻辑)、<strong>视图V</strong>(展示+收输入)、<strong>控制器C</strong>(转译事件并选视图)。<br>6步：创建视图→视图收输入转给C→C调M→M处理并通知V→C选视图→V向M查新数据更新。</td><td>优：多视图同步、样式与逻辑分离、可配置性强<br>缺：结构复杂、额外运行开销</td><td>交互式 Web/桌面 UI 系统（“一数多图”、界面与逻辑独立演进）</td></tr>
+      <tr><td><strong>4. SOA 风格</strong><br>(面向服务)</td><td>构件抽象为可复用<strong>服务(Service)</strong>；含<strong>服务提供方、服务请求方、服务注册中心</strong>（UDDI/SOAP/WSDL）。</td><td>优：请求与提供解耦、支持动态发现绑定与异构系统集成<br>缺：治理与网络调用成本</td><td>跨部门/跨企业异构系统整合、微服务演进基础</td></tr>
+      <tr><td><strong>5. 消息总线风格</strong><br>(Event/Bus)</td><td>所有构件连到<strong>消息总线</strong>，通过发布/订阅事件通信，发布方无需知晓订阅方接口名或网络地址。</td><td>优：<strong>扩展极简单</strong>、松耦合<br>缺：消息投递顺序/可靠性/重复/积压需额外治理</td><td>订单/借阅完成后异步触发通知、积分、审计日志等多方订阅</td></tr>
+      <tr><td><strong>6. 黑板风格</strong><br>(08.0 S.41-42)</td><td>三类构件：<strong>黑板</strong>(共享全局问题求解状态数据)、<strong>知识源</strong>(各自独立推理)、<strong>控制器</strong>(监控黑板状态并调度最合适的知识源)。</td><td>优：支持多领域专家知识协同求解复杂不确定问题<br>缺：控制策略复杂、难测试</td><td>语音识别、图像理解、复杂规划/专家系统</td></tr>
+    </tbody>
+  </table>
+  <p><strong>8.3–8.9 体系结构设计流程：</strong>识别关键功能与关键质量需求 → 选型与初步设计 → 重用已有开源/商业软件资源（如讯飞SDK、Linphone）→ 精化公共基础设施与服务（持久/安全/通信/日志）及划分<strong>子系统、构件与关键设计类</strong> → 部署模型 → 文档化与评审。</p>
+</div>
+
+<!-- ==================== 第9章 ==================== -->
+<div class="ch-header" id="ch9">
+  <h3>第 9 章 用户界面设计</h3>
+  <span class="ch-loc">教材 书P.355–373 ｜ PDF P.379–397 ｜ 课件：SE101-09.0 S.1–36</span>
+</div>
+
+<h4 class="sec-title"><span>9.1–9.8 人机交互、GUI四要素、UML表示与界面黄金三原则</span><span class="loc-pill">书P.355–373 ｜ 09.0 S.5–34</span></h4>
+<div class="grid-2">
+  <div class="card">
+    <div class="card-title">GUI 四类组成元素 &amp; UML 表示（9.2, 9.4–9.5）</div>
+    <ul>
+      <li><strong>4 类 GUI 元素：</strong>①<strong>静态元素</strong>（标签、标题、图标、分割线，固定提示）②<strong>动态元素</strong>（状态提示、进度条、错误警告、动态列表）③<strong>用户输入元素</strong> <code>&lt;&lt;input&gt;&gt;</code>（文本框、下拉框、单选/复选框）④<strong>用户命令元素</strong> <code>&lt;&lt;command&gt;&gt;</code>（提交按钮、菜单项、链接）。</li>
+      <li><strong>UML 表示：</strong>用<strong>界面设计类图</strong>表示某页面包含的四类元素属性与命令操作；用<strong>界面跳转顺序图</strong>表示页面之间在成功/失败分支下的跳转与参数传递（主界面是入口与归宿）。</li>
+    </ul>
+  </div>
+  <div class="card card-blue">
+    <div class="card-title">界面设计黄金三原则 + 7项交互准则（09.0 S.26–31）</div>
+    <ol>
+      <li><strong>把控制权交给用户（Place User in Control）：</strong>不强迫不必要动作、灵活交互、可中断和撤销(Undo)、可定制、隐藏内部技术细节。</li>
+      <li><strong>减轻用户记忆负担（Reduce Memory Load）：</strong>不靠人脑短期记忆跨页编号(自动带出)、提供有意义缺省值、直观快捷键、真实世界隐喻、渐进式信息揭示。</li>
+      <li><strong>保持界面一致（Make Interface Consistent）：</strong>页面内及应用家族内按钮位置/颜色/文案一致，不无故改变既有交互习惯。</li>
+    </ol>
+    <p><strong>7小原则补充：</strong>就近、容错(防误删/可反悔)、帮助、习惯、<strong>响应(操作必有进度或结果反馈，防重复提交)</strong>、精简。<br>
+    <strong>可度量评审方法：</strong>让N名典型用户完成指定任务，统计<em>独立完成率、耗时、出错/重复次数</em>并与预设阈值比对。</p>
+  </div>
+</div>
+
+<div class="part-banner page-break" id="ch10">
+  <h2>Part 1 · 第 10 章 ～ 第 13 章全考点精讲（详细设计、缺陷调试与软件测试）</h2>
+  <span class="tag">活动图 · 设计模式 · 设计类图 · 缺陷指标 · 白盒/黑盒测试</span>
+</div>
+
+<!-- ==================== 第10章 ==================== -->
+<div class="ch-header">
+  <h3>第 10 章 软件详细设计（10.3、10.4.3、10.5.3、10.5.6 为加粗重点）</h3>
+  <span class="ch-loc">教材 书P.379–412 ｜ PDF P.403–436 ｜ 课件：SE101-10.0 &amp; 00.0 S.10–14</span>
+</div>
+
+<h4 class="sec-title"><span>10.1–10.2 详细设计概述与活动图（含泳道图）</span><span class="loc-pill">书P.379–382 ｜ 10.0 S.3–13 ｜ UML.ppt S.91–96</span></h4>
+<div class="card card-blue">
+  <div class="card-title">活动图 &amp; 泳道图核心图元与极易混淆辨析（9大应用题方向⑥）</div>
+  <ul>
+    <li><strong>用途：</strong>刻画方法内部算法、用例工作流或跨对象业务流程，<strong>支持描述并发与同步</strong>。一个活动结束自动流向下一个活动。</li>
+    <li><strong>核心图元：</strong>①<strong>初态</strong>（实心圆，唯一）②<strong>终态</strong>（圆圈套实心圆）③<strong>活动/动作</strong>（圆角矩形）④<strong>控制流</strong>（带箭头实线，可带 <code>[监护条件]</code>）⑤<strong>泳道（Swimlane）</strong>（纵向或横向分区，明确每个活动由哪个对象/部门/系统负责，体现“谁在何时做什么”）。</li>
+    <li><strong>⚠ 考场必考辨析——菱形（决策/合并） vs 粗黑条（分叉/汇合）：</strong>
+      <ul>
+        <li><strong>决策菱形（1入多出）</strong>：条件互斥分支，各出口标互斥 <code>[条件]</code>，<em>只走一条</em>。</li>
+        <li><strong>合并菱形（多入1出）</strong>：汇聚互斥分支，<em>任一条到达</em>即向后流转（<strong>绝对不能把互斥合并画成同步条！</strong>）。</li>
+        <li><strong>分叉粗条 Fork（1入多出）</strong>：同时启动多条<strong>并发</strong>分支，同时向下流转。</li>
+        <li><strong>同步/汇合粗条 Join（多入1出）</strong>：必须等<strong>所有并发输入分支全部完成到达</strong>，才能合并为一股控制流继续执行。</li>
+      </ul>
+    </li>
+  </ul>
+</div>
+
+<h4 class="sec-title"><span><span class="badge b-key">★重点</span> 10.3 面向对象的软件设计模式</span><span class="loc-pill">书P.382–387 ｜ PDF P.406–411 ｜ 00.0 S.10–14</span></h4>
+<div class="card card-key">
+  <div class="card-title">★ 设计模式分类（表 10.1 共23种）与重点模式全解</div>
+  <p><strong>设计模式 4 要素：</strong>模式名称、问题（适用场景）、解决方案（类与协作结构）、效果（优缺点权衡）。<br>
+  <strong>三大类别（书P.382 表10.1）：</strong><br>
+  ① <strong>创建型（5种，关注对象创建与使用分离）：</strong><code>单例</code>、<code>抽象工厂</code>、<code>建造者</code>、<code>工厂方法</code>、<code>原型</code>。<br>
+  ② <strong>结构型（7种，关注类/对象组合成更大结构）：</strong><code>代理</code>、<code>适配器</code>、<code>桥接</code>、<code>装饰</code>、<code>组合</code>、<code>外观</code>、<code>享元</code>。<br>
+  ③ <strong>行为型（11种，关注类/对象职责分配与交互协作）：</strong><code>模板方法</code>、<code>策略</code>、<code>命令</code>、<code>职责链</code>、<code>状态</code>、<code>观察者</code>、<code>中介者</code>、<code>迭代器</code>、<code>访问者</code>、<code>备忘录</code>、<code>解释器</code>。</p>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:16%">核心模式(类别)</th>
+        <th style="width:36%">结构特征与解决的问题</th>
+        <th style="width:48%">应用效果 / 缺点（简答 &amp; 选择题高频）</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>单例 Singleton</strong><br>(创建型 · 书P.382)</td><td>私有静态实例 <code>-instance</code> + <strong>私有构造方法</strong> + 公有静态方法 <code>+getInstance()</code>，确保全局唯一实例。</td><td>优：省内存/系统开销、防多实例并发冲突、全局统一访问点。<br>缺：通常无接口<strong>难扩展(违背OCP)</strong>、<strong>不利于测试/Mock</strong>、职责易过重(违背SRP)。</td></tr>
+      <tr><td><strong>代理 Proxy</strong><br>(结构型 · 书P.384)</td><td><code>Proxy</code> 与 <code>RealSubject</code> 实现同一抽象主题接口 <code>Subject</code>，<code>Proxy</code> 持有真实主题引用并在前后加控制（<code>preRequest/postRequest</code>）。</td><td>优：中介隔离保护目标、可扩展控制功能(权限/缓存/远程代理)、降低耦合。<br>缺：增加类数量、请求处理变慢、增加复杂度。</td></tr>
+      <tr><td><strong>观察者 Observer</strong><br>(行为型 · 书P.385)</td><td>又称发布-订阅/模型-视图模式。<code>Subject</code> 维护 <code>observers</code> 列表并有 <code>add/remove/notify</code>；<code>Observer</code> 声明 <code>response/update()</code>。一处变、通知多方。</td><td>优：目标与观察者抽象耦合（符合DIP）、建立事件触发机制。<br>缺：未完全消除依赖、可能出现<strong>循环引用</strong>、观察者多时通知耗时。</td></tr>
+      <tr><td><strong>策略 Strategy</strong><br>(行为型 · 00.0 S.11)</td><td>定义统一策略接口（如<code>计价策略</code>），将不同算法封装为独立实现类（原价/会员/学生），上下文持有策略接口并由外部注入。</td><td>消除冗长 <code>if-else/switch</code>；完美满足<strong>开闭原则(OCP)</strong>与单一职责(SRP)。</td></tr>
+      <tr><td><strong>工厂方法 Factory</strong><br>(创建型)</td><td>定义创建对象的抽象工厂方法，由子类决定实例化哪一个具体产品类（延迟到子类）。</td><td>解耦调用者与具体产品创建；新增产品只需加产品子类和工厂子类。</td></tr>
+      <tr><td><strong>适配器 Adapter</strong><br>(结构型 · 00.0 S.13)</td><td>将已有类的不兼容接口转换成客户端期望的目标接口（类适配器/对象适配器）。</td><td>复用旧接口/第三方SDK/兼容老版本接口而无需修改原码。</td></tr>
+      <tr><td><strong>状态 State</strong><br>(行为型)</td><td>把对象在不同状态下的行为封装为独立状态类，对象内部状态改变时自动切换行为。</td><td>区分策略(外部切换可替换算法) vs 状态(对象内部状态驱动行为自变)。</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h4 class="sec-title"><span><span class="badge b-key">★重点</span> 10.4.3 构造设计类图、10.5.3 精化类关系、10.5.6 状态图 &amp; 10.6 数据设计</span><span class="loc-pill">书P.387–412 ｜ 10.0 S.15–80</span></h4>
+<div class="grid-2">
+  <div class="card card-key">
+    <div class="card-title">★ 用例设计与类设计精化规则（10.4–10.5）</div>
+    <ul>
+      <li><strong>分析类 vs 设计类（“虚”转“实”）：</strong>需求阶段用例顺序图只有边界/控制/实体分析类；详细设计结合体系结构、UI设计、基础设施精化为具体子系统/构件/设计类（明确类型、参数、返回值、可见性）。</li>
+      <li><strong>由顺序图反推设计类图（10.4.3，必考技巧）：</strong>若顺序图中对象 <code>a</code> 向对象 <code>b</code> 发送带参数 <code>p</code> 的消息 <code>m</code>，则<strong>接收方类 <code>B</code> 必须拥有处理消息 <code>m(p)</code> 的公有方法</strong>，且 <code>A</code> 与 <code>B</code> 之间存在关联或依赖！</li>
+      <li><strong>精化类间关系（10.5.3）：</strong>语义强度从高到低：<strong>继承(泛化) &gt; 组合 &gt; 聚合 &gt; 关联 &gt; 依赖</strong>；检查是否需要双向导航还是单向导航；属性中可持有 <code>1:1</code> 引用或 <code>1:N</code> 集合属性。</li>
+      <li><strong>类对象状态图（10.5.6）：</strong>仅针对<strong>具有复杂状态变迁的关键类</strong>构建状态图，确保所有触发事件对应类的方法。</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="card-title">10.6 数据设计与面向对象→关系表映射（书P.404–410 ｜ 10.0 S.72–76）</div>
+    <ul>
+      <li><strong>持久化方式：</strong>①数据文件（配置/日志/轻量结构）②<strong>关系数据库</strong>（核心业务持久数据）。</li>
+      <li><strong>类图 → 关系表 4 大映射规则（10.0 S.73–75）：</strong>
+        <ol>
+          <li><strong>1:1 关联：</strong>任意一方表引入另一方主键作为外键，或合并为一张表。</li>
+          <li><strong>1:N 关联：</strong>在 <strong>“多”端表</strong> 中引入“1”端表主键作为外键（<code>FK</code>）。</li>
+          <li><strong>M:N 关联：</strong>引入<strong>新交叉表 <code>T_Intersection</code></strong>，将两端表主键同时纳入交叉表作为外键（拆成两个 1:N）。</li>
+          <li><strong>继承关系（2种策略）：</strong>①将父类所有字段引入子类表；②仅将父类主键字段纳入子类表作为外键（两表联查）。</li>
+        </ol>
+      </li>
+      <li><strong>并发与原子性（大题常考）：</strong>同床位防并发冲突需使用数据库事务 + 条件更新（如 <code>WHERE id=? AND status='空闲'</code> 判断影响行数=1）或唯一约束防重。</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ==================== 第12章 ==================== -->
+<div class="ch-header" id="ch12">
+  <h3>第 12 章 编写代码（仅考 12.4 软件缺陷 &amp; 12.5 程序调试；12.1–12.3, 12.6–12.7 不考）</h3>
+  <span class="ch-loc">教材 书P.448–454 ｜ PDF P.472–478 ｜ 课件：SE101-12.0 S.12–19</span>
+</div>
+
+<h4 class="sec-title"><span>12.4 软件缺陷（三层概念、9状态、4公式） &amp; 12.5 程序调试</span><span class="loc-pill">书P.448–454 ｜ 12.0 S.12–19</span></h4>
+<div class="grid-2">
+  <div class="card card-blue">
+    <div class="card-title">12.4.1–12.4.3 缺陷/错误/失效区分与应对</div>
+    <ul>
+      <li><strong>三者因果链（必考辨析！）：</strong>
+        <ul>
+          <li><strong>软件缺陷（Defect/Fault/Bug）：</strong>软件制品（需求、设计、文档或源码）中存在的不正确描述或实现（<em>静态存在</em>，如把 <code>&gt;=100</code> 写成 <code>&gt;100</code>）。</li>
+          <li><strong>程序错误（Error）：</strong>有缺陷的代码在运行时产生了不正确或非预期的<strong>内部运行状态</strong>（<em>内部展示</em>，如运费变量算成 8）。</li>
+          <li><strong>软件失效（Failure）：</strong>程序错误运行导致系统无法为用户提供所需功能和正确结果（<em>外在表现</em>，如页面显示应付 108）。</li>
+        </ul>
+      </li>
+      <li><strong>缺陷描述 11 要素：</strong>标识符、类型、严重程度(危害/严重/一般/轻微)、症状、修复优先级、状态、发现者、发现时机、源头、原因。</li>
+      <li><strong>应对 4 策略：</strong>①预防缺陷 ②容忍缺陷(容错) ③发现缺陷(评审/测试) ④修复缺陷(调试)。</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="card-title">12.4.4 九种状态 &amp; 四大度量公式（书P.451–452）</div>
+    <p><strong>9 状态流转（图 12.3）：</strong>发现→<code>unconfirmed</code>(尚未确认) → 确认后转 <code>invalid</code>(无效) / <code>duplicate</code>(重复) / <code>new</code>(有效新缺陷) → 安排人员 <code>assigned</code>(已分配) → 代码修复后转 <code>fixed</code>(已修复) 或信息不完整退回 <code>incomplete</code> → <code>resolved</code>(已解决) → 验证通过后 <code>closed</code>(已关闭)（验证失败则重开）。</p>
+    <p><strong>四大度量公式（书P.452）：</strong><br>
+    <span class="formula">DD = 总缺陷数量 / 软件千行代码量(KLOC)</span>（缺陷密度）<br>
+    <span class="formula">DDE = |Df| / |Dz|</span>（缺陷发现率 = 发现的注入缺陷 / 总注入缺陷）<br>
+    <span class="formula">DRE = |Dr| / |Da|</span>（缺陷移除率 = 交付前移除缺陷 / 系统总缺陷）<br>
+    <span class="formula">DP = 仍存在缺陷数量 / 千行代码量</span>（潜存缺陷密度）</p>
+    <p><strong>12.5 调试 vs 测试：</strong>测试是“<strong>发现缺陷</strong>”（独立测试组做）；调试是“<strong>分析原因、定位缺陷并修复</strong>”（开发人员做）。调试步骤：复现→构思假设→定位原因→修改→回归验证。</p>
+  </div>
+</div>
+
+<!-- ==================== 第13章 ==================== -->
+<div class="ch-header page-break" id="ch13">
+  <h3>第 13 章 软件测试（13.3.1 白盒、13.3.2 黑盒为加粗重点；13.5 划掉不考）</h3>
+  <span class="ch-loc">教材 书P.461–488 ｜ PDF P.485–512 ｜ 课件：SE101-13.2 &amp; 13.3</span>
+</div>
+
+<h4 class="sec-title"><span>13.1–13.2 测试概述、基本原则与四大测试阶段（策略）</span><span class="loc-pill">书P.461–475 ｜ 13.2 S.11–47 ｜ 13.3 S.4–22</span></h4>
+<div class="grid-2">
+  <div class="card">
+    <div class="card-title">测试目的、原则 &amp; 测试用例要素</div>
+    <ul>
+      <li><strong>核心目的（Myers）：</strong>为了<strong>尽可能多地发现软件中的缺陷</strong>（软件测试只能证明存在缺陷，<strong>不能证明软件无缺陷</strong>）。</li>
+      <li><strong>重要原则（13.2 S.46–47）：</strong>测试工作量常占开发总量的 <strong>40%以上</strong>；测试应有计划且追溯需求；<strong>穷举测试不可能</strong>；每个用例必须有<strong>预期输出</strong>且包含合法+非法输入；尽早测试；避免开发者只测自己代码（独立性）；<strong>二八定律（Pareto）</strong>：80%的错误集中在约20%的模块中。</li>
+      <li><strong>测试用例 9 要素（表 13.1 书P.479–480）：</strong>用例标识、设计者、测试对象、测试输入、前提条件、环境要求、测试步骤、预期输出（+实际结果与判定）。</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="card-title">四大阶段 + 回归测试 + 单元测试反面模式</div>
+    <ul>
+      <li><strong>① 单元测试（模块/方法/类级，白盒为主，程序员自测）：</strong>
+        <ul>
+          <li><strong>驱动模块（Driver）：</strong>模拟被测模块的<strong>上层调用者</strong>（发输入、收输出）。</li>
+          <li><strong>桩模块（Stub）：</strong>模拟被测模块<strong>调用的下层模块</strong>（返回固定/模拟数据）。</li>
+          <li><strong>AIR 原则（13.3 S.11）：</strong><code>Automatic</code>(全自动非交互，用assert不肉眼看println)、<code>Independent</code>(用例间独立不互调)、<code>Repeatable</code>(可重复)。+ <strong>BCDE原则</strong>（Border边界/Correct正常/Design结合设计/Error异常）。</li>
+          <li><strong>反面模式（13.3 S.20–21）：</strong><strong>冰激凌筒模式</strong>（端到端多、单测极少，慢且难维护）；<strong>沙漏模式</strong>（单测和端到端多、<strong>缺少集成测试</strong>）。</li>
+        </ul>
+      </li>
+      <li><strong>② 集成测试（接口协作）：</strong>大爆炸(非增量，难定位) vs 增量式（<strong>自顶向下</strong>需大量桩、早验证顶层控制；<strong>自底向上</strong>需大量驱动、早测底层；<strong>三明治</strong>折中）。</li>
+      <li><strong>③ 确认测试（验证需求，黑盒为主）：</strong><strong>α 测试</strong>（受控内部环境模拟用户，<strong>开发者在场</strong>） vs <strong>β 测试</strong>（实际用户真实环境使用，<strong>开发者通常不在场</strong>）。</li>
+      <li><strong>④ 系统测试：</strong>与硬件/网络/外部系统联合测试（含性能/并发/恢复/安全/兼容）。<strong>回归测试：</strong>修改缺陷后重新运行用例，防止引入新缺陷或“退化”。</li>
+    </ul>
+  </div>
+</div>
+
+<h4 class="sec-title"><span><span class="badge b-key">★重点</span> 13.3.1 白盒测试技术（CFG + 圈复杂度 + 基本路径 + 逻辑覆盖 + 循环）</span><span class="loc-pill">书P.475–480 ｜ PDF P.499–504 ｜ 13.3 S.24–48</span></h4>
+<div class="card card-key">
+  <div class="card-title">★ 一、控制流图（CFG）与基本路径测试（9大应用题方向⑧）</div>
+  <ol>
+    <li><strong>画流图规则：</strong>顺序执行的无分支语句合并为 1 个过程块结点；<code>if / while / for / switch</code> 等判定点为结点；选择分支的汇聚处必须有<strong>结合点（汇聚结点）</strong>；<strong>⚠ 复合条件（如 <code>a &amp;&amp; b</code> 或 <code>a || b</code>）若题目要求按原子条件或短路求值，必须拆成两个独立判定结点！</strong></li>
+    <li><strong>圈复杂度 V(G) 三种算法（相互校验必相等！）：</strong><br>
+      <span class="formula">V(G) = E - N + 2</span>（边数 - 结点数 + 2） ｜ <span class="formula">V(G) = P + 1</span>（二分支判定结点数 + 1） ｜ <span class="formula">V(G) = 平面流图封闭区域数 + 1(外部区域)</span><br>
+      <em>风险阈值（13.3 S.38）：</em>圈复杂度 <code>V(G) &gt; 10</code> 说明控制流过复杂，出错风险高、难测试。</li>
+    <li><strong>导出独立基本路径集合：</strong>路径总数 = <code>V(G)</code>，每条独立路径<strong>至少包含一条其他独立路径未走过的新边</strong>（注意检查是否存在逻辑矛盾的<strong>不可行路径</strong>！）。为每条可行路径配输入与预期输出。</li>
+  </ol>
+  <div class="card-title" style="margin-top:5px;">★ 二、逻辑覆盖 7 大准则（教材P.475–476 + 强弱关系）与循环测试</div>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:20%">覆盖准则（教材/别名）</th>
+        <th style="width:45%">覆盖要求</th>
+        <th style="width:35%">强弱与短路注意</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>语句覆盖</strong>（最弱）</td><td>每个可执行语句至少执行一次。</td><td>弱于分支覆盖，测不出空else或复合条件错。</td></tr>
+      <tr><td><strong>分支覆盖 / 判定覆盖</strong></td><td>每个判定的真(T)和假(F)分支至少各执行一次。</td><td>含语句覆盖；不保证单个子条件全取过T/F。</td></tr>
+      <tr><td><strong>条件覆盖</strong></td><td>判定中每个原子条件的真(T)和假(F)至少各取一次。</td><td><strong>⚠ 易错：</strong>满足条件覆盖<strong>不一定</strong>满足分支覆盖！</td></tr>
+      <tr><td><strong>条件/分支覆盖(判定-条件)</strong></td><td>同时满足分支覆盖和条件覆盖。</td><td>仍可能漏掉条件组合间的耦合缺陷。</td></tr>
+      <tr><td><strong>多条件覆盖 / 条件组合覆盖</strong></td><td>每个判定中所有原子条件取值的各种组合至少出现一次（<code>n</code>个条件有 <code>2^n</code> 组合）。</td><td>蕴含条件/分支覆盖、分支覆盖、条件覆盖。</td></tr>
+      <tr><td><strong>路径覆盖 / 基本路径覆盖</strong></td><td>覆盖全部可行路径 / 覆盖 <code>V(G)</code> 条线性独立基本路径。</td><td><strong>⚠ 短路求值：</strong>如 <code>A &amp;&amp; B</code> 当A为假时B<strong>未求值</strong>，不得记为B取假！</td></tr>
+    </tbody>
+  </table>
+  <p><strong>循环测试策略（13.3 S.47–48）：</strong>①<strong>简单循环</strong>（上限 <code>n</code>）：测 <code>0次</code>(跳过)、<code>1次</code>、<code>2次</code>、<code>m次(2&lt;m&lt;n)</code>、<code>n-1</code>、<code>n</code>、<code>n+1</code>（超限拒绝）。②<strong>嵌套循环</strong>：内层用简单循环测（外层置最小）→ 逐层外推（外层最小、内层典型值）→ 全部同时最小/最大。③<strong>串接循环</strong>：独立则按简单循环分别测；不独立(后循环依赖前循环变量)按嵌套循环测。</p>
+</div>
+
+<h4 class="sec-title"><span><span class="badge b-key">★重点</span> 13.3.2 黑盒测试技术（等价类 + 边界值 + 因果图/判定表）</span><span class="loc-pill">书P.480–483 ｜ PDF P.504–507 ｜ 13.3 S.49–70</span></h4>
+<div class="card card-key">
+  <div class="card-title">★ 三大黑盒方法（9大应用题方向⑨）</div>
+  <div class="grid-2">
+    <div>
+      <p><strong>1. 等价类划分法（书P.480–481）：</strong></p>
+      <ul>
+        <li><strong>划分规则：</strong>①范围 <code>[a,b]</code> → 1有效 + 2无效(<code>&lt;a</code>, <code>&gt;b</code>) ②特定值 → 1有效 + 2无效 ③集合 → 1有效 + 1无效 ④布尔量 → 1有效 + 1无效 ⑤格式/空值单独列无效类。</li>
+        <li><strong>设计两条铁律：</strong>①尽量用一个用例同时覆盖多个未覆盖的<strong>有效等价类</strong> ②<strong>每个无效等价类必须单独设计一个用例</strong>（其余变量取有效标称值，防前错掩盖后错！）。</li>
+      </ul>
+      <p><strong>3. 因果图 &amp; 判定表法（13.3 S.69）：</strong><br>
+      适合<strong>多条件组合与优先级约束</strong>逻辑：列出全部条件桩与动作桩 → 按 <code>2^n</code> 列全组合 → 用“<code>—</code>(无关)”合并相同动作列（验算：各压缩列代表的原始列数之和 <strong>必须等于 <code>2^n</code></strong>）→ 每列配 1 个用例（测试优先级时取前面条件与后面条件同时为真的冲突用例）。</p>
+    </div>
+    <div>
+      <p><strong>2. 边界值分析法（书P.482 + 经典计数公式）：</strong></p>
+      <p>对于 <code>n</code> 个取值范围为 <code>[min, max]</code> 的变量，选标称值 <code>nom</code> 及边界点：</p>
+      <ul>
+        <li><strong>常规边界值（5点/变量）：</strong><code>min, min+, nom, max-, max</code> → 理论总用例数 = <span class="formula">4n + 1</span></li>
+        <li><strong>健壮边界值（7点/变量，单缺陷假设）：</strong>在常规基础上加 <code>min-, max+</code> → 理论总用例数 = <span class="formula">6n + 1</span></li>
+        <li><strong>最坏情况 / 健壮最坏情况（笛卡尔全组合）：</strong>理论数 = <span class="formula">5^n</span> / <span class="formula">7^n</span></li>
+        <li><strong>⚠ 区间极小需要去重吗？</strong>当区间宽度够大（如 <code>1–5</code> 含 1,2,3,4,5 均不同，外加0,6共7个不同值），7点互异<strong>无需去重</strong>；若区间如 <code>1–2</code>，<code>min+</code> 与 <code>max</code> 重合则需去重。<em>格式/空值单独补充。</em></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<h4 class="sec-title"><span>13.3.3 非功能测试、系统指标计算 &amp; 13.4 面向对象测试</span><span class="loc-pill">书P.483–487 ｜ 13.2 S.41–43 ｜ 13.3 S.62–67</span></h4>
+<p><strong>非功能测试：</strong>压力/强度测试(持续加压找极限瓶颈)、容量测试、兼容性测试、安全性测试、恢复测试、可用性(UI)测试、可靠性测试、Web测试(超链接/表单/文本/缩放)。<br>
+<strong>性能测试三大必算指标：</strong>①<strong>吞吐量</strong> = 总完成请求数(或成功请求数) ÷ 持续总秒数（次/秒） ②<strong>错误率</strong> = 失败数 ÷ 总请求数 × 100%（注意严格“小于 &lt;”还是“≤”！） ③<strong>P95响应时间</strong>（95%请求响应时间上限，<em>平均值达标不能替代P95不达标！</em>）。<br>
+<strong>13.4 面向对象测试（书P.484–486）：</strong>①类内方法白盒测试 ②类对象状态测试 ③交互集成测试（基于线程/基于使用）④<strong>继承与多态测试：</strong>即使父类方法（如 <code>预借()</code>）未被子类重写，只要其内部调用了被子类重写的方法（如 <code>锁定()</code>），由于<strong>动态绑定</strong>，仍<strong>必须对父类继承方法进行重测</strong>！</p>
+
+<div class="part-banner page-break" id="templates">
+  <h2>Part 2 · 9 大应用分析题型（35分）考场标准作答模板</h2>
+  <span class="tag">严格对照课程组复习PPT 9大方向</span>
+</div>
+
+<table>
+  <thead>
+    <tr>
+      <th style="width:16%">方向（分值高频）</th>
+      <th style="width:44%">考场 4 步解题套路</th>
+      <th style="width:40%">必写踩分关键词 &amp; 扣分红线</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>① DFD 数据流图</strong><br>(补实体/存储/流、父子平衡、DD)</td>
+      <td>1. 找题干动词主语/接收方确定<strong>外部实体 E</strong>；找“写入/查询/记录至XX文件”确定<strong>数据存储 D</strong>。<br>2. 逐句核对输入流和输出流，只连 <code>E↔P</code>、<code>P↔P</code>、<code>P↔D</code>。<br>3. 顶层图只留1个系统框+外部实体；检查子图与父加工端口输入输出<strong>完全平衡</strong>。<br>4. 写 DD 用 <code>= + {重复} [可选]</code>。</td>
+      <td><strong>红线：</strong>禁止 <code>E↔D</code>、<code>E↔E</code>、<code>D↔D</code> 直连；禁止加工无输入或无输出；数据流标名词不标动作。</td>
+    </tr>
+    <tr>
+      <td><strong>② 用例图 &amp; 规约</strong><br>(边界/关系/泛化/规约)</td>
+      <td>1. 写系统名矩形框，外放执行者（含外部系统）。<br>2. 识别独立业务目标为椭圆用例，画执行者↔用例关联实线。<br>3. 判断公共必选子功能用 <code>&lt;&lt;include&gt;&gt;</code>（基础→子）；条件触发额外行为用 <code>&lt;&lt;extend&gt;&gt;</code>（扩展→基础）；角色继承用泛化（子▷父）。<br>4. 规约写清前置、触发、主成功流、备选/异常流、后置。</td>
+      <td><strong>红线：</strong><code>include</code> 与 <code>extend</code> 箭头方向绝不画反；用例之间不画先后顺序箭头。</td>
+    </tr>
+    <tr>
+      <td><strong>③ 类图</strong><br>(实体/关联类/多重性/设计类图)</td>
+      <td>1. 圈名词得实体类；若某属性属于两类交互的某次事件（如入住起止日、选课成绩），增设<strong>关联/记录类</strong>。<br>2. 判关系强度：继承/实现、组合(同生共死实菱)、聚合(可独立空菱)、关联。<br>3. 双向分别数多重性（“固定A有几个B”标在B端）。<br>4. 由顺序图导出设计类图时，把消息变成接收方的公有方法。</td>
+      <td><strong>踩分点：</strong>写出唯一标识属性与操作；补充<strong>业务不变量约束</strong>（如“同一床位有效时段不重叠”）；菱形永远画在整体端。</td>
+    </tr>
+    <tr>
+      <td><strong>④ 顺序图 &amp; 通信图</strong><br>(生命线/消息/分支/操作反推)</td>
+      <td>1. 从左到右摆：<code>执行者 → 边界页 → 控制对象 → 实体对象</code>。<br>2. 画出激活期矩形，同步调用用实线实心三角，返回用虚线开箭头。<br>3. 条件互斥用 <code>alt</code> 框隔开两个 <code>[守卫]</code>；重试包入 <code>loop</code>。<br>4. 通信图转顺序图按 <code>1 → 1.1 → 1.1.1</code> 层次编号嵌套展开。</td>
+      <td><strong>踩分点：</strong>注明各接收对象反推的操作签名与原子性/并发约束；说明返回流向调用者。</td>
+    </tr>
+    <tr>
+      <td><strong>⑤ 状态图(状态机)</strong><br>(状态/守卫/动作/覆盖序列)</td>
+      <td>1. 仅针对<strong>题干指定的单个对象</strong>画状态（不可混入多个对象）。<br>2. 标唯一初态●、正常终态◎（不可恢复状态如“报废/销户”直连终态）。<br>3. 每条迁移写 <code>事件 [监护条件] / 动作</code>；不迁出仅改数值可写内部转移。<br>4. 构造覆盖全迁移序列时，<strong>先走可逆环（如超时/释放），最后走不可逆终点边</strong>；并补 1–2 个非法事件负例。</td>
+      <td><strong>红线：</strong>不可逆边放前面会导致后续状态不可达；“充值”在冻结态不能自动恢复正常，必须受“人工解冻”事件触发且满足<code>[已补足]</code>。</td>
+    </tr>
+    <tr>
+      <td><strong>⑥ 活动图 &amp; 泳道图</strong><br>(填空/分支/并发同步)</td>
+      <td>1. 按角色/部门/系统分泳道；按时间流从上到下放动作。<br>2. 判断串行/互斥分支用<strong>菱形（决策 1入多出 + 合并 多入1出）</strong>。<br>3. 判断同时并行执行用<strong>粗黑同步条（Fork 1入多出 + Join 多入1出）</strong>。<br>4. 重试回环需先经过一个<strong>合并菱形</strong>再进提交动作，不可用同步条等待。</td>
+      <td><strong>红线：</strong>互斥分支结束必须用合并菱形，误用同步条会永久阻塞；并发分支结束必须用同步条，误用合并菱形会提前触发两次下游。</td>
+    </tr>
+    <tr>
+      <td><strong>⑦ 软件设计综合</strong><br>(SD变换/SOLID/架构/UI)</td>
+      <td><strong>SD映射：</strong>先判变换型(单线处理)还是事务型(按操作码分派)，标逻辑边界→一级分解→二级分解→接口表。<br><strong>SOLID重构：</strong>找违背证据(多职责→SRP、if-else分支→OCP、直接new实现→DIP)，画<strong>策略/观察者接口设计类图</strong>。<br><strong>架构/UI：</strong>分层包图+<code>&lt;&lt;artifact&gt;&gt;</code>部署图；UI对照“控制/减记忆/一致”三黄金原则给改进与量化评审门槛。</td>
+      <td><strong>踩分点：</strong>写出“新增扩展类时原有核心代码零修改”及旧用例回归说明。</td>
+    </tr>
+    <tr>
+      <td><strong>⑧ 白盒测试</strong><br>(CFG/V(G)/路径/覆盖/循环)</td>
+      <td>1. 原子条件拆成独立判定点（尤其注意从左到右<strong>短路求值</strong>：<code>A&amp;&amp;B</code>中A假直达假出口不走B；<code>A||B</code>中A真直达真出口不走B）。<br>2. 用 <code>E-N+2</code> 和 <code>P+1</code> 双重验算 <code>V(G)</code>。<br>3. 列 <code>V(G)</code> 条独立基本路径（标可行性，矛盾条件标不可行）及输入/预期。<br>4. 逻辑覆盖逐条统计：分支(T/F)、条件(原子T/F，<strong>短路未执行不算覆盖</strong>)、条件组合(<code>2^n</code>)。</td>
+      <td><strong>红线：</strong>短路情况下把 <code>A=T</code> 时的 <code>A||B</code> 记成“B取假”直接扣分！循环超出上限输入只测拒绝，不可声称执行了 <code>n+1</code> 次。</td>
+    </tr>
+    <tr>
+      <td><strong>⑨ 黑盒测试 &amp; 指标</strong><br>(等价类/边界/判定表/指标)</td>
+      <td>1. 等价类编号（有效<code>V1..</code>，无效<code>I1..</code>，含格式与空值）；<strong>一条用例只测一个无效等价类</strong>。<br>2. 边界值：单变量固定其余为标称值，列 <code>min-, min, min+, nom, max-, max, max+</code>；套用 <code>4n+1 / 6n+1 / 7^n</code> 并解释是否去重。<br>3. 判定表按 <code>2^n</code> 列完后用 <code>—</code> 合并并验算合并行数之和。<br>4. 性能指标全部算完并逐条对比门槛（P95/错误率需严格达标）。</td>
+      <td><strong>红线：</strong>两个字段同时填非法值导致无法定位错误；忽略格式/空值补充用例。</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="part-banner" id="traps">
+  <h2>单选 / 判断高频 18 组“一秒排雷”速查表（50 分客观题防丢分）</h2>
+  <span class="tag">考场快速核对正误</span>
+</div>
+<table>
+  <thead>
+    <tr>
+      <th style="width:6%">#</th>
+      <th style="width:36%">常见干扰表述（判断题高危陷阱）</th>
+      <th style="width:10%">正误</th>
+      <th style="width:48%">正确结论与速查依据</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>1</td><td>软件就是程序，程序写完即可交付；软件会像硬件一样磨损老化。</td><td><strong style="color:#b91c1c">✕ 错</strong></td><td>软件=<strong>程序+数据+文档</strong>；软件是逻辑制品<strong>无物理磨损老化</strong>，存在“逻辑老化/退化”（1.6.1, 1.6.3）。</td></tr>
+    <tr><td>2</td><td>软件维护与硬件维护一样，必须先停止使用软件再进行维护。</td><td><strong style="color:#b91c1c">✕ 错</strong></td><td>软件使用与维护<strong>通常是并发进行的</strong>（在使用中维护，在维护中使用，1.6.2 书P.23）。</td></tr>
+    <tr><td>3</td><td>软件工程的目标是消除所有缺陷，开发出零缺陷完美软件。</td><td><strong style="color:#b91c1c">✕ 错</strong></td><td>在成本、进度约束下开发出<strong>满足用户要求的足够好</strong>的软件；大型软件缺陷不可避免（2.2.3, 12.4.1）。</td></tr>
+    <tr><td>4</td><td>瀑布模型适合需求不明确、经常发生变化的互联网项目。</td><td><strong style="color:#b91c1c">✕ 错</strong></td><td>瀑布模型假设需求明确稳定；需求不明确用原型，需求易变用迭代/敏捷（3.1.2）。</td></tr>
+    <tr><td>5</td><td>敏捷开发强调“工作的软件高于详尽的文档”，因此敏捷不需要任何文档和计划。</td><td><strong style="color:#b91c1c">✕ 错</strong></td><td>不是不要文档，而是<strong>精简文档、重实用轻形式</strong>，仍需接口契约、验收条件与迭代计划（3.2.1）。</td></tr>
+    <tr><td>6</td><td>Scrum Master 负责对 Product Backlog 进行优先级排序并管理开发人员任务。</td><td><strong style="color:#b91c1c">✕ 错</strong></td><td><strong>Product Owner (PO)</strong>负责排序Backlog并唯一负责；Scrum Master 是流程教练，<em>不管理团队</em>（03.4 S.11）。</td></tr>
+    <tr><td>7</td><td>每日站立会议用来现场深入讨论并解决当天遇到的所有技术难题。</td><td><strong style="color:#b91c1c">✕ 错</strong></td><td>每日站会≤15分钟，只回答3个问题做信息同步，<strong>不现场解决具体问题</strong>（03.4 S.13）。</td></tr>
+    <tr><td>8</td><td>持续交付就是全自动部署到生产环境，不需要任何人工审批。</td><td><strong style="color:#b91c1c">✕ 错</strong></td><td>那是<strong>持续部署</strong>；<strong>持续交付</strong>是自动部署到类生产环境、随时可发布，生产仍可人工审批（03.4 S.21-22）。</td></tr>
+    <tr><td>9</td><td>数据流图（DFD）中，外部实体可以直接向数据存储写入或读取数据。</td><td><strong style="color:#b91c1c">✕ 错</strong></td><td>外部实体与数据存储之间<strong>必须通过加工（处理过程）</strong>连接，不可直连（4.3 / 07.1）。</td></tr>
+    <tr><td>10</td><td>用例图中，<code>&lt;&lt;extend&gt;&gt;</code> 箭头从基础用例指向扩展用例。</td><td><strong style="color:#b91c1c">✕ 错</strong></td><td><code>&lt;&lt;include&gt;&gt;</code> 是基础→被包含；<code>&lt;&lt;extend&gt;&gt;</code> 是<strong>扩展用例→基础用例</strong>（5.5.3）。</td></tr>
+    <tr><td>11</td><td>类图中，实心菱形表示聚合（弱整体），空心菱形表示组合（强整体）。</td><td><strong style="color:#b91c1c">✕ 错</strong></td><td>正好相反！<strong>实心菱形=组合</strong>（同存亡，强）；<strong>空心菱形=聚合</strong>（可独立，弱）。菱形指向整体端（6.2.3）。</td></tr>
+    <tr><td>12</td><td>面向对象中，类间关系语义强度：关联 &gt; 聚合 &gt; 组合 &gt; 继承。</td><td><strong style="color:#b91c1c">✕ 错</strong></td><td>由强到弱：<strong>继承(泛化) &gt; 组合 &gt; 聚合 &gt; 关联 &gt; 依赖</strong>（10.5.3 书P.397 / 10.0 S.51）。</td></tr>
+    <tr><td>13</td><td>需求确认（Validation）与需求验证（Verification）含义相同，都是查文档格式。</td><td><strong style="color:#b91c1c">✕ 错</strong></td><td>确认站在<strong>用户角度</strong>判“是否做对了事”；验证检查模型/文档间<strong>一致性与规范性</strong>（6.7）。</td></tr>
+    <tr><td>14</td><td>活动图中，互斥条件分支的结束点应当用粗黑同步条（Join）汇聚。</td><td><strong style="color:#b91c1c">✕ 错</strong></td><td>互斥分支结束用<strong>合并菱形</strong>；只有并发(Fork)分支结束才用<strong>同步条(Join)</strong>（10.2）。</td></tr>
+    <tr><td>15</td><td>模块之间传递整个记录但被调模块只使用其中一个字段，属于数据耦合。</td><td><strong style="color:#b91c1c">✕ 错</strong></td><td>属于<strong>特征/印记耦合</strong>（传递了多余字段）；只传所需字段才降为数据耦合（7.2 / 07.0 S.33）。</td></tr>
+    <tr><td>16</td><td>若测试套件满足了条件覆盖，则一定也满足分支（判定）覆盖。</td><td><strong style="color:#b91c1c">✕ 错</strong></td><td>条件覆盖只要求每个原子条件取过T/F，<strong>不一定</strong>让整个判定表达式的T/F分支都走到（13.3.1）。</td></tr>
+    <tr><td>17</td><td>软件测试能证明软件没有缺陷；定位并修复缺陷是软件测试工程师的工作。</td><td><strong style="color:#b91c1c">✕ 错</strong></td><td>测试只能发现缺陷不能证明无缺陷；<strong>测试发现缺陷，调试与排错(定位修复)由开发人员完成</strong>（13.2 S.45）。</td></tr>
+    <tr><td>18</td><td>子类未重写父类的某方法 <code>f()</code>，则子类测试时无需重测 <code>f()</code>。</td><td><strong style="color:#b91c1c">✕ 错</strong></td><td>若 <code>f()</code> 内部调用了被子类重写的多态方法（动态绑定），<strong>仍必须重测 <code>f()</code></strong>（13.4 继承测试）。</td></tr>
+  </tbody>
+</table>
+
+<div class="part-banner page-break" id="defs">
+  <h2>Part 3 · 重要概念标准定义速查词典（教材 &amp; PPT 原义精炼版）</h2>
+  <span class="tag">考场名词解释 / 单选判断溯源</span>
+</div>
+
+<table class="compact-table">
+  <thead>
+    <tr>
+      <th style="width:17%">概念名称</th>
+      <th style="width:65%">标准定义与核心内涵（依据毛新军教材及 SE101 课件）</th>
+      <th style="width:18%">章节与页码</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>程序 (Program)</strong></td><td>由程序设计语言描述的、能为计算机所理解和处理的语句序列，包括源代码和编译后的目标代码。</td><td>1.1 ｜ 书P.3</td></tr>
+    <tr><td><strong>软件 (Software)</strong></td><td>由<strong>程序、数据和文档</strong>三要素组成的一类逻辑系统，依赖特定驻留（运行）环境才能部署运行。</td><td>1.6.1 ｜ 书P.21</td></tr>
+    <tr><td><strong>软件生存周期</strong></td><td>软件从提出开发开始，到开发完成交付使用，直至最后退役不再使用的全过程（含需求、设计、编码、测试、部署、维护 6 阶段）。</td><td>1.6.2 ｜ 书P.21</td></tr>
+    <tr><td><strong>软件质量</strong></td><td>软件满足给定（明确和隐含）需求的程度，包含外部质量与内部质量（ISO 9126：功能性/可靠性/易用性/效率/可维护性/可移植性）。</td><td>1.8 ｜ 书P.40–41</td></tr>
+    <tr><td><strong>软件危机</strong></td><td>20世纪60年代出现的软件开发成本高、进度拖延、质量低劣、不符合需求、难以维护的严重问题（1968 NATO 会议提出）。</td><td>2.1.2 ｜ 书P.63</td></tr>
+    <tr><td><strong>软件工程 (IEEE 93)</strong></td><td>将<strong>系统化、规范化、可量化</strong>的方法应用于软件的开发、运行和维护过程，以及对上述方法的研究。</td><td>2.2.1 ｜ 书P.66</td></tr>
+    <tr><td><strong>软件工程三要素</strong></td><td><strong>过程</strong>（管理视角：做什么与先后次序）、<strong>方法学</strong>（技术视角：如何建模开发）、<strong>工具</strong>（辅助视角：CASE工具支撑）。</td><td>2.2.2 ｜ 书P.67</td></tr>
+    <tr><td><strong>CASE 工具与环境</strong></td><td>计算机辅助软件工程：<strong>CASE工具</strong>辅助单一活动；<strong>CASE环境</strong>将多种工具按统一标准和共享制品库集成。</td><td>2.3 ｜ 书P.76–77</td></tr>
+    <tr><td><strong>软件过程 (Process)</strong></td><td>刻画软件开发、运行和维护中各项活动、具体描述以及活动间逻辑与时序关系的框架。</td><td>3.1.1 ｜ 书P.113</td></tr>
+    <tr><td><strong>敏捷方法 / DevOps</strong></td><td><strong>敏捷</strong>：以人为本、价值驱动、适应变化的轻量级开发思想。<strong>DevOps</strong>：促进开发(Dev)、运维(Ops)与QA沟通协作，通过自动化实现快速可靠端到端交付。</td><td>3.2 &amp; 03.4 ｜ 书P.126</td></tr>
+    <tr><td><strong>持续集成 / 交付 / 部署</strong></td><td><strong>CI</strong>：提交代码后自动编译构建与单测；<strong>CD(交付)</strong>：自动部署到类生产环境随时可手动发布；<strong>CD(部署)</strong>：自动全流程发布到生产环境。</td><td>03.4 S.21–22</td></tr>
+    <tr><td><strong>利益相关方</strong></td><td>从软件系统中受益或与软件系统相关的人（用户/客户/开发者）、组织或其他外部系统。</td><td>4.1.1 ｜ 书P.159</td></tr>
+    <tr><td><strong>软件需求</strong></td><td>利益相关方对软件功能、质量以及运行环境、交付进度等方面提出的期望和要求（分功能性需求与非功能性需求）。</td><td>4.1.1 ｜ 书P.160</td></tr>
+    <tr><td><strong>需求确认 vs 需求验证</strong></td><td><strong>确认(Validation)</strong>：站用户视角评估“是否做对了事”（符合真实需求）；<strong>验证(Verification)</strong>：检查需求制品及模型间“是否正确做事”（一致完整规范）。</td><td>6.7 ｜ 书P.271</td></tr>
+    <tr><td><strong>数据流图 (DFD)</strong></td><td>结构化分析模型，用<strong>外部实体、加工、数据流、数据存储</strong>描述数据在系统中流动与变换加工的过程（辅以数据字典DD与加工说明PSPEC）。</td><td>4.3.2 ｜ 书P.176</td></tr>
+    <tr><td><strong>执行者与用例</strong></td><td><strong>执行者(Actor)</strong>：系统外与系统交互并触发用例的角色或外部系统；<strong>用例(Use Case)</strong>：系统为执行者达成独立业务目标而提供的一组完整功能序列。</td><td>5.5.3 ｜ 书P.218</td></tr>
+    <tr><td><strong>顺序图 vs 通信图</strong></td><td>同属交互图且语义等价：<strong>顺序图</strong>以二维轴突出对象消息的<em>时间先后次序</em>；<strong>通信图</strong>突出对象间的<em>链接拓扑</em>，用层次编号表顺序。</td><td>6.2.2 ｜ 书P.241</td></tr>
+    <tr><td><strong>聚合 vs 组合</strong></td><td>均为“整体-部分”关联：<strong>聚合</strong>（空心菱形）部分可脱离整体独立存在；<strong>组合</strong>（实心菱形）整体拥有部分、生命周期同生共死。</td><td>6.2.3 ｜ 书P.246</td></tr>
+    <tr><td><strong>状态图 vs 活动图</strong></td><td><strong>状态图</strong>刻画<em>单个对象</em>受事件驱动的状态变迁；<strong>活动图</strong>刻画用例/操作的<em>动作控制流</em>，支持泳道职责划分与并发同步。</td><td>6.2.4 &amp; 10.2</td></tr>
+    <tr><td><strong>内聚性 vs 耦合性</strong></td><td><strong>内聚</strong>：模块内部各元素联系的紧密程度（越高越好）；<strong>耦合</strong>：不同模块之间相互依赖的程度（越低越好）。</td><td>7.2.2 ｜ 书P.287</td></tr>
+    <tr><td><strong>信息隐藏</strong></td><td>模块内部设计决策（算法、数据结构等）对不需要它的模块不可访问，仅通过受控的对外接口交换必要信息。</td><td>7.2.2 ｜ 书P.288</td></tr>
+    <tr><td><strong>重构 (Refactoring)</strong></td><td>在不改变软件代码<strong>外部行为</strong>的前提下，改善其<strong>内部结构</strong>的过程（常在测试保护下小步进行）。</td><td>7.2.2 ｜ 07.0 S.43</td></tr>
+    <tr><td><strong>软件体系结构 (SA)</strong></td><td>从高层抽象角度刻画组成软件系统的设计元素（<strong>构件、连接子、约束</strong>）及其逻辑关联和物理部署。</td><td>8.1.1 ｜ 书P.317</td></tr>
+    <tr><td><strong>设计模式</strong></td><td>在特定面向对象设计环境下，针对重复出现的设计问题总结出的可重用经验方案（含名称、问题、解决方案、效果4要素）。</td><td>10.3.1 ｜ 书P.380</td></tr>
+    <tr><td><strong>软件缺陷 / 错误 / 失效</strong></td><td><strong>缺陷(Fault/Bug)</strong>：制品中静态的错误描述或实现；<strong>错误(Error)</strong>：运行时内部非预期状态；<strong>失效(Failure)</strong>：外部无法提供期望服务。</td><td>12.4.1 ｜ 书P.449</td></tr>
+    <tr><td><strong>软件测试 vs 程序调试</strong></td><td><strong>软件测试</strong>：通过运行或模拟执行以<em>尽可能多地发现缺陷</em>（测试组）；<strong>程序调试</strong>：定位缺陷原因与位置并修复（开发人员）。</td><td>12.5 &amp; 13.1</td></tr>
+    <tr><td><strong>驱动模块 vs 桩模块</strong></td><td><strong>驱动(Driver)</strong>：模拟被测模块的<em>主控调用方</em>；<strong>桩(Stub)</strong>：代替被测模块<em>调用的下层子模块</em>返回模拟结果。</td><td>13.2.2 ｜ 书P.470</td></tr>
+    <tr><td><strong>α 测试 vs β 测试</strong></td><td><strong>α测试</strong>：内部人员模拟用户在受控环境测试，<em>开发者在场</em>；<strong>β测试</strong>：代表性真实用户在实际环境测试，<em>开发者通常不在场</em>。</td><td>13.2.4 ｜ 书P.474</td></tr>
+    <tr><td><strong>白盒 vs 黑盒测试</strong></td><td><strong>白盒(结构测试)</strong>：已知内部代码逻辑与结构，基于路径/分支/条件覆盖设计用例；<strong>黑盒(功能测试)</strong>：不看内部实现，仅依规格说明与接口设计用例。</td><td>13.3 ｜ 书P.475</td></tr>
+    <tr><td><strong>圈复杂度 V(G)</strong></td><td>衡量程序控制流路径数量与复杂度的指标（<code>V(G)=E-N+2=P+1=区域数</code>），等于独立基本路径条数及至少执行每句一次的用例上界。</td><td>13.3.1 ｜ 书P.477</td></tr>
+    <tr><td><strong>回归测试</strong></td><td>修改缺陷或变更代码后，重新运行既有测试用例，验证未引入新缺陷且原有功能未发生“退化”。</td><td>13.2 S.44–45</td></tr>
+  </tbody>
+</table>
+
+<div class="part-banner page-break" id="short-answers">
+  <h2>Part 4 · 常考简答题满分答题模板库（24 道核心覆盖 · 每题 5 分采分点）</h2>
+  <span class="tag">简答 3×5=15分 · 直接套用采分句式</span>
+</div>
+<p><strong>答题法则：</strong>简答题每题 5 分，必须<strong>分点作答（①②③）+ 写出专业术语关键词 + 附带一句简短举例</strong>。以下 24 题完整覆盖第 1–13 章考纲要点。</p>
+
+<div class="grid-2 sa-grid">
+  <div class="card">
+    <div class="card-title">Q01（Ch1）程序与软件的区别？如何保证和分析程序质量？</div>
+    <ul>
+      <li><strong>区别（2分）：</strong>程序是用编程语言编写的语句序列（描述计算步骤）；软件是<strong>程序 + 数据 + 文档</strong>三要素的集合，且需依赖特定驻留环境运行。</li>
+      <li><strong>质量保证（预防，1.5分）：</strong>编码前/中控制，包括良好编码风格、模块化程序设计、代码重用、<strong>结对编程</strong>（领航员与观察者实时复审）。</li>
+      <li><strong>质量分析（检查，1.5分）：</strong>编码后检查，包括人工代码审查（自查/同伴复审/技术评审）、自动化静态分析（如SonarQube）、动态软件测试。</li>
+    </ul>
+  </div>
+
+  <div class="card card-key">
+    <div class="card-title">Q02（Ch1 ★）简述软件生存周期的6个阶段及软硬件维护的区别？</div>
+    <ul>
+      <li><strong>6个阶段（3分）：</strong>①需求分析（输出SRS）②软件设计（架构/UI/详细设计模型）③编码实现（源/目标代码）④软件测试（测试报告）⑤部署运行⑥使用维护（直至退役）。</li>
+      <li><strong>与硬件维护本质区别（2分）：</strong>①硬件维护需停机交替进行，软件（如7×24系统）<strong>在使用中进行维护、在维护中使用（并发）</strong>；②软件维护不仅纠错，还需增强功能、适应新环境；③每次维护快速经历完整小周期。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Q03（Ch1）软件有哪些典型特点？如何区分系统安全与信息安全？</div>
+    <ul>
+      <li><strong>5大特点（3分）：</strong>①<strong>逻辑性</strong>（无物理磨损老化）②<strong>生产方式特殊</strong>（设计开发即成品，复制成本极低）③<strong>需求易变性</strong>④<strong>复杂性</strong>（规模大+动态运行状态复杂）⑤<strong>缺陷隐蔽性</strong>。</li>
+      <li><strong>两种安全（2分）：</strong><strong>系统安全(Safety)</strong>指避免软件失效对人员、设备、环境造成物理或生命损害（如飞控）；<strong>信息安全(Security)</strong>指防范数据被非法获取、篡改或传播（如隐私泄露）。</li>
+    </ul>
+  </div>
+
+  <div class="card card-key">
+    <div class="card-title">Q04（Ch2 ★）什么是软件危机？如何用软件工程三要素应对？</div>
+    <ul>
+      <li><strong>软件危机表现与根源（2分）：</strong>表现：成本高、进度拖延、质量差多缺陷、不符需求、维护难；根源：规模复杂度暴涨却仍用个体作坊式编程。</li>
+      <li><strong>三要素应对（3分）：</strong>①<strong>过程</strong>（管理视角）：明确阶段步骤、评审与交付物，做到可控可量化；②<strong>方法学</strong>（技术视角）：采用结构化或面向对象等分析设计测试方法；③<strong>工具</strong>（辅助视角）：利用CASE工具/环境提效降错。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Q05（Ch2）CASE 工具与环境有何区别？五大工程原则是什么？</div>
+    <ul>
+      <li><strong>工具 vs 环境（2分）：</strong>CASE工具支持单一活动（具有<strong>单一性</strong>，如编辑器/编译器）；CASE环境将多种工具按统一标准与共享制品库整合（具有<strong>集成性</strong>，如VS/DevCloud）。</li>
+      <li><strong>五大原则（3分）：</strong>①抽象与建模 ②软件重用 ③关注点分离 ④<strong>可追踪性</strong>（正向追踪变更影响，反向追踪变更源头） ⑤工具辅助。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Q06（Ch3）比较增量、迭代、原型与螺旋模型的差异及选型？</div>
+    <ul>
+      <li><strong>前三者对比（3分）：</strong><strong>增量</strong>先总体规划再分批交付可用功能（如先上线查询再上线退票）；<strong>迭代</strong>小步快跑多次完整周期逐步完善；<strong>原型</strong>低成本快速建可运行样品澄清模糊需求（可抛弃或演化）。</li>
+      <li><strong>螺旋模型（2分）：</strong>每圈含“制订计划→风险分析→实施工程→客户评估”4象限，<strong>显式引入风险驱动</strong>，适合<strong>大规模、高风险、高复杂度</strong>项目。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Q07（Ch3）什么是 V 模型？简述开发阶段与测试级别的对应关系。</div>
+    <ul>
+      <li><strong>定义与适用（2分）：</strong>V模型是瀑布模型的变体，强调测试活动尽早规划并与各开发阶段一一验证对应，适合需求稳定、对安全性与审计追踪要求高的项目。</li>
+      <li><strong>4组对应（3分）：</strong>用户需求分析 ↔ <strong>验收/确认测试</strong>；系统规格/概要设计 ↔ <strong>系统测试</strong>；子系统/架构设计 ↔ <strong>集成测试</strong>；模块详细设计 ↔ <strong>单元测试</strong>。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Q08（Ch3）概括敏捷宣言 4 项价值观，并批驳“敏捷不需要文档”？</div>
+    <ul>
+      <li><strong>4项价值观（3分）：</strong>①个体和互动高于流程和工具 ②工作的软件高于详尽的文档 ③客户合作高于合同谈判 ④响应变化高于遵循计划（核心区别：<strong>价值驱动 vs 计划驱动</strong>）。</li>
+      <li><strong>批驳误解（2分）：</strong>敏捷并非抛弃文档，而是“精简而非不要”——去掉冗余形式文档，但仍必须保留接口契约、验收标准、架构决策等关键文档以支撑协作与维护。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Q09（Ch3/03.4）Scrum 三角色是什么？评审会议与回顾会议有何区别？</div>
+    <ul>
+      <li><strong>三角色分工（3分）：</strong>①<strong>PO</strong>：唯一负责人，管理并排序Product Backlog、对ROI负责；②<strong>Scrum Master</strong>：流程教练，保障遵循规则并消除障碍，不直接管人；③<strong>开发团队</strong>：5–9人跨职能自组织完成交付。</li>
+      <li><strong>两会区别（2分）：</strong><strong>Sprint评审会</strong>面向“产品增量”，邀客户/PO演示验收并调整Backlog；<strong>Sprint回顾会</strong>仅团队内部参与，面向“过程与协作”，总结改进下一轮做法。</li>
+    </ul>
+  </div>
+
+  <div class="card card-tip">
+    <div class="card-title">Q10（03.4 ★）比较 CI、持续交付与持续部署，简述看板核心机制。</div>
+    <ul>
+      <li><strong>CI / CD / CD（3分）：</strong>①<strong>持续集成(CI)</strong>：提交代码后自动编译构建并运行单元测试；②<strong>持续交付</strong>：自动部署到类生产环境并通过验证，确保随时可人工审批发布；③<strong>持续部署</strong>：通过门禁后全自动上线生产。</li>
+      <li><strong>看板核心（2分）：</strong>源于丰田精益生产，核心是<strong>可视化工作流</strong>、<strong>限制在制品数量(WIP上限)</strong>，实现从下游向上游的<strong>拉动式(Pull)</strong>管理，动态暴露瓶颈。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Q11（Ch4/Ch6）述需求的特点、质量标准及“确认 vs 验证”的区别。</div>
+    <ul>
+      <li><strong>特点与质量（2.5分）：</strong>特点：隐式性、隐晦性、多源性、易变性、领域相关性、价值不均。质量：有价值、正确、完整、无二义、可行、一致、可追踪、可验证。</li>
+      <li><strong>确认 vs 验证（2.5分）：</strong><strong>确认(Validation)</strong>站在用户角度检查是否符合真实期望（“是否做对了事”，如原型确认）；<strong>验证(Verification)</strong>检查规格与模型间是否一致、规范、可追踪（“是否正确做事”）。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Q12（Ch4）结构化分析(SA)与面向对象分析(OOA)有何核心差异？</div>
+    <ul>
+      <li><strong>分析视角（2分）：</strong>SA以<strong>功能与数据流</strong>为中心自顶向下分解；OOA以问题域中的<strong>对象、类及其交互协作</strong>为中心建模。</li>
+      <li><strong>模型与过渡（3分）：</strong>SA输出<strong>分层DFD + 数据字典DD + PSPEC</strong>（需检验父子平衡），设计阶段需经变换/事务映射转为SC图；OOA输出<strong>用例图、交互图、类图、状态图</strong>，设计阶段直接基于同组概念模型精化，过渡更自然。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Q13（Ch5）列举三种需求获取方法，并说明需求可行性分析包含哪些维度。</div>
+    <ul>
+      <li><strong>三种互补获取方法（3分）：</strong>①<strong>访谈与会议</strong>（面对面深挖核心业务）；②<strong>调查问卷/资料阅读</strong>（覆盖广泛用户与客观规章）；③<strong>软件原型法/现场观察</strong>（直观暴露模糊与隐式需求）。</li>
+      <li><strong>可行性分析（2分）：</strong>主要评估<strong>技术可行性</strong>（现有技术能否支撑）、<strong>经济可行性</strong>（投入产出与成本效益），以及操作/法律/进度可行性。</li>
+    </ul>
+  </div>
+
+  <div class="card card-key">
+    <div class="card-title">Q14（Ch5 ★）如何区分用例图中的包含、扩展和泛化关系？</div>
+    <ul>
+      <li><strong>包含 <code>&lt;&lt;include&gt;&gt;</code>（2分）：</strong>提取多个用例的公共必经子功能；箭头为<strong>虚线开箭头从基础用例指向被包含用例</strong>（基础用例离不开它）。</li>
+      <li><strong>扩展 <code>&lt;&lt;extend&gt;&gt;</code>（2分）：</strong>基础用例自身完整，仅在特定条件满足时插入可选行为；箭头为<strong>虚线开箭头从扩展用例指向基础用例</strong>。</li>
+      <li><strong>泛化（1分）：</strong>表示一般与特殊（继承）关系，<strong>实线空心三角从特殊角色/用例指向一般者</strong>（三者均不表示先后执行顺序）。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Q15（Ch6）如何从场景识别三类分析类并验证其职责完整性？</div>
+    <ul>
+      <li><strong>三类分析类（3分）：</strong>①<strong>边界类</strong>（处理系统与外部人/系统的交互界面与接口）；②<strong>控制类</strong>（协调用例任务分解与转发）；③<strong>实体类</strong>（保存长期业务数据与核心领域规则）。</li>
+      <li><strong>校验完整性（2分）：</strong>按成功与备选场景画交互图，将接收的消息转化为对应类的方法，核对属性与关联多重性，并与对象状态图及需求条目双向追踪。</li>
+    </ul>
+  </div>
+
+  <div class="card card-key">
+    <div class="card-title">Q16（Ch6/Ch10 ★）如何区分顺序图、通信图、状态图与活动图？</div>
+    <ul>
+      <li><strong>顺序图 vs 通信图（2.5分）：</strong>两者同属交互图且语义等价；<strong>顺序图</strong>用二维轴突出对象消息的<strong>时间次序</strong>；<strong>通信图</strong>突出对象间的<strong>链接拓扑</strong>，用层次编号表先后。</li>
+      <li><strong>状态图 vs 活动图（2.5分）：</strong><strong>状态图</strong>描述<strong>单个对象</strong>受事件驱动的状态变迁；<strong>活动图</strong>描述流程中的<strong>动作控制流</strong>，支持泳道分责和并发同步(Fork/Join)。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Q17（Ch7）解释高内聚低耦合；传递整条记录只用一字段与全局变量各属何耦合？</div>
+    <ul>
+      <li><strong>高内聚低耦合（2分）：</strong>内聚衡量模块内部职责相关性（越高越好，如功能内聚）；耦合衡量模块间相互依赖程度（越低越好，如数据耦合）。</li>
+      <li><strong>判定与改进（3分）：</strong>①传递整条记录只用一字段属<strong>特征/印记耦合</strong>，应改为只传所需字段降为<strong>数据耦合</strong>；②多模块共享可变全局变量属<strong>公共耦合</strong>，应封装在单一模块内通过接口访问。</li>
+    </ul>
+  </div>
+
+  <div class="card card-key">
+    <div class="card-title">Q18（Ch7 ★）简述面向对象六大设计原则（SOLID + LoD）及其作用？</div>
+    <ul>
+      <li><strong>前三大原则（2.5分）：</strong>①<strong>单一职责(SRP)</strong>：一个类只担一项职责降复杂度；②<strong>开闭原则(OCP)</strong>：对扩展开放对修改封闭；③<strong>里氏替换(LSP)</strong>：子类可替换父类且不破坏契约。</li>
+      <li><strong>后三大原则（2.5分）：</strong>④<strong>接口隔离(ISP)</strong>：拆细接口免强迫依赖；⑤<strong>依赖倒置(DIP)</strong>：高层与底层都依赖抽象而非具体；⑥<strong>最少知识(LoD)</strong>：只与直接朋友交互减耦合。</li>
+    </ul>
+  </div>
+
+  <div class="card card-key">
+    <div class="card-title">Q19（Ch8 ★）如何区分管道/过滤器、黑板、MVC与消息总线风格？</div>
+    <ul>
+      <li><strong>管道/过滤器（1.5分）：</strong>按顺序阶段转换批处理数据流（如编译器），不适合强交互。</li>
+      <li><strong>黑板风格（1.5分）：</strong>多个知识源围绕共享黑板中的局部解协同推理，由控制器调度，适合语音/图像识别等不确定求解。</li>
+      <li><strong>MVC vs 消息总线（2分）：</strong><strong>MVC</strong>分离模型-视图-控制器以支持交互式多视图同步；<strong>消息总线</strong>通过发布/订阅事件使服务彻底解耦、极易扩展消费者。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Q20（Ch9）简述用户界面设计的黄金三原则及可度量的评审方案。</div>
+    <ul>
+      <li><strong>黄金三原则（3分）：</strong>①<strong>把控制权交给用户</strong>（支持撤销、进度反馈、不强迫操作）；②<strong>减轻记忆负担</strong>（跨页自动带出上下文、设合理默认值）；③<strong>保持界面一致</strong>（同类按钮位置与视觉统一）。</li>
+      <li><strong>可度量评审（2分）：</strong>组织典型用户执行标准任务（含纠错），量化统计<em>独立成功率、平均完成耗时、误操作/重复提交次数</em>，对照预设门槛评判。</li>
+    </ul>
+  </div>
+
+  <div class="card card-key">
+    <div class="card-title">Q21（Ch10 ★）如何区分单例、代理、观察者、策略、状态与适配器模式？</div>
+    <ul>
+      <li><strong>创建与结构型（2.5分）：</strong><strong>单例</strong>保证全局唯一实例（私有构造+<code>getInstance()</code>）；<strong>代理</strong>以中介控制并保护真实目标访问；<strong>适配器</strong>把已有不兼容接口转换为目标接口。</li>
+      <li><strong>行为型（2.5分）：</strong><strong>观察者</strong>维护订阅列表，一处状态变化自动通知多方；<strong>策略</strong>封装可由外部替换的算法族消去<code>if-else</code>；<strong>状态</strong>让对象随内部状态变化自动切换行为。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Q22（Ch12）区分缺陷、错误与失效；缺陷变为 Fixed 是否即可关闭？</div>
+    <ul>
+      <li><strong>三层概念（3分）：</strong><strong>缺陷(Fault)</strong>是制品中静态错漏（如写错边界符）；<strong>错误(Error)</strong>是运行时产生的内部异常状态；<strong>失效(Failure)</strong>是外部表现出的功能不达标。</li>
+      <li><strong>流转与关闭（2分）：</strong><code>Fixed</code> 仅表示开发改完代码，<strong>不能直接关闭</strong>！必须用原复现用例复测并做影响范围回归测试，验证通过后才能置为 <code>Resolved/Closed</code>，不通过则重开。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Q23（Ch13）简述单元、集成、确认、系统测试的对象及 α/β 测试差异。</div>
+    <ul>
+      <li><strong>四大阶段对象（3分）：</strong><strong>单元</strong>测模块/类内部逻辑（用驱动与桩，守AIR原则）；<strong>集成</strong>测模块间接口与协作；<strong>确认</strong>依据需求验收功能；<strong>系统</strong>测软硬件网络整合及非功能指标。</li>
+      <li><strong>α vs β（2分）：</strong><strong>α测试</strong>在开发方受控环境由内部模拟用户进行，<strong>开发者在场</strong>；<strong>β测试</strong>由真实用户在真实场景试用，<strong>开发者通常不在场</strong>。</li>
+    </ul>
+  </div>
+
+  <div class="card card-key">
+    <div class="card-title">Q24（Ch13 ★）为何必须结合白盒与黑盒测试？如何判断测试可以结束？</div>
+    <ul>
+      <li><strong>二者互补（3分）：</strong><strong>白盒</strong>看内部结构，能查路径与逻辑漏洞但查不出<em>遗漏需求</em>；<strong>黑盒</strong>看外部规格与边界，能验功能需求但难保内部隐蔽分支都走到，故必须结合。</li>
+      <li><strong>结束判据（2分）：</strong>不能只看用例通过率，需综合：关键需求与结构覆盖率达标、高严重度缺陷全部修复并回归通过、缺陷发现率收敛、剩余风险可接受。</li>
+    </ul>
+  </div>
+</div>
+
+</div>
+</body>
+</html>

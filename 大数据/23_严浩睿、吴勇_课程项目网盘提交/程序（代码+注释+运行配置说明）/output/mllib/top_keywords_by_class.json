@@ -1,0 +1,426 @@
+{
+  "0_玩梗_ASCII_刷屏噪声": {
+    "top_positive": [
+      {
+        "word": "赞摸",
+        "weight": 0.19005
+      },
+      {
+        "word": "张嘴",
+        "weight": 0.17514
+      },
+      {
+        "word": "心中",
+        "weight": 0.16745
+      },
+      {
+        "word": "哈哈哈哈",
+        "weight": 0.14139
+      },
+      {
+        "word": "头像",
+        "weight": 0.13462
+      },
+      {
+        "word": "以下",
+        "weight": 0.12026
+      },
+      {
+        "word": "改成",
+        "weight": 0.11177
+      },
+      {
+        "word": "评测",
+        "weight": 0.11095
+      },
+      {
+        "word": "实际",
+        "weight": 0.10334
+      },
+      {
+        "word": "债券",
+        "weight": 0.1014
+      },
+      {
+        "word": "全靠",
+        "weight": 0.09966
+      },
+      {
+        "word": "评分",
+        "weight": 0.09434
+      },
+      {
+        "word": "en_arisen",
+        "weight": 0.09388
+      },
+      {
+        "word": "en_extremely",
+        "weight": 0.09359
+      },
+      {
+        "word": "jp_も楽",
+        "weight": 0.09329
+      }
+    ],
+    "top_negative": [
+      {
+        "word": "枯燥",
+        "weight": -0.12431
+      },
+      {
+        "word": "kr_게임",
+        "weight": -0.1197
+      },
+      {
+        "word": "kr_하고",
+        "weight": -0.11415
+      },
+      {
+        "word": "自由度",
+        "weight": -0.09839
+      },
+      {
+        "word": "面对",
+        "weight": -0.09388
+      },
+      {
+        "word": "kr_하는",
+        "weight": -0.09382
+      },
+      {
+        "word": "一個",
+        "weight": -0.09353
+      },
+      {
+        "word": "之外",
+        "weight": -0.0935
+      },
+      {
+        "word": "有着",
+        "weight": -0.09292
+      },
+      {
+        "word": "多言",
+        "weight": -0.09148
+      }
+    ]
+  },
+  "1_云玩家_浅尝宣泄": {
+    "top_positive": [
+      {
+        "word": "退款",
+        "weight": 0.08852
+      },
+      {
+        "word": "多言",
+        "weight": 0.07823
+      },
+      {
+        "word": "en_peak",
+        "weight": 0.07785
+      },
+      {
+        "word": "进不去",
+        "weight": 0.07283
+      },
+      {
+        "word": "en_terrible",
+        "weight": 0.0658
+      },
+      {
+        "word": "en_best",
+        "weight": 0.06121
+      },
+      {
+        "word": "en_nice",
+        "weight": 0.05764
+      },
+      {
+        "word": "en_masterpiece",
+        "weight": 0.05637
+      },
+      {
+        "word": "en_ea",
+        "weight": 0.05366
+      },
+      {
+        "word": "en_amazing",
+        "weight": 0.0525
+      },
+      {
+        "word": "不配",
+        "weight": 0.05231
+      },
+      {
+        "word": "优化",
+        "weight": 0.05201
+      },
+      {
+        "word": "en_thats",
+        "weight": 0.05104
+      },
+      {
+        "word": "启动器",
+        "weight": 0.05081
+      },
+      {
+        "word": "good",
+        "weight": 0.05009
+      }
+    ],
+    "top_negative": [
+      {
+        "word": "kr_는데",
+        "weight": -0.1291
+      },
+      {
+        "word": "原价",
+        "weight": -0.1239
+      },
+      {
+        "word": "心中",
+        "weight": -0.12326
+      },
+      {
+        "word": "kr_으로",
+        "weight": -0.11639
+      },
+      {
+        "word": "kr_게임",
+        "weight": -0.1105
+      },
+      {
+        "word": "play",
+        "weight": -0.10318
+      },
+      {
+        "word": "休闲",
+        "weight": -0.10104
+      },
+      {
+        "word": "kr_하는",
+        "weight": -0.09409
+      },
+      {
+        "word": "kr_재밌",
+        "weight": -0.09259
+      },
+      {
+        "word": "kr_하고",
+        "weight": -0.09227
+      }
+    ]
+  },
+  "2_高价值建设性好评": {
+    "top_positive": [
+      {
+        "word": "kr_재밌",
+        "weight": 0.17297
+      },
+      {
+        "word": "停不下来",
+        "weight": 0.15205
+      },
+      {
+        "word": "瑞安",
+        "weight": 0.14551
+      },
+      {
+        "word": "神作",
+        "weight": 0.14522
+      },
+      {
+        "word": "上瘾",
+        "weight": 0.14
+      },
+      {
+        "word": "挺好玩",
+        "weight": 0.13965
+      },
+      {
+        "word": "艺术",
+        "weight": 0.1382
+      },
+      {
+        "word": "en_survival",
+        "weight": 0.13738
+      },
+      {
+        "word": "kr_재미",
+        "weight": 0.12848
+      },
+      {
+        "word": "上头",
+        "weight": 0.12638
+      },
+      {
+        "word": "jp_神ゲ",
+        "weight": 0.12293
+      },
+      {
+        "word": "en_perfect",
+        "weight": 0.12281
+      },
+      {
+        "word": "kr_게임",
+        "weight": 0.11873
+      },
+      {
+        "word": "en_highly",
+        "weight": 0.11744
+      },
+      {
+        "word": "jp_世界",
+        "weight": 0.11592
+      }
+    ],
+    "top_negative": [
+      {
+        "word": "en_worst",
+        "weight": -0.14589
+      },
+      {
+        "word": "首先",
+        "weight": -0.11892
+      },
+      {
+        "word": "进不去",
+        "weight": -0.11869
+      },
+      {
+        "word": "en_arrowhead",
+        "weight": -0.1154
+      },
+      {
+        "word": "傲慢",
+        "weight": -0.11162
+      },
+      {
+        "word": "垃圾",
+        "weight": -0.10748
+      },
+      {
+        "word": "差评",
+        "weight": -0.0987
+      },
+      {
+        "word": "关键",
+        "weight": -0.09839
+      },
+      {
+        "word": "en_shit",
+        "weight": -0.09602
+      },
+      {
+        "word": "en_unplayable",
+        "weight": -0.09243
+      }
+    ]
+  },
+  "3_高时长真爱痛点差评": {
+    "top_positive": [
+      {
+        "word": "傲慢",
+        "weight": 0.18742
+      },
+      {
+        "word": "en_arrowhead",
+        "weight": 0.15627
+      },
+      {
+        "word": "不修",
+        "weight": 0.15508
+      },
+      {
+        "word": "全家",
+        "weight": 0.1453
+      },
+      {
+        "word": "反作弊",
+        "weight": 0.14069
+      },
+      {
+        "word": "en_mess",
+        "weight": 0.12438
+      },
+      {
+        "word": "老子",
+        "weight": 0.1215
+      },
+      {
+        "word": "eac",
+        "weight": 0.11973
+      },
+      {
+        "word": "en_anymore",
+        "weight": 0.11836
+      },
+      {
+        "word": "重复",
+        "weight": 0.1168
+      },
+      {
+        "word": "一半",
+        "weight": 0.11619
+      },
+      {
+        "word": "差评",
+        "weight": 0.11592
+      },
+      {
+        "word": "en_potential",
+        "weight": 0.11542
+      },
+      {
+        "word": "检测",
+        "weight": 0.11474
+      },
+      {
+        "word": "德田",
+        "weight": 0.11464
+      }
+    ],
+    "top_negative": [
+      {
+        "word": "en_masterpiece",
+        "weight": -0.12504
+      },
+      {
+        "word": "en_survival",
+        "weight": -0.12382
+      },
+      {
+        "word": "en_perfect",
+        "weight": -0.11341
+      },
+      {
+        "word": "en_amazing",
+        "weight": -0.11181
+      },
+      {
+        "word": "上瘾",
+        "weight": -0.10859
+      },
+      {
+        "word": "en_awesome",
+        "weight": -0.10816
+      },
+      {
+        "word": "瑕不掩瑜",
+        "weight": -0.10688
+      },
+      {
+        "word": "en_best",
+        "weight": -0.10403
+      },
+      {
+        "word": "心中",
+        "weight": -0.10273
+      },
+      {
+        "word": "无人",
+        "weight": -0.10266
+      }
+    ]
+  }
+}

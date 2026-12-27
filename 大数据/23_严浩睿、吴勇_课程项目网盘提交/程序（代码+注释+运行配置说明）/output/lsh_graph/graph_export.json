@@ -1,0 +1,1656 @@
+{
+  "nodes": [
+    {
+      "id": "u:02a1096a8443d3c1320d616d24d7611eebbe0eaadc6b453d17a4d6cc04af6023",
+      "name": "02a109(跨作深度鉴赏家)",
+      "category": "author",
+      "role": "跨作深度鉴赏家",
+      "value": 1.4486,
+      "neg_ratio": 0.6667
+    },
+    {
+      "id": "u:a5dcea86c7b8362a3b65b1de6dc26eca3b45349bf128af884a825b2e83a7bd22",
+      "name": "a5dcea(跨作深度鉴赏家)",
+      "category": "author",
+      "role": "跨作深度鉴赏家",
+      "value": 1.302,
+      "neg_ratio": 0.5
+    },
+    {
+      "id": "u:8bcf71987a737ce1eade9b6c090e63f683afe59d934ca70907b1c91dc488432f",
+      "name": "8bcf71(多作活跃玩家)",
+      "category": "author",
+      "role": "多作活跃玩家",
+      "value": 1.3012,
+      "neg_ratio": 0.25
+    },
+    {
+      "id": "u:50074b5e3b93b721fe134f04ee403eac3e36c270b4c1ce7d13924f626c55f5aa",
+      "name": "50074b(多作活跃玩家)",
+      "category": "author",
+      "role": "多作活跃玩家",
+      "value": 1.2972,
+      "neg_ratio": 0.25
+    },
+    {
+      "id": "u:2527e69f511d4f5d9c8696ad8afd72e462aec8b7593d258184a18cccf778e7ed",
+      "name": "2527e6(多作活跃玩家)",
+      "category": "author",
+      "role": "多作活跃玩家",
+      "value": 1.1562,
+      "neg_ratio": 0.1429
+    },
+    {
+      "id": "u:4102c4769325a1c1287bd86acd1478629da891d545a9cd08bdb50c2ebdc881f9",
+      "name": "4102c4(多作活跃玩家)",
+      "category": "author",
+      "role": "多作活跃玩家",
+      "value": 1.1548,
+      "neg_ratio": 0.1429
+    },
+    {
+      "id": "u:035ac1ada7ebf4ab7df382ed445d342d549484beccd6530ba7f37c5bd740d9fa",
+      "name": "035ac1(跨作深度鉴赏家)",
+      "category": "author",
+      "role": "跨作深度鉴赏家",
+      "value": 1.154,
+      "neg_ratio": 0.0
+    },
+    {
+      "id": "u:dbe307ded5d2a6ee3d6122e29de0d94abbfa2b2768fd59ee139d7bdd3896f1a0",
+      "name": "dbe307(多作活跃玩家)",
+      "category": "author",
+      "role": "多作活跃玩家",
+      "value": 1.1529,
+      "neg_ratio": 0.2857
+    },
+    {
+      "id": "u:dcfd09f4e7002280530d374568bdc95169e040acd98808e3aeecbb121d1fd99d",
+      "name": "dcfd09(跨作深度鉴赏家)",
+      "category": "author",
+      "role": "跨作深度鉴赏家",
+      "value": 1.1503,
+      "neg_ratio": 0.1429
+    },
+    {
+      "id": "u:b61bb7353adc31be301012b74f696b90f5bbcdc81c3e0f646e1fb7c813f09e9e",
+      "name": "b61bb7(跨作深度鉴赏家)",
+      "category": "author",
+      "role": "跨作深度鉴赏家",
+      "value": 1.1498,
+      "neg_ratio": 0.2857
+    },
+    {
+      "id": "u:4b7ad1b606a1763225cf6114947cbb5e72f3ca8e06c7f69b97c129b0a2ca2035",
+      "name": "4b7ad1(跨作深度鉴赏家)",
+      "category": "author",
+      "role": "跨作深度鉴赏家",
+      "value": 1.1484,
+      "neg_ratio": 0.4286
+    },
+    {
+      "id": "u:6bdf8994095fbec398bdf2a87c795de8a343b8e9e3a9a40aab8d772d544d5b34",
+      "name": "6bdf89(跨作深度鉴赏家)",
+      "category": "author",
+      "role": "跨作深度鉴赏家",
+      "value": 1.1476,
+      "neg_ratio": 0.0
+    },
+    {
+      "id": "u:ccc0e3ff21df07e692d262694aa1c4cdaa996e3ad06f88282b83813eef246f74",
+      "name": "ccc0e3(多作活跃玩家)",
+      "category": "author",
+      "role": "多作活跃玩家",
+      "value": 1.1472,
+      "neg_ratio": 0.4286
+    },
+    {
+      "id": "u:c2f059a79d629aa71ec4aa85668ebbaac4fd23559869c71eb50455b95ec695fc",
+      "name": "c2f059(跨作深度鉴赏家)",
+      "category": "author",
+      "role": "跨作深度鉴赏家",
+      "value": 1.1472,
+      "neg_ratio": 0.0
+    },
+    {
+      "id": "u:72590009a224c6910b580e6c410846578be6906f0db21f301039be45a7cee8e9",
+      "name": "725900(跨作深度鉴赏家)",
+      "category": "author",
+      "role": "跨作深度鉴赏家",
+      "value": 1.1463,
+      "neg_ratio": 0.2857
+    },
+    {
+      "id": "u:b9c95054b3ecf2abbe6e99b6479278054b320d643ae9c66892b5c5722d9ed3c0",
+      "name": "b9c950(跨作深度鉴赏家)",
+      "category": "author",
+      "role": "跨作深度鉴赏家",
+      "value": 1.1457,
+      "neg_ratio": 0.0
+    },
+    {
+      "id": "u:a875ce4d8fa70ddc988616635be021adbe7c2a2b3ba940d0bc26aeb76197f9a0",
+      "name": "a875ce(跨作深度鉴赏家)",
+      "category": "author",
+      "role": "跨作深度鉴赏家",
+      "value": 1.0118,
+      "neg_ratio": 0.5
+    },
+    {
+      "id": "u:9d35e561a3ddfe1f88c18dda13d507db3b6f575ca6fd716d9804a3101a1e750e",
+      "name": "9d35e5(多作活跃玩家)",
+      "category": "author",
+      "role": "多作活跃玩家",
+      "value": 1.0066,
+      "neg_ratio": 0.3333
+    },
+    {
+      "id": "u:48ba1f186bdd46e7275ca8787da8c05cf6062859d5819b5073a3c3156a7d644a",
+      "name": "48ba1f(跨作深度鉴赏家)",
+      "category": "author",
+      "role": "跨作深度鉴赏家",
+      "value": 1.0033,
+      "neg_ratio": 0.5
+    },
+    {
+      "id": "u:344ec939e6403c319165b0aa2e4b6c395809f0145047bd0abccfde26e08076c6",
+      "name": "344ec9(跨作深度鉴赏家)",
+      "category": "author",
+      "role": "跨作深度鉴赏家",
+      "value": 1.0024,
+      "neg_ratio": 0.1667
+    },
+    {
+      "id": "u:cb3ae9e103608298bdadf4ab8c9ce434052bd3a9d7a0c6313ea0fba276da826b",
+      "name": "cb3ae9(跨作深度鉴赏家)",
+      "category": "author",
+      "role": "跨作深度鉴赏家",
+      "value": 1.002,
+      "neg_ratio": 0.0
+    },
+    {
+      "id": "u:da812c8a9b2f50b73e2be0905de836bb0fd6f1f5801ffd4c9bc5dee3011e3b65",
+      "name": "da812c(多作活跃玩家)",
+      "category": "author",
+      "role": "多作活跃玩家",
+      "value": 1.0017,
+      "neg_ratio": 0.6667
+    },
+    {
+      "id": "u:cba04a0705781692f48256c1a30c21088091b5e1b88c0bfd0b67a40718148354",
+      "name": "cba04a(多作活跃玩家)",
+      "category": "author",
+      "role": "多作活跃玩家",
+      "value": 1.0014,
+      "neg_ratio": 0.1667
+    },
+    {
+      "id": "u:2dc90bf3d1ce97fcf706b1c28ccd2e452612d78680a059f9dc8113056869dc07",
+      "name": "2dc90b(跨作深度鉴赏家)",
+      "category": "author",
+      "role": "跨作深度鉴赏家",
+      "value": 1.0014,
+      "neg_ratio": 0.1667
+    },
+    {
+      "id": "u:1965b1bc802787fcbbe07d7d00db34f207e8c1deb95589e70b62f7f985b52666",
+      "name": "1965b1(跨作职业黑粉)",
+      "category": "author",
+      "role": "跨作职业黑粉",
+      "value": 1.0014,
+      "neg_ratio": 1.0
+    },
+    {
+      "id": "u:bdfd572b38c3cd3e6a2056cb69ccce71aa1d3148174028d0041ee313dd78456e",
+      "name": "bdfd57(跨作深度鉴赏家)",
+      "category": "author",
+      "role": "跨作深度鉴赏家",
+      "value": 1.001,
+      "neg_ratio": 0.3333
+    },
+    {
+      "id": "u:4043d677a3bd5018c516ee4c78d77d987ecffbbca95944d8a3a19d4bed9848f3",
+      "name": "4043d6(跨作深度鉴赏家)",
+      "category": "author",
+      "role": "跨作深度鉴赏家",
+      "value": 1.0002,
+      "neg_ratio": 0.3333
+    },
+    {
+      "id": "u:b5713bf6efa52f960e7a8fa6b0b0e6164d8259a169cb82d70dadd9ab6e6f764f",
+      "name": "b5713b(跨作深度鉴赏家)",
+      "category": "author",
+      "role": "跨作深度鉴赏家",
+      "value": 1.0,
+      "neg_ratio": 0.0
+    },
+    {
+      "id": "u:e9ef50a3dc565e522268de52830caf35d997e753258ef4a1bc053664c193559a",
+      "name": "e9ef50(跨作深度鉴赏家)",
+      "category": "author",
+      "role": "跨作深度鉴赏家",
+      "value": 0.9999,
+      "neg_ratio": 0.1667
+    },
+    {
+      "id": "u:e6a3d8fa0a9bb71d8730c0bf59b9714734daf0c7ea32c70ea65d934a61789933",
+      "name": "e6a3d8(跨作深度鉴赏家)",
+      "category": "author",
+      "role": "跨作深度鉴赏家",
+      "value": 0.9992,
+      "neg_ratio": 0.1667
+    },
+    {
+      "id": "g:1245620",
+      "name": "Elden Ring",
+      "category": "game",
+      "value": 291.8091,
+      "neg_ratio": 0.0822
+    },
+    {
+      "id": "g:1091500",
+      "name": "Cyberpunk 2077",
+      "category": "game",
+      "value": 243.3368,
+      "neg_ratio": 0.0711
+    },
+    {
+      "id": "g:814380",
+      "name": "Sekiro: Shadows Die Twice",
+      "category": "game",
+      "value": 225.2493,
+      "neg_ratio": 0.0617
+    },
+    {
+      "id": "g:2054970",
+      "name": "Dragon's Dogma 2",
+      "category": "game",
+      "value": 216.2855,
+      "neg_ratio": 0.4173
+    },
+    {
+      "id": "g:2246340",
+      "name": "Monster Hunter Wilds",
+      "category": "game",
+      "value": 212.9492,
+      "neg_ratio": 0.5531
+    },
+    {
+      "id": "g:292030",
+      "name": "The Witcher 3: Wild Hunt",
+      "category": "game",
+      "value": 211.7632,
+      "neg_ratio": 0.1101
+    },
+    {
+      "id": "g:1716740",
+      "name": "Starfield",
+      "category": "game",
+      "value": 207.2044,
+      "neg_ratio": 0.4204
+    },
+    {
+      "id": "g:582010",
+      "name": "Monster Hunter: World",
+      "category": "game",
+      "value": 194.9185,
+      "neg_ratio": 0.1279
+    },
+    {
+      "id": "g:1086940",
+      "name": "Baldur's Gate 3",
+      "category": "game",
+      "value": 190.3926,
+      "neg_ratio": 0.0387
+    },
+    {
+      "id": "g:1623730",
+      "name": "Palworld",
+      "category": "game",
+      "value": 187.5439,
+      "neg_ratio": 0.0624
+    },
+    {
+      "id": "g:275850",
+      "name": "No Man's Sky",
+      "category": "game",
+      "value": 167.1742,
+      "neg_ratio": 0.0732
+    },
+    {
+      "id": "g:553850",
+      "name": "HELLDIVERS 2",
+      "category": "game",
+      "value": 160.858,
+      "neg_ratio": 0.6064
+    },
+    {
+      "id": "g:2358720",
+      "name": "Black Myth: Wukong",
+      "category": "game",
+      "value": 160.6797,
+      "neg_ratio": 0.0964
+    },
+    {
+      "id": "g:1174180",
+      "name": "Red Dead Redemption 2",
+      "category": "game",
+      "value": 144.0701,
+      "neg_ratio": 0.0674
+    },
+    {
+      "id": "g:1142710",
+      "name": "Total War: WARHAMMER III",
+      "category": "game",
+      "value": 126.9607,
+      "neg_ratio": 0.3007
+    },
+    {
+      "id": "g:367520",
+      "name": "Hollow Knight",
+      "category": "game",
+      "value": 118.7532,
+      "neg_ratio": 0.06
+    },
+    {
+      "id": "g:1517290",
+      "name": "Battlefield 2042",
+      "category": "game",
+      "value": 111.9068,
+      "neg_ratio": 0.4676
+    },
+    {
+      "id": "g:1366540",
+      "name": "戴森球计划",
+      "category": "game",
+      "value": 103.2609,
+      "neg_ratio": 0.0405
+    },
+    {
+      "id": "g:949230",
+      "name": "Cities: Skylines II",
+      "category": "game",
+      "value": 94.2879,
+      "neg_ratio": 0.4538
+    },
+    {
+      "id": "g:413150",
+      "name": "Stardew Valley",
+      "category": "game",
+      "value": 80.9647,
+      "neg_ratio": 0.0157
+    },
+    {
+      "id": "g:1468810",
+      "name": "鬼谷八荒",
+      "category": "game",
+      "value": 78.8944,
+      "neg_ratio": 0.2743
+    },
+    {
+      "id": "g:1085660",
+      "name": "Destiny 2",
+      "category": "game",
+      "value": 52.681,
+      "neg_ratio": 0.3149
+    },
+    {
+      "id": "g:730",
+      "name": "Counter-Strike 2",
+      "category": "game",
+      "value": 46.9027,
+      "neg_ratio": 0.1992
+    },
+    {
+      "id": "g:578080",
+      "name": "PUBG: BATTLEGROUNDS",
+      "category": "game",
+      "value": 28.79,
+      "neg_ratio": 0.3603
+    },
+    {
+      "id": "g:1203220",
+      "name": "NARAKA: BLADEPOINT",
+      "category": "game",
+      "value": 25.5093,
+      "neg_ratio": 0.442
+    },
+    {
+      "id": "g:230410",
+      "name": "Warframe",
+      "category": "game",
+      "value": 5.6681,
+      "neg_ratio": 0.1451
+    },
+    {
+      "id": "g:1172470",
+      "name": "Apex Legends",
+      "category": "game",
+      "value": 3.0669,
+      "neg_ratio": 0.2654
+    },
+    {
+      "id": "g:570",
+      "name": "Dota 2",
+      "category": "game",
+      "value": 2.2886,
+      "neg_ratio": 0.1331
+    },
+    {
+      "id": "g:2357570",
+      "name": "Overwatch 2",
+      "category": "game",
+      "value": 1.057,
+      "neg_ratio": 0.587
+    }
+  ],
+  "edges": [
+    {
+      "source": "u:02a1096a8443d3c1320d616d24d7611eebbe0eaadc6b453d17a4d6cc04af6023",
+      "target": "g:1716740",
+      "voted_up": false,
+      "hours": 43.7
+    },
+    {
+      "source": "u:02a1096a8443d3c1320d616d24d7611eebbe0eaadc6b453d17a4d6cc04af6023",
+      "target": "g:1245620",
+      "voted_up": false,
+      "hours": 533.7
+    },
+    {
+      "source": "u:02a1096a8443d3c1320d616d24d7611eebbe0eaadc6b453d17a4d6cc04af6023",
+      "target": "g:814380",
+      "voted_up": true,
+      "hours": 18.2
+    },
+    {
+      "source": "u:02a1096a8443d3c1320d616d24d7611eebbe0eaadc6b453d17a4d6cc04af6023",
+      "target": "g:367520",
+      "voted_up": false,
+      "hours": 20.4
+    },
+    {
+      "source": "u:02a1096a8443d3c1320d616d24d7611eebbe0eaadc6b453d17a4d6cc04af6023",
+      "target": "g:1091500",
+      "voted_up": true,
+      "hours": 347.9
+    },
+    {
+      "source": "u:02a1096a8443d3c1320d616d24d7611eebbe0eaadc6b453d17a4d6cc04af6023",
+      "target": "g:292030",
+      "voted_up": false,
+      "hours": 263.4
+    },
+    {
+      "source": "u:02a1096a8443d3c1320d616d24d7611eebbe0eaadc6b453d17a4d6cc04af6023",
+      "target": "g:413150",
+      "voted_up": false,
+      "hours": 11.1
+    },
+    {
+      "source": "u:02a1096a8443d3c1320d616d24d7611eebbe0eaadc6b453d17a4d6cc04af6023",
+      "target": "g:2054970",
+      "voted_up": false,
+      "hours": 58.8
+    },
+    {
+      "source": "u:02a1096a8443d3c1320d616d24d7611eebbe0eaadc6b453d17a4d6cc04af6023",
+      "target": "g:1086940",
+      "voted_up": true,
+      "hours": 102.0
+    },
+    {
+      "source": "u:a5dcea86c7b8362a3b65b1de6dc26eca3b45349bf128af884a825b2e83a7bd22",
+      "target": "g:1716740",
+      "voted_up": false,
+      "hours": 141.6
+    },
+    {
+      "source": "u:a5dcea86c7b8362a3b65b1de6dc26eca3b45349bf128af884a825b2e83a7bd22",
+      "target": "g:292030",
+      "voted_up": true,
+      "hours": 159.7
+    },
+    {
+      "source": "u:a5dcea86c7b8362a3b65b1de6dc26eca3b45349bf128af884a825b2e83a7bd22",
+      "target": "g:1174180",
+      "voted_up": true,
+      "hours": 135.9
+    },
+    {
+      "source": "u:a5dcea86c7b8362a3b65b1de6dc26eca3b45349bf128af884a825b2e83a7bd22",
+      "target": "g:2246340",
+      "voted_up": false,
+      "hours": 55.6
+    },
+    {
+      "source": "u:a5dcea86c7b8362a3b65b1de6dc26eca3b45349bf128af884a825b2e83a7bd22",
+      "target": "g:1245620",
+      "voted_up": true,
+      "hours": 268.7
+    },
+    {
+      "source": "u:a5dcea86c7b8362a3b65b1de6dc26eca3b45349bf128af884a825b2e83a7bd22",
+      "target": "g:1091500",
+      "voted_up": false,
+      "hours": 196.9
+    },
+    {
+      "source": "u:a5dcea86c7b8362a3b65b1de6dc26eca3b45349bf128af884a825b2e83a7bd22",
+      "target": "g:1086940",
+      "voted_up": true,
+      "hours": 689.0
+    },
+    {
+      "source": "u:a5dcea86c7b8362a3b65b1de6dc26eca3b45349bf128af884a825b2e83a7bd22",
+      "target": "g:2054970",
+      "voted_up": false,
+      "hours": 50.6
+    },
+    {
+      "source": "u:8bcf71987a737ce1eade9b6c090e63f683afe59d934ca70907b1c91dc488432f",
+      "target": "g:1245620",
+      "voted_up": true,
+      "hours": 73.9
+    },
+    {
+      "source": "u:8bcf71987a737ce1eade9b6c090e63f683afe59d934ca70907b1c91dc488432f",
+      "target": "g:582010",
+      "voted_up": true,
+      "hours": 18.9
+    },
+    {
+      "source": "u:8bcf71987a737ce1eade9b6c090e63f683afe59d934ca70907b1c91dc488432f",
+      "target": "g:1623730",
+      "voted_up": true,
+      "hours": 14.0
+    },
+    {
+      "source": "u:8bcf71987a737ce1eade9b6c090e63f683afe59d934ca70907b1c91dc488432f",
+      "target": "g:2246340",
+      "voted_up": false,
+      "hours": 117.9
+    },
+    {
+      "source": "u:8bcf71987a737ce1eade9b6c090e63f683afe59d934ca70907b1c91dc488432f",
+      "target": "g:1086940",
+      "voted_up": true,
+      "hours": 49.3
+    },
+    {
+      "source": "u:8bcf71987a737ce1eade9b6c090e63f683afe59d934ca70907b1c91dc488432f",
+      "target": "g:1091500",
+      "voted_up": true,
+      "hours": 42.2
+    },
+    {
+      "source": "u:8bcf71987a737ce1eade9b6c090e63f683afe59d934ca70907b1c91dc488432f",
+      "target": "g:814380",
+      "voted_up": true,
+      "hours": 21.3
+    },
+    {
+      "source": "u:8bcf71987a737ce1eade9b6c090e63f683afe59d934ca70907b1c91dc488432f",
+      "target": "g:2054970",
+      "voted_up": false,
+      "hours": 20.5
+    },
+    {
+      "source": "u:50074b5e3b93b721fe134f04ee403eac3e36c270b4c1ce7d13924f626c55f5aa",
+      "target": "g:1086940",
+      "voted_up": true,
+      "hours": 54.6
+    },
+    {
+      "source": "u:50074b5e3b93b721fe134f04ee403eac3e36c270b4c1ce7d13924f626c55f5aa",
+      "target": "g:1091500",
+      "voted_up": true,
+      "hours": 95.1
+    },
+    {
+      "source": "u:50074b5e3b93b721fe134f04ee403eac3e36c270b4c1ce7d13924f626c55f5aa",
+      "target": "g:1245620",
+      "voted_up": true,
+      "hours": 48.8
+    },
+    {
+      "source": "u:50074b5e3b93b721fe134f04ee403eac3e36c270b4c1ce7d13924f626c55f5aa",
+      "target": "g:2358720",
+      "voted_up": true,
+      "hours": 38.2
+    },
+    {
+      "source": "u:50074b5e3b93b721fe134f04ee403eac3e36c270b4c1ce7d13924f626c55f5aa",
+      "target": "g:1623730",
+      "voted_up": false,
+      "hours": 4.3
+    },
+    {
+      "source": "u:50074b5e3b93b721fe134f04ee403eac3e36c270b4c1ce7d13924f626c55f5aa",
+      "target": "g:367520",
+      "voted_up": true,
+      "hours": 31.2
+    },
+    {
+      "source": "u:50074b5e3b93b721fe134f04ee403eac3e36c270b4c1ce7d13924f626c55f5aa",
+      "target": "g:1716740",
+      "voted_up": true,
+      "hours": 36.9
+    },
+    {
+      "source": "u:50074b5e3b93b721fe134f04ee403eac3e36c270b4c1ce7d13924f626c55f5aa",
+      "target": "g:292030",
+      "voted_up": false,
+      "hours": 16.4
+    },
+    {
+      "source": "u:2527e69f511d4f5d9c8696ad8afd72e462aec8b7593d258184a18cccf778e7ed",
+      "target": "g:1142710",
+      "voted_up": true,
+      "hours": 0.1
+    },
+    {
+      "source": "u:2527e69f511d4f5d9c8696ad8afd72e462aec8b7593d258184a18cccf778e7ed",
+      "target": "g:1245620",
+      "voted_up": true,
+      "hours": 0.3
+    },
+    {
+      "source": "u:2527e69f511d4f5d9c8696ad8afd72e462aec8b7593d258184a18cccf778e7ed",
+      "target": "g:1174180",
+      "voted_up": true,
+      "hours": 88.9
+    },
+    {
+      "source": "u:2527e69f511d4f5d9c8696ad8afd72e462aec8b7593d258184a18cccf778e7ed",
+      "target": "g:1517290",
+      "voted_up": false,
+      "hours": 24.1
+    },
+    {
+      "source": "u:2527e69f511d4f5d9c8696ad8afd72e462aec8b7593d258184a18cccf778e7ed",
+      "target": "g:2054970",
+      "voted_up": true,
+      "hours": 49.1
+    },
+    {
+      "source": "u:2527e69f511d4f5d9c8696ad8afd72e462aec8b7593d258184a18cccf778e7ed",
+      "target": "g:1716740",
+      "voted_up": true,
+      "hours": 53.8
+    },
+    {
+      "source": "u:2527e69f511d4f5d9c8696ad8afd72e462aec8b7593d258184a18cccf778e7ed",
+      "target": "g:292030",
+      "voted_up": true,
+      "hours": 4.3
+    },
+    {
+      "source": "u:4102c4769325a1c1287bd86acd1478629da891d545a9cd08bdb50c2ebdc881f9",
+      "target": "g:2246340",
+      "voted_up": true,
+      "hours": 9.1
+    },
+    {
+      "source": "u:4102c4769325a1c1287bd86acd1478629da891d545a9cd08bdb50c2ebdc881f9",
+      "target": "g:1517290",
+      "voted_up": true,
+      "hours": 5.0
+    },
+    {
+      "source": "u:4102c4769325a1c1287bd86acd1478629da891d545a9cd08bdb50c2ebdc881f9",
+      "target": "g:1623730",
+      "voted_up": true,
+      "hours": 49.9
+    },
+    {
+      "source": "u:4102c4769325a1c1287bd86acd1478629da891d545a9cd08bdb50c2ebdc881f9",
+      "target": "g:1245620",
+      "voted_up": true,
+      "hours": 20.5
+    },
+    {
+      "source": "u:4102c4769325a1c1287bd86acd1478629da891d545a9cd08bdb50c2ebdc881f9",
+      "target": "g:275850",
+      "voted_up": true,
+      "hours": 3.2
+    },
+    {
+      "source": "u:4102c4769325a1c1287bd86acd1478629da891d545a9cd08bdb50c2ebdc881f9",
+      "target": "g:553850",
+      "voted_up": false,
+      "hours": 5.1
+    },
+    {
+      "source": "u:4102c4769325a1c1287bd86acd1478629da891d545a9cd08bdb50c2ebdc881f9",
+      "target": "g:1091500",
+      "voted_up": true,
+      "hours": 55.3
+    },
+    {
+      "source": "u:035ac1ada7ebf4ab7df382ed445d342d549484beccd6530ba7f37c5bd740d9fa",
+      "target": "g:1623730",
+      "voted_up": true,
+      "hours": 39.6
+    },
+    {
+      "source": "u:035ac1ada7ebf4ab7df382ed445d342d549484beccd6530ba7f37c5bd740d9fa",
+      "target": "g:1091500",
+      "voted_up": true,
+      "hours": 276.1
+    },
+    {
+      "source": "u:035ac1ada7ebf4ab7df382ed445d342d549484beccd6530ba7f37c5bd740d9fa",
+      "target": "g:2246340",
+      "voted_up": true,
+      "hours": 80.9
+    },
+    {
+      "source": "u:035ac1ada7ebf4ab7df382ed445d342d549484beccd6530ba7f37c5bd740d9fa",
+      "target": "g:1086940",
+      "voted_up": true,
+      "hours": 175.8
+    },
+    {
+      "source": "u:035ac1ada7ebf4ab7df382ed445d342d549484beccd6530ba7f37c5bd740d9fa",
+      "target": "g:1716740",
+      "voted_up": true,
+      "hours": 157.8
+    },
+    {
+      "source": "u:035ac1ada7ebf4ab7df382ed445d342d549484beccd6530ba7f37c5bd740d9fa",
+      "target": "g:1142710",
+      "voted_up": true,
+      "hours": 357.5
+    },
+    {
+      "source": "u:035ac1ada7ebf4ab7df382ed445d342d549484beccd6530ba7f37c5bd740d9fa",
+      "target": "g:292030",
+      "voted_up": true,
+      "hours": 270.2
+    },
+    {
+      "source": "u:dbe307ded5d2a6ee3d6122e29de0d94abbfa2b2768fd59ee139d7bdd3896f1a0",
+      "target": "g:2054970",
+      "voted_up": false,
+      "hours": 30.9
+    },
+    {
+      "source": "u:dbe307ded5d2a6ee3d6122e29de0d94abbfa2b2768fd59ee139d7bdd3896f1a0",
+      "target": "g:2358720",
+      "voted_up": true,
+      "hours": 41.2
+    },
+    {
+      "source": "u:dbe307ded5d2a6ee3d6122e29de0d94abbfa2b2768fd59ee139d7bdd3896f1a0",
+      "target": "g:814380",
+      "voted_up": true,
+      "hours": 15.6
+    },
+    {
+      "source": "u:dbe307ded5d2a6ee3d6122e29de0d94abbfa2b2768fd59ee139d7bdd3896f1a0",
+      "target": "g:582010",
+      "voted_up": true,
+      "hours": 126.4
+    },
+    {
+      "source": "u:dbe307ded5d2a6ee3d6122e29de0d94abbfa2b2768fd59ee139d7bdd3896f1a0",
+      "target": "g:553850",
+      "voted_up": false,
+      "hours": 12.2
+    },
+    {
+      "source": "u:dbe307ded5d2a6ee3d6122e29de0d94abbfa2b2768fd59ee139d7bdd3896f1a0",
+      "target": "g:1091500",
+      "voted_up": true,
+      "hours": 27.2
+    },
+    {
+      "source": "u:dbe307ded5d2a6ee3d6122e29de0d94abbfa2b2768fd59ee139d7bdd3896f1a0",
+      "target": "g:1623730",
+      "voted_up": true,
+      "hours": 75.1
+    },
+    {
+      "source": "u:dcfd09f4e7002280530d374568bdc95169e040acd98808e3aeecbb121d1fd99d",
+      "target": "g:1716740",
+      "voted_up": false,
+      "hours": 25.7
+    },
+    {
+      "source": "u:dcfd09f4e7002280530d374568bdc95169e040acd98808e3aeecbb121d1fd99d",
+      "target": "g:1086940",
+      "voted_up": true,
+      "hours": 109.7
+    },
+    {
+      "source": "u:dcfd09f4e7002280530d374568bdc95169e040acd98808e3aeecbb121d1fd99d",
+      "target": "g:814380",
+      "voted_up": true,
+      "hours": 37.6
+    },
+    {
+      "source": "u:dcfd09f4e7002280530d374568bdc95169e040acd98808e3aeecbb121d1fd99d",
+      "target": "g:413150",
+      "voted_up": true,
+      "hours": 24.9
+    },
+    {
+      "source": "u:dcfd09f4e7002280530d374568bdc95169e040acd98808e3aeecbb121d1fd99d",
+      "target": "g:292030",
+      "voted_up": true,
+      "hours": 16.4
+    },
+    {
+      "source": "u:dcfd09f4e7002280530d374568bdc95169e040acd98808e3aeecbb121d1fd99d",
+      "target": "g:1245620",
+      "voted_up": true,
+      "hours": 123.0
+    },
+    {
+      "source": "u:dcfd09f4e7002280530d374568bdc95169e040acd98808e3aeecbb121d1fd99d",
+      "target": "g:2246340",
+      "voted_up": true,
+      "hours": 302.2
+    },
+    {
+      "source": "u:b61bb7353adc31be301012b74f696b90f5bbcdc81c3e0f646e1fb7c813f09e9e",
+      "target": "g:1245620",
+      "voted_up": false,
+      "hours": 86.5
+    },
+    {
+      "source": "u:b61bb7353adc31be301012b74f696b90f5bbcdc81c3e0f646e1fb7c813f09e9e",
+      "target": "g:1716740",
+      "voted_up": true,
+      "hours": 63.7
+    },
+    {
+      "source": "u:b61bb7353adc31be301012b74f696b90f5bbcdc81c3e0f646e1fb7c813f09e9e",
+      "target": "g:578080",
+      "voted_up": true,
+      "hours": 137.9
+    },
+    {
+      "source": "u:b61bb7353adc31be301012b74f696b90f5bbcdc81c3e0f646e1fb7c813f09e9e",
+      "target": "g:413150",
+      "voted_up": true,
+      "hours": 85.5
+    },
+    {
+      "source": "u:b61bb7353adc31be301012b74f696b90f5bbcdc81c3e0f646e1fb7c813f09e9e",
+      "target": "g:1623730",
+      "voted_up": true,
+      "hours": 431.1
+    },
+    {
+      "source": "u:b61bb7353adc31be301012b74f696b90f5bbcdc81c3e0f646e1fb7c813f09e9e",
+      "target": "g:1086940",
+      "voted_up": false,
+      "hours": 13.6
+    },
+    {
+      "source": "u:b61bb7353adc31be301012b74f696b90f5bbcdc81c3e0f646e1fb7c813f09e9e",
+      "target": "g:292030",
+      "voted_up": true,
+      "hours": 64.8
+    },
+    {
+      "source": "u:4b7ad1b606a1763225cf6114947cbb5e72f3ca8e06c7f69b97c129b0a2ca2035",
+      "target": "g:1245620",
+      "voted_up": true,
+      "hours": 132.1
+    },
+    {
+      "source": "u:4b7ad1b606a1763225cf6114947cbb5e72f3ca8e06c7f69b97c129b0a2ca2035",
+      "target": "g:814380",
+      "voted_up": false,
+      "hours": 3.8
+    },
+    {
+      "source": "u:4b7ad1b606a1763225cf6114947cbb5e72f3ca8e06c7f69b97c129b0a2ca2035",
+      "target": "g:582010",
+      "voted_up": true,
+      "hours": 465.1
+    },
+    {
+      "source": "u:4b7ad1b606a1763225cf6114947cbb5e72f3ca8e06c7f69b97c129b0a2ca2035",
+      "target": "g:1623730",
+      "voted_up": true,
+      "hours": 36.0
+    },
+    {
+      "source": "u:4b7ad1b606a1763225cf6114947cbb5e72f3ca8e06c7f69b97c129b0a2ca2035",
+      "target": "g:413150",
+      "voted_up": false,
+      "hours": 4.0
+    },
+    {
+      "source": "u:4b7ad1b606a1763225cf6114947cbb5e72f3ca8e06c7f69b97c129b0a2ca2035",
+      "target": "g:553850",
+      "voted_up": true,
+      "hours": 15.0
+    },
+    {
+      "source": "u:4b7ad1b606a1763225cf6114947cbb5e72f3ca8e06c7f69b97c129b0a2ca2035",
+      "target": "g:292030",
+      "voted_up": false,
+      "hours": 31.1
+    },
+    {
+      "source": "u:6bdf8994095fbec398bdf2a87c795de8a343b8e9e3a9a40aab8d772d544d5b34",
+      "target": "g:2358720",
+      "voted_up": true,
+      "hours": 91.8
+    },
+    {
+      "source": "u:6bdf8994095fbec398bdf2a87c795de8a343b8e9e3a9a40aab8d772d544d5b34",
+      "target": "g:1623730",
+      "voted_up": true,
+      "hours": 107.3
+    },
+    {
+      "source": "u:6bdf8994095fbec398bdf2a87c795de8a343b8e9e3a9a40aab8d772d544d5b34",
+      "target": "g:292030",
+      "voted_up": true,
+      "hours": 140.0
+    },
+    {
+      "source": "u:6bdf8994095fbec398bdf2a87c795de8a343b8e9e3a9a40aab8d772d544d5b34",
+      "target": "g:275850",
+      "voted_up": true,
+      "hours": 41.7
+    },
+    {
+      "source": "u:6bdf8994095fbec398bdf2a87c795de8a343b8e9e3a9a40aab8d772d544d5b34",
+      "target": "g:413150",
+      "voted_up": true,
+      "hours": 146.7
+    },
+    {
+      "source": "u:6bdf8994095fbec398bdf2a87c795de8a343b8e9e3a9a40aab8d772d544d5b34",
+      "target": "g:814380",
+      "voted_up": true,
+      "hours": 86.3
+    },
+    {
+      "source": "u:6bdf8994095fbec398bdf2a87c795de8a343b8e9e3a9a40aab8d772d544d5b34",
+      "target": "g:1245620",
+      "voted_up": true,
+      "hours": 71.1
+    },
+    {
+      "source": "u:ccc0e3ff21df07e692d262694aa1c4cdaa996e3ad06f88282b83813eef246f74",
+      "target": "g:814380",
+      "voted_up": false,
+      "hours": 9.2
+    },
+    {
+      "source": "u:ccc0e3ff21df07e692d262694aa1c4cdaa996e3ad06f88282b83813eef246f74",
+      "target": "g:1623730",
+      "voted_up": true,
+      "hours": 128.8
+    },
+    {
+      "source": "u:ccc0e3ff21df07e692d262694aa1c4cdaa996e3ad06f88282b83813eef246f74",
+      "target": "g:1174180",
+      "voted_up": true,
+      "hours": 8.8
+    },
+    {
+      "source": "u:ccc0e3ff21df07e692d262694aa1c4cdaa996e3ad06f88282b83813eef246f74",
+      "target": "g:582010",
+      "voted_up": false,
+      "hours": 1.4
+    },
+    {
+      "source": "u:ccc0e3ff21df07e692d262694aa1c4cdaa996e3ad06f88282b83813eef246f74",
+      "target": "g:578080",
+      "voted_up": true,
+      "hours": 39.7
+    },
+    {
+      "source": "u:ccc0e3ff21df07e692d262694aa1c4cdaa996e3ad06f88282b83813eef246f74",
+      "target": "g:292030",
+      "voted_up": false,
+      "hours": 10.1
+    },
+    {
+      "source": "u:ccc0e3ff21df07e692d262694aa1c4cdaa996e3ad06f88282b83813eef246f74",
+      "target": "g:1086940",
+      "voted_up": true,
+      "hours": 6.8
+    },
+    {
+      "source": "u:c2f059a79d629aa71ec4aa85668ebbaac4fd23559869c71eb50455b95ec695fc",
+      "target": "g:1245620",
+      "voted_up": true,
+      "hours": 175.7
+    },
+    {
+      "source": "u:c2f059a79d629aa71ec4aa85668ebbaac4fd23559869c71eb50455b95ec695fc",
+      "target": "g:814380",
+      "voted_up": true,
+      "hours": 62.9
+    },
+    {
+      "source": "u:c2f059a79d629aa71ec4aa85668ebbaac4fd23559869c71eb50455b95ec695fc",
+      "target": "g:1174180",
+      "voted_up": true,
+      "hours": 382.9
+    },
+    {
+      "source": "u:c2f059a79d629aa71ec4aa85668ebbaac4fd23559869c71eb50455b95ec695fc",
+      "target": "g:292030",
+      "voted_up": true,
+      "hours": 3.4
+    },
+    {
+      "source": "u:c2f059a79d629aa71ec4aa85668ebbaac4fd23559869c71eb50455b95ec695fc",
+      "target": "g:413150",
+      "voted_up": true,
+      "hours": 123.8
+    },
+    {
+      "source": "u:c2f059a79d629aa71ec4aa85668ebbaac4fd23559869c71eb50455b95ec695fc",
+      "target": "g:730",
+      "voted_up": true,
+      "hours": 570.6
+    },
+    {
+      "source": "u:c2f059a79d629aa71ec4aa85668ebbaac4fd23559869c71eb50455b95ec695fc",
+      "target": "g:582010",
+      "voted_up": true,
+      "hours": 7.0
+    },
+    {
+      "source": "u:72590009a224c6910b580e6c410846578be6906f0db21f301039be45a7cee8e9",
+      "target": "g:367520",
+      "voted_up": false,
+      "hours": 9.3
+    },
+    {
+      "source": "u:72590009a224c6910b580e6c410846578be6906f0db21f301039be45a7cee8e9",
+      "target": "g:2358720",
+      "voted_up": true,
+      "hours": 8.1
+    },
+    {
+      "source": "u:72590009a224c6910b580e6c410846578be6906f0db21f301039be45a7cee8e9",
+      "target": "g:582010",
+      "voted_up": true,
+      "hours": 297.2
+    },
+    {
+      "source": "u:72590009a224c6910b580e6c410846578be6906f0db21f301039be45a7cee8e9",
+      "target": "g:814380",
+      "voted_up": true,
+      "hours": 69.9
+    },
+    {
+      "source": "u:72590009a224c6910b580e6c410846578be6906f0db21f301039be45a7cee8e9",
+      "target": "g:292030",
+      "voted_up": true,
+      "hours": 65.2
+    },
+    {
+      "source": "u:72590009a224c6910b580e6c410846578be6906f0db21f301039be45a7cee8e9",
+      "target": "g:1245620",
+      "voted_up": true,
+      "hours": 321.2
+    },
+    {
+      "source": "u:72590009a224c6910b580e6c410846578be6906f0db21f301039be45a7cee8e9",
+      "target": "g:1623730",
+      "voted_up": false,
+      "hours": 46.8
+    },
+    {
+      "source": "u:b9c95054b3ecf2abbe6e99b6479278054b320d643ae9c66892b5c5722d9ed3c0",
+      "target": "g:1245620",
+      "voted_up": true,
+      "hours": 515.3
+    },
+    {
+      "source": "u:b9c95054b3ecf2abbe6e99b6479278054b320d643ae9c66892b5c5722d9ed3c0",
+      "target": "g:814380",
+      "voted_up": true,
+      "hours": 83.7
+    },
+    {
+      "source": "u:b9c95054b3ecf2abbe6e99b6479278054b320d643ae9c66892b5c5722d9ed3c0",
+      "target": "g:292030",
+      "voted_up": true,
+      "hours": 59.8
+    },
+    {
+      "source": "u:b9c95054b3ecf2abbe6e99b6479278054b320d643ae9c66892b5c5722d9ed3c0",
+      "target": "g:1091500",
+      "voted_up": true,
+      "hours": 118.8
+    },
+    {
+      "source": "u:b9c95054b3ecf2abbe6e99b6479278054b320d643ae9c66892b5c5722d9ed3c0",
+      "target": "g:2358720",
+      "voted_up": true,
+      "hours": 98.0
+    },
+    {
+      "source": "u:b9c95054b3ecf2abbe6e99b6479278054b320d643ae9c66892b5c5722d9ed3c0",
+      "target": "g:582010",
+      "voted_up": true,
+      "hours": 23.4
+    },
+    {
+      "source": "u:b9c95054b3ecf2abbe6e99b6479278054b320d643ae9c66892b5c5722d9ed3c0",
+      "target": "g:1086940",
+      "voted_up": true,
+      "hours": 468.2
+    },
+    {
+      "source": "u:a875ce4d8fa70ddc988616635be021adbe7c2a2b3ba940d0bc26aeb76197f9a0",
+      "target": "g:1716740",
+      "voted_up": true,
+      "hours": 41.4
+    },
+    {
+      "source": "u:a875ce4d8fa70ddc988616635be021adbe7c2a2b3ba940d0bc26aeb76197f9a0",
+      "target": "g:1623730",
+      "voted_up": false,
+      "hours": 9.6
+    },
+    {
+      "source": "u:a875ce4d8fa70ddc988616635be021adbe7c2a2b3ba940d0bc26aeb76197f9a0",
+      "target": "g:2054970",
+      "voted_up": false,
+      "hours": 28.0
+    },
+    {
+      "source": "u:a875ce4d8fa70ddc988616635be021adbe7c2a2b3ba940d0bc26aeb76197f9a0",
+      "target": "g:949230",
+      "voted_up": false,
+      "hours": 1.6
+    },
+    {
+      "source": "u:a875ce4d8fa70ddc988616635be021adbe7c2a2b3ba940d0bc26aeb76197f9a0",
+      "target": "g:730",
+      "voted_up": true,
+      "hours": 792.2
+    },
+    {
+      "source": "u:a875ce4d8fa70ddc988616635be021adbe7c2a2b3ba940d0bc26aeb76197f9a0",
+      "target": "g:2246340",
+      "voted_up": true,
+      "hours": 13.2
+    },
+    {
+      "source": "u:9d35e561a3ddfe1f88c18dda13d507db3b6f575ca6fd716d9804a3101a1e750e",
+      "target": "g:2054970",
+      "voted_up": true,
+      "hours": 8.7
+    },
+    {
+      "source": "u:9d35e561a3ddfe1f88c18dda13d507db3b6f575ca6fd716d9804a3101a1e750e",
+      "target": "g:292030",
+      "voted_up": true,
+      "hours": 9.5
+    },
+    {
+      "source": "u:9d35e561a3ddfe1f88c18dda13d507db3b6f575ca6fd716d9804a3101a1e750e",
+      "target": "g:1468810",
+      "voted_up": true,
+      "hours": 61.4
+    },
+    {
+      "source": "u:9d35e561a3ddfe1f88c18dda13d507db3b6f575ca6fd716d9804a3101a1e750e",
+      "target": "g:1245620",
+      "voted_up": false,
+      "hours": 5.2
+    },
+    {
+      "source": "u:9d35e561a3ddfe1f88c18dda13d507db3b6f575ca6fd716d9804a3101a1e750e",
+      "target": "g:1085660",
+      "voted_up": false,
+      "hours": 5.2
+    },
+    {
+      "source": "u:9d35e561a3ddfe1f88c18dda13d507db3b6f575ca6fd716d9804a3101a1e750e",
+      "target": "g:1091500",
+      "voted_up": true,
+      "hours": 65.2
+    },
+    {
+      "source": "u:48ba1f186bdd46e7275ca8787da8c05cf6062859d5819b5073a3c3156a7d644a",
+      "target": "g:1245620",
+      "voted_up": true,
+      "hours": 613.6
+    },
+    {
+      "source": "u:48ba1f186bdd46e7275ca8787da8c05cf6062859d5819b5073a3c3156a7d644a",
+      "target": "g:292030",
+      "voted_up": true,
+      "hours": 157.4
+    },
+    {
+      "source": "u:48ba1f186bdd46e7275ca8787da8c05cf6062859d5819b5073a3c3156a7d644a",
+      "target": "g:367520",
+      "voted_up": true,
+      "hours": 303.1
+    },
+    {
+      "source": "u:48ba1f186bdd46e7275ca8787da8c05cf6062859d5819b5073a3c3156a7d644a",
+      "target": "g:553850",
+      "voted_up": false,
+      "hours": 1380.3
+    },
+    {
+      "source": "u:48ba1f186bdd46e7275ca8787da8c05cf6062859d5819b5073a3c3156a7d644a",
+      "target": "g:1142710",
+      "voted_up": false,
+      "hours": 1925.3
+    },
+    {
+      "source": "u:48ba1f186bdd46e7275ca8787da8c05cf6062859d5819b5073a3c3156a7d644a",
+      "target": "g:1517290",
+      "voted_up": false,
+      "hours": 441.6
+    },
+    {
+      "source": "u:344ec939e6403c319165b0aa2e4b6c395809f0145047bd0abccfde26e08076c6",
+      "target": "g:1174180",
+      "voted_up": true,
+      "hours": 39.4
+    },
+    {
+      "source": "u:344ec939e6403c319165b0aa2e4b6c395809f0145047bd0abccfde26e08076c6",
+      "target": "g:2358720",
+      "voted_up": false,
+      "hours": 17.1
+    },
+    {
+      "source": "u:344ec939e6403c319165b0aa2e4b6c395809f0145047bd0abccfde26e08076c6",
+      "target": "g:292030",
+      "voted_up": true,
+      "hours": 116.9
+    },
+    {
+      "source": "u:344ec939e6403c319165b0aa2e4b6c395809f0145047bd0abccfde26e08076c6",
+      "target": "g:1716740",
+      "voted_up": true,
+      "hours": 110.5
+    },
+    {
+      "source": "u:344ec939e6403c319165b0aa2e4b6c395809f0145047bd0abccfde26e08076c6",
+      "target": "g:1091500",
+      "voted_up": true,
+      "hours": 124.4
+    },
+    {
+      "source": "u:344ec939e6403c319165b0aa2e4b6c395809f0145047bd0abccfde26e08076c6",
+      "target": "g:2054970",
+      "voted_up": true,
+      "hours": 83.2
+    },
+    {
+      "source": "u:cb3ae9e103608298bdadf4ab8c9ce434052bd3a9d7a0c6313ea0fba276da826b",
+      "target": "g:1086940",
+      "voted_up": true,
+      "hours": 239.1
+    },
+    {
+      "source": "u:cb3ae9e103608298bdadf4ab8c9ce434052bd3a9d7a0c6313ea0fba276da826b",
+      "target": "g:1142710",
+      "voted_up": true,
+      "hours": 303.9
+    },
+    {
+      "source": "u:cb3ae9e103608298bdadf4ab8c9ce434052bd3a9d7a0c6313ea0fba276da826b",
+      "target": "g:553850",
+      "voted_up": true,
+      "hours": 99.1
+    },
+    {
+      "source": "u:cb3ae9e103608298bdadf4ab8c9ce434052bd3a9d7a0c6313ea0fba276da826b",
+      "target": "g:2358720",
+      "voted_up": true,
+      "hours": 45.5
+    },
+    {
+      "source": "u:cb3ae9e103608298bdadf4ab8c9ce434052bd3a9d7a0c6313ea0fba276da826b",
+      "target": "g:1245620",
+      "voted_up": true,
+      "hours": 151.2
+    },
+    {
+      "source": "u:cb3ae9e103608298bdadf4ab8c9ce434052bd3a9d7a0c6313ea0fba276da826b",
+      "target": "g:1091500",
+      "voted_up": true,
+      "hours": 132.6
+    },
+    {
+      "source": "u:da812c8a9b2f50b73e2be0905de836bb0fd6f1f5801ffd4c9bc5dee3011e3b65",
+      "target": "g:292030",
+      "voted_up": false,
+      "hours": 21.0
+    },
+    {
+      "source": "u:da812c8a9b2f50b73e2be0905de836bb0fd6f1f5801ffd4c9bc5dee3011e3b65",
+      "target": "g:814380",
+      "voted_up": true,
+      "hours": 97.6
+    },
+    {
+      "source": "u:da812c8a9b2f50b73e2be0905de836bb0fd6f1f5801ffd4c9bc5dee3011e3b65",
+      "target": "g:582010",
+      "voted_up": false,
+      "hours": 15.6
+    },
+    {
+      "source": "u:da812c8a9b2f50b73e2be0905de836bb0fd6f1f5801ffd4c9bc5dee3011e3b65",
+      "target": "g:1245620",
+      "voted_up": false,
+      "hours": 10.7
+    },
+    {
+      "source": "u:da812c8a9b2f50b73e2be0905de836bb0fd6f1f5801ffd4c9bc5dee3011e3b65",
+      "target": "g:730",
+      "voted_up": true,
+      "hours": 24.5
+    },
+    {
+      "source": "u:da812c8a9b2f50b73e2be0905de836bb0fd6f1f5801ffd4c9bc5dee3011e3b65",
+      "target": "g:2054970",
+      "voted_up": false,
+      "hours": 0.2
+    },
+    {
+      "source": "u:cba04a0705781692f48256c1a30c21088091b5e1b88c0bfd0b67a40718148354",
+      "target": "g:2246340",
+      "voted_up": true,
+      "hours": 65.1
+    },
+    {
+      "source": "u:cba04a0705781692f48256c1a30c21088091b5e1b88c0bfd0b67a40718148354",
+      "target": "g:2358720",
+      "voted_up": false,
+      "hours": 5.4
+    },
+    {
+      "source": "u:cba04a0705781692f48256c1a30c21088091b5e1b88c0bfd0b67a40718148354",
+      "target": "g:1174180",
+      "voted_up": true,
+      "hours": 5.0
+    },
+    {
+      "source": "u:cba04a0705781692f48256c1a30c21088091b5e1b88c0bfd0b67a40718148354",
+      "target": "g:275850",
+      "voted_up": true,
+      "hours": 5.6
+    },
+    {
+      "source": "u:cba04a0705781692f48256c1a30c21088091b5e1b88c0bfd0b67a40718148354",
+      "target": "g:292030",
+      "voted_up": true,
+      "hours": 3.5
+    },
+    {
+      "source": "u:cba04a0705781692f48256c1a30c21088091b5e1b88c0bfd0b67a40718148354",
+      "target": "g:582010",
+      "voted_up": true,
+      "hours": 10.9
+    },
+    {
+      "source": "u:2dc90bf3d1ce97fcf706b1c28ccd2e452612d78680a059f9dc8113056869dc07",
+      "target": "g:2358720",
+      "voted_up": true,
+      "hours": 41.3
+    },
+    {
+      "source": "u:2dc90bf3d1ce97fcf706b1c28ccd2e452612d78680a059f9dc8113056869dc07",
+      "target": "g:1091500",
+      "voted_up": true,
+      "hours": 40.3
+    },
+    {
+      "source": "u:2dc90bf3d1ce97fcf706b1c28ccd2e452612d78680a059f9dc8113056869dc07",
+      "target": "g:553850",
+      "voted_up": true,
+      "hours": 51.6
+    },
+    {
+      "source": "u:2dc90bf3d1ce97fcf706b1c28ccd2e452612d78680a059f9dc8113056869dc07",
+      "target": "g:1517290",
+      "voted_up": true,
+      "hours": 267.9
+    },
+    {
+      "source": "u:2dc90bf3d1ce97fcf706b1c28ccd2e452612d78680a059f9dc8113056869dc07",
+      "target": "g:1245620",
+      "voted_up": false,
+      "hours": 17.9
+    },
+    {
+      "source": "u:2dc90bf3d1ce97fcf706b1c28ccd2e452612d78680a059f9dc8113056869dc07",
+      "target": "g:814380",
+      "voted_up": true,
+      "hours": 79.4
+    },
+    {
+      "source": "u:1965b1bc802787fcbbe07d7d00db34f207e8c1deb95589e70b62f7f985b52666",
+      "target": "g:1086940",
+      "voted_up": false,
+      "hours": 15.2
+    },
+    {
+      "source": "u:1965b1bc802787fcbbe07d7d00db34f207e8c1deb95589e70b62f7f985b52666",
+      "target": "g:582010",
+      "voted_up": false,
+      "hours": 3.3
+    },
+    {
+      "source": "u:1965b1bc802787fcbbe07d7d00db34f207e8c1deb95589e70b62f7f985b52666",
+      "target": "g:292030",
+      "voted_up": false,
+      "hours": 3.2
+    },
+    {
+      "source": "u:1965b1bc802787fcbbe07d7d00db34f207e8c1deb95589e70b62f7f985b52666",
+      "target": "g:275850",
+      "voted_up": false,
+      "hours": 15.6
+    },
+    {
+      "source": "u:1965b1bc802787fcbbe07d7d00db34f207e8c1deb95589e70b62f7f985b52666",
+      "target": "g:1245620",
+      "voted_up": false,
+      "hours": 321.6
+    },
+    {
+      "source": "u:1965b1bc802787fcbbe07d7d00db34f207e8c1deb95589e70b62f7f985b52666",
+      "target": "g:2054970",
+      "voted_up": false,
+      "hours": 6.3
+    },
+    {
+      "source": "u:bdfd572b38c3cd3e6a2056cb69ccce71aa1d3148174028d0041ee313dd78456e",
+      "target": "g:1091500",
+      "voted_up": true,
+      "hours": 71.5
+    },
+    {
+      "source": "u:bdfd572b38c3cd3e6a2056cb69ccce71aa1d3148174028d0041ee313dd78456e",
+      "target": "g:367520",
+      "voted_up": false,
+      "hours": 2.0
+    },
+    {
+      "source": "u:bdfd572b38c3cd3e6a2056cb69ccce71aa1d3148174028d0041ee313dd78456e",
+      "target": "g:1245620",
+      "voted_up": true,
+      "hours": 179.2
+    },
+    {
+      "source": "u:bdfd572b38c3cd3e6a2056cb69ccce71aa1d3148174028d0041ee313dd78456e",
+      "target": "g:582010",
+      "voted_up": true,
+      "hours": 24.7
+    },
+    {
+      "source": "u:bdfd572b38c3cd3e6a2056cb69ccce71aa1d3148174028d0041ee313dd78456e",
+      "target": "g:275850",
+      "voted_up": true,
+      "hours": 17.1
+    },
+    {
+      "source": "u:bdfd572b38c3cd3e6a2056cb69ccce71aa1d3148174028d0041ee313dd78456e",
+      "target": "g:1517290",
+      "voted_up": false,
+      "hours": 94.3
+    },
+    {
+      "source": "u:4043d677a3bd5018c516ee4c78d77d987ecffbbca95944d8a3a19d4bed9848f3",
+      "target": "g:1091500",
+      "voted_up": true,
+      "hours": 116.8
+    },
+    {
+      "source": "u:4043d677a3bd5018c516ee4c78d77d987ecffbbca95944d8a3a19d4bed9848f3",
+      "target": "g:1716740",
+      "voted_up": false,
+      "hours": 53.1
+    },
+    {
+      "source": "u:4043d677a3bd5018c516ee4c78d77d987ecffbbca95944d8a3a19d4bed9848f3",
+      "target": "g:1174180",
+      "voted_up": false,
+      "hours": 2.0
+    },
+    {
+      "source": "u:4043d677a3bd5018c516ee4c78d77d987ecffbbca95944d8a3a19d4bed9848f3",
+      "target": "g:292030",
+      "voted_up": true,
+      "hours": 195.0
+    },
+    {
+      "source": "u:4043d677a3bd5018c516ee4c78d77d987ecffbbca95944d8a3a19d4bed9848f3",
+      "target": "g:275850",
+      "voted_up": true,
+      "hours": 340.9
+    },
+    {
+      "source": "u:4043d677a3bd5018c516ee4c78d77d987ecffbbca95944d8a3a19d4bed9848f3",
+      "target": "g:367520",
+      "voted_up": true,
+      "hours": 43.1
+    },
+    {
+      "source": "u:b5713bf6efa52f960e7a8fa6b0b0e6164d8259a169cb82d70dadd9ab6e6f764f",
+      "target": "g:1623730",
+      "voted_up": true,
+      "hours": 192.9
+    },
+    {
+      "source": "u:b5713bf6efa52f960e7a8fa6b0b0e6164d8259a169cb82d70dadd9ab6e6f764f",
+      "target": "g:814380",
+      "voted_up": true,
+      "hours": 15.7
+    },
+    {
+      "source": "u:b5713bf6efa52f960e7a8fa6b0b0e6164d8259a169cb82d70dadd9ab6e6f764f",
+      "target": "g:582010",
+      "voted_up": true,
+      "hours": 23.9
+    },
+    {
+      "source": "u:b5713bf6efa52f960e7a8fa6b0b0e6164d8259a169cb82d70dadd9ab6e6f764f",
+      "target": "g:2246340",
+      "voted_up": true,
+      "hours": 381.1
+    },
+    {
+      "source": "u:b5713bf6efa52f960e7a8fa6b0b0e6164d8259a169cb82d70dadd9ab6e6f764f",
+      "target": "g:367520",
+      "voted_up": true,
+      "hours": 14.1
+    },
+    {
+      "source": "u:b5713bf6efa52f960e7a8fa6b0b0e6164d8259a169cb82d70dadd9ab6e6f764f",
+      "target": "g:1245620",
+      "voted_up": true,
+      "hours": 88.6
+    },
+    {
+      "source": "u:e9ef50a3dc565e522268de52830caf35d997e753258ef4a1bc053664c193559a",
+      "target": "g:2246340",
+      "voted_up": false,
+      "hours": 19.2
+    },
+    {
+      "source": "u:e9ef50a3dc565e522268de52830caf35d997e753258ef4a1bc053664c193559a",
+      "target": "g:413150",
+      "voted_up": true,
+      "hours": 117.6
+    },
+    {
+      "source": "u:e9ef50a3dc565e522268de52830caf35d997e753258ef4a1bc053664c193559a",
+      "target": "g:1245620",
+      "voted_up": true,
+      "hours": 380.9
+    },
+    {
+      "source": "u:e9ef50a3dc565e522268de52830caf35d997e753258ef4a1bc053664c193559a",
+      "target": "g:814380",
+      "voted_up": true,
+      "hours": 1.5
+    },
+    {
+      "source": "u:e9ef50a3dc565e522268de52830caf35d997e753258ef4a1bc053664c193559a",
+      "target": "g:1091500",
+      "voted_up": true,
+      "hours": 233.9
+    },
+    {
+      "source": "u:e9ef50a3dc565e522268de52830caf35d997e753258ef4a1bc053664c193559a",
+      "target": "g:582010",
+      "voted_up": true,
+      "hours": 509.1
+    },
+    {
+      "source": "u:e6a3d8fa0a9bb71d8730c0bf59b9714734daf0c7ea32c70ea65d934a61789933",
+      "target": "g:1091500",
+      "voted_up": true,
+      "hours": 249.0
+    },
+    {
+      "source": "u:e6a3d8fa0a9bb71d8730c0bf59b9714734daf0c7ea32c70ea65d934a61789933",
+      "target": "g:1086940",
+      "voted_up": true,
+      "hours": 155.1
+    },
+    {
+      "source": "u:e6a3d8fa0a9bb71d8730c0bf59b9714734daf0c7ea32c70ea65d934a61789933",
+      "target": "g:1174180",
+      "voted_up": true,
+      "hours": 228.1
+    },
+    {
+      "source": "u:e6a3d8fa0a9bb71d8730c0bf59b9714734daf0c7ea32c70ea65d934a61789933",
+      "target": "g:1716740",
+      "voted_up": false,
+      "hours": 139.3
+    },
+    {
+      "source": "u:e6a3d8fa0a9bb71d8730c0bf59b9714734daf0c7ea32c70ea65d934a61789933",
+      "target": "g:1245620",
+      "voted_up": true,
+      "hours": 361.9
+    },
+    {
+      "source": "u:e6a3d8fa0a9bb71d8730c0bf59b9714734daf0c7ea32c70ea65d934a61789933",
+      "target": "g:2358720",
+      "voted_up": true,
+      "hours": 102.1
+    }
+  ],
+  "total_bipartite_nodes": 14638
+}

@@ -1,0 +1,14 @@
+/home/uniproton/lab5/build_qemu_1000hz/CMakeFiles/miniEuler.elf.dir
+/home/uniproton/lab5/build_qemu_1000hz/CMakeFiles/edit_cache.dir
+/home/uniproton/lab5/build_qemu_1000hz/CMakeFiles/rebuild_cache.dir
+/home/uniproton/lab5/build_qemu_1000hz/bsp/CMakeFiles/bsp.dir
+/home/uniproton/lab5/build_qemu_1000hz/bsp/CMakeFiles/edit_cache.dir
+/home/uniproton/lab5/build_qemu_1000hz/bsp/CMakeFiles/rebuild_cache.dir
+/home/uniproton/lab5/build_qemu_1000hz/kernel/CMakeFiles/edit_cache.dir
+/home/uniproton/lab5/build_qemu_1000hz/kernel/CMakeFiles/rebuild_cache.dir
+/home/uniproton/lab5/build_qemu_1000hz/kernel/tick/CMakeFiles/tick.dir
+/home/uniproton/lab5/build_qemu_1000hz/kernel/tick/CMakeFiles/edit_cache.dir
+/home/uniproton/lab5/build_qemu_1000hz/kernel/tick/CMakeFiles/rebuild_cache.dir
+/home/uniproton/lab5/build_qemu_1000hz/kernel/hwi/CMakeFiles/hwi.dir
+/home/uniproton/lab5/build_qemu_1000hz/kernel/hwi/CMakeFiles/edit_cache.dir
+/home/uniproton/lab5/build_qemu_1000hz/kernel/hwi/CMakeFiles/rebuild_cache.dir

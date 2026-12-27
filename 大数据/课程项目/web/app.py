@@ -500,7 +500,7 @@ class AnalyticsStore:
             sign = 1.0 if pred_cls in (2, 3) else -1.0
             attributions.append({"feature": f"关键词: {tk.replace('en_', '')}", "impact": round(sign * min(wv / 12.0, 0.45), 3)})
 
-        top3_sim = self.hybrid_rrf_search(clean_txt, language=language, top_k=3)
+        top3_sim = self.hybrid_rrf_search(clean_txt, language=language, top_k=3) if pred_cls == 3 else []
         elapsed_ms = round((time.perf_counter() - t0) * 1000.0, 2)
 
         class_labels = {

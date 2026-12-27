@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><style>
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", Arial, sans-serif;
+  background: #F4F7FB;
+  color: #0F172A;
+  -webkit-font-smoothing: antialiased;
+  font-variant-numeric: tabular-nums;
+}
+.canvas {
+  width: 100%;
+  height: 100%;
+  padding: 22px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  border-bottom: 2px solid #E2E8F0;
+  padding-bottom: 10px;
+}
+.title-wrap h1 {
+  font-size: 24px;
+  font-weight: 800;
+  color: #0F172A;
+  letter-spacing: -0.3px;
+}
+.title-wrap .sub {
+  margin-top: 4px;
+  font-size: 13px;
+  color: #475569;
+}
+.badge {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.badge-blue { background: #DBEAFE; color: #1D4ED8; border: 1px solid #93C5FD; }
+.badge-green { background: #D1FAE5; color: #065F46; border: 1px solid #6EE7B7; }
+.badge-red { background: #FFE4E6; color: #BE123C; border: 1px solid #FDA4AF; }
+.badge-amber { background: #FEF3C7; color: #B45309; border: 1px solid #FCD34D; }
+.badge-purple { background: #EDE9FE; color: #6D28D9; border: 1px solid #C4B5FD; }
+.card {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  padding: 16px 18px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+.card-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #1E293B;
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.row { display: flex; gap: 16px; flex: 1; min-height: 0; }
+.col { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.footer-note {
+  background: #EFF6FF;
+  border-left: 4px solid #2563EB;
+  border-radius: 6px;
+  padding: 10px 14px;
+  font-size: 13px;
+  color: #1E3A8A;
+  line-height: 1.5;
+}
+
+body { width: 1480px; height: 760px; overflow: hidden; }
+.kpi-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.kpi-box { background:#FFFFFF; border:1px solid #E2E8F0; border-top:3.5px solid #2563EB; border-radius:10px; padding:10px 14px; }
+.kpi-box .lbl { font-size:11.5px; color:#64748B; font-weight:700; }
+.kpi-box .val { font-size:21px; font-weight:800; color:#0F172A; margin-top:2px; }
+.kpi-box .sub { font-size:11px; color:#475569; margin-top:2px; }
+table.al { width: 100%; border-collapse: collapse; font-size: 12px; }
+table.al th { background: #F1F5F9; padding: 8px 8px; border-bottom: 2px solid #CBD5E1; color: #334155; font-size: 11.5px; }
+table.al td { padding: 7.5px 8px; border-bottom: 1px solid #E2E8F0; }
+</style></head><body>
+<div class="canvas">
+  <div class="header">
+    <div class="title-wrap">
+      <h1>S4.3 Structured Streaming Event-Time + Watermark (2h) 双层差评与留存危机预警实测</h1>
+      <div class="sub">按真实 timestamp_created 按序回放 | 6h 滑动窗口（1h 步长）精确区分“短时刷屏轰炸 (Alarm A)”与“核心玩家留存危机 (Alarm B)”</div>
+    </div>
+    <div><span class="badge badge-red">实测触发 80 次 6h 高危窗口 · 峰值 204 条硬核差评 (95.0%)</span></div>
+  </div>
+  <div class="kpi-strip">
+    <div class="kpi-box" style="border-top-color:#E11D48;">
+      <div class="lbl">流式 6h 滑窗总触发告警</div>
+      <div class="val">80 次</div>
+      <div class="sub">覆盖 6 款重点受冲击游戏</div>
+    </div>
+    <div class="kpi-box" style="border-top-color:#F59E0B;">
+      <div class="lbl">分级构成：Alarm B vs Alarm A</div>
+      <div class="val">B:80 / A:0</div>
+      <div class="sub">高时长 30h+ 老玩家集中流失占主导</div>
+    </div>
+    <div class="kpi-box" style="border-top-color:#7C3AED;">
+      <div class="lbl">单 6h 窗口最高硬核差评爆发</div>
+      <div class="val">204 条 (30h+)</div>
+      <div class="sub">绝地潜兵 2 · 2026-11-11</div>
+    </div>
+    <div class="kpi-box" style="border-top-color:#0D9488;">
+      <div class="lbl">峰值窗口差评密度</div>
+      <div class="val">95.0%</div>
+      <div class="sub">共 220 条评论 / short_ratio=0.0%</div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="card" style="flex:0.88; display:flex; flex-direction:column; justify-content:space-between;">
+      <div>
+        <div class="card-title"><span>图 4G｜涉警游戏 6h 滑窗触发频次与峰值强度</span><span class="badge badge-red">Event-Time</span></div>
+        <svg viewBox="0 0 610 290" width="100%" height="290"><text x="148" y="33" text-anchor="end" font-size="12" font-weight="700" fill="#1E293B">绝地潜兵 2</text><rect x="158" y="18" width="200.0" height="21" rx="4" fill="#E11D48"/><text x="366.0" y="33" font-size="11.5" font-weight="800" fill="#881337">40 次 · 峰值 204 硬核 (100.0%)</text><text x="148" y="71" text-anchor="end" font-size="12" font-weight="700" fill="#1E293B">怪物猎人：荒野</text><rect x="158" y="56" width="125.0" height="21" rx="4" fill="#E11D48"/><text x="291.0" y="71" font-size="11.5" font-weight="800" fill="#881337">25 次 · 峰值 21 硬核 (76.9%)</text><text x="148" y="109" text-anchor="end" font-size="12" font-weight="700" fill="#1E293B">PUBG: 绝地求生</text><rect x="158" y="94" width="50.0" height="21" rx="4" fill="#E11D48"/><text x="216.0" y="109" font-size="11.5" font-weight="800" fill="#881337">10 次 · 峰值 23 硬核 (64.3%)</text><text x="148" y="147" text-anchor="end" font-size="12" font-weight="700" fill="#1E293B">CS2</text><rect x="158" y="132" width="14.0" height="21" rx="4" fill="#E11D48"/><text x="180.0" y="147" font-size="11.5" font-weight="800" fill="#881337">2 次 · 峰值 9 硬核 (60.0%)</text><text x="148" y="185" text-anchor="end" font-size="12" font-weight="700" fill="#1E293B">全战：战锤 3</text><rect x="158" y="170" width="14.0" height="21" rx="4" fill="#E11D48"/><text x="180.0" y="185" font-size="11.5" font-weight="800" fill="#881337">2 次 · 峰值 6 硬核 (60.0%)</text><text x="148" y="223" text-anchor="end" font-size="12" font-weight="700" fill="#1E293B">龙之信条 2</text><rect x="158" y="208" width="14.0" height="21" rx="4" fill="#E11D48"/><text x="180.0" y="223" font-size="11.5" font-weight="800" fill="#881337">1 次 · 峰值 5 硬核 (57.1%)</text></svg>
+      </div>
+      <div class="footer-note" style="background:#FFF1F2;border-left-color:#E11D48;color:#881337;font-size:11.8px;">
+        <b>双层触发阈值引擎 (Spark 2.4.4 Structured Streaming)：</b><br/>
+        • <b>Alarm A (差评轰炸)</b>：<code>volume≥10</code> 且 <code>neg_rate≥55%</code> 且 <code>&lt;2h短评占比≥45%</code>（识别恶意跟风刷差评）。<br/>
+        • <b>Alarm B (留存危机)</b>：<code>volume≥10</code> 且 <code>neg_rate≥55%</code> 且 <code>30h+硬核差评≥5条</code>（识别核心老玩家真正集体弃坑，需 P0 热修）。
+      </div>
+    </div>
+    <div class="card" style="flex:1.18; display:flex; flex-direction:column; justify-content:space-between;">
+      <div>
+        <div class="card-title"><span>表 4H｜高危 6h Event-Time 滑动窗口预警 Top-12 实测记录</span><span class="badge badge-blue">输出表 realtime_bombing_alerts</span></div>
+        <table class="al">
+          <thead><tr><th>窗口起点 (UTC+8)</th><th>游戏名称</th><th>告警分级</th><th style="text-align:right;">6h总量</th><th style="text-align:right;">30h+硬核差评</th><th style="text-align:right;">窗内差评率</th></tr></thead>
+          <tbody><tr><td style='font-family:Consolas,monospace;font-size:11.5px;color:#334155;'>2026-11-11 16:00</td><td style='font-weight:700;color:#0F172A;'>绝地潜兵 2</td><td><span style='background:#FFE4E6;color:#BE123C;padding:2px 7px;border-radius:999px;font-size:10.5px;font-weight:700;white-space:nowrap;'>ALARM B 留存危机</span></td><td style='text-align:right;'>220 条</td><td style='text-align:right;font-weight:800;color:#BE123C;'>204 条</td><td style='text-align:right;font-weight:800;color:#0F172A;'>95.0%</td></tr><tr><td style='font-family:Consolas,monospace;font-size:11.5px;color:#334155;'>2026-11-12 16:00</td><td style='font-weight:700;color:#0F172A;'>绝地潜兵 2</td><td><span style='background:#FFE4E6;color:#BE123C;padding:2px 7px;border-radius:999px;font-size:10.5px;font-weight:700;white-space:nowrap;'>ALARM B 留存危机</span></td><td style='text-align:right;'>133 条</td><td style='text-align:right;font-weight:800;color:#BE123C;'>118 条</td><td style='text-align:right;font-weight:800;color:#0F172A;'>90.2%</td></tr><tr><td style='font-family:Consolas,monospace;font-size:11.5px;color:#334155;'>2026-11-13 16:00</td><td style='font-weight:700;color:#0F172A;'>绝地潜兵 2</td><td><span style='background:#FFE4E6;color:#BE123C;padding:2px 7px;border-radius:999px;font-size:10.5px;font-weight:700;white-space:nowrap;'>ALARM B 留存危机</span></td><td style='text-align:right;'>106 条</td><td style='text-align:right;font-weight:800;color:#BE123C;'>91 条</td><td style='text-align:right;font-weight:800;color:#0F172A;'>87.7%</td></tr><tr><td style='font-family:Consolas,monospace;font-size:11.5px;color:#334155;'>2026-10-21 12:00</td><td style='font-weight:700;color:#0F172A;'>绝地潜兵 2</td><td><span style='background:#FFE4E6;color:#BE123C;padding:2px 7px;border-radius:999px;font-size:10.5px;font-weight:700;white-space:nowrap;'>ALARM B 留存危机</span></td><td style='text-align:right;'>80 条</td><td style='text-align:right;font-weight:800;color:#BE123C;'>68 条</td><td style='text-align:right;font-weight:800;color:#0F172A;'>90.0%</td></tr><tr><td style='font-family:Consolas,monospace;font-size:11.5px;color:#334155;'>2026-11-15 16:00</td><td style='font-weight:700;color:#0F172A;'>绝地潜兵 2</td><td><span style='background:#FFE4E6;color:#BE123C;padding:2px 7px;border-radius:999px;font-size:10.5px;font-weight:700;white-space:nowrap;'>ALARM B 留存危机</span></td><td style='text-align:right;'>66 条</td><td style='text-align:right;font-weight:800;color:#BE123C;'>58 条</td><td style='text-align:right;font-weight:800;color:#0F172A;'>90.9%</td></tr><tr><td style='font-family:Consolas,monospace;font-size:11.5px;color:#334155;'>2026-10-22 12:00</td><td style='font-weight:700;color:#0F172A;'>绝地潜兵 2</td><td><span style='background:#FFE4E6;color:#BE123C;padding:2px 7px;border-radius:999px;font-size:10.5px;font-weight:700;white-space:nowrap;'>ALARM B 留存危机</span></td><td style='text-align:right;'>57 条</td><td style='text-align:right;font-weight:800;color:#BE123C;'>52 条</td><td style='text-align:right;font-weight:800;color:#0F172A;'>93.0%</td></tr><tr><td style='font-family:Consolas,monospace;font-size:11.5px;color:#334155;'>2026-11-14 16:00</td><td style='font-weight:700;color:#0F172A;'>绝地潜兵 2</td><td><span style='background:#FFE4E6;color:#BE123C;padding:2px 7px;border-radius:999px;font-size:10.5px;font-weight:700;white-space:nowrap;'>ALARM B 留存危机</span></td><td style='text-align:right;'>62 条</td><td style='text-align:right;font-weight:800;color:#BE123C;'>51 条</td><td style='text-align:right;font-weight:800;color:#0F172A;'>85.5%</td></tr><tr><td style='font-family:Consolas,monospace;font-size:11.5px;color:#334155;'>2026-11-10 16:00</td><td style='font-weight:700;color:#0F172A;'>绝地潜兵 2</td><td><span style='background:#FFE4E6;color:#BE123C;padding:2px 7px;border-radius:999px;font-size:10.5px;font-weight:700;white-space:nowrap;'>ALARM B 留存危机</span></td><td style='text-align:right;'>52 条</td><td style='text-align:right;font-weight:800;color:#BE123C;'>43 条</td><td style='text-align:right;font-weight:800;color:#0F172A;'>86.5%</td></tr><tr><td style='font-family:Consolas,monospace;font-size:11.5px;color:#334155;'>2026-11-20 16:00</td><td style='font-weight:700;color:#0F172A;'>绝地潜兵 2</td><td><span style='background:#FFE4E6;color:#BE123C;padding:2px 7px;border-radius:999px;font-size:10.5px;font-weight:700;white-space:nowrap;'>ALARM B 留存危机</span></td><td style='text-align:right;'>54 条</td><td style='text-align:right;font-weight:800;color:#BE123C;'>43 条</td><td style='text-align:right;font-weight:800;color:#0F172A;'>85.2%</td></tr><tr><td style='font-family:Consolas,monospace;font-size:11.5px;color:#334155;'>2026-11-04 16:00</td><td style='font-weight:700;color:#0F172A;'>绝地潜兵 2</td><td><span style='background:#FFE4E6;color:#BE123C;padding:2px 7px;border-radius:999px;font-size:10.5px;font-weight:700;white-space:nowrap;'>ALARM B 留存危机</span></td><td style='text-align:right;'>53 条</td><td style='text-align:right;font-weight:800;color:#BE123C;'>42 条</td><td style='text-align:right;font-weight:800;color:#0F172A;'>83.0%</td></tr><tr><td style='font-family:Consolas,monospace;font-size:11.5px;color:#334155;'>2026-11-09 16:00</td><td style='font-weight:700;color:#0F172A;'>绝地潜兵 2</td><td><span style='background:#FFE4E6;color:#BE123C;padding:2px 7px;border-radius:999px;font-size:10.5px;font-weight:700;white-space:nowrap;'>ALARM B 留存危机</span></td><td style='text-align:right;'>55 条</td><td style='text-align:right;font-weight:800;color:#BE123C;'>41 条</td><td style='text-align:right;font-weight:800;color:#0F172A;'>78.2%</td></tr><tr><td style='font-family:Consolas,monospace;font-size:11.5px;color:#334155;'>2026-10-23 12:00</td><td style='font-weight:700;color:#0F172A;'>绝地潜兵 2</td><td><span style='background:#FFE4E6;color:#BE123C;padding:2px 7px;border-radius:999px;font-size:10.5px;font-weight:700;white-space:nowrap;'>ALARM B 留存危机</span></td><td style='text-align:right;'>42 条</td><td style='text-align:right;font-weight:800;color:#BE123C;'>38 条</td><td style='text-align:right;font-weight:800;color:#0F172A;'>95.2%</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+</body></html>

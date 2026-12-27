@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><style>
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", Arial, sans-serif;
+  background: #F4F7FB;
+  color: #0F172A;
+  -webkit-font-smoothing: antialiased;
+  font-variant-numeric: tabular-nums;
+}
+.canvas {
+  width: 100%;
+  height: 100%;
+  padding: 22px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  border-bottom: 2px solid #E2E8F0;
+  padding-bottom: 10px;
+}
+.title-wrap h1 {
+  font-size: 24px;
+  font-weight: 800;
+  color: #0F172A;
+  letter-spacing: -0.3px;
+}
+.title-wrap .sub {
+  margin-top: 4px;
+  font-size: 13px;
+  color: #475569;
+}
+.badge {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.badge-blue { background: #DBEAFE; color: #1D4ED8; border: 1px solid #93C5FD; }
+.badge-green { background: #D1FAE5; color: #065F46; border: 1px solid #6EE7B7; }
+.badge-red { background: #FFE4E6; color: #BE123C; border: 1px solid #FDA4AF; }
+.badge-amber { background: #FEF3C7; color: #B45309; border: 1px solid #FCD34D; }
+.badge-purple { background: #EDE9FE; color: #6D28D9; border: 1px solid #C4B5FD; }
+.card {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  padding: 16px 18px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+.card-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #1E293B;
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.row { display: flex; gap: 16px; flex: 1; min-height: 0; }
+.col { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.footer-note {
+  background: #EFF6FF;
+  border-left: 4px solid #2563EB;
+  border-radius: 6px;
+  padding: 10px 14px;
+  font-size: 13px;
+  color: #1E3A8A;
+  line-height: 1.5;
+}
+
+body { width: 1480px; height: 760px; overflow: hidden; }
+table.ab { width: 100%; border-collapse: collapse; font-size: 12px; }
+table.ab th { background: #F1F5F9; padding: 8px 6px; border-bottom: 2px solid #CBD5E1; color: #334155; font-size: 11.5px; }
+table.ab td { padding: 10px 6px; border-bottom: 1px solid #E2E8F0; }
+</style></head><body>
+<div class="canvas">
+  <div class="header">
+    <div class="title-wrap">
+      <h1>S4.1 RTX 4060 跨范式多模型 5 组双重防泄露消融 &amp; 全量 36.8 万条贝叶斯脱水</h1>
+      <div class="sub">绝对零泄露评测：从训练池隔离 100 盲标 ID，全部模型在 86 条双人一致金标 (Human Gold) 与 6,936 弱测试集统一验证</div>
+    </div>
+    <div><span class="badge badge-green">TextCNN G5 纯文本金标 +8.31% vs LightGBM · 全量 GPU 回填 129.6s</span></div>
+  </div>
+  <div class="row">
+    <div class="card" style="flex:1.28; display:flex; flex-direction:column; justify-content:space-between;">
+      <div>
+        <div class="card-title"><span>表 4A｜6 大模型 × 5 组消融金标 Macro-F1 对标表</span><span style="font-size:11.5px;color:#1D4ED8;">蓝底 G3=线上无时长无投票真实态</span></div>
+        <table class="ab">
+          <thead><tr><th style="text-align:left;width:165px;">模型架构</th><th>G1 全特征基线</th><th>G2 剔除时长</th><th>G3 零泄露实时(含语区)</th><th>G4 零泄露(无语区)</th><th>G5 纯文本语义</th></tr></thead>
+          <tbody><tr><td style='font-weight:700;color:#0F172A;'>TextCNN-Fusion (CUDA)</td><td style='text-align:center;background:#FFFFFF;'><div style='font-size:13.5px;font-weight:800;color:#1D4ED8;'>88.64%</div><div style='font-size:10.5px;color:#64748B;'>Weak 92.2% · AUC 0.964</div></td><td style='text-align:center;background:#FFFFFF;'><div style='font-size:13.5px;font-weight:800;color:#1D4ED8;'>88.50%</div><div style='font-size:10.5px;color:#64748B;'>Weak 92.0% · AUC 0.963</div></td><td style='text-align:center;background:#EFF6FF;'><div style='font-size:13.5px;font-weight:800;color:#1D4ED8;'>78.77%</div><div style='font-size:10.5px;color:#64748B;'>Weak 83.1% · AUC 0.963</div></td><td style='text-align:center;background:#FFFFFF;'><div style='font-size:13.5px;font-weight:800;color:#1D4ED8;'>81.04%</div><div style='font-size:10.5px;color:#64748B;'>Weak 82.4% · AUC 0.961</div></td><td style='text-align:center;background:#FFFBEB;'><div style='font-size:13.5px;font-weight:800;color:#1D4ED8;'>78.87%</div><div style='font-size:10.5px;color:#64748B;'>Weak 69.1% · AUC 0.993</div></td></tr><tr><td style='font-weight:700;color:#0F172A;'>BiGRU-Att (CUDA)</td><td style='text-align:center;background:#FFFFFF;'><div style='font-size:13.5px;font-weight:800;color:#1D4ED8;'>87.57%</div><div style='font-size:10.5px;color:#64748B;'>Weak 91.7% · AUC 0.966</div></td><td style='text-align:center;color:#94A3B8;'>—</td><td style='text-align:center;background:#EFF6FF;'><div style='font-size:13.5px;font-weight:800;color:#1D4ED8;'>75.60%</div><div style='font-size:10.5px;color:#64748B;'>Weak 83.0% · AUC 0.964</div></td><td style='text-align:center;background:#FFFFFF;'><div style='font-size:13.5px;font-weight:800;color:#1D4ED8;'>75.62%</div><div style='font-size:10.5px;color:#64748B;'>Weak 83.0% · AUC 0.964</div></td><td style='text-align:center;background:#FFFBEB;'><div style='font-size:13.5px;font-weight:800;color:#1D4ED8;'>72.68%</div><div style='font-size:10.5px;color:#64748B;'>Weak 71.3% · AUC 0.997</div></td></tr><tr><td style='font-weight:700;color:#0F172A;'>Transformer (CUDA)</td><td style='text-align:center;background:#FFFFFF;'><div style='font-size:13.5px;font-weight:800;color:#1D4ED8;'>85.44%</div><div style='font-size:10.5px;color:#64748B;'>Weak 91.4% · AUC 0.970</div></td><td style='text-align:center;color:#94A3B8;'>—</td><td style='text-align:center;background:#EFF6FF;'><div style='font-size:13.5px;font-weight:800;color:#1D4ED8;'>79.08%</div><div style='font-size:10.5px;color:#64748B;'>Weak 82.4% · AUC 0.966</div></td><td style='text-align:center;color:#94A3B8;'>—</td><td style='text-align:center;color:#94A3B8;'>—</td></tr><tr><td style='font-weight:700;color:#0F172A;'>LightGBM</td><td style='text-align:center;background:#FFFFFF;'><div style='font-size:13.5px;font-weight:800;color:#1D4ED8;'>85.19%</div><div style='font-size:10.5px;color:#64748B;'>Weak 93.4% · AUC 0.990</div></td><td style='text-align:center;background:#FFFFFF;'><div style='font-size:13.5px;font-weight:800;color:#1D4ED8;'>84.12%</div><div style='font-size:10.5px;color:#64748B;'>Weak 92.6% · AUC 0.956</div></td><td style='text-align:center;background:#EFF6FF;'><div style='font-size:13.5px;font-weight:800;color:#1D4ED8;'>80.69%</div><div style='font-size:10.5px;color:#64748B;'>Weak 83.3% · AUC 0.933</div></td><td style='text-align:center;background:#FFFFFF;'><div style='font-size:13.5px;font-weight:800;color:#1D4ED8;'>80.60%</div><div style='font-size:10.5px;color:#64748B;'>Weak 83.5% · AUC 0.935</div></td><td style='text-align:center;background:#FFFBEB;'><div style='font-size:13.5px;font-weight:800;color:#1D4ED8;'>70.56%</div><div style='font-size:10.5px;color:#64748B;'>Weak 64.9% · AUC 0.991</div></td></tr><tr><td style='font-weight:700;color:#0F172A;'>Logistic Regression</td><td style='text-align:center;background:#FFFFFF;'><div style='font-size:13.5px;font-weight:800;color:#1D4ED8;'>88.50%</div><div style='font-size:10.5px;color:#64748B;'>Weak 92.8% · AUC 0.963</div></td><td style='text-align:center;color:#94A3B8;'>—</td><td style='text-align:center;background:#EFF6FF;'><div style='font-size:13.5px;font-weight:800;color:#1D4ED8;'>77.74%</div><div style='font-size:10.5px;color:#64748B;'>Weak 84.5% · AUC 0.962</div></td><td style='text-align:center;background:#FFFFFF;'><div style='font-size:13.5px;font-weight:800;color:#1D4ED8;'>78.89%</div><div style='font-size:10.5px;color:#64748B;'>Weak 84.5% · AUC 0.961</div></td><td style='text-align:center;background:#FFFBEB;'><div style='font-size:13.5px;font-weight:800;color:#1D4ED8;'>72.17%</div><div style='font-size:10.5px;color:#64748B;'>Weak 66.5% · AUC 0.990</div></td></tr><tr><td style='font-weight:700;color:#0F172A;'>Random Forest</td><td style='text-align:center;background:#FFFFFF;'><div style='font-size:13.5px;font-weight:800;color:#1D4ED8;'>86.37%</div><div style='font-size:10.5px;color:#64748B;'>Weak 91.6% · AUC 1.000</div></td><td style='text-align:center;color:#94A3B8;'>—</td><td style='text-align:center;background:#EFF6FF;'><div style='font-size:13.5px;font-weight:800;color:#1D4ED8;'>74.49%</div><div style='font-size:10.5px;color:#64748B;'>Weak 83.0% · AUC 0.988</div></td><td style='text-align:center;color:#94A3B8;'>—</td><td style='text-align:center;color:#94A3B8;'>—</td></tr></tbody>
+        </table>
+      </div>
+      <div class="footer-note" style="font-size:12px;">
+        <b>三大核心发现：</b>① <b>深度语义胜出（G5 纯文本）</b>：脱离任何结构化提示词，<code>TextCNN</code> 在 86 条金标上达 Macro-F1 <b>78.87% (AUC 0.9928)</b>，比 <code>LightGBM (70.56%)</code> 高 <b>+8.31%</b>；<code>BiGRU-Att</code> 在弱测试上最高 <b>71.32%</b>；② <b>线上真实态可靠（G3）</b>：屏蔽时长与点赞后，<code>LightGBM (80.69%)</code> / <code>Transformer (79.08%)</code> / <code>TextCNN (78.77%)</code> 二分类有效率识别仍达 <b>94%~95%</b>，单条推理 &lt;0.04ms。
+      </div>
+    </div>
+    <div class="card" style="flex:1.0; display:flex; flex-direction:column; justify-content:space-between;">
+      <div>
+        <div class="card-title">
+          <span>图 4B｜TextCNN(G3) 贝叶斯置信脱水幅度 Top-10</span>
+          <span style="font-size:11.5px;color:#475569;"><b style="color:#64748B;">● 原始好评</b> → <b style="color:#0D9488;">● 脱水评分</b></span>
+        </div>
+        <svg viewBox="0 0 590 440" width="100%" height="440"><line x1="165.0" y1="20" x2="165.0" y2="414" stroke="#E2E8F0" stroke-dasharray="3,3"/><text x="165.0" y="432" text-anchor="middle" font-size="11" fill="#64748B">0%</text><line x1="245.0" y1="20" x2="245.0" y2="414" stroke="#E2E8F0" stroke-dasharray="3,3"/><text x="245.0" y="432" text-anchor="middle" font-size="11" fill="#64748B">25%</text><line x1="325.0" y1="20" x2="325.0" y2="414" stroke="#E2E8F0" stroke-dasharray="3,3"/><text x="325.0" y="432" text-anchor="middle" font-size="11" fill="#64748B">50%</text><line x1="405.0" y1="20" x2="405.0" y2="414" stroke="#E2E8F0" stroke-dasharray="3,3"/><text x="405.0" y="432" text-anchor="middle" font-size="11" fill="#64748B">75%</text><line x1="485.0" y1="20" x2="485.0" y2="414" stroke="#E2E8F0" stroke-dasharray="3,3"/><text x="485.0" y="432" text-anchor="middle" font-size="11" fill="#64748B">100%</text><text x="155" y="46" text-anchor="end" font-size="12" font-weight="600" fill="#1E293B">Apex Legends</text><line x1="320.2" y1="42" x2="400.1" y2="42" stroke="#E11D48" stroke-width="3"/><circle cx="400.1" cy="42" r="5.5" fill="#64748B"/><circle cx="320.2" cy="42" r="6" fill="#0D9488"/><text x="502" y="46" font-size="11.5" font-weight="800" fill="#BE123C">-25.0%</text><text x="155" y="85" text-anchor="end" font-size="12" font-weight="600" fill="#1E293B">PUBG: BATTLEGROUNDS</text><line x1="300.1" y1="81" x2="369.7" y2="81" stroke="#E11D48" stroke-width="3"/><circle cx="369.7" cy="81" r="5.5" fill="#64748B"/><circle cx="300.1" cy="81" r="6" fill="#0D9488"/><text x="502" y="85" font-size="11.5" font-weight="800" fill="#BE123C">-21.8%</text><text x="155" y="124" text-anchor="end" font-size="12" font-weight="600" fill="#1E293B">永劫无间</text><line x1="288.3" y1="120" x2="343.6" y2="120" stroke="#E11D48" stroke-width="3"/><circle cx="343.6" cy="120" r="5.5" fill="#64748B"/><circle cx="288.3" cy="120" r="6" fill="#0D9488"/><text x="502" y="124" font-size="11.5" font-weight="800" fill="#BE123C">-17.3%</text><text x="155" y="163" text-anchor="end" font-size="12" font-weight="600" fill="#1E293B">全战：战锤 3</text><line x1="339.4" y1="159" x2="388.8" y2="159" stroke="#E11D48" stroke-width="3"/><circle cx="388.8" cy="159" r="5.5" fill="#64748B"/><circle cx="339.4" cy="159" r="6" fill="#0D9488"/><text x="502" y="163" font-size="11.5" font-weight="800" fill="#BE123C">-15.4%</text><text x="155" y="202" text-anchor="end" font-size="12" font-weight="600" fill="#1E293B">Counter-Strike 2</text><line x1="372.4" y1="198" x2="421.3" y2="198" stroke="#E11D48" stroke-width="3"/><circle cx="421.3" cy="198" r="5.5" fill="#64748B"/><circle cx="372.4" cy="198" r="6" fill="#0D9488"/><text x="502" y="202" font-size="11.5" font-weight="800" fill="#BE123C">-15.3%</text><text x="155" y="241" text-anchor="end" font-size="12" font-weight="600" fill="#1E293B">Dota 2</text><line x1="395.5" y1="237" x2="442.4" y2="237" stroke="#E11D48" stroke-width="3"/><circle cx="442.4" cy="237" r="5.5" fill="#64748B"/><circle cx="395.5" cy="237" r="6" fill="#0D9488"/><text x="502" y="241" font-size="11.5" font-weight="800" fill="#BE123C">-14.7%</text><text x="155" y="280" text-anchor="end" font-size="12" font-weight="600" fill="#1E293B">绝地潜兵 2</text><line x1="246.5" y1="276" x2="291.3" y2="276" stroke="#E11D48" stroke-width="3"/><circle cx="291.3" cy="276" r="5.5" fill="#64748B"/><circle cx="246.5" cy="276" r="6" fill="#0D9488"/><text x="502" y="280" font-size="11.5" font-weight="800" fill="#BE123C">-14.0%</text><text x="155" y="319" text-anchor="end" font-size="12" font-weight="600" fill="#1E293B">Monster Hunter: World</text><line x1="416.3" y1="315" x2="444.1" y2="315" stroke="#E11D48" stroke-width="3"/><circle cx="444.1" cy="315" r="5.5" fill="#64748B"/><circle cx="416.3" cy="315" r="6" fill="#0D9488"/><text x="502" y="319" font-size="11.5" font-weight="800" fill="#BE123C">-8.7%</text><text x="155" y="358" text-anchor="end" font-size="12" font-weight="600" fill="#1E293B">鬼谷八荒</text><line x1="370.2" y1="354" x2="397.3" y2="354" stroke="#E11D48" stroke-width="3"/><circle cx="397.3" cy="354" r="5.5" fill="#64748B"/><circle cx="370.2" cy="354" r="6" fill="#0D9488"/><text x="502" y="358" font-size="11.5" font-weight="800" fill="#BE123C">-8.4%</text><text x="155" y="397" text-anchor="end" font-size="12" font-weight="600" fill="#1E293B">战地风云 2042</text><line x1="310.3" y1="393" x2="335.4" y2="393" stroke="#E11D48" stroke-width="3"/><circle cx="335.4" cy="393" r="5.5" fill="#64748B"/><circle cx="310.3" cy="393" r="6" fill="#0D9488"/><text x="502" y="397" font-size="11.5" font-weight="800" fill="#BE123C">-7.8%</text></svg>
+      </div>
+      <div class="footer-note" style="background:#FFF1F2;border-left-color:#E11D48;color:#881337;font-size:12px;">
+        <b>商业脱水揭示：</b>免费网游与外挂灾区水份最厚——《Apex Legends》原始 <b>73.46% → 脱水 48.50% (-25.0%)</b>，《PUBG》<b>63.97% → 42.22% (-21.8%)</b>，《绝地潜兵 2》<b>39.46% → 25.47%</b>；高口碑买断神作（《星露谷》98.4%→97.4%）几乎无水份。
+      </div>
+    </div>
+  </div>
+</div>
+</body></html>

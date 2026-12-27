@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><style>
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", Arial, sans-serif;
+  background: #F4F7FB;
+  color: #0F172A;
+  -webkit-font-smoothing: antialiased;
+  font-variant-numeric: tabular-nums;
+}
+.canvas {
+  width: 100%;
+  height: 100%;
+  padding: 22px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  border-bottom: 2px solid #E2E8F0;
+  padding-bottom: 10px;
+}
+.title-wrap h1 {
+  font-size: 24px;
+  font-weight: 800;
+  color: #0F172A;
+  letter-spacing: -0.3px;
+}
+.title-wrap .sub {
+  margin-top: 4px;
+  font-size: 13px;
+  color: #475569;
+}
+.badge {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.badge-blue { background: #DBEAFE; color: #1D4ED8; border: 1px solid #93C5FD; }
+.badge-green { background: #D1FAE5; color: #065F46; border: 1px solid #6EE7B7; }
+.badge-red { background: #FFE4E6; color: #BE123C; border: 1px solid #FDA4AF; }
+.badge-amber { background: #FEF3C7; color: #B45309; border: 1px solid #FCD34D; }
+.badge-purple { background: #EDE9FE; color: #6D28D9; border: 1px solid #C4B5FD; }
+.card {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  padding: 16px 18px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+.card-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #1E293B;
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.row { display: flex; gap: 16px; flex: 1; min-height: 0; }
+.col { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.footer-note {
+  background: #EFF6FF;
+  border-left: 4px solid #2563EB;
+  border-radius: 6px;
+  padding: 10px 14px;
+  font-size: 13px;
+  color: #1E3A8A;
+  line-height: 1.5;
+}
+
+body { width: 1440px; height: 770px; overflow: hidden; }
+.metric-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.mbox { background:#F8FAFC; border:1px solid #E2E8F0; border-radius:8px; padding:10px 12px; }
+.mbox .mv { font-size:20px; font-weight:800; color:#0F172A; }
+.mbox .ml { font-size:11.5px; color:#64748B; font-weight:700; }
+.case-list { list-style:none; font-size:12px; color:#334155; display:flex; flex-direction:column; gap:7px; }
+.case-list li { background:#FFFBEB; border-left:3px solid #D97706; padding:6px 10px; border-radius:4px; line-height:1.42; }
+</style></head><body>
+<div class="canvas">
+  <div class="header">
+    <div class="title-wrap">
+      <h1>P3 100 条 4 分类双人背靠背盲标 Cohen's Kappa 与分歧复核</h1>
+      <div class="sub">盲标进度：A 100/100 · B 100/100（严格分层抽样覆盖长时长差评/好评/短评/ASCII 四态）</div>
+    </div>
+    <div><span class="badge badge-green">4 分类 Cohen's κ = 0.8116（Landis &amp; Koch: Almost Perfect）</span></div>
+  </div>
+  <div class="row">
+    <div class="card" style="flex:1.08; display:flex; flex-direction:column; justify-content:space-between;">
+      <div class="card-title">
+        <span>图 3C｜4 分类双人盲标混淆矩阵（N = 100）</span>
+        <span class="badge badge-blue">一致率 86.0% · Po=0.86 / Pe=0.2569</span>
+      </div>
+      <div style="margin:auto 0;"><table style='border-collapse:separate;border-spacing:5px;margin:0 auto;'><tr><th></th><th colspan='4' style='text-align:center;color:#475569;font-size:12px;padding-bottom:6px;'>同学 B 独立盲标</th></tr><tr><th style='text-align:right;padding-right:8px;color:#475569;font-size:11.5px;'>A 标注 \ </th><th style='font-size:12px;color:#1E293B;padding:4px 6px;width:118px;text-align:center;'>0 玩梗/刷屏</th><th style='font-size:12px;color:#1E293B;padding:4px 6px;width:118px;text-align:center;'>1 云/浅层评</th><th style='font-size:12px;color:#1E293B;padding:4px 6px;width:118px;text-align:center;'>2 建设性好评</th><th style='font-size:12px;color:#1E293B;padding:4px 6px;width:118px;text-align:center;'>3 真爱痛点差评</th></tr><tr><th style='text-align:right;padding:4px 10px 4px 0;font-size:12px;color:#1E293B;white-space:nowrap;'>0 玩梗/刷屏</th><td style='background:rgba(37, 99, 235, 0.57);color:#0F172A;border:2px solid #1D4ED8;text-align:center;height:86px;border-radius:6px;'><div style='font-size:19px;font-weight:800;line-height:1.1;'>12</div><div style='font-size:10.5px;opacity:0.9;'>75.0%</div></td><td style='background:rgba(225, 29, 72, 0.15);color:#9F1239;border:1px solid #E2E8F0;text-align:center;height:86px;border-radius:6px;'><div style='font-size:19px;font-weight:800;line-height:1.1;'>1</div><div style='font-size:10.5px;opacity:0.9;'>6.2%</div></td><td style='background:rgba(225, 29, 72, 0.22);color:#9F1239;border:1px solid #E2E8F0;text-align:center;height:86px;border-radius:6px;'><div style='font-size:19px;font-weight:800;line-height:1.1;'>2</div><div style='font-size:10.5px;opacity:0.9;'>12.5%</div></td><td style='background:rgba(225, 29, 72, 0.15);color:#9F1239;border:1px solid #E2E8F0;text-align:center;height:86px;border-radius:6px;'><div style='font-size:19px;font-weight:800;line-height:1.1;'>1</div><div style='font-size:10.5px;opacity:0.9;'>6.2%</div></td></tr><tr><th style='text-align:right;padding:4px 10px 4px 0;font-size:12px;color:#1E293B;white-space:nowrap;'>1 云/浅层评</th><td style='background:rgba(225, 29, 72, 0.22);color:#9F1239;border:1px solid #E2E8F0;text-align:center;height:86px;border-radius:6px;'><div style='font-size:19px;font-weight:800;line-height:1.1;'>2</div><div style='font-size:10.5px;opacity:0.9;'>6.9%</div></td><td style='background:rgba(37, 99, 235, 0.94);color:#FFFFFF;border:2px solid #1D4ED8;text-align:center;height:86px;border-radius:6px;'><div style='font-size:19px;font-weight:800;line-height:1.1;'>25</div><div style='font-size:10.5px;opacity:0.9;'>86.2%</div></td><td style='background:#F8FAFC;color:#94A3B8;border:1px solid #E2E8F0;text-align:center;height:86px;border-radius:6px;'><div style='font-size:19px;font-weight:800;line-height:1.1;'>0</div><div style='font-size:10.5px;opacity:0.9;'>0.0%</div></td><td style='background:rgba(225, 29, 72, 0.22);color:#9F1239;border:1px solid #E2E8F0;text-align:center;height:86px;border-radius:6px;'><div style='font-size:19px;font-weight:800;line-height:1.1;'>2</div><div style='font-size:10.5px;opacity:0.9;'>6.9%</div></td></tr><tr><th style='text-align:right;padding:4px 10px 4px 0;font-size:12px;color:#1E293B;white-space:nowrap;'>2 建设性好评</th><td style='background:rgba(225, 29, 72, 0.29);color:#9F1239;border:1px solid #E2E8F0;text-align:center;height:86px;border-radius:6px;'><div style='font-size:19px;font-weight:800;line-height:1.1;'>3</div><div style='font-size:10.5px;opacity:0.9;'>10.3%</div></td><td style='background:#F8FAFC;color:#94A3B8;border:1px solid #E2E8F0;text-align:center;height:86px;border-radius:6px;'><div style='font-size:19px;font-weight:800;line-height:1.1;'>0</div><div style='font-size:10.5px;opacity:0.9;'>0.0%</div></td><td style='background:rgba(37, 99, 235, 0.94);color:#FFFFFF;border:2px solid #1D4ED8;text-align:center;height:86px;border-radius:6px;'><div style='font-size:19px;font-weight:800;line-height:1.1;'>25</div><div style='font-size:10.5px;opacity:0.9;'>86.2%</div></td><td style='background:rgba(225, 29, 72, 0.15);color:#9F1239;border:1px solid #E2E8F0;text-align:center;height:86px;border-radius:6px;'><div style='font-size:19px;font-weight:800;line-height:1.1;'>1</div><div style='font-size:10.5px;opacity:0.9;'>3.4%</div></td></tr><tr><th style='text-align:right;padding:4px 10px 4px 0;font-size:12px;color:#1E293B;white-space:nowrap;'>3 真爱痛点差评</th><td style='background:rgba(225, 29, 72, 0.22);color:#9F1239;border:1px solid #E2E8F0;text-align:center;height:86px;border-radius:6px;'><div style='font-size:19px;font-weight:800;line-height:1.1;'>2</div><div style='font-size:10.5px;opacity:0.9;'>7.7%</div></td><td style='background:#F8FAFC;color:#94A3B8;border:1px solid #E2E8F0;text-align:center;height:86px;border-radius:6px;'><div style='font-size:19px;font-weight:800;line-height:1.1;'>0</div><div style='font-size:10.5px;opacity:0.9;'>0.0%</div></td><td style='background:#F8FAFC;color:#94A3B8;border:1px solid #E2E8F0;text-align:center;height:86px;border-radius:6px;'><div style='font-size:19px;font-weight:800;line-height:1.1;'>0</div><div style='font-size:10.5px;opacity:0.9;'>0.0%</div></td><td style='background:rgba(37, 99, 235, 0.91);color:#FFFFFF;border:2px solid #1D4ED8;text-align:center;height:86px;border-radius:6px;'><div style='font-size:19px;font-weight:800;line-height:1.1;'>24</div><div style='font-size:10.5px;opacity:0.9;'>92.3%</div></td></tr></table></div>
+      <div class="footer-note" style="font-size:12px;">
+        <b>86 条双人一致样本直接沉淀为 Gold 测试集：</b>其中各类分布均衡（类 0: 12、类 1: 25、类 2: 25、类 3: 24），弱监督先验规则在这 86 条金标上准确率达 <b>4 分类 93.02% / 二分类 96.51%</b>。
+      </div>
+    </div>
+    <div class="col" style="flex:1.0; gap:14px;">
+      <div class="card">
+        <div class="card-title">
+          <span>图 3D｜二分类映射（{2,3}→1 高价值 vs {0,1}→0 噪声）</span>
+          <span class="badge badge-purple">κ = 0.7980 · 一致率 90.0%</span>
+        </div>
+        <table style='border-collapse:separate;border-spacing:5px;margin:0 auto;'><tr><th></th><th colspan='2' style='text-align:center;color:#475569;font-size:12px;padding-bottom:6px;'>同学 B 映射</th></tr><tr><th style='text-align:right;padding-right:8px;color:#475569;font-size:11.5px;'>A 映射 \ </th><th style='font-size:12px;color:#1E293B;padding:4px 6px;width:148px;text-align:center;'>0 噪声/低质 ({0,1})</th><th style='font-size:12px;color:#1E293B;padding:4px 6px;width:148px;text-align:center;'>1 高价值评测 ({2,3})</th></tr><tr><th style='text-align:right;padding:4px 10px 4px 0;font-size:12px;color:#1E293B;white-space:nowrap;'>0 噪声/低质 ({0,1})</th><td style='background:rgba(37, 99, 235, 0.80);color:#FFFFFF;border:2px solid #1D4ED8;text-align:center;height:78px;border-radius:6px;'><div style='font-size:19px;font-weight:800;line-height:1.1;'>40</div><div style='font-size:10.5px;opacity:0.9;'>88.9%</div></td><td style='background:rgba(225, 29, 72, 0.43);color:#9F1239;border:1px solid #E2E8F0;text-align:center;height:78px;border-radius:6px;'><div style='font-size:19px;font-weight:800;line-height:1.1;'>5</div><div style='font-size:10.5px;opacity:0.9;'>11.1%</div></td></tr><tr><th style='text-align:right;padding:4px 10px 4px 0;font-size:12px;color:#1E293B;white-space:nowrap;'>1 高价值评测 ({2,3})</th><td style='background:rgba(225, 29, 72, 0.43);color:#9F1239;border:1px solid #E2E8F0;text-align:center;height:78px;border-radius:6px;'><div style='font-size:19px;font-weight:800;line-height:1.1;'>5</div><div style='font-size:10.5px;opacity:0.9;'>9.1%</div></td><td style='background:rgba(37, 99, 235, 0.94);color:#FFFFFF;border:2px solid #1D4ED8;text-align:center;height:78px;border-radius:6px;'><div style='font-size:19px;font-weight:800;line-height:1.1;'>50</div><div style='font-size:10.5px;opacity:0.9;'>90.9%</div></td></tr></table>
+      </div>
+      <div class="card" style="flex:1; display:flex; flex-direction:column; justify-content:space-between;">
+        <div class="card-title" style="margin-bottom:6px;">
+          <span>14 条分歧案例深度复核（质控防线亮点）</span>
+          <span style="font-size:11.5px;color:#B45309;">共 14 条 · 资产归档 assets/qc/</span>
+        </div>
+        <ul class="case-list">
+          <li><b>#38《星空》(0.77h, A=1 vs B=3)：</b><i>“40分钟闪退4次你要我怎么玩？”</i> → 证明不能因 &lt;2h 误判为低价值，支撑 <code>G2/G3</code> 防时长泄露消融。</li>
+          <li><b>#61《龙之信条 2》(47.5h, A=2 vs B=3)：</b><i>“成名绝技掉帧是黄金时代…优化想毁了这游戏吗？”</i> → 高浓度反讽，凸显阶段四 <code>MacBERT</code> 语义必要性。</li>
+          <li><b>#57 / #70 (750h 纯点号 &amp; 99h 重复 20 遍)：</b>高时长老玩家发出纯标点/模板刷屏，对应 <code>review_unit_len</code> 与 <code>MinHashLSH</code> 治理对象。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+</body></html>

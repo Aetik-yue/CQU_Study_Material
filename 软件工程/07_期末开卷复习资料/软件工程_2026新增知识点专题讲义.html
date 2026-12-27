@@ -1,0 +1,2351 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>软件工程（2026 期末开卷）新增知识点专题讲义</title>
+<style>
+:root {
+  --ink: #0f172a;
+  --ink-muted: #475569;
+  --bg-page: #eef2f7;
+  --paper: #ffffff;
+  --border: #cbd5e1;
+  --primary: #1e3a8a;
+  --primary-mid: #1d4ed8;
+  --primary-soft: #eff6ff;
+  --red: #b91c1c;
+  --red-soft: #fef2f2;
+  --green: #047857;
+  --green-soft: #ecfdf5;
+  --amber: #b45309;
+  --amber-soft: #fffbeb;
+  --slate-soft: #f8fafc;
+}
+
+* { box-sizing: border-box; }
+html { font-size: 14px; }
+body {
+  margin: 0;
+  background: var(--bg-page);
+  color: var(--ink);
+  font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", "Segoe UI", sans-serif;
+  line-height: 1.52;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* Screen-only toolbar */
+.screen-bar {
+  position: sticky; top: 0; z-index: 100;
+  background: #0f172a; color: #f8fafc;
+  padding: 9px 18px; display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+  font-size: 13px;
+}
+.screen-bar .title { font-weight: 700; letter-spacing: 0.02em; }
+.screen-bar .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.screen-bar button {
+  background: #1e293b; color: #f8fafc; border: 1px solid #475569;
+  padding: 5px 12px; border-radius: 6px; cursor: pointer; font-size: 12.5px;
+  font-family: inherit;
+}
+.screen-bar button:hover { border-color: #60a5fa; color: #93c5fd; }
+.screen-bar button.primary-btn {
+  background: #2563eb; border-color: #2563eb; font-weight: 700; color: #fff;
+}
+.screen-bar button.primary-btn:hover { background: #1d4ed8; color: #fff; }
+
+/* Sheet container on screen */
+.doc-sheet {
+  max-width: 900px;
+  margin: 18px auto 40px;
+  background: var(--paper);
+  padding: 26px 32px 36px;
+  border-radius: 10px;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.09);
+}
+
+/* Cover Banner */
+.cover-banner {
+  border: 2px solid var(--primary);
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+.cover-top {
+  background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 65%, #0f4c81 100%);
+  color: #ffffff;
+  padding: 15px 20px 13px;
+}
+.cover-kicker {
+  font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
+  opacity: 0.92; margin-bottom: 4px; font-weight: 600;
+}
+.cover-title {
+  margin: 0; font-size: 21px; font-weight: 800; line-height: 1.28;
+}
+.cover-sub {
+  margin: 5px 0 0; font-size: 12.5px; opacity: 0.96; font-weight: 500;
+}
+.cover-meta {
+  background: var(--primary-soft);
+  padding: 8px 18px;
+  font-size: 11.5px;
+  color: var(--ink);
+  display: flex; flex-wrap: wrap; gap: 8px 18px;
+  border-top: 1px solid var(--border);
+}
+.cover-meta strong { color: var(--primary); }
+
+/* Headings */
+.part-header {
+  background: var(--primary);
+  color: #ffffff;
+  padding: 7px 13px;
+  border-radius: 6px;
+  margin: 10px 0 8px;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  break-after: avoid; page-break-after: avoid;
+}
+.part-header h2 {
+  margin: 0; font-size: 14.8px; font-weight: 800; letter-spacing: 0.01em;
+}
+.part-header .part-tag {
+  font-size: 10.5px; background: rgba(255,255,255,0.18);
+  padding: 2px 8px; border-radius: 999px; font-weight: 600;
+  white-space: nowrap; flex-shrink: 0;
+}
+.part-break {
+  page-break-before: always; break-before: page;
+}
+
+h3.sec-h3 {
+  font-size: 12.6px; font-weight: 800; color: var(--primary);
+  border-left: 4px solid var(--primary-mid);
+  border-bottom: 1px solid var(--border);
+  padding: 2.5px 0 2.5px 9px;
+  margin: 10px 0 6px;
+  break-after: avoid; page-break-after: avoid;
+}
+h4.sec-h4 {
+  font-size: 11.4px; font-weight: 700; color: var(--ink);
+  margin: 7px 0 4px;
+  break-after: avoid; page-break-after: avoid;
+}
+h4.sec-h4::before {
+  content: "▸ "; color: var(--primary-mid);
+}
+
+p { margin: 3.5px 0 5px; font-size: 11.2px; }
+ul, ol { margin: 3px 0 6px; padding-left: 18px; font-size: 11px; }
+li { margin-bottom: 2px; }
+li strong { color: var(--ink); }
+
+/* Badges */
+.tag {
+  display: inline-block; font-size: 9.8px; font-weight: 700;
+  padding: 0.5px 5.5px; border-radius: 3px; vertical-align: 1px;
+  margin-left: 4px;
+}
+.tag-hot { background: var(--red); color: #fff; }
+.tag-key { background: var(--primary-mid); color: #fff; }
+.tag-lab { background: var(--green); color: #fff; }
+.tag-tip { background: var(--amber); color: #fff; }
+
+/* Callout boxes */
+.callout {
+  border-radius: 6px; padding: 7px 11px; margin: 7px 0 9px;
+  font-size: 11.1px; break-inside: avoid; page-break-inside: avoid;
+}
+.callout-title { font-weight: 800; margin-bottom: 3px; font-size: 11.3px; }
+.callout-blue  { background: var(--primary-soft); border: 1px solid #bfdbfe; border-left: 4px solid var(--primary-mid); }
+.callout-blue .callout-title { color: var(--primary); }
+.callout-red   { background: var(--red-soft); border: 1px solid #fecaca; border-left: 4px solid var(--red); }
+.callout-red .callout-title { color: var(--red); }
+.callout-green { background: var(--green-soft); border: 1px solid #a7f3d0; border-left: 4px solid var(--green); }
+.callout-green .callout-title { color: var(--green); }
+.callout-amber { background: var(--amber-soft); border: 1px solid #fde68a; border-left: 4px solid var(--amber); }
+.callout-amber .callout-title { color: var(--amber); }
+
+/* Tables */
+table {
+  width: 100%; border-collapse: collapse; margin: 5px 0 7px; font-size: 10.4px;
+}
+thead { display: table-header-group; }
+tr { break-inside: avoid; page-break-inside: avoid; }
+th, td {
+  border: 1px solid #94a3b8; padding: 3.3px 6px; text-align: left; vertical-align: top;
+}
+thead th {
+  background: #e2e8f0; color: var(--ink); font-weight: 800;
+  border-bottom: 1.8px solid var(--primary);
+}
+tbody tr:nth-child(even) { background: #f8fafc; }
+td.col-key { font-weight: 700; color: var(--primary); white-space: nowrap; }
+td.col-num { text-align: center; font-weight: 700; width: 32px; }
+
+/* Grid 2 columns */
+.grid-2 {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin: 6px 0 9px;
+  break-inside: avoid; page-break-inside: avoid;
+}
+.grid-3 {
+  display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin: 6px 0 9px;
+  break-inside: avoid; page-break-inside: avoid;
+}
+.mini-card {
+  border: 1px solid var(--border); border-radius: 6px; padding: 7px 9px;
+  background: var(--slate-soft); font-size: 10.7px;
+}
+.mini-card h5 {
+  margin: 0 0 4px; font-size: 11.2px; color: var(--primary);
+  border-bottom: 1px dashed var(--border); padding-bottom: 2px;
+}
+
+/* Code / Formula */
+code {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 10.5px;
+  background: #f1f5f9; border: 1px solid #cbd5e1;
+  padding: 0.5px 4px; border-radius: 3px; color: var(--red);
+}
+pre {
+  background: #f8fafc; border: 1px solid #94a3b8; border-left: 3.5px solid var(--primary);
+  border-radius: 5px; padding: 7px 10px; margin: 5px 0 8px;
+  font-family: Consolas, "Courier New", monospace; font-size: 10.2px;
+  line-height: 1.44; overflow-x: auto; white-space: pre-wrap;
+  break-inside: avoid; page-break-inside: avoid;
+}
+.formula-strip {
+  background: var(--amber-soft); border: 1px solid #f59e0b; border-radius: 5px;
+  padding: 5px 10px; margin: 5px 0 8px; text-align: center;
+  font-weight: 700; font-size: 11.2px; color: var(--ink);
+  break-inside: avoid; page-break-inside: avoid;
+}
+
+/* Diagram Box & SVG Theme Classes */
+.diagram-card {
+  border: 1.2px solid #94a3b8; border-radius: 6px;
+  background: #ffffff; padding: 5px 7px 4px; margin: 5px 0 8px;
+  break-inside: avoid; page-break-inside: avoid;
+}
+.diagram-card figcaption {
+  font-size: 10.2px; font-weight: 700; color: var(--primary);
+  text-align: center; margin-top: 2.5px;
+}
+.diagram-compact .handout-svg { width: 82%; margin: 0 auto; }
+.handout-svg { width: 100%; height: auto; display: block; font-family: "Microsoft YaHei", "PingFang SC", sans-serif; }
+
+/* SVG Color Theme */
+.mk-dark  { fill: #1e293b; }
+.mk-blue  { fill: #1d4ed8; }
+.mk-red   { fill: #b91c1c; }
+.mk-green { fill: #047857; }
+
+.sf-white       { fill: #ffffff; }
+.sf-soft-slate  { fill: #f1f5f9; }
+.sf-blue-mid    { fill: #dbeafe; }
+.sf-blue-solid  { fill: #1d4ed8; }
+.sf-soft-green  { fill: #ecfdf5; }
+.sf-green-solid { fill: #047857; }
+.sf-soft-amber  { fill: #fffbeb; }
+.sf-amber-solid { fill: #b45309; }
+.sf-soft-red    { fill: #fef2f2; }
+.sf-red-solid   { fill: #b91c1c; }
+.sf-dark        { fill: #1e293b; }
+
+.ss-dark   { stroke: #1e293b; }
+.ss-muted  { stroke: #64748b; }
+.ss-border { stroke: #94a3b8; }
+.ss-blue   { stroke: #1d4ed8; }
+.ss-red    { stroke: #b91c1c; }
+.ss-green  { stroke: #047857; }
+.ss-amber  { stroke: #b45309; }
+
+.st-title { font-size: 12px; font-weight: 800; fill: #0f172a; }
+.st-sm    { font-size: 11px; fill: #0f172a; }
+.st-xs    { font-size: 10.2px; fill: #0f172a; }
+.st-xxs   { font-size: 9.1px; fill: #0f172a; }
+.st-sub   { font-size: 10px; }
+.st-bold  { font-weight: 700; }
+.st-muted { fill: #475569; }
+.st-blue  { fill: #1e3a8a; }
+.st-red   { fill: #b91c1c; }
+.st-green { fill: #065f46; }
+.st-amber { fill: #92400e; }
+.st-white { fill: #ffffff; }
+
+/* QA cards in Part 3 */
+.qa-card {
+  border: 1px solid #94a3b8; border-radius: 5px; padding: 4px 8px;
+  margin-bottom: 4px; background: #ffffff;
+  break-inside: avoid; page-break-inside: avoid;
+}
+.qa-q {
+  font-weight: 800; font-size: 10.5px; color: var(--primary);
+  margin-bottom: 2px;
+}
+.qa-a { font-size: 9.85px; line-height: 1.34; }
+.qa-a p { margin: 1.5px 0 2.5px; font-size: 9.85px; }
+.trap-table { font-size: 9.6px; margin: 3.5px 0 5px; }
+.trap-table th, .trap-table td { padding: 2px 5px; line-height: 1.31; }
+
+/* =========================================================
+   HIGH-CONTRAST BLACK & WHITE LASER PRINT MODE (body.bw-mode)
+   ========================================================= */
+body.bw-mode {
+  --ink: #000000;
+  --ink-muted: #222222;
+  --border: #000000;
+  --primary: #000000;
+  --primary-mid: #000000;
+  --primary-soft: #f3f3f3;
+  --red: #000000;
+  --red-soft: #f5f5f5;
+  --green: #000000;
+  --green-soft: #f8f8f8;
+  --amber: #000000;
+  --amber-soft: #f3f3f3;
+  --slate-soft: #fafafa;
+}
+body.bw-mode .cover-top {
+  background: #111111 !important; color: #ffffff !important;
+}
+body.bw-mode .cover-banner { border: 2px solid #000000; }
+body.bw-mode .cover-meta { background: #f2f2f2; border-top: 1.5px solid #000000; }
+body.bw-mode .part-header { background: #111111; color: #ffffff; }
+body.bw-mode .part-header .part-tag { background: #ffffff; color: #000000; }
+body.bw-mode h3.sec-h3 { border-left: 4px solid #000000; border-bottom: 1.2px solid #000000; color: #000000; }
+body.bw-mode .tag-hot { background: #000000; color: #ffffff; }
+body.bw-mode .tag-key { background: #222222; color: #ffffff; }
+body.bw-mode .tag-lab { background: #ffffff; color: #000000; border: 1.2px solid #000000; }
+body.bw-mode .tag-tip { background: #e5e5e5; color: #000000; border: 1px solid #000000; }
+body.bw-mode .callout { border: 1px solid #000000; border-left-width: 4px; background: #f7f7f7; }
+body.bw-mode .callout-red { border-style: solid; border-left: 5px double #000000; background: #f2f2f2; }
+body.bw-mode .callout-title { color: #000000; }
+body.bw-mode thead th { background: #e5e5e5; color: #000000; border-bottom: 2px solid #000000; }
+body.bw-mode th, body.bw-mode td { border: 0.9px solid #000000; }
+body.bw-mode tbody tr:nth-child(even) { background: #f9f9f9; }
+body.bw-mode td.col-key { color: #000000; }
+body.bw-mode code { background: #f0f0f0; border: 1px solid #444444; color: #000000; font-weight: 700; }
+body.bw-mode pre { background: #fafafa; border: 1px solid #000000; border-left: 3.5px solid #000000; }
+body.bw-mode .formula-strip { background: #f2f2f2; border: 1.4px solid #000000; }
+body.bw-mode .diagram-card { border: 1.3px solid #000000; }
+body.bw-mode .diagram-card figcaption { color: #000000; }
+body.bw-mode .qa-card { border: 1.1px solid #000000; }
+body.bw-mode .qa-q { color: #000000; }
+
+/* SVG B&W Overrides */
+body.bw-mode .mk-dark, body.bw-mode .mk-blue, body.bw-mode .mk-red, body.bw-mode .mk-green { fill: #000000; }
+body.bw-mode .sf-soft-slate, body.bw-mode .sf-soft-green, body.bw-mode .sf-soft-amber { fill: #f6f6f6; }
+body.bw-mode .sf-blue-mid, body.bw-mode .sf-soft-red { fill: #ececec; }
+body.bw-mode .sf-blue-solid, body.bw-mode .sf-green-solid, body.bw-mode .sf-amber-solid, body.bw-mode .sf-red-solid, body.bw-mode .sf-dark { fill: #111111; }
+body.bw-mode .ss-dark, body.bw-mode .ss-blue, body.bw-mode .ss-red, body.bw-mode .ss-green, body.bw-mode .ss-amber { stroke: #000000; }
+body.bw-mode .ss-muted, body.bw-mode .ss-border { stroke: #333333; }
+body.bw-mode .st-title, body.bw-mode .st-sm, body.bw-mode .st-xs, body.bw-mode .st-xxs,
+body.bw-mode .st-blue, body.bw-mode .st-red, body.bw-mode .st-green, body.bw-mode .st-amber { fill: #000000; }
+body.bw-mode .st-muted { fill: #222222; }
+body.bw-mode .st-white { fill: #ffffff; }
+
+/* =========================================================
+   PRINT MEDIA RULES (A4 Portrait)
+   ========================================================= */
+@page {
+  size: A4 portrait;
+  margin: 14mm 12mm 14mm 12mm;
+}
+@media print {
+  body { background: #ffffff !important; }
+  .screen-bar { display: none !important; }
+  .doc-sheet {
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" class="mk-dark"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" class="mk-blue"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" class="mk-red"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" class="mk-green"/>
+    </marker>
+    <marker id="arr-sm" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="4.8" markerHeight="4.8" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" class="mk-dark"/>
+    </marker>
+  </defs>
+</svg>
+
+
+<div class="screen-bar">
+  <div class="title">《软件工程》2026 新增知识点专题讲义（A4 可打印版）</div>
+  <div class="actions">
+    <button onclick="document.body.classList.remove('bw-mode')">彩色打印视图</button>
+    <button onclick="document.body.classList.add('bw-mode')">黑白高对比视图</button>
+    <button class="primary-btn" onclick="window.print()">打印 / 另存为 PDF (Ctrl+P)</button>
+  </div>
+</div>
+
+<main class="doc-sheet">
+
+<!-- ==================== COVER & EXAM NAVIGATION ==================== -->
+<section class="cover-banner">
+  <div class="cover-top">
+    <div class="cover-kicker">Software Engineering · 2026 Final Open-Book Exam Special Supplement</div>
+    <h1 class="cover-title">《软件工程》2026 新增知识点专题讲义（可打印独立版）</h1>
+    <div class="cover-sub">专题一：结构化分析（SA）与结构化设计（SD）　｜　专题二：华为敏捷 DevOps 开发方法（含 CodeArts 实验）</div>
+  </div>
+  <div class="cover-meta">
+    <span><strong>编写依据：</strong><code>SE101-03.4</code>、<code>SE101-07.1</code>、<code>SE15 补充--结构化方法</code>、<code>资料.结构化分析与设计的知识点.docx</code>、实验 03 &amp; 04 手册</span>
+    <span><strong>覆盖题型：</strong>单选 / 判断 / 简答 / 35 分应用分析大题</span>
+    <span><strong>打印规格：</strong>A4 纵向（已留 12mm 装订边）</span>
+  </div>
+</section>
+
+<h3 class="sec-h3" style="margin-top:6px;">0. 考场 30 秒极速索引（按考点关键词直接定位）</h3>
+<table>
+  <thead>
+    <tr>
+      <th style="width:15%;">新增模块</th>
+      <th style="width:26%;">核心考点 / 关键词</th>
+      <th style="width:13%;">对应小节</th>
+      <th style="width:46%;">考场秒答核心结论（一扫即得）</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="col-key" rowspan="4">专题一<br>结构化分析<br>&amp; 设计<br><span class="tag tag-hot">大题核心</span></td>
+      <td>SA 分析模型体系 / Pressman 导出图</td>
+      <td>1.1 节</td>
+      <td>以 <strong>DD（数据字典）</strong> 为中心，三大模型 <strong>DFD（功能）+ E-R（数据）+ STD（行为）</strong>；核心主线为 <strong>DFD → 体系结构设计（SC 图）</strong>。</td>
+    </tr>
+    <tr>
+      <td>分层 DFD 画法 / 5 大规则 / DD / PSPEC</td>
+      <td>1.2～1.3 节</td>
+      <td>4 图符（实体/加工/流/存储）；<strong>每条流至少一端连加工</strong>；无黑洞无白洞；输入输出不同名；<strong>父子图平衡（数量+名字一致）</strong>；<strong>数据守恒</strong>。</td>
+    </tr>
+    <tr>
+      <td>SC 图 6 种模块 / 3 种调用 / 变换 &amp; 事务映射</td>
+      <td>1.4～1.5 节</td>
+      <td>变换型：<strong>主控 M<sub>C</sub> → M<sub>A</sub>(传入)+M<sub>T</sub>(变换)+M<sub>E</sub>(传出)</strong>（禁横向串联！）；事务型：<strong>主控 → 接收 + 发送(菱形选择调用动作分支)</strong>。</td>
+    </tr>
+    <tr>
+      <td>SC 优化规则 / 扇入扇出 / 瓮形 / 模块设计</td>
+      <td>1.6 节</td>
+      <td><strong>高内聚低耦合 + 适中规模(10~100行) + 高扇入低扇出</strong>；忌<strong>煎饼形</strong>，求<strong>瓮形（两头小中间大）</strong>；详设：<strong>清晰第一、效率第二</strong>，仅 3 种单入单出控制结构。</td>
+    </tr>
+    <tr>
+      <td class="col-key" rowspan="4">专题二<br>华为敏捷<br>DevOps<br><span class="tag tag-lab">考试&amp;实验</span></td>
+      <td>华为三代演进 / 云化挑战 / 敏捷宣言</td>
+      <td>2.1～2.2 节</td>
+      <td>业界 20 年一代 vs <strong>华为 8 年一代</strong>：<strong>游击队(&lt;1998) → 正规军 IPD(1999~2007) → 特种兵敏捷&amp;DevOps(2008~今，2015全线持续交付)</strong>；瀑布固定需求 vs 敏捷固定资源时间。</td>
+    </tr>
+    <tr>
+      <td>Scrum 全要素 / 时间盒 / Kanban 看板</td>
+      <td>2.2 节</td>
+      <td><strong>3角色(PO单人/SM不管理团队/5~9人自管理) + 3工件 + 5事件 + 1合约 + 5价值观</strong>；时间盒治<strong>帕金森定律</strong>；看板：<strong>Pull 拉动 + 限制 WIP 在制品</strong>。</td>
+    </tr>
+    <tr>
+      <td>DevOps 概念 / CI·CD·持续部署 / 技术栈</td>
+      <td>2.3 节</td>
+      <td>打破 Dev/Ops（“稳定压倒一切”）隔阂；<strong>CI(编译单测打包) ⊂ CD(类生产+人工审批) ⊂ 持续部署(自动上线生产) ⊂ DevOps</strong>；2019 报告：<strong>208×/106×/1÷2604/1÷7</strong>。</td>
+    </tr>
+    <tr>
+      <td>华为云 DevCloud(CodeArts) HE2E &amp; 实验 04</td>
+      <td>2.4 节</td>
+      <td>HE2E 6 阶段（规划→开发→测试[α/β/γ]→安全→部署[Dog food/灰度/全量]→运维）；4 级工作项 <strong>Epic&gt;Feature&gt;Story(INVEST)&gt;Task</strong>；master 保护 + MR + 质量门禁。</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="callout callout-red">
+  <div class="callout-title">考场高频“单选 / 判断”10 秒急救红线（最易踩坑点先行！）</div>
+  <strong>①</strong> DFD <strong>不画控制流</strong>（无循环/条件判断箭头），只画数据流；
+  <strong>②</strong> 加工的输出数据流<strong>不能与输入数据流同名</strong>；
+  <strong>③</strong> 变换映射第一层<strong>严禁画成 M<sub>A</sub> → M<sub>T</sub> → M<sub>E</sub> 横向串联</strong>，必须由 M<sub>C</sub> 统一向下调度；
+  <strong>④</strong> 扇入越高越好（复用高），扇出应低/适中（3~7），<strong>煎饼形结构不可取</strong>；
+  <strong>⑤</strong> Scrum 中 <strong>PO 只能由 1 人担任</strong>，<strong>SM 不是项目经理、不要管理团队</strong>，<strong>回顾会议仅团队成员参加</strong>（客户只参加评审会）；
+  <strong>⑥</strong> <strong>持续交付 (CD)</strong> 上线生产需<strong>人工审批/手动部署</strong>，<strong>持续部署</strong>才是全自动直推生产（CD 的最高阶段）；
+  <strong>⑦</strong> 敏捷宣言说“重视左项”<strong>并非不要右项</strong>（“尽管右项有其价值，我们更重视左项的价值”）。
+</div>
+
+<!-- ==================== PART 1: STRUCTURED ANALYSIS & DESIGN ==================== -->
+<div class="part-header part-break">
+  <h2>专题一：结构化分析（SA）与结构化设计（SD）</h2>
+  <span class="part-tag">面向数据流方法 · 35 分应用大题核心</span>
+</div>
+
+<h3 class="sec-h3">1.1 结构化方法学全景与 SA → SD 导出体系 <span class="tag tag-key">基础框架</span></h3>
+<p><strong>核心定位：</strong>软件设计存在两大主流方法——<strong>结构化方法</strong>（第一代软件工程主流技术，抽象核心为<strong>“数据 + 过程”</strong>）与<strong>面向对象方法</strong>（抽象核心为“类/对象”）。按照出发点不同，传统软件设计又可分为<strong>面向数据流设计（以 SD 结构化设计为代表）</strong>与<strong>面向数据设计（以 Jackson 方法为代表）</strong>。结构化分析（SA）与结构化设计（SD）是无缝衔接的工程链路：<strong>无论传统设计还是面向对象设计，都由分析模型导出设计模型；结构化设计就是由 SA 模型导出 SD 模型。</strong></p>
+
+<figure class="diagram-card">
+  
+<svg viewBox="0 0 760 248" xmlns="http://www.w3.org/2000/svg" class="handout-svg">
+  <!-- Left: SA Model Circle -->
+  <text x="175" y="18" text-anchor="middle" class="st-title">结构化分析模型（SA，以 DD 为中心）</text>
+  <!-- Outer ring -->
+  <circle cx="175" cy="132" r="98" class="sf-soft-slate ss-dark" stroke-width="1.3"/>
+  <!-- Sector lines -->
+  <line x1="175" y1="34" x2="175" y2="102" class="ss-muted" stroke-width="1.1"/>
+  <line x1="90" y1="181" x2="149" y2="147" class="ss-muted" stroke-width="1.1"/>
+  <line x1="260" y1="181" x2="201" y2="147" class="ss-muted" stroke-width="1.1"/>
+  <!-- Inner ring -->
+  <circle cx="175" cy="132" r="64" class="sf-white ss-blue" stroke-width="1.2" stroke-dasharray="4 2"/>
+  <!-- Center DD -->
+  <circle cx="175" cy="132" r="28" class="sf-blue-mid ss-blue" stroke-width="1.8"/>
+  <text x="175" y="129" text-anchor="middle" class="st-bold st-blue">数据字典</text>
+  <text x="175" y="143" text-anchor="middle" class="st-sub st-blue">(DD)</text>
+
+  <!-- Inner 3 models -->
+  <text x="136" y="106" text-anchor="middle" class="st-bold st-red">E-R 图</text>
+  <text x="136" y="118" text-anchor="middle" class="st-xs">(数据模型)</text>
+  <text x="215" y="106" text-anchor="middle" class="st-bold st-blue">DFD 图</text>
+  <text x="215" y="118" text-anchor="middle" class="st-xs">(功能模型)</text>
+  <text x="175" y="176" text-anchor="middle" class="st-bold st-green">STD 图</text>
+  <text x="175" y="188" text-anchor="middle" class="st-xs">(行为模型)</text>
+
+  <!-- Outer 3 specs -->
+  <text x="118" y="64" text-anchor="middle" class="st-sm">数据对象描述</text>
+  <text x="234" y="64" text-anchor="middle" class="st-sm">加工说明(PSPEC)</text>
+  <text x="175" y="218" text-anchor="middle" class="st-sm">控制说明(CSPEC)</text>
+
+  <!-- Right: SD Pyramid -->
+  <text x="580" y="18" text-anchor="middle" class="st-title">结构化设计模型（SD 四层结构）</text>
+  <!-- Top tip -->
+  <polygon points="580,34 548,74 612,74" class="sf-soft-slate ss-dark" stroke-width="1.2"/>
+  <text x="580" y="66" text-anchor="middle" class="st-xs">SD</text>
+  <!-- Layer 1: 过程设计 -->
+  <polygon points="548,74 612,74 644,114 516,114" class="sf-soft-green ss-green" stroke-width="1.3"/>
+  <text x="580" y="99" text-anchor="middle" class="st-bold">过程设计（详细设计）</text>
+  <!-- Layer 2: 接口设计 -->
+  <polygon points="516,114 644,114 676,154 484,154" class="sf-soft-amber ss-amber" stroke-width="1.3"/>
+  <text x="580" y="139" text-anchor="middle" class="st-bold">接口设计</text>
+  <!-- Layer 3: 体系结构设计 -->
+  <polygon points="484,154 676,154 708,194 452,194" class="sf-blue-mid ss-blue" stroke-width="2"/>
+  <text x="580" y="179" text-anchor="middle" class="st-bold st-blue">体系结构设计（SC 模块图）</text>
+  <!-- Layer 4: 数据设计 -->
+  <polygon points="452,194 708,194 740,234 420,234" class="sf-soft-red ss-red" stroke-width="1.3"/>
+  <text x="580" y="219" text-anchor="middle" class="st-bold">数据设计</text>
+
+  <!-- Derivation Arrows -->
+  <!-- PSPEC -> 过程设计 -->
+  <line x1="278" y1="62" x2="528" y2="86" class="ss-green" stroke-width="1.3" marker-end="url(#arr-green)"/>
+  <!-- STD -> 过程设计 -->
+  <line x1="205" y1="176" x2="522" y2="96" class="ss-green" stroke-width="1.2" stroke-dasharray="4 2" marker-end="url(#arr-green)"/>
+  <!-- CSPEC -> 过程设计 & 接口设计 -->
+  <line x1="228" y1="215" x2="516" y2="106" class="ss-green" stroke-width="1.2" stroke-dasharray="4 2" marker-end="url(#arr-green)"/>
+  <line x1="228" y1="218" x2="492" y2="138" class="ss-amber" stroke-width="1.3" marker-end="url(#arr)"/>
+  <!-- DFD -> 接口设计 -->
+  <line x1="244" y1="106" x2="495" y2="128" class="ss-amber" stroke-width="1.3" marker-end="url(#arr)"/>
+  <!-- DFD -> 体系结构设计 (PRIMARY BOLD!) -->
+  <line x1="242" y1="115" x2="462" y2="173" class="ss-blue" stroke-width="2.8" marker-end="url(#arr-blue)"/>
+  <rect x="314" y="129" width="106" height="19" rx="4" class="sf-white ss-blue" stroke-width="1"/>
+  <text x="367" y="142" text-anchor="middle" class="st-xs st-bold st-blue">核心变换/事务映射</text>
+  <!-- E-R -> 数据设计 -->
+  <line x1="158" y1="115" x2="430" y2="210" class="ss-red" stroke-width="1.3" marker-end="url(#arr-red)"/>
+  <!-- DD -> 数据设计 -->
+  <line x1="202" y1="142" x2="426" y2="222" class="ss-red" stroke-width="1.3" marker-end="url(#arr-red)"/>
+  <text x="380" y="244" text-anchor="middle" class="st-xs st-muted">注：SD 核心主线是由 DFD 图导出 SC 图（体系结构设计）；模块设计（过程设计）是对 SC 图各模块的算法与数据结构细化。</text>
+</svg>
+
+  <figcaption>图 1-1：Pressman 经典结构化分析（SA）→ 结构化设计（SD）模型导出关系图</figcaption>
+</figure>
+
+<div class="grid-2">
+  <div class="mini-card">
+    <h5>结构化分析（SA）三步基本流程</h5>
+    <ol style="margin:2px 0;padding-left:16px;">
+      <li><strong>由顶向下</strong>对系统进行功能分解，画出<strong>分层 DFD 图</strong>；</li>
+      <li><strong>由后向前</strong>定义系统的数据和加工，编制 <strong>DD（数据字典）</strong> 和 <strong>PSPEC（加工说明）</strong>；</li>
+      <li>最终编写<strong>结构化需求说明书（SRS）</strong>并进行复审。</li>
+    </ol>
+  </div>
+  <div class="mini-card">
+    <h5>结构化设计（SD）两大核心阶段</h5>
+    <ol style="margin:2px 0;padding-left:16px;">
+      <li><strong>体系结构设计（概要设计）</strong>：基于 DFD 通过变换/事务映射导出以功能模块为核心的 <strong>SC 图（结构图/模块图）</strong>；</li>
+      <li><strong>详细设计（模块设计）</strong>：对最终 SC 图中的每个模块确定算法、数据结构、接口与输入输出，编写《模块设计说明书》。</li>
+    </ol>
+  </div>
+</div>
+
+<h3 class="sec-h3">1.2 结构化分析（SA）：数据流图（DFD）绘制规范与分层实例 <span class="tag tag-hot">必考画图/改错</span></h3>
+<p><strong>核心思想：</strong>任何软件系统从根本上说，都是对数据的加工或变换工具。DFD（Data Flow Diagram）将系统看作<strong>由数据流联系起来的各种功能的组合</strong>（例如对表达式 <code>e = (a+b) * (c + a*d)</code>，通过分析数据流动与加工变化即可发现“加法”“乘法”功能）。<strong>注意：DFD 只描述数据流与加工变换，绝不展示控制逻辑或处理细节！</strong></p>
+
+<figure class="diagram-card">
+  
+<svg viewBox="0 0 760 198" xmlns="http://www.w3.org/2000/svg" class="handout-svg">
+  <!-- Left box: 4 Symbols -->
+  <rect x="4" y="4" width="386" height="190" rx="6" class="sf-white ss-border" stroke-width="1"/>
+  <text x="197" y="22" text-anchor="middle" class="st-title">DFD 四大基本图符与命名规范</text>
+  <!-- 1. External Entity -->
+  <rect x="22" y="38" width="74" height="30" class="sf-soft-slate ss-dark" stroke-width="1.5"/>
+  <text x="59" y="57" text-anchor="middle" class="st-bold">外部实体</text>
+  <text x="108" y="49" class="st-sm st-bold">数据源点 / 终点（名词）</text>
+  <text x="108" y="64" class="st-xs st-muted">系统外的人、部门、硬件或外部系统</text>
+  <!-- 2. Process -->
+  <ellipse cx="59" cy="100" rx="37" ry="18" class="sf-blue-mid ss-blue" stroke-width="1.5"/>
+  <text x="59" y="104" text-anchor="middle" class="st-bold st-blue">1.1 加工</text>
+  <text x="108" y="96" class="st-sm st-bold">处理 / 加工（编号 + 动宾短语）</text>
+  <text x="108" y="111" class="st-xs st-muted">变换数据；一个“泡泡”只做一件事</text>
+  <!-- 3. Data Flow -->
+  <line x1="22" y1="140" x2="94" y2="140" class="ss-dark" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="56" y="134" text-anchor="middle" class="st-xs st-bold">购书单</text>
+  <text x="108" y="137" class="st-sm st-bold">数据流（名词 / 名词短语）</text>
+  <text x="108" y="151" class="st-xs st-muted">流动的动态数据；绝不表示控制流</text>
+  <!-- 4. Data Store -->
+  <line x1="22" y1="166" x2="96" y2="166" class="ss-green" stroke-width="1.6"/>
+  <line x1="22" y1="186" x2="96" y2="186" class="ss-green" stroke-width="1.6"/>
+  <line x1="22" y1="166" x2="22" y2="186" class="ss-green" stroke-width="1.6"/>
+  <text x="60" y="180" text-anchor="middle" class="st-xs st-bold st-green">F1 存量表</text>
+  <text x="108" y="174" class="st-sm st-bold">数据存储（D1/F1 + 名词）</text>
+  <text x="108" y="188" class="st-xs st-muted">静态文件/数据库；流出=读，流入=写</text>
+
+  <!-- Right box: Legal vs Forbidden -->
+  <rect x="402" y="4" width="354" height="190" rx="6" class="sf-white ss-border" stroke-width="1"/>
+  <text x="579" y="22" text-anchor="middle" class="st-title">DFD 连线合法性 &amp; 五大抓错红线</text>
+
+  <!-- Legal -->
+  <rect x="414" y="32" width="330" height="44" rx="4" class="sf-soft-green ss-green" stroke-width="1"/>
+  <text x="424" y="47" class="st-xs st-bold st-green">✓ 唯一合法原则：每条数据流至少有一端连接“加工”</text>
+  <text x="424" y="64" class="st-xs">合法组合：实体 ↔ 加工 ｜ 加工 ↔ 加工 ｜ 加工 ↔ 数据存储</text>
+
+  <!-- Forbidden 1: E-E -->
+  <rect x="414" y="84" width="160" height="48" rx="4" class="sf-soft-red ss-red" stroke-width="1"/>
+  <text x="422" y="98" class="st-xs st-bold st-red">✗ 禁止 1：实体 ↔ 实体</text>
+  <rect x="424" y="106" width="38" height="18" class="sf-white ss-dark" stroke-width="1"/>
+  <text x="443" y="118" text-anchor="middle" class="st-xs">实体A</text>
+  <line x1="464" y1="115" x2="518" y2="115" class="ss-red" stroke-width="1.4" marker-end="url(#arr-red)"/>
+  <text x="491" y="112" text-anchor="middle" class="st-sm st-bold st-red">×</text>
+  <rect x="522" y="106" width="38" height="18" class="sf-white ss-dark" stroke-width="1"/>
+  <text x="541" y="118" text-anchor="middle" class="st-xs">实体B</text>
+
+  <!-- Forbidden 2: D-D & E-D -->
+  <rect x="582" y="84" width="162" height="48" rx="4" class="sf-soft-red ss-red" stroke-width="1"/>
+  <text x="590" y="98" class="st-xs st-bold st-red">✗ 禁止 2：存储↔存储 / 实体↔存储</text>
+  <rect x="592" y="106" width="44" height="18" class="sf-white ss-dark" stroke-width="1"/>
+  <text x="614" y="118" text-anchor="middle" class="st-xs">实体/库</text>
+  <line x1="638" y1="115" x2="684" y2="115" class="ss-red" stroke-width="1.4" marker-end="url(#arr-red)"/>
+  <text x="661" y="112" text-anchor="middle" class="st-sm st-bold st-red">×</text>
+  <line x1="688" y1="106" x2="734" y2="106" class="ss-dark" stroke-width="1.2"/>
+  <line x1="688" y1="124" x2="734" y2="124" class="ss-dark" stroke-width="1.2"/>
+  <text x="711" y="118" text-anchor="middle" class="st-xs">存储D</text>
+
+  <!-- Forbidden 3: Blackhole / Miracle / Same Name -->
+  <rect x="414" y="140" width="330" height="46" rx="4" class="sf-soft-amber ss-amber" stroke-width="1"/>
+  <text x="422" y="155" class="st-xxs st-bold st-amber">✗ 禁止 3：黑洞 / 奇迹(白洞) / 输入输出同名 / 违背平衡或守恒</text>
+  <text x="422" y="172" class="st-xxs">加工必有输入与输出 ｜ 输入输出不同名 ｜ 父子图边界数量和名称一致</text>
+</svg>
+
+  <figcaption>图 1-2：DFD 四大基本图符、命名规范与考场抓错红线总览</figcaption>
+</figure>
+
+<h4 class="sec-h4">一、分层 DFD 的绘制步骤与分解原则（自顶向下、逐步细化）</h4>
+<ul>
+  <li><strong>顶层 DFD（关联图 / Context Diagram）</strong>：将<strong>整个系统画作唯一 1 个加工框</strong>，识别全部<strong>外部实体</strong>（数据源点/终点）及系统与外界的全部输入/输出数据流（不含内部数据存储）。</li>
+  <li><strong>第 0 层（第二层）DFD</strong>：将顶层加工分解为若干主要子系统/加工（编号 <code>1, 2, 3...</code>），引入共享<strong>数据存储（<code>F1/D1...</code>）</strong>。<strong>刚性要求：顶层的所有外部实体在第 0 层中必须全部出现！</strong></li>
+  <li><strong>第 1 层及下层 DFD</strong>：继续将复杂加工逐层编号分解（如 <code>2 → 2.1, 2.2, 2.3</code>），直至每个“泡泡”都是<strong>功能单一的原子加工</strong>（可用几十行代码或一页 PSPEC 描述清楚）。</li>
+  <li><strong>分解粒度与经验指标</strong>：单层膨胀率约 <strong>1 : 5</strong>（随层数增加而减小）；一般分解 <strong>3～5 层</strong>（复杂系统 3～7 层）——分解过快则单图过于复杂，分解过慢则层数过多；单个数据流箭头可随层数增加而细化扩展（具体组成由数据字典 DD 定义）。</li>
+</ul>
+
+<figure class="diagram-card">
+  
+<svg viewBox="0 0 760 286" xmlns="http://www.w3.org/2000/svg" class="handout-svg">
+  <!-- Panel 1: Top DFD -->
+  <rect x="4" y="4" width="320" height="114" rx="5" class="sf-white ss-border" stroke-width="1"/>
+  <text x="164" y="20" text-anchor="middle" class="st-title">① 顶层 DFD（关联图：整个系统 = 1 个加工）</text>
+  <rect x="18" y="42" width="46" height="54" class="sf-soft-slate ss-dark" stroke-width="1.3"/>
+  <text x="41" y="73" text-anchor="middle" class="st-bold">学生</text>
+  <ellipse cx="164" cy="69" rx="42" ry="30" class="sf-blue-mid ss-blue" stroke-width="1.5"/>
+  <text x="164" y="64" text-anchor="middle" class="st-bold st-blue">教材</text>
+  <text x="164" y="79" text-anchor="middle" class="st-bold st-blue">购销系统</text>
+  <rect x="262" y="42" width="50" height="54" class="sf-soft-slate ss-dark" stroke-width="1.3"/>
+  <text x="287" y="65" text-anchor="middle" class="st-bold">书库</text>
+  <text x="287" y="80" text-anchor="middle" class="st-bold">保管员</text>
+  <!-- arrows -->
+  <line x1="64" y1="54" x2="122" y2="54" class="ss-dark" stroke-width="1.2" marker-end="url(#arr-sm)"/>
+  <text x="93" y="49" text-anchor="middle" class="st-xs">购书单</text>
+  <line x1="122" y1="84" x2="64" y2="84" class="ss-dark" stroke-width="1.2" marker-end="url(#arr-sm)"/>
+  <text x="93" y="97" text-anchor="middle" class="st-xs">领书单</text>
+  <line x1="206" y1="54" x2="262" y2="54" class="ss-dark" stroke-width="1.2" marker-end="url(#arr-sm)"/>
+  <text x="234" y="49" text-anchor="middle" class="st-xs">缺书单</text>
+  <line x1="262" y1="84" x2="206" y2="84" class="ss-dark" stroke-width="1.2" marker-end="url(#arr-sm)"/>
+  <text x="234" y="97" text-anchor="middle" class="st-xs">进书通知</text>
+
+  <!-- Panel 2: Level 2 (0-Layer) DFD -->
+  <rect x="4" y="126" width="320" height="156" rx="5" class="sf-white ss-border" stroke-width="1"/>
+  <text x="164" y="142" text-anchor="middle" class="st-title">② 第 0 层（第二层）DFD（保留全部外部实体）</text>
+  <!-- F1 top -->
+  <line x1="112" y1="150" x2="216" y2="150" class="ss-green" stroke-width="1.3"/>
+  <line x1="112" y1="168" x2="216" y2="168" class="ss-green" stroke-width="1.3"/>
+  <text x="164" y="163" text-anchor="middle" class="st-xs st-bold st-green">F1 教材存量表</text>
+  <!-- F2 bottom -->
+  <line x1="112" y1="256" x2="216" y2="256" class="ss-green" stroke-width="1.3"/>
+  <line x1="112" y1="274" x2="216" y2="274" class="ss-green" stroke-width="1.3"/>
+  <text x="164" y="269" text-anchor="middle" class="st-xs st-bold st-green">F2 缺书登记表</text>
+  <!-- Entities -->
+  <rect x="14" y="185" width="36" height="54" class="sf-soft-slate ss-dark" stroke-width="1.2"/>
+  <text x="32" y="216" text-anchor="middle" class="st-sm st-bold">学生</text>
+  <rect x="272" y="185" width="42" height="54" class="sf-soft-slate ss-dark" stroke-width="1.2"/>
+  <text x="293" y="208" text-anchor="middle" class="st-xs st-bold">书库</text>
+  <text x="293" y="222" text-anchor="middle" class="st-xs st-bold">保管员</text>
+  <!-- Processes 1 & 2 -->
+  <ellipse cx="106" cy="212" rx="22" ry="24" class="sf-blue-mid ss-blue" stroke-width="1.4"/>
+  <text x="106" y="209" text-anchor="middle" class="st-xs st-bold st-blue">1</text>
+  <text x="106" y="222" text-anchor="middle" class="st-xs st-bold st-blue">销售</text>
+  <ellipse cx="216" cy="212" rx="22" ry="24" class="sf-soft-red ss-red" stroke-width="1.8"/>
+  <text x="216" y="209" text-anchor="middle" class="st-xs st-bold st-red">2</text>
+  <text x="216" y="222" text-anchor="middle" class="st-xs st-bold st-red">采购</text>
+  <!-- Arrows -->
+  <line x1="50" y1="199" x2="84" y2="199" class="ss-dark" stroke-width="1.1" marker-end="url(#arr-sm)"/>
+  <text x="67" y="195" text-anchor="middle" class="st-xxs">购书单</text>
+  <line x1="84" y1="226" x2="50" y2="226" class="ss-dark" stroke-width="1.1" marker-end="url(#arr-sm)"/>
+  <text x="67" y="236" text-anchor="middle" class="st-xxs">领书单</text>
+  <line x1="238" y1="199" x2="272" y2="199" class="ss-dark" stroke-width="1.1" marker-end="url(#arr-sm)"/>
+  <text x="255" y="195" text-anchor="middle" class="st-xxs">缺书单</text>
+  <line x1="272" y1="226" x2="238" y2="226" class="ss-dark" stroke-width="1.1" marker-end="url(#arr-sm)"/>
+  <text x="255" y="236" text-anchor="middle" class="st-xxs">进书通知</text>
+  <!-- 2 -> 1 进书通知 -->
+  <line x1="194" y1="212" x2="128" y2="212" class="ss-dark" stroke-width="1.2" marker-end="url(#arr-sm)"/>
+  <text x="161" y="207" text-anchor="middle" class="st-xxs">进书通知</text>
+  <!-- F1 <-> 1, 2 -> F1 -->
+  <line x1="112" y1="189" x2="132" y2="169" class="ss-dark" stroke-width="1.1" marker-end="url(#arr-sm)"/>
+  <line x1="142" y1="169" x2="120" y2="191" class="ss-dark" stroke-width="1.1" marker-end="url(#arr-sm)"/>
+  <line x1="208" y1="189" x2="190" y2="169" class="ss-dark" stroke-width="1.1" marker-end="url(#arr-sm)"/>
+  <!-- 1 -> F2 -> 2 -->
+  <line x1="116" y1="234" x2="136" y2="255" class="ss-dark" stroke-width="1.1" marker-end="url(#arr-sm)"/>
+  <line x1="186" y1="255" x2="206" y2="234" class="ss-dark" stroke-width="1.1" marker-end="url(#arr-sm)"/>
+
+  <!-- Right Panel: Level 3 Procurement Subsystem -->
+  <rect x="336" y="4" width="420" height="278" rx="5" class="sf-white ss-border" stroke-width="1"/>
+  <text x="546" y="20" text-anchor="middle" class="st-title">③ 第 1 层（第三层）DFD — 加工 2「采购子系统」分解</text>
+  <text x="546" y="34" text-anchor="middle" class="st-xs st-red st-bold">课堂要点：红框/虚线 = 采购子系统外部（与父图平衡）｜ 实线 = 采购子系统内部</text>
+
+  <!-- External F2 -->
+  <line x1="354" y1="48" x2="444" y2="48" class="ss-red" stroke-width="1.4" stroke-dasharray="4 2"/>
+  <line x1="354" y1="66" x2="444" y2="66" class="ss-red" stroke-width="1.4" stroke-dasharray="4 2"/>
+  <text x="399" y="61" text-anchor="middle" class="st-xs st-bold st-red">F2 缺书登记表 (外部)</text>
+
+  <!-- 2.1 -->
+  <ellipse cx="486" cy="96" rx="46" ry="26" class="sf-blue-mid ss-dark" stroke-width="1.4"/>
+  <text x="486" y="90" text-anchor="middle" class="st-xs st-bold">2.1 按书号</text>
+  <text x="486" y="105" text-anchor="middle" class="st-xs st-bold">汇总缺书</text>
+
+  <!-- 2.2 -->
+  <ellipse cx="642" cy="96" rx="46" ry="26" class="sf-blue-mid ss-dark" stroke-width="1.4"/>
+  <text x="642" y="90" text-anchor="middle" class="st-xs st-bold">2.2 按出版社</text>
+  <text x="642" y="105" text-anchor="middle" class="st-xs st-bold">统计缺书</text>
+
+  <!-- External F1 -->
+  <line x1="352" y1="158" x2="444" y2="158" class="ss-red" stroke-width="1.4" stroke-dasharray="4 2"/>
+  <line x1="352" y1="176" x2="444" y2="176" class="ss-red" stroke-width="1.4" stroke-dasharray="4 2"/>
+  <text x="398" y="171" text-anchor="middle" class="st-xs st-bold st-red">F1 教材存量表 (外部)</text>
+
+  <!-- Internal F5 -->
+  <line x1="510" y1="158" x2="604" y2="158" class="ss-dark" stroke-width="1.5"/>
+  <line x1="510" y1="176" x2="604" y2="176" class="ss-dark" stroke-width="1.5"/>
+  <text x="557" y="171" text-anchor="middle" class="st-xs st-bold">F5 待购教材表 (内部)</text>
+
+  <!-- Internal F6 -->
+  <line x1="654" y1="158" x2="744" y2="158" class="ss-dark" stroke-width="1.5"/>
+  <line x1="654" y1="176" x2="744" y2="176" class="ss-dark" stroke-width="1.5"/>
+  <text x="699" y="171" text-anchor="middle" class="st-xs st-bold">F6 教材一览表 (内部)</text>
+
+  <!-- 2.3 -->
+  <ellipse cx="524" cy="236" rx="54" ry="28" class="sf-blue-mid ss-dark" stroke-width="1.4"/>
+  <text x="524" y="230" text-anchor="middle" class="st-xs st-bold">2.3 修改教材</text>
+  <text x="524" y="245" text-anchor="middle" class="st-xs st-bold">库存和待购量</text>
+
+  <!-- External: 销售 & 书库保管员 -->
+  <rect x="346" y="220" width="62" height="34" class="sf-soft-red ss-red" stroke-width="1.4" stroke-dasharray="4 2"/>
+  <text x="377" y="235" text-anchor="middle" class="st-xs st-bold st-red">销售</text>
+  <text x="377" y="248" text-anchor="middle" class="st-xxs st-red">(外部子系统)</text>
+
+  <rect x="668" y="220" width="76" height="34" class="sf-soft-red ss-red" stroke-width="1.4" stroke-dasharray="4 2"/>
+  <text x="706" y="235" text-anchor="middle" class="st-xs st-bold st-red">书库保管员</text>
+  <text x="706" y="248" text-anchor="middle" class="st-xxs st-red">(外部实体)</text>
+
+  <!-- Flows inside Level 3 -->
+  <!-- F2 -> 2.1 -->
+  <path d="M 412,66 Q 414,96 440,96" fill="none" class="ss-dark" stroke-width="1.2" marker-end="url(#arr-sm)"/>
+  <!-- F1 -> 2.1 -->
+  <path d="M 418,158 Q 434,132 454,116" fill="none" class="ss-dark" stroke-width="1.2" marker-end="url(#arr-sm)"/>
+  <!-- 2.1 -> F5 -->
+  <path d="M 512,118 Q 528,136 538,158" fill="none" class="ss-dark" stroke-width="1.2" marker-end="url(#arr-sm)"/>
+  <!-- F5 -> 2.2 -->
+  <path d="M 578,158 Q 594,132 612,116" fill="none" class="ss-dark" stroke-width="1.2" marker-end="url(#arr-sm)"/>
+  <!-- F6 -> 2.2 -->
+  <path d="M 692,158 Q 684,136 672,118" fill="none" class="ss-dark" stroke-width="1.2" marker-end="url(#arr-sm)"/>
+  <!-- 2.2 -> 书库保管员 (缺书单) -->
+  <path d="M 646,122 L 646,204 L 668,225" fill="none" class="ss-dark" stroke-width="1.2" marker-end="url(#arr-sm)"/>
+  <text x="626" y="196" text-anchor="middle" class="st-xs">缺书单</text>
+  <!-- 书库保管员 -> 2.3 (进书通知) -->
+  <line x1="668" y1="238" x2="578" y2="238" class="ss-dark" stroke-width="1.2" marker-end="url(#arr-sm)"/>
+  <text x="623" y="251" text-anchor="middle" class="st-xs">进书通知</text>
+  <!-- 2.3 -> 销售 (进书通知) -->
+  <line x1="470" y1="238" x2="408" y2="238" class="ss-dark" stroke-width="1.2" marker-end="url(#arr-sm)"/>
+  <text x="439" y="251" text-anchor="middle" class="st-xs">进书通知</text>
+  <!-- 2.3 -> F1 & 2.3 -> F5 -->
+  <path d="M 480,218 Q 436,202 414,176" fill="none" class="ss-dark" stroke-width="1.2" marker-end="url(#arr-sm)"/>
+  <path d="M 548,210 Q 560,194 562,176" fill="none" class="ss-dark" stroke-width="1.2" marker-end="url(#arr-sm)"/>
+
+  <!-- Balance note -->
+  <text x="546" y="275" text-anchor="middle" class="st-xxs st-muted">父子图平衡：父图加工2边界进出 = {读F2, 写F1, 缺书单, 进书通知×2} 与子图完全一致</text>
+</svg>
+
+  <figcaption>图 1-3：课件经典案例 A ——《教材购销系统》三层 DFD 分解与父子图平衡示例（重点区分红/黑边界）</figcaption>
+</figure>
+
+<h4 class="sec-h4">二、课件经典案例 B：《考务处理系统》分层 DFD 速查（SE101-07.1 原题）</h4>
+<table>
+  <thead>
+    <tr>
+      <th style="width:16%;">DFD 层级</th>
+      <th style="width:24%;">外部实体 / 数据存储</th>
+      <th style="width:60%;">加工分解与关键数据流（逐句对齐需求）</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="col-key">顶层 DFD</td>
+      <td>外部实体：<strong>考生、考试中心、阅卷站</strong></td>
+      <td>唯一加工<code>考务处理系统</code>：入 = {报名表(考生), 成绩单(阅卷站), 合格标准(考试中心)}；出 = {不合格报名表/准考证/考生通知单(→考生), 考生名单/错误成绩单(→阅卷站), 统计分析表(→考试中心)}。</td>
+    </tr>
+    <tr>
+      <td class="col-key">第 0 层 DFD</td>
+      <td>新增存储：<strong>考生名册</strong></td>
+      <td>分解为 2 大主加工：① <strong><code>1 登记报名表</code></strong>（收报名表 → 出不合格报名表/准考证/考生名单，写入<code>考生名册</code>）；② <strong><code>2 统计成绩</code></strong>（读<code>考生名册</code> + 成绩单 + 合格标准 → 出错误成绩单/考生通知单/统计分析表）。</td>
+    </tr>
+    <tr>
+      <td class="col-key">第 1 层 (a)<br>分解加工 1</td>
+      <td>外部库：<code>考生名册</code></td>
+      <td><code>1.1 检查报名表</code>（报名表 → 不合格报名表 / 合格报名表）→ <code>1.2 编准考证号码</code>（→ 准考证 + 合格报名表）→ <code>1.3 登记考生</code>（写入<code>考生名册</code>，汇总出<code>考生名单</code>）。</td>
+    </tr>
+    <tr>
+      <td class="col-key">第 1 层 (b)<br>分解加工 2</td>
+      <td>外部库：<code>考生名册</code><br>内部库：<code>试题得分表</code></td>
+      <td><code>2.1 检查成绩单</code>（读考生名册+成绩单 → 错误成绩单 / 正确成绩单，写试题得分表）→ <code>2.2 审定合格者</code>（+合格标准 → 经审定的成绩单）→ <code>2.3 制作通知单</code>（→考生通知单）；<code>2.4 分析统计成绩</code>（→分类统计表）、<code>2.5 分析试题难度</code>（读试题得分表 → 难度分析表）[合为父图统计分析表]。</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="callout callout-blue">
+  <div class="callout-title">DFD 5 大刚性检验规则 &amp; 实验 03（PowerDesigner）建模考点</div>
+  <ol style="margin:2px 0;padding-left:17px;">
+    <li><strong>命名规范</strong>：准确、一致、符合实际含义；<strong>一个加工的输出数据流不应与输入数据流同名</strong>（即使组成成分相同）。</li>
+    <li><strong>父图与子图平衡（★高频必考）</strong>：父图中某加工的输入/输出数据流，必须与其子图边界的输入/输出数据流在<strong>数量和名称上完全相同</strong>（若子图将复合流拆成多条子流，须在数据字典中等价定义）。</li>
+    <li><strong>保持数据守恒（★高频必考）</strong>：一个加工的所有输出数据，必须能从该加工的输入数据流中<strong>直接获得</strong>，或<strong>通过该加工逻辑计算产生</strong>。</li>
+    <li><strong>加工完备性</strong>：每个加工必须<strong>既有输入数据流，又有输出数据流</strong>（杜绝“只进不出的黑洞”和“无中生有的奇迹/白洞”）。</li>
+    <li><strong>连线合法性</strong>：每条数据流至少有一端连接加工；<strong>严禁 实体↔实体、存储↔存储、实体↔存储 直接相连</strong>；系统级数据流逻辑上应起于外部实体、终于外部实体。</li>
+    <li><strong>🧪 PowerDesigner 实验 03 要点</strong>：16.0+ 版本中 DFD 内置于 <code>Business Process Diagram</code>；快捷操作 <code>Ctrl+双击</code> 进入子图、<code>Ctrl+U</code> 返回父图、勾 <code>Atomic task</code> 取消子层；画完一层立即执行 <strong><code>Tools → Check Model</code></strong> 做自动语法检查防止错误累积。</li>
+  </ol>
+</div>
+
+<h3 class="sec-h3">1.3 数据字典（DD）与加工规格说明（PSPEC） <span class="tag tag-key">DFD 必要补充</span></h3>
+<p><strong>为什么需要数据字典？</strong> DFD 表示的模型缺乏细节描述，无法准确、完整地定义各个图元，因此必须用<strong>数据字典（Data Dictionary, DD）</strong>补充完善。数据字典由 <strong>4 大条目</strong>构成：<strong>① 数据流　② 数据项（最小不可分数据单元）　③ 数据存储　④ 加工处理（PSPEC）</strong>。</p>
+
+<div class="grid-2">
+  <div>
+    <table style="margin-top:0;">
+      <thead><tr><th style="width:20%;">DD 符号</th><th style="width:28%;">含义</th><th>用法与说明</th></tr></thead>
+      <tbody>
+        <tr><td class="col-num"><code>=</code></td><td>定义为 / 组成</td><td>左端名称由右端表达式精确定义</td></tr>
+        <tr><td class="col-num"><code>+</code></td><td>顺序 / 与 (AND)</td><td>表示数据项按顺序同时存在连接</td></tr>
+        <tr><td class="col-num"><code>[ | ]</code></td><td>选择 / 或 (OR)</td><td>多选一，如 <code>性别 = [男 | 女]</code></td></tr>
+        <tr><td class="col-num"><code>{ }</code></td><td>重复 / 迭代</td><td>括号内条目重复出现 0 次或多次</td></tr>
+        <tr><td class="col-num"><code>( )</code> / <code>[ ]</code></td><td>可选（0 或 1 次）</td><td>可省略项（注：课程讲义中单用 <code>[书名]</code> 亦表可选）</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="mini-card">
+    <h5>课件原题范例（教材购销系统 DD + PSPEC）</h5>
+    <p style="margin:2px 0;"><strong>1. 数据流定义：</strong><br>
+    <code>领书单 = 学院 + 专业 + 班级 + 学号 + 姓名 + {书号 + [书名] + 数量} + 日期</code><br>
+    <code>发票 = 学号 + 姓名 + {书号 + [书名] + 单价 + 数量 + 总价} + 书费合计</code></p>
+    <p style="margin:3px 0;"><strong>2. 数据存储定义：</strong><br>
+    <code>教材存量表 = {书号 + 单价 + 数量}</code>；<code>暂缺/补售书单 = 学号 + 姓名 + {书号 + 数量}</code></p>
+    <p style="margin:3px 0 0;"><strong>3. 加工处理（PSPEC，可用结构化自然语言 / 判定表 / 判定树）：</strong><br>
+    加工“审查有效性”：输入<code>购书单</code> → 输出<code>有效/无效购书单</code>；逻辑：① 任一书号不在允许书目中→无效；② 任一书号已存在班级购买记录→无效；③ 否则→有效。</p>
+  </div>
+</div>
+
+<h3 class="sec-h3">1.4 结构化设计（SD）：软件结构图（SC 图）核心规范 <span class="tag tag-key">必认符号</span></h3>
+<p><strong>设计本质（老师课堂核心批注）：</strong>“结构化设计的时候，主要是 <strong>主函数对其他函数（模块）的调用关系</strong>。”体系结构设计用来确定软件模块层次结构，其标准描述工具是<strong>结构图（Structure Chart, SC 图，又称模块图）</strong>——矩形框表示模块，带箭头的连线表示模块间的调用关系（箭头由调用方指向被调用方），连线两旁标注传入与传出的信息流。</p>
+
+<figure class="diagram-card">
+  
+<svg viewBox="0 0 760 250" xmlns="http://www.w3.org/2000/svg" class="handout-svg">
+  <!-- Top half: 6 Module Types -->
+  <rect x="4" y="4" width="752" height="128" rx="6" class="sf-white ss-border" stroke-width="1"/>
+  <text x="380" y="21" text-anchor="middle" class="st-title">SC 图允许使用的 6 种模块类型（传入/传出/变换/源/漏/控制）</text>
+
+  <!-- (a) 传入模块 -->
+  <g transform="translate(22,34)">
+    <rect x="20" y="34" width="66" height="24" class="sf-soft-green ss-green" stroke-width="1.3"/>
+    <text x="53" y="50" text-anchor="middle" class="st-xs st-bold">传入模块</text>
+    <line x1="62" y1="34" x2="78" y2="8" class="ss-dark" stroke-width="1.2"/>
+    <line x1="70" y1="30" x2="80" y2="14" class="ss-red" stroke-width="1.2" marker-end="url(#arr-red)"/>
+    <text x="88" y="18" class="st-xs st-red st-bold">Y</text>
+    <line x1="42" y1="58" x2="26" y2="82" class="ss-dark" stroke-width="1.2"/>
+    <line x1="36" y1="80" x2="46" y2="64" class="ss-red" stroke-width="1.2" marker-end="url(#arr-red)"/>
+    <text x="48" y="80" class="st-xs st-red st-bold">X</text>
+    <text x="53" y="92" text-anchor="middle" class="st-xxs">(a) 下进上出</text>
+  </g>
+
+  <!-- (b) 传出模块 -->
+  <g transform="translate(144,34)">
+    <rect x="20" y="34" width="66" height="24" class="sf-soft-green ss-green" stroke-width="1.3"/>
+    <text x="53" y="50" text-anchor="middle" class="st-xs st-bold">传出模块</text>
+    <line x1="44" y1="34" x2="28" y2="8" class="ss-dark" stroke-width="1.2"/>
+    <line x1="22" y1="12" x2="32" y2="28" class="ss-red" stroke-width="1.2" marker-end="url(#arr-red)"/>
+    <text x="14" y="20" class="st-xs st-red st-bold">X</text>
+    <line x1="62" y1="58" x2="78" y2="82" class="ss-dark" stroke-width="1.2"/>
+    <line x1="56" y1="64" x2="66" y2="80" class="ss-red" stroke-width="1.2" marker-end="url(#arr-red)"/>
+    <text x="48" y="78" class="st-xs st-red st-bold">Y</text>
+    <text x="53" y="92" text-anchor="middle" class="st-xxs">(b) 上进下出</text>
+  </g>
+
+  <!-- (c) 变换模块 -->
+  <g transform="translate(266,34)">
+    <rect x="20" y="34" width="66" height="24" class="sf-soft-green ss-green" stroke-width="1.3"/>
+    <text x="53" y="50" text-anchor="middle" class="st-xs st-bold">变换模块</text>
+    <line x1="53" y1="34" x2="53" y2="6" class="ss-dark" stroke-width="1.2"/>
+    <line x1="44" y1="10" x2="44" y2="28" class="ss-red" stroke-width="1.2" marker-end="url(#arr-red)"/>
+    <text x="33" y="20" class="st-xs st-red st-bold">X</text>
+    <line x1="62" y1="28" x2="62" y2="10" class="ss-red" stroke-width="1.2" marker-end="url(#arr-red)"/>
+    <text x="72" y="20" class="st-xs st-red st-bold">Y</text>
+    <text x="53" y="92" text-anchor="middle" class="st-xxs">(c) 上进上出</text>
+  </g>
+
+  <!-- (d) 源模块 -->
+  <g transform="translate(388,34)">
+    <rect x="20" y="34" width="66" height="24" class="sf-soft-amber ss-amber" stroke-width="1.3"/>
+    <text x="53" y="50" text-anchor="middle" class="st-xs st-bold">源模块</text>
+    <line x1="60" y1="34" x2="76" y2="8" class="ss-dark" stroke-width="1.2"/>
+    <line x1="50" y1="30" x2="62" y2="12" class="ss-dark" stroke-width="1.2" marker-end="url(#arr-sm)"/>
+    <text x="41" y="22" class="st-xs st-bold">X</text>
+    <text x="53" y="92" text-anchor="middle" class="st-xxs">(d) 仅产生输出</text>
+  </g>
+
+  <!-- (e) 漏模块 -->
+  <g transform="translate(504,34)">
+    <rect x="20" y="34" width="66" height="24" class="sf-soft-amber ss-amber" stroke-width="1.3"/>
+    <text x="53" y="50" text-anchor="middle" class="st-xs st-bold">漏模块</text>
+    <line x1="46" y1="34" x2="30" y2="8" class="ss-dark" stroke-width="1.2"/>
+    <line x1="40" y1="10" x2="52" y2="28" class="ss-dark" stroke-width="1.2" marker-end="url(#arr-sm)"/>
+    <text x="57" y="22" class="st-xs st-bold">X</text>
+    <text x="53" y="92" text-anchor="middle" class="st-xxs">(e) 仅接收消费</text>
+  </g>
+
+  <!-- (f) 控制模块 -->
+  <g transform="translate(622,34)">
+    <rect x="22" y="26" width="66" height="24" class="sf-blue-mid ss-blue" stroke-width="1.4"/>
+    <text x="55" y="42" text-anchor="middle" class="st-xs st-bold st-blue">控制模块</text>
+    <line x1="36" y1="50" x2="14" y2="78" class="ss-dark" stroke-width="1.2"/>
+    <line x1="55" y1="50" x2="55" y2="78" class="ss-dark" stroke-width="1.2"/>
+    <line x1="74" y1="50" x2="96" y2="78" class="ss-dark" stroke-width="1.2"/>
+    <line x1="20" y1="76" x2="30" y2="62" class="ss-red" stroke-width="1.1" marker-end="url(#arr-red)"/>
+    <text x="10" y="68" class="st-xxs st-red">X</text>
+    <line x1="48" y1="55" x2="48" y2="73" class="ss-red" stroke-width="1.1" marker-end="url(#arr-red)"/>
+    <line x1="62" y1="73" x2="62" y2="55" class="ss-red" stroke-width="1.1" marker-end="url(#arr-red)"/>
+    <line x1="80" y1="62" x2="90" y2="76" class="ss-red" stroke-width="1.1" marker-end="url(#arr-red)"/>
+    <text x="97" y="68" class="st-xxs st-red">Y</text>
+    <text x="55" y="92" text-anchor="middle" class="st-xxs">(f) 向下调度控制</text>
+  </g>
+
+  <!-- Bottom half: 3 Invocation Relations + Legend -->
+  <rect x="4" y="138" width="536" height="108" rx="6" class="sf-white ss-border" stroke-width="1"/>
+  <text x="272" y="155" text-anchor="middle" class="st-title">SC 图的 3 种模块调用关系</text>
+
+  <!-- (a) 简单调用 -->
+  <g transform="translate(26,162)">
+    <rect x="38" y="2" width="44" height="20" class="sf-soft-slate ss-dark" stroke-width="1.2"/>
+    <text x="60" y="16" text-anchor="middle" class="st-xs st-bold">A</text>
+    <line x1="50" y1="22" x2="26" y2="48" class="ss-dark" stroke-width="1.2" marker-end="url(#arr-sm)"/>
+    <line x1="70" y1="22" x2="94" y2="48" class="ss-dark" stroke-width="1.2" marker-end="url(#arr-sm)"/>
+    <rect x="6" y="48" width="38" height="20" class="sf-white ss-dark" stroke-width="1.2"/>
+    <text x="25" y="62" text-anchor="middle" class="st-xs st-bold">B</text>
+    <rect x="76" y="48" width="38" height="20" class="sf-white ss-dark" stroke-width="1.2"/>
+    <text x="95" y="62" text-anchor="middle" class="st-xs st-bold">C</text>
+    <text x="60" y="80" text-anchor="middle" class="st-xs st-bold">(a) 简单调用</text>
+  </g>
+
+  <!-- (b) 选择调用 -->
+  <g transform="translate(194,162)">
+    <rect x="48" y="2" width="44" height="20" class="sf-soft-slate ss-dark" stroke-width="1.2"/>
+    <text x="70" y="16" text-anchor="middle" class="st-xs st-bold">A</text>
+    <!-- Diamond -->
+    <polygon points="70,22 77,29 70,36 63,29" class="sf-white ss-blue" stroke-width="1.4"/>
+    <line x1="65" y1="33" x2="24" y2="48" class="ss-dark" stroke-width="1.2" marker-end="url(#arr-sm)"/>
+    <line x1="70" y1="36" x2="70" y2="48" class="ss-dark" stroke-width="1.2" marker-end="url(#arr-sm)"/>
+    <line x1="75" y1="33" x2="116" y2="48" class="ss-dark" stroke-width="1.2" marker-end="url(#arr-sm)"/>
+    <rect x="4" y="48" width="34" height="20" class="sf-white ss-dark" stroke-width="1.2"/>
+    <text x="21" y="62" text-anchor="middle" class="st-xs st-bold">B</text>
+    <rect x="53" y="48" width="34" height="20" class="sf-white ss-dark" stroke-width="1.2"/>
+    <text x="70" y="62" text-anchor="middle" class="st-xs st-bold">C</text>
+    <rect x="102" y="48" width="34" height="20" class="sf-white ss-dark" stroke-width="1.2"/>
+    <text x="119" y="62" text-anchor="middle" class="st-xs st-bold">D</text>
+    <text x="70" y="80" text-anchor="middle" class="st-xs st-bold">(b) 选择调用（菱形）</text>
+  </g>
+
+  <!-- (c) 循环调用 -->
+  <g transform="translate(384,162)">
+    <rect x="38" y="2" width="44" height="20" class="sf-soft-slate ss-dark" stroke-width="1.2"/>
+    <text x="60" y="16" text-anchor="middle" class="st-xs st-bold">A</text>
+    <line x1="50" y1="22" x2="26" y2="48" class="ss-dark" stroke-width="1.2" marker-end="url(#arr-sm)"/>
+    <line x1="70" y1="22" x2="94" y2="48" class="ss-dark" stroke-width="1.2" marker-end="url(#arr-sm)"/>
+    <!-- Loop arc -->
+    <path d="M 38,40 A 26,20 0 1,1 82,40" fill="none" class="ss-blue" stroke-width="1.4" marker-end="url(#arr-blue)"/>
+    <rect x="6" y="48" width="38" height="20" class="sf-white ss-dark" stroke-width="1.2"/>
+    <text x="25" y="62" text-anchor="middle" class="st-xs st-bold">B</text>
+    <rect x="76" y="48" width="38" height="20" class="sf-white ss-dark" stroke-width="1.2"/>
+    <text x="95" y="62" text-anchor="middle" class="st-xs st-bold">C</text>
+    <text x="60" y="80" text-anchor="middle" class="st-xs st-bold">(c) 循环调用（弧箭头）</text>
+  </g>
+
+  <!-- Right Legend: Data vs Control Couple -->
+  <rect x="548" y="138" width="208" height="108" rx="6" class="sf-soft-amber ss-amber" stroke-width="1"/>
+  <text x="652" y="156" text-anchor="middle" class="st-title">连线旁信息耦合符号</text>
+  <!-- Data couple -->
+  <circle cx="572" cy="180" r="4" class="sf-white ss-dark" stroke-width="1.3"/>
+  <line x1="576" y1="180" x2="612" y2="180" class="ss-dark" stroke-width="1.3" marker-end="url(#arr-sm)"/>
+  <text x="622" y="184" class="st-xs st-bold">空心圆尾 = 数据信息</text>
+  <!-- Control couple -->
+  <circle cx="572" cy="208" r="4" class="sf-dark ss-dark" stroke-width="1.3"/>
+  <line x1="576" y1="208" x2="612" y2="208" class="ss-dark" stroke-width="1.3" marker-end="url(#arr-sm)"/>
+  <text x="622" y="212" class="st-xs st-bold">实心圆尾 = 控制标志</text>
+  <text x="652" y="236" text-anchor="middle" class="st-xxs st-muted">（低耦合要求：尽量传数据，少传控制标志）</text>
+</svg>
+
+  <figcaption>图 1-4：SC 图允许使用的 6 种模块、3 种模块调用关系与数据/控制耦合图符</figcaption>
+</figure>
+
+<div class="callout callout-green">
+  <div class="callout-title">SC 图 ↔ 代码函数调用对照理解（如何一眼看懂模块图）</div>
+  若主模块 <code>A</code> 依次调用子模块 <code>B</code>（传入参数 <code>X, Y</code>，返回结果 <code>Z</code>）和子模块 <code>C</code>（传入参数 <code>Z</code>），其本质就等价于主函数逻辑：<code>main A() { Z = B(X, Y); C(Z); }</code>。<strong>牢记：DFD 画的是“数据怎么流”，SC 图画的是“谁调用谁、传什么参数”！</strong>
+</div>
+
+<h3 class="sec-h3">1.5 DFD → SC 图映射方法：变换映射与事务映射 <span class="tag tag-hot">35 分大题杀手锏</span></h3>
+<p><strong>SD 结构化设计 5 个标准步骤：</strong>
+① <strong>复审并细化 DFD 图</strong>（必要时修改）；
+② <strong>判定 DFD 类型</strong>：<strong>变换型（Transform）</strong>或<strong>事务型（Transaction）</strong>（复杂系统常为二者混合）；
+③ <strong>标识流边界</strong>（划分传入/变换中心/传出边界，或接受部分/事务中心/动作部分边界）；
+④ <strong>映射为初始 SC 图</strong>（按变换映射或事务映射规则建顶层和第一层框架，再自顶向下逐分支细化）；
+⑤ <strong>按启发式指导规则优化初始 SC 图</strong>，得到最终 SC 图。</p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="width:15%;">对比维度</th>
+      <th style="width:42.5%;">变换型 DFD（Transform Flow）及变换映射</th>
+      <th style="width:42.5%;">事务型 DFD（Transaction Flow）及事务映射</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="col-key">DFD 结构特征</td>
+      <td>呈<strong>线性数据加工链</strong>，由 3 部分组成：<br>① <strong>传入路径</strong>（物理输入逐步抽象为逻辑输入）<br>② <strong>变换中心</strong>（核心数据加工：将逻辑输入 <code>C</code> 变为逻辑输出 <code>D</code>）<br>③ <strong>传出路径</strong>（逻辑输出逐步转为物理输出）</td>
+      <td>呈<strong>辐射状分派结构</strong>，由 3 部分组成：<br>① <strong>1 条接受路径</strong>（接收外部事务数据）<br>② <strong>1 个事务中心 <code>T</code></strong>（分析判别事务类型）<br>③ <strong>若干条并列动作路径</strong>（按事务类型分发至不同分支处理）</td>
+    </tr>
+    <tr>
+      <td class="col-key">第一级 SC 框架</td>
+      <td>顶层：<strong>1 个控制主模块 <code>M<sub>C</sub></code></strong><br>第一层 <strong>3 个下属模块</strong>：<strong>传入模块 <code>M<sub>A</sub></code></strong>（取得逻辑输入）、<strong>变换模块 <code>M<sub>T</sub></code></strong>（核心变换）、<strong>传出模块 <code>M<sub>E</sub></code></strong>（给出物理输出）。</td>
+      <td>顶层：<strong>1 个事务控制主模块</strong><br>第一层 <strong>2 个下属分支</strong>：<strong>接收模块</strong>（取事务输入）＋ <strong>发送/调度模块</strong>（其下用<strong>菱形选择调用</strong>挂接各具体动作处理模块）。</td>
+    </tr>
+    <tr>
+      <td class="col-key">下层细化策略</td>
+      <td><strong>传入分支</strong>：从边界向输入源逐级拆为“获取下级数据 + 格式转换”；<strong>变换中心</strong>：直接映射内部加工；<strong>传出分支</strong>：从边界向输出终点逐级拆为“格式转换 + 物理写出”。</td>
+      <td><strong>接收分支</strong>按传入映射细化；<strong>发送/调度分支</strong>下每个动作控制器按各动作路径细化——<strong>若某条动作路径内部呈线性链，则嵌套使用变换映射！</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<figure class="diagram-card">
+  
+<svg viewBox="0 0 760 326" xmlns="http://www.w3.org/2000/svg" class="handout-svg">
+  <!-- Top: DFD with boundary lines -->
+  <rect x="4" y="4" width="752" height="122" rx="6" class="sf-white ss-border" stroke-width="1"/>
+  <text x="380" y="20" text-anchor="middle" class="st-title">步骤 1：识别变换型 DFD 并划分传入部分、变换中心、传出部分边界</text>
+
+  <!-- Incoming branch 1: A -> B -> C -->
+  <line x1="22" y1="54" x2="54" y2="54" class="ss-dark" stroke-width="1.2" marker-end="url(#arr-sm)"/>
+  <circle cx="70" cy="54" r="14" class="sf-soft-slate ss-dark" stroke-width="1.2"/><text x="70" y="58" text-anchor="middle" class="st-xs st-bold">A</text>
+  <line x1="84" y1="54" x2="122" y2="54" class="ss-dark" stroke-width="1.2" marker-end="url(#arr-sm)"/><text x="103" y="48" text-anchor="middle" class="st-xs">a</text>
+  <circle cx="138" cy="54" r="14" class="sf-soft-slate ss-dark" stroke-width="1.2"/><text x="138" y="58" text-anchor="middle" class="st-xs st-bold">B</text>
+  <line x1="152" y1="54" x2="190" y2="54" class="ss-dark" stroke-width="1.2" marker-end="url(#arr-sm)"/><text x="171" y="48" text-anchor="middle" class="st-xs">b</text>
+  <circle cx="206" cy="54" r="14" class="sf-soft-slate ss-dark" stroke-width="1.2"/><text x="206" y="58" text-anchor="middle" class="st-xs st-bold">C</text>
+  <!-- Incoming branch 2: D -> E -->
+  <line x1="66" y1="98" x2="100" y2="98" class="ss-dark" stroke-width="1.2" marker-end="url(#arr-sm)"/>
+  <circle cx="116" cy="98" r="14" class="sf-soft-slate ss-dark" stroke-width="1.2"/><text x="116" y="102" text-anchor="middle" class="st-xs st-bold">D</text>
+  <line x1="130" y1="98" x2="178" y2="98" class="ss-dark" stroke-width="1.2" marker-end="url(#arr-sm)"/><text x="154" y="92" text-anchor="middle" class="st-xs">d</text>
+  <circle cx="194" cy="98" r="14" class="sf-soft-slate ss-dark" stroke-width="1.2"/><text x="194" y="102" text-anchor="middle" class="st-xs st-bold">E</text>
+
+  <!-- Left boundary dashed line -->
+  <path d="M 244,30 L 258,72 L 240,118" fill="none" class="ss-red" stroke-width="1.8" stroke-dasharray="5 3"/>
+
+  <!-- Transform center: P, Q, R -->
+  <line x1="220" y1="56" x2="296" y2="66" class="ss-dark" stroke-width="1.2" marker-end="url(#arr-sm)"/><text x="266" y="56" text-anchor="middle" class="st-xs st-bold st-red">c</text>
+  <line x1="208" y1="98" x2="322" y2="104" class="ss-dark" stroke-width="1.2" marker-end="url(#arr-sm)"/><text x="266" y="96" text-anchor="middle" class="st-xs st-bold st-red">e</text>
+
+  <circle cx="312" cy="68" r="14" class="sf-blue-mid ss-blue" stroke-width="1.4"/><text x="312" y="72" text-anchor="middle" class="st-xs st-bold st-blue">P</text>
+  <circle cx="338" cy="104" r="14" class="sf-blue-mid ss-blue" stroke-width="1.4"/><text x="338" y="108" text-anchor="middle" class="st-xs st-bold st-blue">Q</text>
+  <line x1="330" y1="92" x2="320" y2="80" class="ss-dark" stroke-width="1.2" marker-end="url(#arr-sm)"/><text x="335" y="88" class="st-xs">p</text>
+  <line x1="326" y1="68" x2="386" y2="74" class="ss-dark" stroke-width="1.2" marker-end="url(#arr-sm)"/><text x="356" y="66" text-anchor="middle" class="st-xs">r</text>
+  <circle cx="402" cy="76" r="14" class="sf-blue-mid ss-blue" stroke-width="1.4"/><text x="402" y="80" text-anchor="middle" class="st-xs st-bold st-blue">R</text>
+
+  <!-- Right boundary dashed line -->
+  <path d="M 468,30 L 452,78 L 474,118" fill="none" class="ss-red" stroke-width="1.8" stroke-dasharray="5 3"/>
+
+  <!-- Outgoing branch 1: W -->
+  <line x1="414" y1="70" x2="508" y2="50" class="ss-dark" stroke-width="1.2" marker-end="url(#arr-sm)"/><text x="444" y="58" text-anchor="middle" class="st-xs st-bold st-red">w</text>
+  <circle cx="524" cy="48" r="14" class="sf-soft-green ss-green" stroke-width="1.2"/><text x="524" y="52" text-anchor="middle" class="st-xs st-bold">W</text>
+  <line x1="538" y1="48" x2="588" y2="48" class="ss-dark" stroke-width="1.2" marker-end="url(#arr-sm)"/>
+
+  <!-- Outgoing branch 2: U -> V -->
+  <line x1="415" y1="82" x2="508" y2="98" class="ss-dark" stroke-width="1.2" marker-end="url(#arr-sm)"/><text x="446" y="98" text-anchor="middle" class="st-xs st-bold st-red">u</text>
+  <circle cx="524" cy="98" r="14" class="sf-soft-green ss-green" stroke-width="1.2"/><text x="524" y="102" text-anchor="middle" class="st-xs st-bold">U</text>
+  <line x1="538" y1="98" x2="588" y2="98" class="ss-dark" stroke-width="1.2" marker-end="url(#arr-sm)"/><text x="563" y="92" text-anchor="middle" class="st-xs">v</text>
+  <circle cx="604" cy="98" r="14" class="sf-soft-green ss-green" stroke-width="1.2"/><text x="604" y="102" text-anchor="middle" class="st-xs st-bold">V</text>
+  <line x1="618" y1="98" x2="668" y2="98" class="ss-dark" stroke-width="1.2" marker-end="url(#arr-sm)"/>
+
+  <!-- Zone badges -->
+  <rect x="92" y="107" width="90" height="16" rx="3" class="sf-soft-slate ss-border" stroke-width="0.8"/>
+  <text x="137" y="119" text-anchor="middle" class="st-xxs st-bold">传入部分 → M_A</text>
+  <rect x="312" y="30" width="98" height="16" rx="3" class="sf-blue-mid ss-blue" stroke-width="0.8"/>
+  <text x="361" y="42" text-anchor="middle" class="st-xxs st-bold st-blue">变换中心 → M_T</text>
+  <rect x="556" y="107" width="90" height="16" rx="3" class="sf-soft-green ss-green" stroke-width="0.8"/>
+  <text x="601" y="119" text-anchor="middle" class="st-xxs st-bold st-green">传出部分 → M_E</text>
+
+  <!-- Bottom Left: Step 2 Level-1 & Anti-pattern -->
+  <rect x="4" y="132" width="268" height="190" rx="6" class="sf-white ss-border" stroke-width="1"/>
+  <text x="138" y="149" text-anchor="middle" class="st-title">步骤 2：第一级分解（主控三分支）</text>
+
+  <rect x="100" y="158" width="76" height="22" class="sf-blue-mid ss-blue" stroke-width="1.5"/>
+  <text x="138" y="173" text-anchor="middle" class="st-xs st-bold st-blue">M_C (主控)</text>
+  <line x1="118" y1="180" x2="54" y2="218" class="ss-dark" stroke-width="1.2" marker-end="url(#arr-sm)"/>
+  <line x1="138" y1="180" x2="138" y2="218" class="ss-dark" stroke-width="1.2" marker-end="url(#arr-sm)"/>
+  <line x1="158" y1="180" x2="222" y2="218" class="ss-dark" stroke-width="1.2" marker-end="url(#arr-sm)"/>
+  <text x="68" y="196" class="st-xxs st-red">↑ c,e</text>
+  <text x="118" y="204" class="st-xxs st-red">↓c,e</text>
+  <text x="145" y="204" class="st-xxs st-red">↑u,w</text>
+  <text x="196" y="196" class="st-xxs st-red">↓ u,w</text>
+
+  <rect x="20" y="218" width="66" height="22" class="sf-soft-slate ss-dark" stroke-width="1.2"/>
+  <text x="53" y="233" text-anchor="middle" class="st-xs st-bold">M_A 传入</text>
+  <rect x="105" y="218" width="66" height="22" class="sf-blue-mid ss-blue" stroke-width="1.2"/>
+  <text x="138" y="233" text-anchor="middle" class="st-xs st-bold st-blue">M_T 变换</text>
+  <rect x="190" y="218" width="66" height="22" class="sf-soft-green ss-green" stroke-width="1.2"/>
+  <text x="223" y="233" text-anchor="middle" class="st-xs st-bold st-green">M_E 传出</text>
+
+  <!-- Anti-pattern box -->
+  <rect x="14" y="250" width="248" height="64" rx="4" class="sf-soft-red ss-red" stroke-width="1"/>
+  <text x="138" y="264" text-anchor="middle" class="st-xs st-bold st-red">✗ 考场高频错法：为什么不能画成横向串联？</text>
+  <rect x="30" y="271" width="44" height="18" class="sf-white ss-red" stroke-width="1"/><text x="52" y="283" text-anchor="middle" class="st-xxs">M_A</text>
+  <line x1="74" y1="280" x2="112" y2="280" class="ss-red" stroke-width="1.2" marker-end="url(#arr-red)"/><text x="93" y="276" text-anchor="middle" class="st-xxs">c,e</text>
+  <rect x="114" y="271" width="44" height="18" class="sf-white ss-red" stroke-width="1"/><text x="136" y="283" text-anchor="middle" class="st-xxs">M_T</text>
+  <line x1="158" y1="280" x2="196" y2="280" class="ss-red" stroke-width="1.2" marker-end="url(#arr-red)"/><text x="177" y="276" text-anchor="middle" class="st-xxs">u,w</text>
+  <rect x="198" y="271" width="44" height="18" class="sf-white ss-red" stroke-width="1"/><text x="220" y="283" text-anchor="middle" class="st-xxs">M_E</text>
+  <text x="138" y="305" text-anchor="middle" class="st-xxs">SC 图表示控制调用而非数据流，串联导致强耦合、缺主控</text>
+
+  <!-- Bottom Right: Step 3 Complete Initial SC Chart -->
+  <rect x="280" y="132" width="476" height="190" rx="6" class="sf-white ss-border" stroke-width="1"/>
+  <text x="518" y="149" text-anchor="middle" class="st-title">步骤 3：各分支自顶向下细化 → 完整初始 SC 图</text>
+
+  <!-- Level 0: MC -->
+  <rect x="498" y="156" width="40" height="19" class="sf-blue-mid ss-blue" stroke-width="1.4"/>
+  <text x="518" y="169" text-anchor="middle" class="st-xs st-bold st-blue">M_C</text>
+
+  <!-- Level 1: MA, MT, ME -->
+  <line x1="504" y1="175" x2="386" y2="194" class="ss-dark" stroke-width="1.1" marker-end="url(#arr-sm)"/>
+  <line x1="518" y1="175" x2="518" y2="194" class="ss-dark" stroke-width="1.1" marker-end="url(#arr-sm)"/>
+  <line x1="532" y1="175" x2="660" y2="194" class="ss-dark" stroke-width="1.1" marker-end="url(#arr-sm)"/>
+
+  <rect x="366" y="194" width="40" height="19" class="sf-soft-slate ss-dark" stroke-width="1.2"/><text x="386" y="207" text-anchor="middle" class="st-xs st-bold">M_A</text>
+  <rect x="498" y="194" width="40" height="19" class="sf-blue-mid ss-blue" stroke-width="1.2"/><text x="518" y="207" text-anchor="middle" class="st-xs st-bold st-blue">M_T</text>
+  <rect x="640" y="194" width="40" height="19" class="sf-soft-green ss-green" stroke-width="1.2"/><text x="660" y="207" text-anchor="middle" class="st-xs st-bold st-green">M_E</text>
+
+  <!-- Level 2 under MA: GetC, GetE -->
+  <line x1="378" y1="213" x2="342" y2="234" class="ss-dark" stroke-width="1" marker-end="url(#arr-sm)"/>
+  <line x1="394" y1="213" x2="426" y2="234" class="ss-dark" stroke-width="1" marker-end="url(#arr-sm)"/>
+  <rect x="320" y="234" width="44" height="18" class="sf-white ss-dark" stroke-width="1"/><text x="342" y="246" text-anchor="middle" class="st-xxs st-bold">GetC</text>
+  <rect x="404" y="234" width="44" height="18" class="sf-white ss-dark" stroke-width="1"/><text x="426" y="246" text-anchor="middle" class="st-xxs st-bold">GetE</text>
+
+  <!-- Level 2 under MT: Q, P, R -->
+  <line x1="506" y1="213" x2="482" y2="234" class="ss-dark" stroke-width="1" marker-end="url(#arr-sm)"/>
+  <line x1="518" y1="213" x2="518" y2="234" class="ss-dark" stroke-width="1" marker-end="url(#arr-sm)"/>
+  <line x1="530" y1="213" x2="554" y2="234" class="ss-dark" stroke-width="1" marker-end="url(#arr-sm)"/>
+  <rect x="468" y="234" width="28" height="18" class="sf-white ss-blue" stroke-width="1"/><text x="482" y="246" text-anchor="middle" class="st-xxs st-bold">Q</text>
+  <rect x="504" y="234" width="28" height="18" class="sf-white ss-blue" stroke-width="1"/><text x="518" y="246" text-anchor="middle" class="st-xxs st-bold">P</text>
+  <rect x="540" y="234" width="28" height="18" class="sf-white ss-blue" stroke-width="1"/><text x="554" y="246" text-anchor="middle" class="st-xxs st-bold">R</text>
+
+  <!-- Level 2 under ME: WriteW, PutU -->
+  <line x1="650" y1="213" x2="616" y2="234" class="ss-dark" stroke-width="1" marker-end="url(#arr-sm)"/>
+  <line x1="670" y1="213" x2="698" y2="234" class="ss-dark" stroke-width="1" marker-end="url(#arr-sm)"/>
+  <rect x="590" y="234" width="52" height="18" class="sf-white ss-green" stroke-width="1"/><text x="616" y="246" text-anchor="middle" class="st-xxs st-bold">WriteW</text>
+  <rect x="676" y="234" width="44" height="18" class="sf-white ss-green" stroke-width="1"/><text x="698" y="246" text-anchor="middle" class="st-xxs st-bold">PutU</text>
+
+  <!-- Level 3 under GetC: GetB, BtoC -->
+  <line x1="334" y1="252" x2="314" y2="270" class="ss-dark" stroke-width="1" marker-end="url(#arr-sm)"/>
+  <line x1="350" y1="252" x2="366" y2="270" class="ss-dark" stroke-width="1" marker-end="url(#arr-sm)"/>
+  <rect x="292" y="270" width="42" height="17" class="sf-white ss-dark" stroke-width="1"/><text x="313" y="282" text-anchor="middle" class="st-xxs">GetB</text>
+  <rect x="344" y="270" width="42" height="17" class="sf-white ss-dark" stroke-width="1"/><text x="365" y="282" text-anchor="middle" class="st-xxs">BtoC</text>
+
+  <!-- Level 3 under GetE: ReadD, DtoE -->
+  <line x1="418" y1="252" x2="412" y2="270" class="ss-dark" stroke-width="1" marker-end="url(#arr-sm)"/>
+  <line x1="434" y1="252" x2="462" y2="270" class="ss-dark" stroke-width="1" marker-end="url(#arr-sm)"/>
+  <rect x="392" y="270" width="44" height="17" class="sf-white ss-dark" stroke-width="1"/><text x="414" y="282" text-anchor="middle" class="st-xxs">ReadD</text>
+  <rect x="442" y="270" width="42" height="17" class="sf-white ss-dark" stroke-width="1"/><text x="463" y="282" text-anchor="middle" class="st-xxs">DtoE</text>
+
+  <!-- Level 3 under PutU: UtoV, WriteV -->
+  <line x1="690" y1="252" x2="664" y2="270" class="ss-dark" stroke-width="1" marker-end="url(#arr-sm)"/>
+  <line x1="706" y1="252" x2="722" y2="270" class="ss-dark" stroke-width="1" marker-end="url(#arr-sm)"/>
+  <rect x="642" y="270" width="44" height="17" class="sf-white ss-green" stroke-width="1"/><text x="664" y="282" text-anchor="middle" class="st-xxs">UtoV</text>
+  <rect x="698" y="270" width="48" height="17" class="sf-white ss-green" stroke-width="1"/><text x="722" y="282" text-anchor="middle" class="st-xxs">WriteV</text>
+
+  <!-- Level 4 under GetB: ReadA, AtoB -->
+  <line x1="306" y1="287" x2="302" y2="300" class="ss-dark" stroke-width="1" marker-end="url(#arr-sm)"/>
+  <line x1="322" y1="287" x2="352" y2="300" class="ss-dark" stroke-width="1" marker-end="url(#arr-sm)"/>
+  <rect x="284" y="300" width="44" height="17" class="sf-soft-slate ss-dark" stroke-width="1"/><text x="306" y="312" text-anchor="middle" class="st-xxs">ReadA</text>
+  <rect x="334" y="300" width="42" height="17" class="sf-soft-slate ss-dark" stroke-width="1"/><text x="355" y="312" text-anchor="middle" class="st-xxs">AtoB</text>
+</svg>
+
+  <figcaption>图 1-5：变换映射标准全流程实例（划分边界 → 第一级分解 &amp; 错误辨析 → 完整初始 SC 图）</figcaption>
+</figure>
+
+<figure class="diagram-card">
+  
+<svg viewBox="0 0 760 198" xmlns="http://www.w3.org/2000/svg" class="handout-svg">
+  <rect x="4" y="4" width="752" height="190" rx="6" class="sf-white ss-border" stroke-width="1"/>
+  <text x="380" y="20" text-anchor="middle" class="st-title">SE15 实战实例 1：监控传感器系统（变换型 DFD → 完整细化 SC 图）</text>
+
+  <!-- Root -->
+  <rect x="282" y="30" width="196" height="22" class="sf-blue-mid ss-blue" stroke-width="1.5"/>
+  <text x="380" y="45" text-anchor="middle" class="st-xs st-bold st-blue">Monitor sensors executive (主控)</text>
+
+  <!-- Level 1 connectors -->
+  <line x1="336" y1="52" x2="104" y2="74" class="ss-dark" stroke-width="1.2" marker-end="url(#arr-sm)"/>
+  <line x1="380" y1="52" x2="314" y2="74" class="ss-dark" stroke-width="1.2" marker-end="url(#arr-sm)"/>
+  <line x1="424" y1="52" x2="588" y2="74" class="ss-dark" stroke-width="1.2" marker-end="url(#arr-sm)"/>
+
+  <!-- Level 1 boxes -->
+  <rect x="20" y="74" width="168" height="22" class="sf-soft-slate ss-dark" stroke-width="1.3"/>
+  <text x="104" y="89" text-anchor="middle" class="st-xs st-bold">Sensor input controller (传入)</text>
+
+  <rect x="218" y="74" width="192" height="22" class="sf-blue-mid ss-blue" stroke-width="1.3"/>
+  <text x="314" y="89" text-anchor="middle" class="st-xs st-bold st-blue">Alarm conditions controller (变换)</text>
+
+  <rect x="500" y="74" width="176" height="22" class="sf-soft-green ss-green" stroke-width="1.3"/>
+  <text x="588" y="89" text-anchor="middle" class="st-xs st-bold st-green">Alarm output controller (传出)</text>
+
+  <!-- Dashed branch highlights -->
+  <rect x="20" y="102" width="168" height="84" rx="4" fill="none" class="ss-blue" stroke-width="1" stroke-dasharray="4 2"/>
+  <rect x="196" y="102" width="236" height="54" rx="4" fill="none" class="ss-red" stroke-width="1" stroke-dasharray="4 2"/>
+  <rect x="440" y="102" width="308" height="84" rx="4" fill="none" class="ss-green" stroke-width="1" stroke-dasharray="4 2"/>
+
+  <!-- Incoming refinement -->
+  <line x1="104" y1="96" x2="104" y2="110" class="ss-dark" stroke-width="1.1" marker-end="url(#arr-sm)"/>
+  <rect x="38" y="110" width="132" height="22" class="sf-white ss-dark" stroke-width="1.1"/>
+  <text x="104" y="125" text-anchor="middle" class="st-xxs st-bold">Acquire response info</text>
+  <line x1="104" y1="132" x2="104" y2="152" class="ss-dark" stroke-width="1.1" marker-end="url(#arr-sm)"/>
+  <rect x="48" y="152" width="112" height="22" class="sf-soft-slate ss-dark" stroke-width="1.1"/>
+  <text x="104" y="167" text-anchor="middle" class="st-xxs st-bold">Read sensors</text>
+
+  <!-- Transform center refinement -->
+  <line x1="286" y1="96" x2="256" y2="112" class="ss-dark" stroke-width="1.1" marker-end="url(#arr-sm)"/>
+  <line x1="342" y1="96" x2="372" y2="112" class="ss-dark" stroke-width="1.1" marker-end="url(#arr-sm)"/>
+  <rect x="204" y="112" width="108" height="32" class="sf-white ss-red" stroke-width="1.1"/>
+  <text x="258" y="126" text-anchor="middle" class="st-xxs st-bold">Establish alarm</text>
+  <text x="258" y="138" text-anchor="middle" class="st-xxs st-bold">conditions</text>
+  <rect x="322" y="112" width="102" height="32" class="sf-white ss-red" stroke-width="1.1"/>
+  <text x="373" y="126" text-anchor="middle" class="st-xxs st-bold">Select phone</text>
+  <text x="373" y="138" text-anchor="middle" class="st-xxs st-bold">number</text>
+  <text x="314" y="174" text-anchor="middle" class="st-xxs st-muted">注：传入流边界在 Acquire 与 Establish 之间；</text>
+  <text x="314" y="186" text-anchor="middle" class="st-xxs st-muted">传出流边界在 Establish/Select 之后分三路输出</text>
+
+  <!-- Outgoing refinement (3 branches) -->
+  <line x1="548" y1="96" x2="492" y2="110" class="ss-dark" stroke-width="1.1" marker-end="url(#arr-sm)"/>
+  <line x1="588" y1="96" x2="588" y2="110" class="ss-dark" stroke-width="1.1" marker-end="url(#arr-sm)"/>
+  <line x1="628" y1="96" x2="688" y2="110" class="ss-dark" stroke-width="1.1" marker-end="url(#arr-sm)"/>
+
+  <rect x="448" y="110" width="88" height="24" class="sf-white ss-green" stroke-width="1.1"/>
+  <text x="492" y="126" text-anchor="middle" class="st-xxs st-bold">Format display</text>
+  <line x1="492" y1="134" x2="492" y2="154" class="ss-dark" stroke-width="1.1" marker-end="url(#arr-sm)"/>
+  <rect x="448" y="154" width="88" height="24" class="sf-soft-green ss-green" stroke-width="1.1"/>
+  <text x="492" y="170" text-anchor="middle" class="st-xxs st-bold">Generate display</text>
+
+  <rect x="544" y="110" width="88" height="30" class="sf-soft-green ss-green" stroke-width="1.1"/>
+  <text x="588" y="123" text-anchor="middle" class="st-xxs st-bold">Generate alarm</text>
+  <text x="588" y="135" text-anchor="middle" class="st-xxs st-bold">signal</text>
+
+  <rect x="640" y="110" width="100" height="28" class="sf-white ss-green" stroke-width="1.1"/>
+  <text x="690" y="122" text-anchor="middle" class="st-xxs st-bold">Set up connection</text>
+  <text x="690" y="133" text-anchor="middle" class="st-xxs st-bold">to phone net</text>
+  <line x1="690" y1="138" x2="690" y2="154" class="ss-dark" stroke-width="1.1" marker-end="url(#arr-sm)"/>
+  <rect x="640" y="154" width="100" height="26" class="sf-soft-green ss-green" stroke-width="1.1"/>
+  <text x="690" y="165" text-anchor="middle" class="st-xxs st-bold">Generate pulses</text>
+  <text x="690" y="176" text-anchor="middle" class="st-xxs st-bold">to line</text>
+</svg>
+
+  <figcaption>图 1-6：SE15 体系结构设计实例 1 ——《监控传感器系统》（变换型）4 步完整细化 SC 图</figcaption>
+</figure>
+
+<figure class="diagram-card">
+  
+<svg viewBox="0 0 760 246" xmlns="http://www.w3.org/2000/svg" class="handout-svg">
+  <!-- Left: Transaction DFD -> SC Mapping -->
+  <rect x="4" y="4" width="352" height="238" rx="6" class="sf-white ss-border" stroke-width="1"/>
+  <text x="180" y="21" text-anchor="middle" class="st-title">事务型 DFD 特征与事务映射第一层框架</text>
+
+  <!-- Mini Transaction DFD -->
+  <line x1="18" y1="68" x2="48" y2="68" class="ss-dark" stroke-width="1.2" marker-end="url(#arr-sm)"/>
+  <circle cx="64" cy="68" r="14" class="sf-soft-slate ss-dark" stroke-width="1.2"/><text x="64" y="72" text-anchor="middle" class="st-xxs">接收</text>
+  <line x1="78" y1="68" x2="118" y2="68" class="ss-dark" stroke-width="1.2" marker-end="url(#arr-sm)"/>
+  <line x1="96" y1="34" x2="96" y2="104" class="ss-red" stroke-width="1.3" stroke-dasharray="4 2"/>
+  <circle cx="140" cy="68" r="20" class="sf-soft-red ss-red" stroke-width="1.6"/>
+  <text x="140" y="65" text-anchor="middle" class="st-xs st-bold st-red">T</text>
+  <text x="140" y="77" text-anchor="middle" class="st-xxs st-red">事务中心</text>
+  <path d="M 164,34 Q 178,68 164,104" fill="none" class="ss-red" stroke-width="1.3" stroke-dasharray="4 2"/>
+
+  <!-- Action paths -->
+  <line x1="158" y1="56" x2="202" y2="42" class="ss-dark" stroke-width="1.1" marker-end="url(#arr-sm)"/>
+  <line x1="160" y1="68" x2="202" y2="68" class="ss-dark" stroke-width="1.1" marker-end="url(#arr-sm)"/>
+  <line x1="158" y1="80" x2="202" y2="94" class="ss-dark" stroke-width="1.1" marker-end="url(#arr-sm)"/>
+
+  <rect x="204" y="32" width="138" height="20" rx="4" class="sf-soft-amber ss-amber" stroke-width="1" stroke-dasharray="3 2"/>
+  <text x="273" y="46" text-anchor="middle" class="st-xxs">动作路径1（可嵌套变换型）</text>
+  <rect x="204" y="58" width="138" height="20" rx="4" class="sf-soft-slate ss-border" stroke-width="1"/>
+  <text x="273" y="72" text-anchor="middle" class="st-xxs">动作路径2（并列事务分支）</text>
+  <rect x="204" y="84" width="138" height="20" rx="4" class="sf-soft-slate ss-border" stroke-width="1"/>
+  <text x="273" y="98" text-anchor="middle" class="st-xxs">动作路径3（……）</text>
+
+  <!-- Arrow down: 事务映射 -->
+  <line x1="180" y1="108" x2="180" y2="128" class="ss-blue" stroke-width="2" marker-end="url(#arr-blue)"/>
+  <text x="218" y="122" class="st-xs st-bold st-blue">事务映射</text>
+
+  <!-- SC Framework -->
+  <rect x="130" y="132" width="100" height="22" class="sf-blue-mid ss-blue" stroke-width="1.5"/>
+  <text x="180" y="147" text-anchor="middle" class="st-xs st-bold st-blue">事务控制主模块</text>
+  <line x1="156" y1="154" x2="94" y2="180" class="ss-dark" stroke-width="1.2" marker-end="url(#arr-sm)"/>
+  <line x1="204" y1="154" x2="262" y2="180" class="ss-dark" stroke-width="1.2" marker-end="url(#arr-sm)"/>
+
+  <rect x="44" y="180" width="96" height="22" class="sf-soft-slate ss-dark" stroke-width="1.2"/>
+  <text x="92" y="195" text-anchor="middle" class="st-xs st-bold">接收模块（取事务）</text>
+  <rect x="212" y="180" width="104" height="22" class="sf-soft-green ss-green" stroke-width="1.3"/>
+  <text x="264" y="195" text-anchor="middle" class="st-xs st-bold st-green">发送/调度模块</text>
+  <!-- Selection diamond -->
+  <polygon points="264,202 271,209 264,216 257,209" class="sf-white ss-blue" stroke-width="1.4"/>
+  <line x1="259" y1="213" x2="210" y2="228" class="ss-dark" stroke-width="1.1" marker-end="url(#arr-sm)"/>
+  <line x1="264" y1="216" x2="264" y2="228" class="ss-dark" stroke-width="1.1" marker-end="url(#arr-sm)"/>
+  <line x1="269" y1="213" x2="318" y2="228" class="ss-dark" stroke-width="1.1" marker-end="url(#arr-sm)"/>
+  <text x="264" y="238" text-anchor="middle" class="st-xxs st-muted">动作1 ／ 动作2 ／ 动作3（菱形选择调用）</text>
+
+  <!-- Right: SE15 Case 2 Industrial Control System SC -->
+  <rect x="366" y="4" width="390" height="238" rx="6" class="sf-white ss-border" stroke-width="1"/>
+  <text x="561" y="21" text-anchor="middle" class="st-title">SE15 实战实例 2：某工控系统（事务型）SC 分解图</text>
+
+  <rect x="510" y="34" width="102" height="22" class="sf-blue-mid ss-blue" stroke-width="1.5"/>
+  <text x="561" y="49" text-anchor="middle" class="st-xs st-bold st-blue">用户执行模块</text>
+
+  <line x1="538" y1="56" x2="444" y2="78" class="ss-dark" stroke-width="1.2" marker-end="url(#arr-sm)"/>
+  <line x1="584" y1="56" x2="624" y2="78" class="ss-dark" stroke-width="1.2" marker-end="url(#arr-sm)"/>
+
+  <rect x="390" y="78" width="96" height="22" class="sf-soft-slate ss-dark" stroke-width="1.2"/>
+  <text x="438" y="93" text-anchor="middle" class="st-xs st-bold">读用户命令</text>
+  <rect x="580" y="78" width="92" height="22" class="sf-soft-red ss-red" stroke-width="1.3"/>
+  <text x="626" y="93" text-anchor="middle" class="st-xs st-bold st-red">命令处理 (调度)</text>
+
+  <!-- 3 controllers -->
+  <line x1="600" y1="100" x2="480" y2="124" class="ss-dark" stroke-width="1.2" marker-end="url(#arr-sm)"/>
+  <line x1="626" y1="100" x2="604" y2="124" class="ss-dark" stroke-width="1.2" marker-end="url(#arr-sm)"/>
+  <line x1="652" y1="100" x2="704" y2="124" class="ss-dark" stroke-width="1.2" marker-end="url(#arr-sm)"/>
+
+  <rect x="424" y="124" width="102" height="26" class="sf-soft-green ss-green" stroke-width="1.3"/>
+  <text x="475" y="136" text-anchor="middle" class="st-xs st-bold st-green">系统设置控制器</text>
+  <text x="475" y="147" text-anchor="middle" class="st-xxs">(配置命令支路)</text>
+
+  <rect x="540" y="124" width="106" height="26" class="sf-soft-slate ss-dark" stroke-width="1.2"/>
+  <text x="593" y="136" text-anchor="middle" class="st-xs st-bold">现用/非现用系统</text>
+  <text x="593" y="147" text-anchor="middle" class="st-xxs">(开/关命令支路)</text>
+
+  <rect x="658" y="124" width="88" height="26" class="sf-soft-slate ss-dark" stroke-width="1.2"/>
+  <text x="702" y="136" text-anchor="middle" class="st-xs st-bold">密码处理控制器</text>
+  <text x="702" y="147" text-anchor="middle" class="st-xxs">(密码命令支路)</text>
+
+  <!-- Refinement under 系统设置控制器 -->
+  <line x1="446" y1="150" x2="410" y2="174" class="ss-dark" stroke-width="1.1" marker-end="url(#arr-sm)"/>
+  <line x1="475" y1="150" x2="475" y2="174" class="ss-dark" stroke-width="1.1" marker-end="url(#arr-sm)"/>
+  <line x1="504" y1="150" x2="544" y2="196" class="ss-dark" stroke-width="1.1" marker-end="url(#arr-sm)"/>
+
+  <rect x="376" y="174" width="64" height="24" class="sf-white ss-green" stroke-width="1.1"/>
+  <text x="408" y="190" text-anchor="middle" class="st-xxs st-bold">读系统数据</text>
+  <rect x="448" y="174" width="68" height="24" class="sf-white ss-green" stroke-width="1.1"/>
+  <text x="482" y="190" text-anchor="middle" class="st-xxs st-bold">建立配置文件</text>
+  <rect x="514" y="198" width="86" height="24" class="sf-soft-amber ss-amber" stroke-width="1.2"/>
+  <text x="557" y="214" text-anchor="middle" class="st-xxs st-bold">显示信息与状态</text>
+
+  <!-- Shared module fan-in from other branches -->
+  <line x1="593" y1="150" x2="574" y2="198" class="ss-amber" stroke-width="1.1" stroke-dasharray="3 2" marker-end="url(#arr-sm)"/>
+  <rect x="646" y="174" width="98" height="48" rx="4" class="sf-soft-slate ss-border" stroke-width="0.9"/>
+  <text x="695" y="189" text-anchor="middle" class="st-xxs st-bold">密码支路继续细化：</text>
+  <text x="695" y="203" text-anchor="middle" class="st-xxs">读密码 / 密码比较 /</text>
+  <text x="695" y="215" text-anchor="middle" class="st-xxs">检验信息过程</text>
+  <text x="561" y="236" text-anchor="middle" class="st-xxs st-muted">提示：“显示信息与状态”被多条支路共用 → 体现底层模块高扇入复用！</text>
+</svg>
+
+  <figcaption>图 1-7：事务映射规则（左）与 SE15 体系结构设计实例 2 ——《某工控系统》（事务型，右）</figcaption>
+</figure>
+
+<div class="callout callout-amber">
+  <div class="callout-title">混合型结构 DFD（同时存在变换型与事务型）考场处理口诀</div>
+  现实系统往往同时包含两种结构（如事务中心 <code>T</code> 的某条动作路径本身是“传入→变换→传出”链，或变换型流的前段经过事务分发 <code>B→C1/C2/C3</code> 再汇入主变换）。<strong>解题口诀：“先抓大框架，再拆小支路”</strong>——先判定顶层宏观特征（主干是事务分发还是线性变换）搭出顶层与第一层框架，再对各子分支分别套用局部变换映射或局部事务映射！
+</div>
+
+<h3 class="sec-h3">1.6 SC 图启发式优化规则、内聚耦合速查与模块详细设计 <span class="tag tag-hot">简答/分析必考</span></h3>
+<p>由 DFD 机械映射得到的<strong>初始 SC 图</strong>往往并非最优，必须依据两条<strong>启发式优化指导规则</strong>进行改进，获得最终 SC 图：</p>
+<ul>
+  <li><strong>规则 ① 模块划分指导规则</strong>：<strong>(a) 模块大小适中</strong>（经验参考：<strong>10～100 行代码</strong>；过小增加接口开销，过大难以理解维护）；<strong>(b) 提高内聚度，降低耦合度</strong>（增强模块独立性）；<strong>(c) 简化模块接口</strong>（减少传递参数个数，避免传递控制开关标志）。</li>
+  <li><strong>规则 ② 保持“高扇入 / 低扇出”与“瓮形结构”原则</strong>：
+    <strong>扇入（Fan-in）</strong> = 直接调用该模块的上级模块数 → <strong>越高越好</strong>（公共底层模块复用率高）；
+    <strong>扇出（Fan-out）</strong> = 该模块直接控制的下级模块数 → <strong>适中偏低（一般 3～7）</strong>（避免控制逻辑复杂）。
+    <strong>严禁“煎饼形结构”</strong>（顶层直接平铺过多子模块），应通过增设中间管理层和抽取公共底层模块，塑造成<strong>“瓮形结构”（两头小、中间大）</strong>！</li>
+</ul>
+
+<figure class="diagram-card">
+  
+<svg viewBox="0 0 760 198" xmlns="http://www.w3.org/2000/svg" class="handout-svg">
+  <!-- Panel 1: Fan-in & Fan-out definitions -->
+  <rect x="4" y="4" width="218" height="190" rx="6" class="sf-white ss-border" stroke-width="1"/>
+  <text x="113" y="21" text-anchor="middle" class="st-title">扇入（高优）vs 扇出（低/适中）</text>
+
+  <!-- Fan-in -->
+  <rect x="20" y="34" width="24" height="16" class="sf-soft-slate ss-dark" stroke-width="1"/>
+  <rect x="52" y="34" width="24" height="16" class="sf-soft-slate ss-dark" stroke-width="1"/>
+  <rect x="84" y="34" width="24" height="16" class="sf-soft-slate ss-dark" stroke-width="1"/>
+  <line x1="32" y1="50" x2="58" y2="76" class="ss-dark" stroke-width="1.1" marker-end="url(#arr-sm)"/>
+  <line x1="64" y1="50" x2="64" y2="76" class="ss-dark" stroke-width="1.1" marker-end="url(#arr-sm)"/>
+  <line x1="96" y1="50" x2="70" y2="76" class="ss-dark" stroke-width="1.1" marker-end="url(#arr-sm)"/>
+  <rect x="50" y="76" width="28" height="20" class="sf-soft-green ss-green" stroke-width="1.4"/>
+  <text x="64" y="90" text-anchor="middle" class="st-xs st-bold st-green">M</text>
+  <text x="64" y="112" text-anchor="middle" class="st-xs st-bold st-green">M 的扇入 = 3</text>
+  <text x="64" y="125" text-anchor="middle" class="st-xxs">上级多 → 复用高</text>
+
+  <!-- Fan-out -->
+  <rect x="150" y="34" width="28" height="20" class="sf-blue-mid ss-blue" stroke-width="1.4"/>
+  <text x="164" y="48" text-anchor="middle" class="st-xs st-bold st-blue">M</text>
+  <line x1="156" y1="54" x2="132" y2="78" class="ss-dark" stroke-width="1.1" marker-end="url(#arr-sm)"/>
+  <line x1="164" y1="54" x2="164" y2="78" class="ss-dark" stroke-width="1.1" marker-end="url(#arr-sm)"/>
+  <line x1="172" y1="54" x2="196" y2="78" class="ss-dark" stroke-width="1.1" marker-end="url(#arr-sm)"/>
+  <rect x="120" y="78" width="24" height="16" class="sf-soft-slate ss-dark" stroke-width="1"/>
+  <rect x="152" y="78" width="24" height="16" class="sf-soft-slate ss-dark" stroke-width="1"/>
+  <rect x="184" y="78" width="24" height="16" class="sf-soft-slate ss-dark" stroke-width="1"/>
+  <text x="164" y="112" text-anchor="middle" class="st-xs st-bold st-blue">M 的扇出 = 3</text>
+  <text x="164" y="125" text-anchor="middle" class="st-xxs">一般控制在 3～7</text>
+
+  <rect x="14" y="138" width="198" height="46" rx="4" class="sf-soft-amber ss-amber" stroke-width="0.9"/>
+  <text x="113" y="154" text-anchor="middle" class="st-xxs st-bold">模块优化三条基本准则：</text>
+  <text x="113" y="168" text-anchor="middle" class="st-xxs">① 大小适中(10~100行) ② 高内聚低耦合</text>
+  <text x="113" y="180" text-anchor="middle" class="st-xxs">③ 简化模块接口，减少参数与控制标志</text>
+
+  <!-- Panel 2: Pancake Anti-pattern -->
+  <rect x="230" y="4" width="276" height="190" rx="6" class="sf-soft-red ss-red" stroke-width="1.2"/>
+  <text x="368" y="21" text-anchor="middle" class="st-title st-red">✗ 煎饼形结构不可取（扇出过大 = 8）</text>
+
+  <rect x="320" y="34" width="96" height="24" class="sf-white ss-red" stroke-width="1.4"/>
+  <text x="368" y="50" text-anchor="middle" class="st-xs st-bold">计算实发工资</text>
+
+  <!-- 8 flat children -->
+  <g stroke-width="1" class="ss-dark">
+    <line x1="330" y1="58" x2="253" y2="102" marker-end="url(#arr-sm)"/>
+    <line x1="340" y1="58" x2="286" y2="102" marker-end="url(#arr-sm)"/>
+    <line x1="350" y1="58" x2="319" y2="102" marker-end="url(#arr-sm)"/>
+    <line x1="360" y1="58" x2="352" y2="102" marker-end="url(#arr-sm)"/>
+    <line x1="376" y1="58" x2="385" y2="102" marker-end="url(#arr-sm)"/>
+    <line x1="386" y1="58" x2="418" y2="102" marker-end="url(#arr-sm)"/>
+    <line x1="396" y1="58" x2="451" y2="102" marker-end="url(#arr-sm)"/>
+    <line x1="406" y1="58" x2="484" y2="102" marker-end="url(#arr-sm)"/>
+  </g>
+  <rect x="238" y="102" width="30" height="44" class="sf-white ss-dark" stroke-width="1"/><text x="253" y="117" text-anchor="middle" class="st-xxs">取</text><text x="253" y="129" text-anchor="middle" class="st-xxs">数据</text>
+  <rect x="271" y="102" width="30" height="44" class="sf-white ss-dark" stroke-width="1"/><text x="286" y="117" text-anchor="middle" class="st-xxs">计时</text><text x="286" y="129" text-anchor="middle" class="st-xxs">工资</text>
+  <rect x="304" y="102" width="30" height="44" class="sf-white ss-dark" stroke-width="1"/><text x="319" y="117" text-anchor="middle" class="st-xxs">薪金</text><text x="319" y="129" text-anchor="middle" class="st-xxs">工资</text>
+  <rect x="337" y="102" width="30" height="44" class="sf-white ss-dark" stroke-width="1"/><text x="352" y="117" text-anchor="middle" class="st-xxs">编外</text><text x="352" y="129" text-anchor="middle" class="st-xxs">工资</text>
+  <rect x="370" y="102" width="30" height="44" class="sf-white ss-dark" stroke-width="1"/><text x="385" y="117" text-anchor="middle" class="st-xxs">税收</text><text x="385" y="129" text-anchor="middle" class="st-xxs">扣款</text>
+  <rect x="403" y="102" width="30" height="44" class="sf-white ss-dark" stroke-width="1"/><text x="418" y="117" text-anchor="middle" class="st-xxs">编外</text><text x="418" y="129" text-anchor="middle" class="st-xxs">税收</text>
+  <rect x="436" y="102" width="30" height="44" class="sf-white ss-dark" stroke-width="1"/><text x="451" y="117" text-anchor="middle" class="st-xxs">常规</text><text x="451" y="129" text-anchor="middle" class="st-xxs">扣款</text>
+  <rect x="469" y="102" width="30" height="44" class="sf-white ss-dark" stroke-width="1"/><text x="484" y="117" text-anchor="middle" class="st-xxs">编外</text><text x="484" y="129" text-anchor="middle" class="st-xxs">扣款</text>
+  <text x="368" y="166" text-anchor="middle" class="st-xxs st-red st-bold">缺点：顶层直接管 8 个模块，控制逻辑臃肿！</text>
+  <text x="368" y="182" text-anchor="middle" class="st-xxs">改进：增设中间管理层（工资计算 / 扣款计算）</text>
+
+  <!-- Panel 3: Ideal Urn Structure -->
+  <rect x="514" y="4" width="242" height="190" rx="6" class="sf-soft-green ss-green" stroke-width="1.2"/>
+  <text x="635" y="21" text-anchor="middle" class="st-title st-green">✓ 理想“瓮形结构”（两头小、中间大）</text>
+  <!-- Urn silhouette guide -->
+  <path d="M 605,36 C 540,70 538,136 605,168 L 665,168 C 732,136 730,70 665,36 Z" fill="none" class="ss-green" stroke-width="1" stroke-dasharray="4 3"/>
+
+  <!-- Top -->
+  <rect x="613" y="34" width="44" height="18" class="sf-blue-mid ss-blue" stroke-width="1.3"/>
+  <!-- Mid-1 (2) -->
+  <line x1="625" y1="52" x2="590" y2="68" class="ss-dark" stroke-width="1.1"/>
+  <line x1="645" y1="52" x2="680" y2="68" class="ss-dark" stroke-width="1.1"/>
+  <rect x="572" y="68" width="36" height="16" class="sf-white ss-dark" stroke-width="1.1"/>
+  <rect x="662" y="68" width="36" height="16" class="sf-white ss-dark" stroke-width="1.1"/>
+  <!-- Mid-2 (6) -->
+  <line x1="582" y1="84" x2="546" y2="104" class="ss-dark" stroke-width="1"/>
+  <line x1="590" y1="84" x2="580" y2="104" class="ss-dark" stroke-width="1"/>
+  <line x1="598" y1="84" x2="614" y2="104" class="ss-dark" stroke-width="1"/>
+  <line x1="672" y1="84" x2="656" y2="104" class="ss-dark" stroke-width="1"/>
+  <line x1="680" y1="84" x2="690" y2="104" class="ss-dark" stroke-width="1"/>
+  <line x1="688" y1="84" x2="724" y2="104" class="ss-dark" stroke-width="1"/>
+  <rect x="534" y="104" width="24" height="16" class="sf-white ss-dark" stroke-width="1"/>
+  <rect x="568" y="104" width="24" height="16" class="sf-white ss-dark" stroke-width="1"/>
+  <rect x="602" y="104" width="24" height="16" class="sf-white ss-dark" stroke-width="1"/>
+  <rect x="644" y="104" width="24" height="16" class="sf-white ss-dark" stroke-width="1"/>
+  <rect x="678" y="104" width="24" height="16" class="sf-white ss-dark" stroke-width="1"/>
+  <rect x="712" y="104" width="24" height="16" class="sf-white ss-dark" stroke-width="1"/>
+  <!-- Bottom-1 (2) -> Bottom shared (1, high fan-in) -->
+  <line x1="546" y1="120" x2="588" y2="136" class="ss-dark" stroke-width="1"/>
+  <line x1="580" y1="120" x2="594" y2="136" class="ss-dark" stroke-width="1"/>
+  <line x1="614" y1="120" x2="600" y2="136" class="ss-dark" stroke-width="1"/>
+  <line x1="656" y1="120" x2="670" y2="136" class="ss-dark" stroke-width="1"/>
+  <line x1="690" y1="120" x2="676" y2="136" class="ss-dark" stroke-width="1"/>
+  <line x1="724" y1="120" x2="682" y2="136" class="ss-dark" stroke-width="1"/>
+  <rect x="576" y="136" width="36" height="14" class="sf-white ss-dark" stroke-width="1"/>
+  <rect x="658" y="136" width="36" height="14" class="sf-white ss-dark" stroke-width="1"/>
+  <line x1="594" y1="150" x2="626" y2="164" class="ss-green" stroke-width="1.2"/>
+  <line x1="676" y1="150" x2="644" y2="164" class="ss-green" stroke-width="1.2"/>
+  <rect x="616" y="162" width="38" height="14" class="sf-blue-mid ss-green" stroke-width="1.4"/>
+  <text x="635" y="188" text-anchor="middle" class="st-xxs st-green st-bold">顶层扇出适中，中层展开，底层高扇入收敛</text>
+</svg>
+
+  <figcaption>图 1-8：扇入/扇出定义、反例“煎饼形结构”（计算实发工资）与理想“瓮形结构”</figcaption>
+</figure>
+
+<div class="grid-2">
+  <div class="mini-card">
+    <h5>内聚度 7 级（低 → 高，越高越好）&amp; 耦合度 7 级（低 → 高，越低越好）</h5>
+    <p style="margin:2px 0;"><strong>内聚（模块内部）：</strong><br>
+    <code>1偶然/巧合</code> &lt; <code>2逻辑</code> &lt; <code>3时间</code> &lt; <code>4过程</code> &lt; <code>5通信</code> &lt; <code>6顺序/信息</code> &lt; <strong><code>7功能内聚(最优)</code></strong></p>
+    <p style="margin:4px 0 0;"><strong>耦合（模块之间）：</strong><br>
+    <strong><code>1非直接(最优)</code></strong> &lt; <code>2数据</code> &lt; <code>3特征/印记</code> &lt; <code>4控制</code> &lt; <code>5外部</code> &lt; <code>6公共</code> &lt; <code>7内容耦合(禁用)</code></p>
+  </div>
+  <div class="mini-card">
+    <h5>3.2.4 结构化模块设计（详细设计）三大原则与四大工具</h5>
+    <ul style="margin:2px 0;padding-left:15px;">
+      <li><strong>目的与任务</strong>：为最终 SC 图每个模块确定<strong>算法和数据结构</strong>（含功能、接口、输入输出、内部逻辑），编写<strong>《模块设计说明书》</strong>。</li>
+      <li><strong>三大原则</strong>：① <strong>“清晰第一，效率第二”</strong>；② <strong>仅用 3 种结构化控制结构（顺序、选择、循环）</strong>且<strong>每结构仅单入口、单出口</strong>；③ <strong>逐步细化</strong>。</li>
+      <li><strong>四大常用表达工具</strong>：<strong>程序流程图、N-S 图（盒图）、伪代码、PDL（过程设计语言）</strong>。</li>
+    </ul>
+  </div>
+</div>
+
+<pre>【SE15 详细设计实例 · 还书管理 → 罚款处理模块】
+接口：接收 读者号、图书号、归还日期，返回 罚款金额
+算法逻辑：
+  1. 通过 读者号、图书号 查询获取 图书借阅日期；
+  2. 超期天数 = 归还日期 - 借阅日期；
+  3. 罚款金额 = 超期天数 * 0.10 元；
+  4. INSERT INTO 罚款记录(读者号, 读者名, 图书号, 借阅日期, 归还日期, 罚款金额, 操作员)；
+  5. Return 罚款金额。</pre>
+
+
+<!-- ==================== PART 2: HUAWEI AGILE DEVOPS ==================== -->
+<div class="part-header part-break">
+  <h2>专题二：华为敏捷 DevOps 开发方法（含 CodeArts）</h2>
+  <span class="part-tag">SE101-03.4 &amp; 实验 04 · 考试及实验必考</span>
+</div>
+
+<h3 class="sec-h3">2.1 软件产业云化趋势与华为软件工程三代演进 <span class="tag tag-hot">华为特色高频</span></h3>
+<p>随着软件<strong>服务化、云化</strong>的发展趋势，对软件企业的<strong>商业模式、系统架构、研发模式</strong>均提出全新要求与挑战，企业必须具备快速、持续的创新和交付能力，因此敏捷开发方法与 DevOps 理念成为主流。</p>
+
+<figure class="diagram-card">
+  
+<svg viewBox="0 0 760 176" xmlns="http://www.w3.org/2000/svg" class="handout-svg">
+  <rect x="4" y="4" width="752" height="168" rx="6" class="sf-white ss-border" stroke-width="1"/>
+  <text x="190" y="22" text-anchor="middle" class="st-title">业界演进（约 20 年一代）</text>
+  <text x="556" y="22" text-anchor="middle" class="st-title st-red">华为软件工程三大时代（约 8 年一代）</text>
+  <line x1="366" y1="10" x2="366" y2="164" class="ss-border" stroke-width="1.2" stroke-dasharray="4 3"/>
+
+  <!-- Era 1 -->
+  <rect x="16" y="34" width="336" height="36" rx="5" class="sf-soft-slate ss-border" stroke-width="1"/>
+  <rect x="24" y="40" width="98" height="24" rx="4" class="sf-white ss-dark" stroke-width="1.1"/>
+  <text x="73" y="56" text-anchor="middle" class="st-xs st-bold">软件作坊 / 危机</text>
+  <text x="132" y="56" class="st-xs">20 世纪 60～70 年代（个人编程）</text>
+
+  <rect x="380" y="34" width="364" height="36" rx="5" class="sf-soft-amber ss-amber" stroke-width="1"/>
+  <rect x="390" y="40" width="90" height="24" rx="4" class="sf-white ss-amber" stroke-width="1.3"/>
+  <text x="435" y="56" text-anchor="middle" class="st-xs st-bold st-amber">① 游击队时代</text>
+  <text x="490" y="50" class="st-xs st-bold">1998 年之前（小作坊模式）</text>
+  <text x="490" y="64" class="st-xxs">无流程，靠人力资源堆砌，人均产出低</text>
+
+  <!-- Era 2 -->
+  <rect x="16" y="80" width="336" height="36" rx="5" class="sf-blue-mid ss-blue" stroke-width="1"/>
+  <rect x="24" y="86" width="98" height="24" rx="4" class="sf-white ss-blue" stroke-width="1.1"/>
+  <text x="73" y="102" text-anchor="middle" class="st-xs st-bold st-blue">过程控制 / 重型</text>
+  <text x="132" y="102" class="st-xs">20 世纪 80～90 年代（规范流程）</text>
+
+  <rect x="380" y="80" width="364" height="36" rx="5" class="sf-blue-mid ss-blue" stroke-width="1.1"/>
+  <rect x="390" y="86" width="90" height="24" rx="4" class="sf-white ss-blue" stroke-width="1.3"/>
+  <text x="435" y="102" text-anchor="middle" class="st-xs st-bold st-blue">② 正规军时代</text>
+  <text x="490" y="96" class="st-xs st-bold">1999～2007 年（重型控制时代）</text>
+  <text x="490" y="110" class="st-xxs">引入 IPD（集成产品开发）先进流程</text>
+
+  <!-- Era 3 -->
+  <rect x="16" y="126" width="336" height="38" rx="5" class="sf-soft-green ss-green" stroke-width="1.2"/>
+  <rect x="24" y="133" width="98" height="24" rx="4" class="sf-white ss-green" stroke-width="1.2"/>
+  <text x="73" y="149" text-anchor="middle" class="st-xxs st-bold st-green">敏捷/精益/DevOps</text>
+  <text x="132" y="149" class="st-xs">2001 年至今（敏捷宣言→持续交付）</text>
+
+  <rect x="380" y="126" width="364" height="38" rx="5" class="sf-soft-red ss-red" stroke-width="1.4"/>
+  <rect x="390" y="133" width="90" height="24" rx="4" class="sf-white ss-red" stroke-width="1.4"/>
+  <text x="435" y="149" text-anchor="middle" class="st-xs st-bold st-red">③ 特种兵时代</text>
+  <text x="490" y="142" class="st-xs st-bold st-red">2008 年至今（敏捷 + DevOps 全面落地）</text>
+  <text x="490" y="157" class="st-xxs">2008 引敏捷；2015 绝大多数产品线部署持续交付流水线</text>
+
+  <!-- Vertical flow connectors -->
+  <line x1="366" y1="68" x2="366" y2="82" class="ss-blue" stroke-width="2" marker-end="url(#arr-blue)"/>
+  <line x1="366" y1="114" x2="366" y2="128" class="ss-red" stroke-width="2" marker-end="url(#arr-red)"/>
+</svg>
+
+  <figcaption>图 2-1：业界软件工程（20 年一代）vs 华为软件工程三大时代（8 年一代）演进对照</figcaption>
+</figure>
+
+<div class="grid-3">
+  <div class="mini-card">
+    <h5>1. 云成为软件的普遍承载方式</h5>
+    <ul style="margin:2px 0;padding-left:14px;">
+      <li>Gartner 预测：2020 年云计算成最主流 IT 形态；</li>
+      <li>云计算整体增速 <strong>25%</strong>，远高于整体 IT 市场的 <strong>1.1%</strong>；</li>
+      <li>Airbnb、Pinterest、Lyft 等新一代明星企业“生长在云上”。</li>
+    </ul>
+  </div>
+  <div class="mini-card">
+    <h5>2. 新形势下企业面对三大挑战</h5>
+    <ul style="margin:2px 0;padding-left:14px;">
+      <li><strong>交付高频、周期短</strong>：小特性 <strong>1 天</strong>交付、版本 <strong>2 周</strong>交付；快速反馈；精益创业 <strong>MVP</strong>；</li>
+      <li><strong>跨地域协作与部署复杂</strong>：开发/类生产/生产环境不一致、多 Region 并行上线难 → 需一站式平台；</li>
+      <li><strong>可靠与安全要求高</strong>：<strong>7×24h</strong> 运行、公有云安全与核心研发数据防泄。</li>
+    </ul>
+  </div>
+  <div class="mini-card">
+    <h5>3. 现代研发模式的 4 大创新特征</h5>
+    <ol style="margin:2px 0;padding-left:15px;">
+      <li><strong>价值驱动</strong>：聚焦最高价值、最高优先级工作；</li>
+      <li><strong>持续研发</strong>：小步快跑、快速闭环；</li>
+      <li><strong>拥抱变化</strong>：按市场与研发能力按需发布；</li>
+      <li><strong>客户深度参与</strong>：联合创新，<strong>运营驱动开发</strong>。</li>
+    </ol>
+  </div>
+</div>
+
+<div class="formula-strip">
+  软件研发模式演进时间轴：1950s 戴明/TQM(统计过程控制) → 1980s Kaizen/精益企业(JIT/流式生产) → 1990s ITSM/ITIL(人·流程·技术/受控稳定) → 2000s 敏捷开发(频繁交付/响应变化) → 2010s DevOps &amp; 持续交付(规模化敏捷/自动化/自运营反馈/反脆弱性)
+</div>
+
+<h3 class="sec-h3">2.2 敏捷软件开发思想：宣言、价值驱动、Scrum 框架与看板方法 <span class="tag tag-key">核心必背</span></h3>
+
+<div class="grid-2">
+  <div class="callout callout-blue" style="margin:0;">
+    <div class="callout-title">敏捷软件开发宣言（2001 年 · 4 大核心价值观）</div>
+    <ul style="margin:2px 0;padding-left:16px;">
+      <li><strong>个体和互动</strong>　高于　流程和工具</li>
+      <li><strong>工作的软件</strong>　高于　详尽的文档</li>
+      <li><strong>客户合作</strong>　　高于　合同谈判</li>
+      <li><strong>响应变化</strong>　　高于　遵循计划</li>
+    </ul>
+    <div style="margin-top:4px;font-weight:700;font-size:10.6px;">★ 精髓声明：尽管右项有其价值，我们更重视左项的价值。（并非否定文档/流程/计划！）</div>
+  </div>
+  <div class="mini-card">
+    <h5>敏捷宣言遵循的 12 条原则（精要速查）</h5>
+    <div style="font-size:10.1px;line-height:1.42;">
+      <strong>①</strong> <strong>持续不断及早交付有价值的软件使客户满意（首要目标）</strong>；
+      <strong>②</strong> 欣然面对需求变化（开发后期亦然）；
+      <strong>③</strong> 经常交付可工作软件（几周到一两月，偏短周期）；
+      <strong>④</strong> 业务与开发人员每天相互合作；
+      <strong>⑤</strong> 以受激励个体为核心，提供环境支援与信任；
+      <strong>⑥</strong> <strong>最高效沟通方式是面对面交谈</strong>；
+      <strong>⑦</strong> <strong>可工作的软件是进度的首要度量标准</strong>；
+      <strong>⑧</strong> 倡导可持续开发（稳定步调）；
+      <strong>⑨</strong> 追求技术卓越和良好设计；
+      <strong>⑩</strong> 以简洁为本（减少不必要工作量）；
+      <strong>⑪</strong> 最好架构/需求/设计出自<strong>自组织团队</strong>；
+      <strong>⑫</strong> 团队定期反思调整提效。
+    </div>
+  </div>
+</div>
+
+<p style="margin-top:5px;"><strong>2019 年第 13 届 VersionOne 年度敏捷报告（常用工程方法占比）：</strong><strong>Scrum（54%）</strong>居绝对主流；其次为多种方法混合（14%）、Scrum/XP 混合（10%）、看板方法（5%）、迭代开发（3%）、不知道（3%）、精益创业（2%）、极限编程 XP（1%）；小众敏捷方法另有 DSDM、FDD、RAD 及规模化敏捷方法。</p>
+
+<figure class="diagram-card">
+  
+<svg viewBox="0 0 760 222" xmlns="http://www.w3.org/2000/svg" class="handout-svg">
+  <!-- Left: Waterfall vs Agile Value Driven -->
+  <rect x="4" y="4" width="270" height="214" rx="6" class="sf-white ss-border" stroke-width="1"/>
+  <text x="139" y="21" text-anchor="middle" class="st-title">瀑布（计划驱动）vs 敏捷（价值驱动）</text>
+
+  <!-- Waterfall upright triangle -->
+  <text x="72" y="40" text-anchor="middle" class="st-xs st-bold">传统瀑布（计划驱动）</text>
+  <polygon points="72,54 22,130 122,130" class="sf-soft-slate ss-dark" stroke-width="1.3"/>
+  <rect x="44" y="46" width="56" height="18" rx="3" class="sf-dark ss-dark"/>
+  <text x="72" y="59" text-anchor="middle" class="st-xxs st-white">固定：需求</text>
+  <text x="72" y="122" text-anchor="middle" class="st-xxs st-bold">变化：资源/时间</text>
+  <text x="72" y="144" text-anchor="middle" class="st-xxs st-muted">风险后置、交付晚</text>
+
+  <!-- Agile inverted triangle -->
+  <text x="204" y="40" text-anchor="middle" class="st-xs st-bold st-blue">敏捷开发（价值驱动）</text>
+  <polygon points="150,54 258,54 204,130" class="sf-blue-mid ss-blue" stroke-width="1.5"/>
+  <rect x="158" y="46" width="92" height="18" rx="3" class="sf-blue-solid ss-blue"/>
+  <text x="204" y="59" text-anchor="middle" class="st-xxs st-white">固定：资源、时间</text>
+  <text x="204" y="92" text-anchor="middle" class="st-xxs st-bold st-blue">变化：特性范围</text>
+  <text x="204" y="144" text-anchor="middle" class="st-xxs st-blue st-bold">高可视/高适应/早出价值</text>
+
+  <!-- 4 curve summary -->
+  <rect x="14" y="156" width="250" height="54" rx="4" class="sf-soft-green ss-green" stroke-width="0.9"/>
+  <text x="139" y="170" text-anchor="middle" class="st-xxs st-bold st-green">敏捷研发 4 维度曲线优势（相对传统瀑布）</text>
+  <text x="22" y="185" class="st-xxs">① 可视性：全程维持高位　② 适应性：后期仍保持高适应</text>
+  <text x="22" y="199" class="st-xxs">③ 业务价值：更早持续产出 ④ 风险：前期即快速收敛下降</text>
+
+  <!-- Right: Scrum Framework Cycle -->
+  <rect x="282" y="4" width="474" height="214" rx="6" class="sf-white ss-border" stroke-width="1"/>
+  <text x="519" y="21" text-anchor="middle" class="st-title">Scrum 轻量级迭代框架闭环（3角色 + 3工件 + 5事件 + 1合约）</text>
+
+  <!-- Product Backlog -->
+  <rect x="290" y="76" width="76" height="62" rx="4" class="sf-soft-amber ss-amber" stroke-width="1.3"/>
+  <text x="328" y="96" text-anchor="middle" class="st-xs st-bold">Product</text>
+  <text x="328" y="110" text-anchor="middle" class="st-xs st-bold">Backlog</text>
+  <text x="328" y="126" text-anchor="middle" class="st-xxs">PO 整理排优</text>
+
+  <!-- Arrow to Sprint Planning -> Sprint Backlog -->
+  <line x1="366" y1="107" x2="424" y2="107" class="ss-dark" stroke-width="1.4" marker-end="url(#arr-sm)"/>
+  <text x="395" y="88" text-anchor="middle" class="st-xxs st-blue st-bold">计划会议</text>
+  <text x="395" y="100" text-anchor="middle" class="st-xxs st-blue">+迭代合约</text>
+
+  <!-- Sprint Backlog -->
+  <rect x="426" y="76" width="76" height="62" rx="4" class="sf-blue-mid ss-blue" stroke-width="1.3"/>
+  <text x="464" y="96" text-anchor="middle" class="st-xs st-bold st-blue">Sprint</text>
+  <text x="464" y="110" text-anchor="middle" class="st-xs st-bold st-blue">Backlog</text>
+  <text x="464" y="126" text-anchor="middle" class="st-xxs">Story 拆 Task</text>
+
+  <!-- Arrow to Sprint Circle -->
+  <line x1="502" y1="107" x2="530" y2="107" class="ss-dark" stroke-width="1.4" marker-end="url(#arr-sm)"/>
+
+  <!-- Sprint Big Loop (2-4 weeks) -->
+  <circle cx="580" cy="118" r="44" class="sf-soft-green ss-green" stroke-width="2"/>
+  <text x="580" y="108" text-anchor="middle" class="st-sm st-bold st-green">Sprint 迭代</text>
+  <text x="580" y="123" text-anchor="middle" class="st-xs st-bold">1～4 周时间盒</text>
+  <text x="580" y="137" text-anchor="middle" class="st-xxs">Dev Team(5~9人)</text>
+
+  <!-- Daily Scrum Mini Loop -->
+  <circle cx="580" cy="54" r="27" class="sf-soft-red ss-red" stroke-width="1.4"/>
+  <text x="580" y="51" text-anchor="middle" class="st-xxs st-bold st-red">每日站会</text>
+  <text x="580" y="63" text-anchor="middle" class="st-xxs">24h/≤15m</text>
+
+  <!-- Arrow to Product Increment -->
+  <line x1="624" y1="107" x2="658" y2="107" class="ss-green" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <rect x="660" y="76" width="84" height="62" rx="4" class="sf-soft-green ss-green" stroke-width="1.5"/>
+  <text x="702" y="95" text-anchor="middle" class="st-xs st-bold st-green">Product</text>
+  <text x="702" y="109" text-anchor="middle" class="st-xs st-bold st-green">Increment</text>
+  <text x="702" y="125" text-anchor="middle" class="st-xxs">潜在可发布增量</text>
+
+  <!-- Bottom Review & Retro feedback bar -->
+  <path d="M 702,138 L 702,180 L 328,180 L 328,140" fill="none" class="ss-blue" stroke-width="1.3" stroke-dasharray="4 2" marker-end="url(#arr-blue)"/>
+  <rect x="372" y="168" width="150" height="22" rx="4" class="sf-white ss-blue" stroke-width="1"/>
+  <text x="447" y="182" text-anchor="middle" class="st-xxs st-bold st-blue">迭代回顾会（仅团队反思改进）</text>
+  <rect x="536" y="168" width="152" height="22" rx="4" class="sf-white ss-green" stroke-width="1"/>
+  <text x="612" y="182" text-anchor="middle" class="st-xxs st-bold st-green">迭代评审会（PO+客户验收演示）</text>
+  <text x="519" y="208" text-anchor="middle" class="st-xxs st-muted">5 种价值观：承诺(Commitment) · 勇气(Courage) · 专注(Focus) · 开放(Openness) · 尊重(Respect)</text>
+</svg>
+
+  <figcaption>图 2-2：价值驱动 vs 计划驱动（左）与 Scrum 迭代开发框架全景闭环（右）</figcaption>
+</figure>
+
+<h4 class="sec-h4">一、Scrum 框架全要素精准速查表（3 角色 + 3 工件 + 5 事件 + 1 合约 + 5 价值观）</h4>
+<table>
+  <thead>
+    <tr>
+      <th style="width:14%;">维度</th>
+      <th style="width:20%;">核心要素</th>
+      <th style="width:66%;">精确职责 / 特征与考场高频陷阱（★黑体加粗处最易出单选/判断！）</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="col-key" rowspan="3">3 种角色<br>(Scrum 团队)</td>
+      <td><strong>产品负责人 (PO)</strong></td>
+      <td><strong>只能由 1 个人担任</strong>；负责管理 <strong>Product Backlog</strong> 并排序优先级；与团队共同估算工作量；对项目成功及<strong>投资回报率 (ROI)</strong> 负责。</td>
+    </tr>
+    <tr>
+      <td><strong>流程管理员 (SM)</strong><br>Scrum Master</td>
+      <td>确保遵守 Scrum 价值、实践与规范；助力组织采用 Scrum；提效保质；<strong>保护团队不受外界干扰</strong>；消除障碍、促进协作、助 PO；<strong>红线：不要管理/命令团队！</strong></td>
+    </tr>
+    <tr>
+      <td><strong>开发团队</strong><br>(Dev Team)</td>
+      <td>最佳规模 <strong>5～9 人</strong>；<strong>跨职能多功能全职团队</strong>（开发/测试/设计/DBA/架构师）；<strong>自我管理、没有头衔之分</strong>；成员更替<strong>只能在迭代之间（最佳在发布之间）</strong>进行。</td>
+    </tr>
+    <tr>
+      <td class="col-key" rowspan="3">3 种工件<br>(Artifacts)</td>
+      <td><strong>Product Backlog</strong><br>(产品待办列表)</td>
+      <td>类似传统 SRS，但<strong>动态、永不完整、持续更新、有序</strong>（排序越高越清晰具体，越低越粗略）；<strong>每个产品唯一 1 个</strong>（与团队数无关）。由 PO 整理 <strong>User Story</strong> 形成：<br>标准句式：<code>作为 &lt;某种用户&gt;，我希望 &lt;完成某功能&gt;，以便 &lt;获得某目的/价值&gt;</code>。</td>
+    </tr>
+    <tr>
+      <td><strong>Sprint Backlog</strong><br>(迭代待办列表)</td>
+      <td>当前 Sprint 选定的 Product Backlog 子集；对每个 Story 进行任务分解为 <strong>Task</strong>（覆盖完成该 Story 的全部任务，<strong>明确负责人 + 工时初估计</strong>）；团队可在迭代中增删 Task。</td>
+    </tr>
+    <tr>
+      <td><strong>产品增量</strong><br>(Increment)</td>
+      <td>当前 Sprint 结束后可对外发布的产品功能增量；必须达到 <strong>“完成 (Done)”标准</strong>；<strong>无论是否立即发布，必须是可用的</strong>。</td>
+    </tr>
+    <tr>
+      <td class="col-key" rowspan="5">5 种事件<br>+ 1 个合约</td>
+      <td><strong>① 迭代计划会议</strong><br>+ <strong>迭代合约</strong></td>
+      <td>PO 介绍 Backlog、团队充分理解 → 确定当前迭代目标并签署<strong>迭代合约（6 要素：① 团队组成/角色分配 ② 完成规范 ③ 迭代目标承诺 ④ 迭代长度 ⑤ 迭代待办估算 ⑥ 评审与下次计划会时间地点）</strong> → 细分创建 Sprint Backlog。</td>
+    </tr>
+    <tr>
+      <td><strong>② 迭代开发 (Sprint)</strong></td>
+      <td>固定 <strong>1～4 周（不多不少）</strong>的<strong>时间盒</strong>；目标为可发布软件产品；<strong>由时间长度决定何时结束迭代，不由工作量是否完成决定！</strong></td>
+    </tr>
+    <tr>
+      <td><strong>③ 每日站立会议</strong><br>(Daily Scrum)</td>
+      <td><strong>站立进行、固定时间、固定地点（≤15 分钟）</strong>；核心 <strong>3 问题</strong>：① 昨天完成了哪些工作？② 今天计划做哪些工作？③ 遇到了哪些障碍？<strong>仅作信息沟通，不现场解决问题，不向任何人汇报！</strong></td>
+    </tr>
+    <tr>
+      <td><strong>④ 迭代评审会议</strong><br>(Sprint Review)</td>
+      <td>展示完成的功能并收集反馈；说明未完成功能及原因；由 <strong>PO 决定接受或不接受当前迭代</strong>；<strong>邀请所有人（包括客户）参与</strong>。</td>
+    </tr>
+    <tr>
+      <td><strong>⑤ 迭代回顾会议</strong><br>(Retrospective)</td>
+      <td>迭代结束时举行，<strong>仅团队成员参与</strong>；总结 3 问：① 哪些做得好？② 哪些做得不好？③ 哪些可以改进？用于持续优化过程。</td>
+    </tr>
+    <tr>
+      <td class="col-key">5 种价值观</td>
+      <td colspan="2"><strong>承诺 (Commitment) · 勇气 (Courage) · 专注 (Focus) · 开放 (Openness) · 尊重 (Respect)</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="grid-2">
+  <div class="callout callout-amber" style="margin:0;">
+    <div class="callout-title">时间盒（Timebox）原则与帕金森定律</div>
+    <strong>时间盒：</strong>给某活动设定<strong>固定、不能缩小也不能放大</strong>的可用时间上限，以时间盒内应得结果反推驱动计划更新（剔除不确定性、提高专注度：1 周截止比 1 月更专注）。它是<strong>帕金森定律</strong>（“工作总会填满可供支配的所有时间”）的良药！
+  </div>
+  <div class="callout callout-blue" style="margin:0;">
+    <div class="callout-title">Scrum 对比传统增量开发模型（★高频简答）</div>
+    <strong>共同点：</strong>均采用增量交付。<br>
+    <strong>两大区别：</strong>① Scrum 迭代周期更短（1～4 周）、交付更频繁；② <strong>Scrum 每轮迭代均允许提出新需求</strong>，而增量模型需在初期做好估算，<strong>过程中不允许轻易更改需求</strong>。
+  </div>
+</div>
+
+<h4 class="sec-h4">二、看板方法（Kanban）核心机制</h4>
+<p><strong>起源与实质：</strong>源于日本<strong>丰田精益生产</strong>（精益 = 以最小资源投入创造更大价值）。其实质是<strong>后道工序在需要时通过看板向前道工序发信号</strong>（“请给我需要数量的输入”），<strong>看板信号由下游向上游传递，拉动（Pull）上游生产，产品价值流向下游流动</strong>；拉动的最终源头是<strong>客户价值（订单/需求）</strong>。核心实践：<strong>① 可视化工作流程</strong>（含版本交付泳道 + 紧急泳道）；<strong>② 限制在制品数量（WIP，含进行中与已完成）</strong>——达上限禁止从上游拉入，低于上限才可拉入，动态暴露瓶颈，<strong>变 Push（推式）为 Pull（拉式）</strong>；<strong>③ 明确各环节准入准出规则</strong>（如设计文档、个人构建、代码检视）。</p>
+
+<h3 class="sec-h3">2.3 DevOps 核心思想、生命周期与 CI/CD 端到端交付 <span class="tag tag-hot">概念&amp;对比必考</span></h3>
+<p><strong>诞生痛点：</strong>软件交付历经 7 阶段（<code>规划 Plan → 编码 Code → 构建 Build → 测试 Test → 发布 Release → 部署 Deploy → 维护 Operate</code>），分属开发、测试、运维三类工程师。敏捷大幅提升了开发效率，但<strong>运维团队信奉“稳定压倒一切”而排斥改变</strong>，导致运维成为新的交付瓶颈！</p>
+<p><strong>DevOps 定义：</strong><code>Development + Operations</code> 的组合，是一组过程、方法与系统的统称，用于促进<strong>开发 (Dev)、运维 (Ops) 和质量保障 (QA)</strong> 部门之间的沟通、协作与整合；通过<strong>自动化“软件交付”和“架构变更”流程</strong>，使构建、测试、发布软件更<strong>快捷、频繁和可靠</strong>。</p>
+
+<div class="grid-2">
+  <div class="mini-card">
+    <h5>权威专家与领先企业观点速查</h5>
+    <ul style="margin:2px 0;padding-left:15px;">
+      <li><strong>Patrick Debois</strong>（DevOps 命名者 / DevOps Days 创办人之一）：打破开发与运维孤岛；依<strong>约束理论</strong>优化整个价值链而非单个孤岛。</li>
+      <li><strong>Gene Kim</strong>（《凤凰项目》作者）：高频部署的同时提高生产环境的<strong>可靠性、稳定性、弹性和安全性</strong>，减少 IT 浪费。</li>
+      <li><strong>亚马逊</strong>：文化变革与模式转变，从开发敏捷走向业务和运维敏捷。</li>
+      <li><strong>微软</strong>：结合人、流程、工具；<strong>应将 DevOps 视为过程而非目的</strong>，选合适项目增量实施、持续演进。</li>
+    </ul>
+  </div>
+  <div class="mini-card">
+    <h5>《2019 DevOps 状态报告》价值数据（Elite vs Low）</h5>
+    <table style="margin:3px 0 2px;font-size:10.2px;">
+      <thead><tr><th>维度</th><th>效能指标</th><th>Elite 相对 Low 优势</th></tr></thead>
+      <tbody>
+        <tr><td rowspan="2" class="col-key">吞吐率<br>Throughput</td><td>代码部署频率</td><td><strong>208 倍</strong>（更频繁部署）</td></tr>
+        <tr><td>代码提交到部署效率</td><td><strong>106 倍</strong>（更短前置时间）</td></tr>
+        <tr><td rowspan="2" class="col-key">稳定性<br>Stability</td><td>故障恢复时间 (MTTR)</td><td><strong>1 / 2604</strong>（快 2604 倍）</td></tr>
+        <tr><td>变更失败率</td><td><strong>1 / 7</strong>（失败概率降 7 倍）</td></tr>
+      </tbody>
+    </table>
+    <div style="font-size:10px;color:var(--ink-muted);">★ 核心规律：DevOps 并非以牺牲稳定换速度，而是<strong>速度与稳定性同步跃升</strong>！</div>
+  </div>
+</div>
+
+<figure class="diagram-card diagram-compact">
+  
+<svg viewBox="0 0 760 320" xmlns="http://www.w3.org/2000/svg" class="handout-svg">
+  <!-- TOP: Kanban Pull & WIP -->
+  <rect x="4" y="4" width="752" height="122" rx="6" class="sf-white ss-border" stroke-width="1"/>
+  <text x="380" y="20" text-anchor="middle" class="st-title">看板方法（Kanban）：可视化价值流 + WIP 在制品限制 + 下游向上游拉动（Pull）</text>
+
+  <!-- Columns -->
+  <rect x="18" y="30" width="90" height="62" class="sf-soft-slate ss-border" stroke-width="1"/>
+  <text x="63" y="45" text-anchor="middle" class="st-xs st-bold">Backlog</text>
+  <text x="63" y="62" text-anchor="middle" class="st-xxs">待办需求池</text>
+  <text x="63" y="78" text-anchor="middle" class="st-xxs st-muted">按优先级排队</text>
+
+  <rect x="128" y="30" width="114" height="62" class="sf-soft-green ss-green" stroke-width="1.2"/>
+  <text x="185" y="45" text-anchor="middle" class="st-xs st-bold st-green">设计 [WIP: 2/3]</text>
+  <text x="185" y="61" text-anchor="middle" class="st-xxs">进行中 ｜ 已完成</text>
+  <text x="185" y="79" text-anchor="middle" class="st-xxs st-green st-bold">未满 → 允许拉入</text>
+
+  <rect x="262" y="30" width="124" height="62" class="sf-soft-red ss-red" stroke-width="1.6"/>
+  <text x="324" y="45" text-anchor="middle" class="st-xs st-bold st-red">开发 [WIP: 4/4 满!]</text>
+  <text x="324" y="61" text-anchor="middle" class="st-xxs">进行中 ｜ 已完成</text>
+  <text x="324" y="79" text-anchor="middle" class="st-xxs st-red st-bold">达上限 → 禁止拉动!</text>
+
+  <rect x="406" y="30" width="118" height="62" class="sf-soft-amber ss-amber" stroke-width="1.2"/>
+  <text x="465" y="45" text-anchor="middle" class="st-xs st-bold st-amber">测试 [WIP: 2/4]</text>
+  <text x="465" y="61" text-anchor="middle" class="st-xxs">进行中 ｜ 已完成</text>
+  <text x="465" y="79" text-anchor="middle" class="st-xxs st-green st-bold">未满 → 向上游拉动</text>
+
+  <rect x="544" y="30" width="90" height="62" class="sf-blue-mid ss-blue" stroke-width="1.2"/>
+  <text x="589" y="45" text-anchor="middle" class="st-xs st-bold st-blue">发布上线</text>
+  <text x="589" y="64" text-anchor="middle" class="st-xxs">版本交付泳道</text>
+  <text x="589" y="79" text-anchor="middle" class="st-xxs st-red">+ 紧急泳道</text>
+
+  <rect x="652" y="30" width="92" height="62" rx="5" class="sf-blue-solid ss-blue" stroke-width="1.2"/>
+  <text x="698" y="54" text-anchor="middle" class="st-xs st-bold st-white">客户价值</text>
+  <text x="698" y="70" text-anchor="middle" class="st-xxs st-white">(最终拉动源头)</text>
+
+  <!-- Pull Arrows (Right to Left!) -->
+  <line x1="128" y1="54" x2="108" y2="54" class="ss-green" stroke-width="1.4" marker-end="url(#arr-green)"/>
+  <line x1="262" y1="54" x2="242" y2="54" class="ss-red" stroke-width="1.4" stroke-dasharray="2 2"/>
+  <text x="252" y="49" text-anchor="middle" class="st-xs st-bold st-red">×</text>
+  <line x1="406" y1="54" x2="386" y2="54" class="ss-green" stroke-width="1.4" marker-end="url(#arr-green)"/>
+  <line x1="544" y1="54" x2="524" y2="54" class="ss-green" stroke-width="1.4" marker-end="url(#arr-green)"/>
+  <line x1="652" y1="54" x2="634" y2="54" class="ss-blue" stroke-width="1.5" marker-end="url(#arr-blue)"/>
+
+  <!-- Flow legend bar -->
+  <text x="380" y="114" text-anchor="middle" class="st-xs">
+    <tspan class="st-bold st-blue">产品价值流（左 → 右）</tspan>　｜　
+    <tspan class="st-bold st-green">看板拉动信号（右 → 左，Pull）</tspan>　｜　
+    <tspan class="st-bold st-red">动态暴露瓶颈 + 严格准入准出规则（如代码检视/个人构建）</tspan>
+  </text>
+
+  <!-- BOTTOM: DevOps End-to-End Delivery Cycle (Agile / CI / CD / Continuous Deployment / DevOps) -->
+  <rect x="4" y="134" width="752" height="182" rx="6" class="sf-white ss-border" stroke-width="1"/>
+  <text x="380" y="151" text-anchor="middle" class="st-title">DevOps 端到端交付周期：敏捷 ⊂ 持续集成(CI) ⊂ 持续交付(CD) ⊂ 持续部署 ⊂ DevOps</text>
+
+  <!-- 7 Stages -->
+  <g transform="translate(22,162)">
+    <rect x="0"   y="0" width="88" height="28" rx="4" class="sf-blue-mid ss-blue" stroke-width="1.2"/><text x="44"  y="18" text-anchor="middle" class="st-xs st-bold st-blue">1. Plan 规划</text>
+    <rect x="104" y="0" width="88" height="28" rx="4" class="sf-blue-mid ss-blue" stroke-width="1.2"/><text x="148" y="18" text-anchor="middle" class="st-xs st-bold st-blue">2. Code 编码</text>
+    <rect x="208" y="0" width="88" height="28" rx="4" class="sf-soft-green ss-green" stroke-width="1.2"/><text x="252" y="18" text-anchor="middle" class="st-xs st-bold st-green">3. Build 构建</text>
+    <rect x="312" y="0" width="88" height="28" rx="4" class="sf-soft-amber ss-amber" stroke-width="1.2"/><text x="356" y="18" text-anchor="middle" class="st-xs st-bold st-amber">4. Test 测试</text>
+    <rect x="416" y="0" width="88" height="28" rx="4" class="sf-soft-red ss-red" stroke-width="1.2"/><text x="460" y="18" text-anchor="middle" class="st-xs st-bold st-red">5. Release发布</text>
+    <rect x="520" y="0" width="88" height="28" rx="4" class="sf-soft-red ss-red" stroke-width="1.2"/><text x="564" y="18" text-anchor="middle" class="st-xs st-bold st-red">6. Deploy部署</text>
+    <rect x="624" y="0" width="92" height="28" rx="4" class="sf-soft-slate ss-dark" stroke-width="1.4"/><text x="670" y="18" text-anchor="middle" class="st-xs st-bold">7. Operate运维</text>
+    <!-- connectors -->
+    <line x1="88"  y1="14" x2="104" y2="14" class="ss-dark" stroke-width="1.3" marker-end="url(#arr-sm)"/>
+    <line x1="192" y1="14" x2="208" y2="14" class="ss-dark" stroke-width="1.3" marker-end="url(#arr-sm)"/>
+    <line x1="296" y1="14" x2="312" y2="14" class="ss-dark" stroke-width="1.3" marker-end="url(#arr-sm)"/>
+    <line x1="400" y1="14" x2="416" y2="14" class="ss-dark" stroke-width="1.3" marker-end="url(#arr-sm)"/>
+    <line x1="504" y1="14" x2="520" y2="14" class="ss-dark" stroke-width="1.3" marker-end="url(#arr-sm)"/>
+    <line x1="608" y1="14" x2="624" y2="14" class="ss-dark" stroke-width="1.3" marker-end="url(#arr-sm)"/>
+  </g>
+
+  <!-- Layered coverage bars -->
+  <!-- Agile -->
+  <rect x="22" y="198" width="192" height="18" rx="3" class="sf-blue-mid ss-blue" stroke-width="1"/>
+  <text x="118" y="211" text-anchor="middle" class="st-xxs st-bold st-blue">敏捷开发 Agile（拥抱变化/快速迭代）</text>
+  <!-- CI -->
+  <rect x="126" y="220" width="296" height="18" rx="3" class="sf-soft-green ss-green" stroke-width="1"/>
+  <text x="274" y="233" text-anchor="middle" class="st-xxs st-bold st-green">持续集成 CI（提交即静态检查+编译+单测+打包Image入Registry）</text>
+  <!-- CD -->
+  <rect x="126" y="242" width="400" height="18" rx="3" class="sf-soft-amber ss-amber" stroke-width="1"/>
+  <text x="326" y="255" text-anchor="middle" class="st-xxs st-bold st-amber">持续交付 CD（自动部署类生产环境验证，人工审批后手动发布生产）</text>
+  <!-- Continuous Deployment -->
+  <rect x="126" y="264" width="504" height="18" rx="3" class="sf-soft-red ss-red" stroke-width="1.1"/>
+  <text x="378" y="277" text-anchor="middle" class="st-xxs st-bold st-red">持续部署 Continuous Deployment（CD最高阶段：自动上线生产+灰度发布）</text>
+  <!-- DevOps -->
+  <rect x="22" y="286" width="716" height="22" rx="4" class="sf-blue-solid ss-blue" stroke-width="1.2"/>
+  <text x="380" y="301" text-anchor="middle" class="st-xs st-bold st-white">DevOps 文化 + 自动化 + 精益 + 度量监控 + 运营反馈闭环（打通 Dev / QA / Ops 全价值链）</text>
+</svg>
+
+  <figcaption>图 2-3：看板 Pull 拉动与 WIP 限制机制（上）及 DevOps 端到端交付周期五层覆盖关系（下）</figcaption>
+</figure>
+
+<figure class="diagram-card diagram-compact">
+  
+<svg viewBox="0 0 760 218" xmlns="http://www.w3.org/2000/svg" class="handout-svg">
+  <!-- Top: 3-tier CI / CD / Continuous Deployment Registry Flow -->
+  <rect x="4" y="4" width="752" height="122" rx="6" class="sf-white ss-border" stroke-width="1"/>
+  <text x="380" y="20" text-anchor="middle" class="st-title">完整 DevOps 开发运维三层流水线：CI → CD（人工审批）→ 持续部署（自动灰度）</text>
+
+  <!-- Row 1: CI -->
+  <rect x="14" y="28" width="110" height="24" rx="4" class="sf-green-solid ss-green"/>
+  <text x="69" y="44" text-anchor="middle" class="st-xs st-bold st-white">持续集成 (CI)</text>
+  <rect x="138" y="28" width="76" height="24" rx="3" class="sf-soft-green ss-green" stroke-width="1"/><text x="176" y="44" text-anchor="middle" class="st-xs st-bold">代码提交</text>
+  <line x1="214" y1="40" x2="230" y2="40" class="ss-dark" stroke-width="1.2" marker-end="url(#arr-sm)"/>
+  <rect x="232" y="28" width="76" height="24" rx="3" class="sf-soft-green ss-green" stroke-width="1"/><text x="270" y="44" text-anchor="middle" class="st-xs st-bold">静态检查</text>
+  <line x1="308" y1="40" x2="324" y2="40" class="ss-dark" stroke-width="1.2" marker-end="url(#arr-sm)"/>
+  <rect x="326" y="28" width="76" height="24" rx="3" class="sf-soft-green ss-green" stroke-width="1"/><text x="364" y="44" text-anchor="middle" class="st-xs st-bold">单元测试</text>
+  <line x1="402" y1="40" x2="418" y2="40" class="ss-dark" stroke-width="1.2" marker-end="url(#arr-sm)"/>
+  <rect x="420" y="28" width="84" height="24" rx="3" class="sf-soft-green ss-green" stroke-width="1"/><text x="462" y="44" text-anchor="middle" class="st-xs st-bold">编译打包Image</text>
+  <line x1="504" y1="40" x2="528" y2="40" class="ss-green" stroke-width="1.4" marker-end="url(#arr-green)"/>
+  <rect x="530" y="28" width="112" height="24" rx="10" class="sf-blue-mid ss-blue" stroke-width="1.3"/><text x="586" y="44" text-anchor="middle" class="st-xs st-bold st-blue">镜像仓库 Registry</text>
+  <text x="698" y="44" text-anchor="middle" class="st-xxs st-green st-bold">自动验证集成正确</text>
+
+  <!-- Row 2: CD -->
+  <rect x="14" y="60" width="110" height="24" rx="4" class="sf-amber-solid ss-amber"/>
+  <text x="69" y="76" text-anchor="middle" class="st-xs st-bold st-white">持续交付 (CD)</text>
+  <rect x="138" y="60" width="120" height="24" rx="3" class="sf-soft-amber ss-amber" stroke-width="1"/><text x="198" y="76" text-anchor="middle" class="st-xs st-bold">测试/类生产环境部署</text>
+  <line x1="258" y1="72" x2="278" y2="72" class="ss-dark" stroke-width="1.2" marker-end="url(#arr-sm)"/>
+  <rect x="280" y="60" width="128" height="24" rx="3" class="sf-soft-amber ss-amber" stroke-width="1"/><text x="344" y="76" text-anchor="middle" class="st-xs st-bold">自动化回归 + 验收测试</text>
+  <line x1="408" y1="72" x2="430" y2="72" class="ss-amber" stroke-width="1.3" marker-end="url(#arr-sm)"/>
+  <rect x="432" y="60" width="116" height="24" rx="10" class="sf-blue-mid ss-blue" stroke-width="1.3"/><text x="490" y="76" text-anchor="middle" class="st-xs st-bold st-blue">发布仓库 Registry</text>
+  <line x1="548" y1="72" x2="574" y2="72" class="ss-red" stroke-width="1.6" marker-end="url(#arr-red)"/>
+  <rect x="576" y="60" width="166" height="24" rx="4" class="sf-soft-red ss-red" stroke-width="1.3"/><text x="659" y="76" text-anchor="middle" class="st-xs st-bold st-red">人工审批决策 → 手动发布</text>
+
+  <!-- Row 3: Continuous Deployment -->
+  <rect x="14" y="92" width="110" height="24" rx="4" class="sf-red-solid ss-red"/>
+  <text x="69" y="108" text-anchor="middle" class="st-xs st-bold st-white">持续部署 (最高阶)</text>
+  <rect x="138" y="92" width="120" height="24" rx="3" class="sf-soft-red ss-red" stroke-width="1"/><text x="198" y="108" text-anchor="middle" class="st-xs st-bold">自动部署产品/生产环境</text>
+  <line x1="258" y1="104" x2="278" y2="104" class="ss-dark" stroke-width="1.2" marker-end="url(#arr-sm)"/>
+  <rect x="280" y="92" width="128" height="24" rx="3" class="sf-soft-red ss-red" stroke-width="1"/><text x="344" y="108" text-anchor="middle" class="st-xs st-bold">产品环境自动化验证</text>
+  <line x1="408" y1="104" x2="430" y2="104" class="ss-dark" stroke-width="1.2" marker-end="url(#arr-sm)"/>
+  <rect x="432" y="92" width="116" height="24" rx="3" class="sf-soft-green ss-green" stroke-width="1.2"/><text x="490" y="108" text-anchor="middle" class="st-xs st-bold st-green">灰度发布 / 全量切换</text>
+  <line x1="548" y1="104" x2="574" y2="104" class="ss-green" stroke-width="1.4" marker-end="url(#arr-green)"/>
+  <rect x="576" y="92" width="166" height="24" rx="4" class="sf-soft-slate ss-dark" stroke-width="1.2"/><text x="659" y="108" text-anchor="middle" class="st-xs st-bold">自动化运维监控与反馈</text>
+
+  <!-- Bottom: Huawei DevCloud + CCE 8-Step Loop -->
+  <rect x="4" y="134" width="752" height="80" rx="6" class="sf-white ss-border" stroke-width="1"/>
+  <text x="380" y="150" text-anchor="middle" class="st-title">基于华为云 DevCloud（CodeArts）与云容器引擎（CCE）的 8 环 DevOps 流水线</text>
+
+  <g transform="translate(18,160)">
+    <rect x="0"   y="0" width="76" height="36" rx="4" class="sf-blue-mid ss-blue" stroke-width="1.1"/><text x="38"  y="15" text-anchor="middle" class="st-xs st-bold st-blue">1. 设计</text><text x="38"  y="29" text-anchor="middle" class="st-xxs">思维导图</text>
+    <rect x="92"  y="0" width="76" height="36" rx="4" class="sf-blue-mid ss-blue" stroke-width="1.1"/><text x="130" y="15" text-anchor="middle" class="st-xs st-bold st-blue">2. 计划</text><text x="130" y="29" text-anchor="middle" class="st-xxs">迭代/看板</text>
+    <rect x="184" y="0" width="76" height="36" rx="4" class="sf-soft-green ss-green" stroke-width="1.1"/><text x="222" y="15" text-anchor="middle" class="st-xs st-bold st-green">3. 开发</text><text x="222" y="29" text-anchor="middle" class="st-xxs">代码托管/检视</text>
+    <rect x="276" y="0" width="76" height="36" rx="4" class="sf-soft-amber ss-amber" stroke-width="1.1"/><text x="314" y="15" text-anchor="middle" class="st-xs st-bold st-amber">4. 测试</text><text x="314" y="29" text-anchor="middle" class="st-xxs">代码检查/云测</text>
+    <rect x="368" y="0" width="76" height="36" rx="4" class="sf-soft-green ss-green" stroke-width="1.1"/><text x="406" y="15" text-anchor="middle" class="st-xs st-bold st-green">5. 编译</text><text x="406" y="29" text-anchor="middle" class="st-xxs">云端编译构建</text>
+    <rect x="460" y="0" width="76" height="36" rx="4" class="sf-soft-amber ss-amber" stroke-width="1.1"/><text x="498" y="15" text-anchor="middle" class="st-xs st-bold st-amber">6. 打包</text><text x="498" y="29" text-anchor="middle" class="st-xxs">包管理/SWR</text>
+    <rect x="552" y="0" width="76" height="36" rx="4" class="sf-soft-red ss-red" stroke-width="1.1"/><text x="590" y="15" text-anchor="middle" class="st-xs st-bold st-red">7. 部署</text><text x="590" y="29" text-anchor="middle" class="st-xxs">一键部署/CCE</text>
+    <rect x="644" y="0" width="80" height="36" rx="4" class="sf-soft-slate ss-dark" stroke-width="1.3"/><text x="684" y="15" text-anchor="middle" class="st-xs st-bold">8. 监控</text><text x="684" y="29" text-anchor="middle" class="st-xxs">告警/智能运维</text>
+    <!-- arrows -->
+    <line x1="76"  y1="18" x2="92"  y2="18" class="ss-dark" stroke-width="1.1" marker-end="url(#arr-sm)"/>
+    <line x1="168" y1="18" x2="184" y2="18" class="ss-dark" stroke-width="1.1" marker-end="url(#arr-sm)"/>
+    <line x1="260" y1="18" x2="276" y2="18" class="ss-dark" stroke-width="1.1" marker-end="url(#arr-sm)"/>
+    <line x1="352" y1="18" x2="368" y2="18" class="ss-dark" stroke-width="1.1" marker-end="url(#arr-sm)"/>
+    <line x1="444" y1="18" x2="460" y2="18" class="ss-dark" stroke-width="1.1" marker-end="url(#arr-sm)"/>
+    <line x1="536" y1="18" x2="552" y2="18" class="ss-dark" stroke-width="1.1" marker-end="url(#arr-sm)"/>
+    <line x1="628" y1="18" x2="644" y2="18" class="ss-dark" stroke-width="1.1" marker-end="url(#arr-sm)"/>
+  </g>
+  <text x="380" y="209" text-anchor="middle" class="st-xxs st-muted">1～6 步及部署调度由华为云 DevCloud(CodeArts) 一站式托管，7～8 步结合容器镜像服务 SWR 与云容器引擎 CCE(K8S) 实现弹性上线与监控</text>
+</svg>
+
+  <figcaption>图 2-4：CI / CD / 持续部署镜像流转三层流水线（上）及华为云 DevCloud + CCE 8 环流水线（下）</figcaption>
+</figure>
+
+<div class="grid-2" style="margin:3px 0 4px;">
+  <div class="mini-card" style="padding:4px 7px;">
+    <h5 style="margin-bottom:2px;font-size:10.5px;">完整 DevOps 开发运维 10 步标准闭环</h5>
+    <ol style="margin:1px 0;padding-left:14px;font-size:9.3px;line-height:1.30;">
+      <li>开发团队接收任务，需完成一个变更；</li>
+      <li>将大变更拆分为若干<strong>小变更</strong>；</li>
+      <li>本地开发并测试（若采用 TDD 则先写测试再写代码）；</li>
+      <li>提交代码至企业内部 <strong>Git</strong> 版本控制系统；</li>
+      <li>构建服务器拉取变更，初始化构建、<strong>单元测试</strong>，编译打包生成 <strong>Docker 镜像</strong>入 Registry；<em>（①～⑤ 属 Agile + CI）</em></li>
+      <li>在测试环境中安装部署新镜像；</li>
+      <li>触发<strong>自动化回归测试</strong> + QA 团队人工测试；</li>
+      <li>在<strong>类生产环境（预发布/Staging）</strong>开展验收测试；<em>（⑥～⑧ 属 CD）</em></li>
+      <li>验收通过后，预发布环境切换为生产环境（灰度/全量）；<em>（持续部署）</em></li>
+      <li><strong>自动化运维与监控</strong>，采集指标反馈驱动下轮优化。</li>
+    </ol>
+  </div>
+  <div class="mini-card" style="padding:4px 7px;">
+    <h5 style="margin-bottom:2px;font-size:10.5px;">DevOps 13 类核心技术栈工具清单（SE101-03.4 原表）</h5>
+    <div style="font-size:9.2px;line-height:1.30;">
+      <strong>• 代码管理 (SCM)：</strong>GitHub、GitLab、BitBucket、SubVersion<br>
+      <strong>• 构建工具：</strong>Ant、Gradle、Maven<br>
+      <strong>• 自动部署：</strong>Capistrano、CodeDeploy<br>
+      <strong>• 持续集成 (CI)：</strong>Bamboo、Hudson、Jenkins<br>
+      <strong>• 配置管理：</strong>Ansible、Chef、Puppet、SaltStack、ScriptRock GuardRail<br>
+      <strong>• 容器：</strong>Docker、LXC、AWS 等云厂商<br>
+      <strong>• 编排：</strong>Kubernetes (K8S)、Core、Apache Mesos、DC/OS<br>
+      <strong>• 服务注册与发现：</strong>Zookeeper、etcd、Consul<br>
+      <strong>• 脚本语言：</strong>Python、Ruby、Shell<br>
+      <strong>• 日志管理：</strong>ELK、Logentries<br>
+      <strong>• 系统监控：</strong>Datadog、Graphite、Icinga、Nagios<br>
+      <strong>• 性能监控：</strong>AppDynamics、New Relic、Splunk<br>
+      <strong>• 压力测试：</strong>JMeter、Blaze Meter、loader.io
+    </div>
+  </div>
+</div>
+
+<h3 class="sec-h3" style="page-break-before:always;break-before:page;margin-top:0;">2.4 华为云 DevCloud（CodeArts）HE2E DevOps 框架与实验 04 考点 <span class="tag tag-lab">华为核心&amp;实验</span></h3>
+<p><strong>平台定位与名称衔接：</strong>课件中的 <strong>华为云 DevCloud</strong> 现已品牌升级为 <strong>华为云软件开发生产线 CodeArts</strong>（即实验 04《凤凰商城》项目所用平台）。它集合业界先进理念与<strong>华为 30 年研发经验</strong>，提供可操作、可落地的 <strong>HE2E（Huawei End-to-End）一站式、全流程、安全可信的 DevOps 开发方法论与工具链</strong>。</p>
+
+<figure class="diagram-card">
+  
+<svg viewBox="0 0 760 284" xmlns="http://www.w3.org/2000/svg" class="handout-svg">
+  <!-- Title -->
+  <rect x="4" y="4" width="752" height="214" rx="6" class="sf-white ss-border" stroke-width="1"/>
+  <text x="380" y="20" text-anchor="middle" class="st-title">华为云 DevCloud（CodeArts）HE2E DevOps 六大阶段全景框架（华为 30 年研发实践）</text>
+
+  <!-- Row 1: 3 stages -->
+  <!-- Stage 1 -->
+  <rect x="16" y="30" width="232" height="82" rx="5" class="sf-blue-mid ss-blue" stroke-width="1.3"/>
+  <rect x="16" y="30" width="232" height="20" rx="4" class="sf-blue-solid ss-blue"/>
+  <text x="132" y="44" text-anchor="middle" class="st-xs st-bold st-white">① 规划与设计（Scrum + Kanban）</text>
+  <text x="24" y="64" class="st-xxs">• 影响地图 / 故事地图 / 市场与产品需求分析</text>
+  <text x="24" y="78" class="st-xxs">• 产品需求列表 / 需求梳理会 / 迭代计划会</text>
+  <text x="24" y="92" class="st-xxs">• 迭代需求列表 / 每日站会 / 评审会 / 回顾会</text>
+  <text x="24" y="105" class="st-xxs st-blue st-bold">CodeArts：思维导图规划 + 敏捷迭代 + 看板</text>
+
+  <line x1="248" y1="71" x2="266" y2="71" class="ss-blue" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+
+  <!-- Stage 2 -->
+  <rect x="268" y="30" width="224" height="82" rx="5" class="sf-soft-green ss-green" stroke-width="1.3"/>
+  <rect x="268" y="30" width="224" height="20" rx="4" class="sf-green-solid ss-green"/>
+  <text x="380" y="44" text-anchor="middle" class="st-xs st-bold st-white">② 开发与集成（CI 核心）</text>
+  <text x="276" y="64" class="st-xxs">• 服务设计 → 代码编写 → 本地构建</text>
+  <text x="276" y="78" class="st-xxs">• 提交代码（fix #编号）→ 代码检视 (MR)</text>
+  <text x="276" y="92" class="st-xxs">• 云端编译构建 → 打包镜像推送 SWR</text>
+  <text x="276" y="105" class="st-xxs st-green st-bold">CodeArts：代码托管 + CloudIDE + 编译构建</text>
+
+  <line x1="492" y1="71" x2="510" y2="71" class="ss-green" stroke-width="1.8" marker-end="url(#arr-green)"/>
+
+  <!-- Stage 3 -->
+  <rect x="512" y="30" width="232" height="82" rx="5" class="sf-soft-amber ss-amber" stroke-width="1.3"/>
+  <rect x="512" y="30" width="232" height="20" rx="4" class="sf-amber-solid ss-amber"/>
+  <text x="628" y="44" text-anchor="middle" class="st-xs st-bold st-white">③ 测试与反馈（测试环境）</text>
+  <text x="520" y="64" class="st-xxs">• 静态代码检查（CodeCheck + 质量门禁）</text>
+  <text x="520" y="78" class="st-xxs">• 单元测试 + 自动化部署至测试环境</text>
+  <text x="520" y="92" class="st-xxs">• Alpha 测试 → Beta 测试 → Gamma 测试</text>
+  <text x="520" y="105" class="st-xxs st-amber st-bold">CodeArts：代码检查 + 云测(接口/性能/移动)</text>
+
+  <!-- Connector down from 3 to 4 -->
+  <path d="M 628,112 L 628,124 L 132,124 L 132,130" fill="none" class="ss-dark" stroke-width="1.3" stroke-dasharray="4 2" marker-end="url(#arr-sm)"/>
+
+  <!-- Row 2: 3 stages -->
+  <!-- Stage 4 -->
+  <rect x="16" y="130" width="232" height="78" rx="5" class="sf-soft-red ss-red" stroke-width="1.3"/>
+  <rect x="16" y="130" width="232" height="20" rx="4" class="sf-red-solid ss-red"/>
+  <text x="132" y="144" text-anchor="middle" class="st-xs st-bold st-white">④ 安全与审计（贯穿可信研发）</text>
+  <text x="24" y="165" class="st-xxs">• 安全编码规范检查（防漏洞与合规风险）</text>
+  <text x="24" y="180" class="st-xxs">• 主机漏洞扫描（操作系统/容器安全）</text>
+  <text x="24" y="195" class="st-xxs">• Web 漏洞扫描（上线前安全把关）</text>
+
+  <line x1="248" y1="169" x2="266" y2="169" class="ss-red" stroke-width="1.8" marker-end="url(#arr-red)"/>
+
+  <!-- Stage 5 -->
+  <rect x="268" y="130" width="224" height="78" rx="5" class="sf-soft-green ss-green" stroke-width="1.3"/>
+  <rect x="268" y="130" width="224" height="20" rx="4" class="sf-green-solid ss-green"/>
+  <text x="380" y="144" text-anchor="middle" class="st-xs st-bold st-white">⑤ 部署与发布（华为云生产环境）</text>
+  <text x="276" y="164" class="st-xxs">• Dog food（内部自用验证）→ 发布决策</text>
+  <text x="276" y="179" class="st-xxs">• 灰度发布 → 签发决策 → 全量发布</text>
+  <text x="276" y="195" class="st-xxs st-green st-bold">CodeArts：一键部署(ECS) + 云容器引擎(CCE)</text>
+
+  <line x1="492" y1="169" x2="510" y2="169" class="ss-dark" stroke-width="1.8" marker-end="url(#arr)"/>
+
+  <!-- Stage 6 -->
+  <rect x="512" y="130" width="232" height="78" rx="5" class="sf-soft-slate ss-dark" stroke-width="1.3"/>
+  <rect x="512" y="130" width="232" height="20" rx="4" class="sf-dark ss-dark"/>
+  <text x="628" y="144" text-anchor="middle" class="st-xs st-bold st-white">⑥ 运维与监控（闭环反哺规划）</text>
+  <text x="520" y="164" class="st-xxs">• 运维监控告警（7×24 稳定性保障）</text>
+  <text x="520" y="179" class="st-xxs">• 线上拨测 + 智能运维（主动排障）</text>
+  <text x="520" y="195" class="st-xxs st-blue st-bold">• 运营数据分析反馈 → 驱动下轮需求规划</text>
+
+  <!-- Bottom strip: Experiment 04 CodeArts 4-Level Work Items + Pipeline -->
+  <rect x="4" y="224" width="752" height="56" rx="6" class="sf-soft-slate ss-border" stroke-width="1"/>
+  <text x="16" y="241" class="st-xs st-bold st-blue">实验 04 必考 · 4 级工作项层级：</text>
+  <rect x="190" y="229" width="114" height="20" rx="4" class="sf-blue-solid ss-blue"/><text x="247" y="243" text-anchor="middle" class="st-xxs st-white st-bold">Epic 史诗（数月）</text>
+  <line x1="304" y1="239" x2="322" y2="239" class="ss-dark" stroke-width="1.3" marker-end="url(#arr-sm)"/>
+  <rect x="324" y="229" width="122" height="20" rx="4" class="sf-green-solid ss-green"/><text x="385" y="243" text-anchor="middle" class="st-xxs st-white st-bold">Feature 特性（数周）</text>
+  <line x1="446" y1="239" x2="464" y2="239" class="ss-dark" stroke-width="1.3" marker-end="url(#arr-sm)"/>
+  <rect x="466" y="229" width="132" height="20" rx="4" class="sf-amber-solid ss-amber"/><text x="532" y="243" text-anchor="middle" class="st-xxs st-white st-bold">Story 故事（数天/1迭代）</text>
+  <line x1="598" y1="239" x2="616" y2="239" class="ss-dark" stroke-width="1.3" marker-end="url(#arr-sm)"/>
+  <rect x="618" y="229" width="126" height="20" rx="4" class="sf-white ss-dark" stroke-width="1.2"/><text x="681" y="243" text-anchor="middle" class="st-xxs st-bold">Task 任务（人+工时）</text>
+
+  <text x="380" y="270" text-anchor="middle" class="st-xxs st-bold">CodeArts 持续交付流水线：代码提交(WebHook触发) → CodeCheck(质量门禁卡控) → CloudBuild(SWR镜像+开源镜像站) → 接口测试 → 人工审核(串行) → CloudDeploy一键部署</text>
+</svg>
+
+  <figcaption>图 2-5：华为云 DevCloud（CodeArts）HE2E DevOps 六大阶段全景框架与实验 04 需求/流水线模型</figcaption>
+</figure>
+
+<h4 class="sec-h4">一、华为云 DevCloud（CodeArts）一站式平台 6 大能力域与主要服务</h4>
+<table>
+  <thead>
+    <tr>
+      <th style="width:15%;">能力域</th>
+      <th style="width:36%;">DevCloud / CodeArts 核心服务组件</th>
+      <th style="width:49%;">在 DevOps 流水线中的工程作用（对应课件 P25～P27）</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="col-key">1. 需求/规划</td>
+      <td>敏捷项目管理（思维导图规划、工作项、迭代）、极致看板协作</td>
+      <td>用思维导图梳理产品树（<code>Epic &gt; Feature &gt; Story &gt; Task</code>）；用迭代追踪进度，用 Kanban 支撑每日站会形成拉动式管理。</td>
+    </tr>
+    <tr>
+      <td class="col-key">2. 开发</td>
+      <td>代码托管（Git）、代码检查（CodeCheck）、CloudIDE、编译构建（CloudBuild）、华为开源镜像站、私有依赖库</td>
+      <td>完成日常编码、Git 分支/合并请求 (MR) 与代码走查；全托管自动化静态代码检查保障规范；云端托管编译并借助开源镜像站加速构建。</td>
+    </tr>
+    <tr>
+      <td class="col-key">3. 测试</td>
+      <td>测试管理（云测）、移动应用测试、接口测试、性能测试</td>
+      <td>统一管理测试计划、测试用例并自动化执行接口测试、回归测试，覆盖测试环境 Alpha / Beta / Gamma 验证。</td>
+    </tr>
+    <tr>
+      <td class="col-key">4. 发布/部署</td>
+      <td>包管理（发布库/SWR 容器镜像服务）、部署/发布（CloudDeploy）、应用托管、云容器引擎 (CCE)</td>
+      <td>统一管理二进制包与容器镜像；可视化一键式跨平台部署至 ECS 云主机或 CCE(K8S) 容器集群；支持 Dog food → 灰度发布 → 全量签发。</td>
+    </tr>
+    <tr>
+      <td class="col-key">5. 运维 &amp; 6. 运营</td>
+      <td>监控告警、智能运维、数据分析、专业服务（+ 贯穿全流程的<strong>流水线</strong>与<strong>反馈闭环</strong>）</td>
+      <td>7×24h 运维监控、线上拨测与故障自愈；通过运营数据分析与用户反馈反哺下一轮需求规划（运营驱动开发）。</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="callout callout-green">
+  <div class="callout-title">🧪 实验 04（华为云 CodeArts《凤凰商城》项目开发实践）高频实操考点精萃</div>
+  <ol style="margin:2px 0;padding-left:17px;">
+    <li><strong>4 级需求工作项树形分解（必背粒度与周期！）</strong>：
+      <strong>Epic（史诗）</strong>：公司级战略举措，持续<strong>数月</strong>，多迭代交付 →
+      <strong>Feature（特性）</strong>：客户可感知价值（写入 ReleaseNotes），持续<strong>数周</strong>，多迭代交付 →
+      <strong>Story（用户故事）</strong>：更小粒度功能，遵循 <strong>INVEST 原则</strong>（Independent 独立 / Negotiable 可协商 / Valuable 有价值 / Estimable 可估算 / Small 短小 / Testable 可测试），持续<strong>数天</strong>，<strong>应在一个迭代内完成交付</strong> →
+      <strong>Task（任务）</strong>：迭代计划会拆解，指派给具体成员并填写<strong>预计工时</strong>。</li>
+    <li><strong>Git 受保护分支与 MR 代码检视规范</strong>：
+      将 <strong><code>master</code> 设为受保护分支</strong>（禁止直接 Push）；从 master 拉取功能分支开发；提交 Commit 须遵循规范 <strong><code>fix #工作项编码 描述</code></strong> 以自动关联 Story 实现端到端追溯；开发完毕发起 <strong>合并请求（Merge Request, MR）</strong>，指定合并人与评审人执行代码检视（区分：<strong>评论</strong>为一般意见不强制关闭，<strong>讨论</strong>为发现的问题必须解决关闭后才允许合入）。</li>
+    <li><strong>CodeCheck 代码检查、质量门禁与持续交付流水线（Pipeline）</strong>：
+      ① <strong>质量门禁</strong>：为代码检查设卡控阈值（如 <code>CodeCheck 问题数 &lt;= 5</code>），超标则自动阻断流水线；
+      ② <strong>构建与镜像加速</strong>：编译构建打包 Docker 镜像推至 <strong>SWR 容器镜像服务</strong>，配合<strong>华为开源镜像站</strong>加速依赖拉取；
+      ③ <strong>持续交付流水线高级控制</strong>：串接 <code>代码检查 → 编译构建 → 测试（接口测试） → 部署发布</code>；支持<strong>代码变更自动触发（WebHook）</strong>，并在部署前串行插入<strong>“人工审核”</strong>卡点（审核人点“批准”继续自动部署，点“驳回”则中止执行）。</li>
+  </ol>
+</div>
+
+
+<!-- ==================== PART 3: EXAM DRILLS & MODEL ANSWERS ==================== -->
+<div class="part-header part-break">
+  <h2>专题三：考场实战冲刺（排雷 + 简答模板 + 应用综合题）</h2>
+  <span class="part-tag">单选 / 判断 / 简答 / 应用分析题</span>
+</div>
+
+<h3 class="sec-h3">3.1 单选 / 判断高频 14 组“一秒排雷”速查表 <span class="tag tag-hot">考场防丢分</span></h3>
+<table class="trap-table">
+  <thead>
+    <tr>
+      <th style="width:5%;">号</th>
+      <th style="width:45%;">常见命题说法 / 陷阱描述</th>
+      <th style="width:8%;">正误</th>
+      <th style="width:42%;">精准依据与纠偏理由</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td class="col-num">1</td><td>数据流图（DFD）既可以表示数据流动，也可以用箭头表示循环和条件控制流。</td><td class="col-num"><strong>✗ 错</strong></td><td>DFD 只表示数据的流动与加工变换，<strong>不展示处理逻辑与控制流</strong>。</td></tr>
+    <tr><td class="col-num">2</td><td>某加工仅对数据做校验转发，其输出数据流可与输入数据流采用相同名称。</td><td class="col-num"><strong>✗ 错</strong></td><td>DFD 规则：<strong>加工的输出数据流不应与输入数据流同名</strong>（即使成分相同）。</td></tr>
+    <tr><td class="col-num">3</td><td>在分层 DFD 中，第 0 层数据流图必须包含顶层数据流图中的所有外部实体。</td><td class="col-num"><strong>✓ 对</strong></td><td>外部实体在 L0 层必须全部出现，且边界流须与顶层严格平衡。</td></tr>
+    <tr><td class="col-num">4</td><td>数据流图中允许两个数据存储之间直接连线，表示数据库表之间的数据同步。</td><td class="col-num"><strong>✗ 错</strong></td><td>存储↔存储、实体↔实体、实体↔存储 均严禁直连，须经由<strong>加工</strong>中转。</td></tr>
+    <tr><td class="col-num">5</td><td>变换映射第一级分解时，可直接将传入 M<sub>A</sub>、变换 M<sub>T</sub>、传出 M<sub>E</sub> 顺序串联调用。</td><td class="col-num"><strong>✗ 错</strong></td><td>SC 图反映分层控制调用，必须由顶层<strong>主控模块 M<sub>C</sub></strong> 统一向下调度三者。</td></tr>
+    <tr><td class="col-num">6</td><td>优化 SC 图时应追求“高扇出、低扇入”，使顶层模块直接管理尽可能多的底层模块。</td><td class="col-num"><strong>✗ 错</strong></td><td>正好相反！应追求<strong>高扇入（高复用）、低/适中扇出（3~7）</strong>，忌“煎饼形”，求“瓮形”。</td></tr>
+    <tr><td class="col-num">7</td><td>结构化模块详细设计坚持“效率第一、清晰第二”，为提速可适当使用多出口跳转。</td><td class="col-num"><strong>✗ 错</strong></td><td>应坚持<strong>“清晰第一，效率第二”</strong>，且仅用顺序/选择/循环 3 种<strong>单入口单出口</strong>结构。</td></tr>
+    <tr><td class="col-num">8</td><td>敏捷宣言提出“工作的软件高于详尽的文档”，意味着敏捷开发不需要编写任何文档。</td><td class="col-num"><strong>✗ 错</strong></td><td>宣言原文：“尽管右项有其价值，我们更重视左项的价值”，并非取消文档或计划。</td></tr>
+    <tr><td class="col-num">9</td><td>传统瀑布模型是固定需求、变化资源和时间；敏捷开发是固定资源和时间、变化特性。</td><td class="col-num"><strong>✓ 对</strong></td><td>瀑布属<strong>计划驱动</strong>，敏捷属<strong>价值驱动</strong>，二者呈倒三角互补特征。</td></tr>
+    <tr><td class="col-num">10</td><td>Scrum 中 PO 可由 2 名业务经理共同担任，Scrum Master 充当项目经理直接指挥团队。</td><td class="col-num"><strong>✗ 错</strong></td><td><strong>PO 只能由 1 人担任</strong>；<strong>SM 是流程管理员/敏捷教练，不要管理团队</strong>，团队自我管理。</td></tr>
+    <tr><td class="col-num">11</td><td>Scrum 迭代回顾会议应邀请客户参与演示并决定是否接受本次迭代增量。</td><td class="col-num"><strong>✗ 错</strong></td><td>混淆了两会！客户参加的是<strong>迭代评审会 (Review)</strong>；<strong>回顾会 (Retrospective) 仅团队成员参加</strong>。</td></tr>
+    <tr><td class="col-num">12</td><td>看板方法中当某阶段在制品数 (WIP) 达到上限时，禁止从上游拉入新任务。</td><td class="col-num"><strong>✓ 对</strong></td><td>WIP 限制使问题与瓶颈动态暴露，严格执行下游向上游的 Pull 拉动机制。</td></tr>
+    <tr><td class="col-num">13</td><td>持续交付 (CD) 要求代码通过测试后无需人工干预，自动推送至生产环境上线。</td><td class="col-num"><strong>✗ 错</strong></td><td>那是<strong>持续部署</strong>！持续交付是自动部署到类生产环境，确认无误后<strong>人工审批手动上线生产</strong>。</td></tr>
+    <tr><td class="col-num">14</td><td>华为软件工程以约 8 年为一代演进：1998 前游击队 → 1999~2007 IPD 正规军 → 2008 起敏捷特种兵。</td><td class="col-num"><strong>✓ 对</strong></td><td>且至 <strong>2015 年</strong>华为绝大多数产品线已部署持续交付流水线并全面实施 DevOps。</td></tr>
+  </tbody>
+</table>
+
+<h3 class="sec-h3">3.2 简答题满分模板（6 道核心预测题，按采分点直接作答） <span class="tag tag-key">5 分/题</span></h3>
+
+<div class="qa-card">
+  <div class="qa-q">简答 1：简述分层数据流图（DFD）的绘制步骤及绘制时必须遵循的核心检验规则。</div>
+  <div class="qa-a">
+    <strong>① 绘制步骤（自顶向下、逐步细化）：</strong>(1) 先画<strong>顶层 DFD</strong>，将整个系统作 1 个加工框，确定全部外部实体及输入/输出数据流；(2) 再画<strong>第 0 层 DFD</strong>，分解顶层加工为主要子加工，保留全部外部实体并引入共享数据存储；(3) 逐层向下分解复杂加工（一般 3～5 层，膨胀率约 1:5），直至每个加工为功能单一的原子加工；(4) 编制<strong>数据字典 (DD)</strong> 和<strong>加工说明 (PSPEC)</strong> 补充细节。<br>
+    <strong>② 5 大核心检验规则：</strong>(1) <strong>父子图平衡</strong>（子图边界流的数量与名称必须与父图对应加工完全一致）；(2) <strong>数据守恒</strong>（加工的输出数据须能由输入直接获得或计算产生）；(3) <strong>每个加工既有输入又有输出</strong>（无黑洞、无白洞）；(4) <strong>输入与输出数据流不同名</strong>；(5) <strong>禁止非法直连</strong>（实体↔实体、存储↔存储、实体↔存储 不可直连，每条流至少一端连加工）。
+  </div>
+</div>
+
+<div class="qa-card">
+  <div class="qa-q">简答 2：简述变换型 DFD 与事务型 DFD 的特征区别，以及各自映射为初始 SC 图的第一级结构。</div>
+  <div class="qa-a">
+    <strong>① 特征区别：</strong><strong>变换型 DFD</strong> 呈线性数据加工链，明确分为<strong>传入路径、变换中心、传出路径</strong>三部分；<strong>事务型 DFD</strong> 呈辐射状分派结构，由 <strong>1 条接受路径、1 个事务中心 T（判别事务类型）和若干条并列动作路径</strong>组成。<br>
+    <strong>② 第一级 SC 结构：</strong><strong>变换映射</strong>在顶层建立主控模块 <code>M<sub>C</sub></code>，第一层设 3 个分支：<strong>传入模块 <code>M<sub>A</sub></code>、变换模块 <code>M<sub>T</sub></code>、传出模块 <code>M<sub>E</sub></code></strong>（由 <code>M<sub>C</sub></code> 统一调度，不可横向串联）；<strong>事务映射</strong>在顶层建立<strong>事务控制主模块</strong>，第一层设 2 个分支：<strong>接收模块</strong>与<strong>发送/调度模块</strong>（其下以菱形<strong>选择调用</strong>挂接各具体动作处理模块）。
+  </div>
+</div>
+
+<div class="qa-card">
+  <div class="qa-q">简答 3：简述优化初始 SC 图的两条启发式指导规则，并解释什么是“高扇入、低扇出”与“瓮形结构”。</div>
+  <div class="qa-a">
+    <strong>① 两条指导规则：</strong>(1) <strong>模块划分优化规则</strong>：模块规模适中（经验 10～100 行代码）；<strong>提高内聚度（追求功能内聚）、降低耦合度（追求数据/非直接耦合）</strong>；简化模块接口。(2) <strong>保持高扇入、低扇出原则</strong>。<br>
+    <strong>② 扇入、扇出与瓮形结构：</strong><strong>扇入</strong>是指直接调用某模块的上级模块数，越高说明模块复用率越高；<strong>扇出</strong>是指某模块直接控制的下级模块数，应适中偏低（约 3～7），过大则形成控制臃肿的<strong>“煎饼形结构”</strong>（不可取）。理想的软件结构应呈<strong>“瓮形结构”（两头小、中间大）</strong>——顶层扇出适中，中层按功能展开，底层公共服务模块高扇入收敛复用。
+  </div>
+</div>
+
+<div class="qa-card">
+  <div class="qa-q">简答 4：简述敏捷开发与传统瀑布模型的最大区别、Scrum 与增量模型的区别，以及时间盒原则的作用。</div>
+  <div class="qa-a">
+    <strong>① 敏捷 vs 瀑布（价值驱动 vs 计划驱动）：</strong>瀑布模型<strong>固定需求</strong>、变化资源和时间；敏捷开发<strong>固定资源和时间</strong>、按业务价值优先级变化特性范围，从而实现全程高可视性、高适应性、更早产出价值与更早降低风险。<br>
+    <strong>② Scrum vs 增量模型：</strong>二者均采用增量交付，但 Scrum 迭代周期更短（1～4 周）、交付更频繁，且<strong>Scrum 每轮迭代均允许提出和调整新需求</strong>；传统增量模型周期较长且<strong>初期估算确定后不允许轻易变更需求</strong>。<br>
+    <strong>③ 时间盒 (Timebox) 作用：</strong>为活动设定固定不可缩放的时间上限，由时间决定结束而非工作量完成；能够剔除不确定性、强迫聚焦高价值目标、尽早暴露风险，是应对<strong>帕金森定律</strong>（工作总会填满所有可用时间）的有效良药。
+  </div>
+</div>
+
+<div class="qa-card">
+  <div class="qa-q">简答 5：简述 DevOps 的概念、诞生背景，以及持续集成 (CI)、持续交付 (CD)、持续部署三者的递进关系。</div>
+  <div class="qa-a">
+    <strong>① 诞生背景与概念：</strong>敏捷仅提升了开发环节效率，而传统运维坚持“稳定压倒一切”排斥变化，成为交付新瓶颈。<strong>DevOps</strong>（Development + Operations）是一组过程、方法与系统的统称，旨在打破开发、运维与 QA 壁垒，通过<strong>自动化软件交付与架构变更流程</strong>，使构建、测试、发布更快捷、频繁、可靠。<br>
+    <strong>② 三者递进关系：</strong>(1) <strong>持续集成 (CI)</strong>：提交新代码后立即自动静态检查、编译、单元测试并打包入库，保障代码正确集成；(2) <strong>持续交付 (CD)</strong>：CI 的延伸，自动将集成产物部署到<strong>类生产环境</strong>验证，确认无误后通过<strong>人工审批/手动部署</strong>发布到生产环境；(3) <strong>持续部署</strong>：CD 的<strong>最高阶段</strong>，全自动评审通过后无需人工干预直接自动部署到生产环境（常结合灰度发布）。
+  </div>
+</div>
+
+<div class="qa-card">
+  <div class="qa-q">简答 6：简述华为软件工程的三个时代历程，以及华为云 DevCloud（CodeArts）HE2E DevOps 框架的 6 大阶段与 4 级工作项。</div>
+  <div class="qa-a">
+    <strong>① 华为三代演进（约 8 年一代）：</strong>(1) <strong>1998 年之前“游击队”小作坊时代</strong>（无流程、人力堆砌、人均产出低）；(2) <strong>1999～2007 年“正规军”重型控制时代</strong>（引入 <strong>IPD</strong> 集成产品开发流程）；(3) <strong>2008 年至今“特种兵”敏捷与 DevOps 时代</strong>（2008 引敏捷，<strong>2015 年</strong>绝大多数产品线部署持续交付流水线并实施 DevOps）。<br>
+    <strong>② HE2E 六大阶段：</strong>① <strong>规划与设计</strong>（影响/故事地图、Scrum+Kanban）→ ② <strong>开发与集成</strong>（编码、提交、代码检视、云端构建）→ ③ <strong>测试与反馈</strong>（静态检查、单测、自动部署、α/β/γ测试）→ ④ <strong>安全与审计</strong>（安全编码、主机/Web漏洞扫描）→ ⑤ <strong>部署与发布</strong>（Dog food、灰度发布、全量签发）→ ⑥ <strong>运维与监控</strong>（监控、线上拨测、运营反馈闭环）。<br>
+    <strong>③ CodeArts 4 级工作项：</strong>自顶向下依次为 <strong>Epic（史诗，数月） → Feature（特性，数周） → Story（用户故事，数天/单迭代内完成，遵循 INVEST 原则） → Task（任务，落到个人与预计工时）</strong>。
+  </div>
+</div>
+
+<h3 class="sec-h3">3.3 综合应用分析实战演练（2 道 35 分级全真题型与参考满分答案） <span class="tag tag-hot">大题演练</span></h3>
+
+<div class="qa-card">
+  <div class="qa-q">综合应用题 1（结构化分析 SA + 结构化设计 SD 全链路）：智能门禁考勤子系统</div>
+  <div class="qa-a">
+    <p><strong>【题干情景】</strong>某高校实验室门禁考勤系统收到员工刷卡信号后：① <code>读卡器采集</code>获取原始卡号与时间戳；② <code>合法性校验</code>读取<code>人员权限表</code>验证并转换为标准考勤事件；③ <code>考勤核心计算</code>结合<code>排班规则表</code>判定正常/迟到/异常并计算当日工时，生成考勤结果与门控指令；④ 一路经<code>门锁驱动</code>发送开锁电信号给门禁硬件，另一路经<code>记录归档与推送</code>写入<code>考勤记录表</code>并向员工手机端发送打卡回执。<strong>要求：</strong>(1) 写出数据流“考勤记录”的数据字典 DD；(2) 判定该 DFD 类型并划定边界；(3) 写出映射后的 SC 图层次结构（含模块与调用关系）；(4) 若主控模块直接调用 9 个底层子函数，指出其结构缺陷及优化措施。</p>
+    <p><strong>【满分参考答案】</strong><br>
+    <strong>(1) 数据字典 (DD)：</strong><code>考勤记录 = 员工号 + 姓名 + 日期 + 打卡时间 + [正常 | 迟到 | 早退 | 异常] + (当日工时)</code>。<br>
+    <strong>(2) DFD 类型与边界划分：</strong>属典型<strong>变换型 DFD</strong>。① <strong>传入部分</strong>：<code>读卡器采集 → 合法性校验</code>（传入边界在<code>合法性校验</code>输出“标准考勤事件”处）；② <strong>变换中心</strong>：<code>考勤核心计算</code>（将标准考勤事件变换为“门控指令 + 考勤结果”）；③ <strong>传出部分</strong>：两路并行——支路 A <code>门锁驱动</code>、支路 B <code>记录归档与推送</code>（传出边界位于<code>考勤核心计算</code>之后）。<br>
+    <strong>(3) 映射后的 SC 图结构（分层调用树）：</strong><br>
+    • <strong>顶层主控：</strong><code>门禁考勤主控模块 (M<sub>C</sub>)</code> —— 依次向下调用以下 3 个第一层控制模块（严禁横向串联！）：<br>
+    　├─ <strong>传入模块 <code>获取考勤事件 (M<sub>A</sub>)</code></strong> → 向下调用 <code>读取刷卡数据</code>、<code>校验权限并生成标准事件</code>；<br>
+    　├─ <strong>变换模块 <code>计算考勤与门控决策 (M<sub>T</sub>)</code></strong> → 向下调用 <code>查询排班规则</code>、<code>判定考勤状态与工时</code>；<br>
+    　└─ <strong>传出模块 <code>输出门控与归档通知 (M<sub>E</sub>)</code></strong> → 向下调用 <code>发送门锁控制信号</code>、<code>写入考勤库并推送回执</code>（可再细分为 <code>写考勤库</code> + <code>发手机回执</code>）。<br>
+    <strong>(4) 结构缺陷与优化：</strong>主控直接调 9 个子函数属于<strong>扇出过大（“煎饼形结构”不可取）</strong>，控制逻辑复杂、难维护。应按<strong>高扇入、低扇出与“瓮形结构”</strong>原则优化：引入中间管理层（传入/变换/传出三层控制器，使单模块扇出降至 3～5），并将多处用到的“数据库读写/日志记录”抽为底层共享公共模块以提高<strong>扇入复用率</strong>。</p>
+  </div>
+</div>
+
+<div class="qa-card">
+  <div class="qa-q">综合应用题 2（华为敏捷 DevOps + CodeArts 工程实践）：电商平台研发效能改造方案</div>
+  <div class="qa-a">
+    <p><strong>【题干情景】</strong>某电商团队（8 人跨职能组）开发“凤凰商城”新版本时暴露出 4 大痛点：① 业务部门频改需求，原瀑布计划屡次延期；② 开发者直接向 Git <code>master</code> 分支 push 代码，频发代码覆盖与低级编码错误；③ 手工打包、手工登服务器部署，测试环境与生产环境配置不一致，运维团队因“稳定压倒一切”拒绝高频上线；④ 需求拆解混乱，无法追踪某行代码究竟对应哪个需求。<strong>请结合敏捷 Scrum、Kanban、DevOps 及华为云 CodeArts（DevCloud）HE2E 框架提出针对性解决方案。</strong></p>
+    <p><strong>【满分参考答案】</strong><br>
+    <strong>① 痛点 1（需求频变/计划失控）→ 切换 Scrum + Kanban 价值驱动模式：</strong>
+    设立唯一 <strong>PO</strong> 维护有序 <code>Product Backlog</code>，设立 <strong>SM</strong> 守护流程与消除障碍，8 人跨职能团队自我管理；采用固定 <strong>2 周时间盒 Sprint</strong>（固定资源与时间、按优先级动态调整特性范围），严格召开迭代计划会（签迭代合约）、15 分钟每日站会、迭代评审会（PO+客户验收）与迭代回顾会；辅以 <strong>Kanban 看板</strong>设置各列 <strong>WIP 上限</strong>与紧急泳道，变推式为 Pull 拉动式管理。<br>
+    <strong>② 痛点 2 &amp; 4（分支混乱/质量差/难追溯）→ 落地 CodeArts 4 级工作项 + Git 保护分支 + MR + 质量门禁：</strong>
+    在 CodeArts 用思维导图按 <strong><code>Epic → Feature → Story(符合 INVEST) → Task</code></strong> 分级拆解需求；将 <strong><code>master</code> 设为受保护分支</strong>禁止直推，每个 Story 单独拉 <code>feature</code> 分支开发；强制 Commit 按 <strong><code>fix #工作项编码 描述</code></strong> 格式提交以打通需求—代码端到端追溯；通过 <strong>MR（合并请求）</strong>指定评审人开展代码检视（“讨论”类问题必须解决关闭），并接入 <strong>CodeCheck 静态检查 + 质量门禁</strong>卡控问题阈值。<br>
+    <strong>③ 痛点 3（环境不一致/运维抵触/手工出错）→ 搭建基于容器的 CI/CD 持续交付流水线与 HE2E 安全发布策略：</strong>
+    使用 CodeArts <strong>CloudBuild</strong>（配合华为开源镜像站加速）自动执行单元测试并构建标准 <strong>Docker 镜像</strong>推至 <strong>SWR 镜像仓库</strong>，结合 <strong>CCE 云容器引擎</strong>消除研发/测试/生产环境差异；通过 <strong>CodeArts 流水线</strong>串接 <code>代码检查(门禁) → 编译构建 → 接口自动化测试 → 人工审核(串行卡点) → CloudDeploy 一键部署</code>，配置代码提交 WebHook 自动触发；上线阶段遵循华为 <strong>HE2E</strong> 最佳实践：先经测试环境 Alpha/Beta/Gamma 测试与主机/Web 安全扫描，再在生产环境执行 <strong>Dog food 内部自用 → 灰度发布 → 签发全量发布</strong>，并接入 7×24h <strong>运维监控与线上拨测</strong>，消除运维顾虑，实现开发与运维双向共赢！</p>
+  </div>
+</div>
+
+</main>
+</body>
+</html>

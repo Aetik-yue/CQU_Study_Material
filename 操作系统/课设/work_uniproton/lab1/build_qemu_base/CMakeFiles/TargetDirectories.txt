@@ -1,0 +1,6 @@
+/home/uniproton/lab1/build_qemu_base/CMakeFiles/miniEuler.elf.dir
+/home/uniproton/lab1/build_qemu_base/CMakeFiles/edit_cache.dir
+/home/uniproton/lab1/build_qemu_base/CMakeFiles/rebuild_cache.dir
+/home/uniproton/lab1/build_qemu_base/bsp/CMakeFiles/bsp.dir
+/home/uniproton/lab1/build_qemu_base/bsp/CMakeFiles/edit_cache.dir
+/home/uniproton/lab1/build_qemu_base/bsp/CMakeFiles/rebuild_cache.dir

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><style>
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", Arial, sans-serif;
+  background: #F4F7FB;
+  color: #0F172A;
+  -webkit-font-smoothing: antialiased;
+  font-variant-numeric: tabular-nums;
+}
+.canvas {
+  width: 100%;
+  height: 100%;
+  padding: 22px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  border-bottom: 2px solid #E2E8F0;
+  padding-bottom: 10px;
+}
+.title-wrap h1 {
+  font-size: 24px;
+  font-weight: 800;
+  color: #0F172A;
+  letter-spacing: -0.3px;
+}
+.title-wrap .sub {
+  margin-top: 4px;
+  font-size: 13px;
+  color: #475569;
+}
+.badge {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.badge-blue { background: #DBEAFE; color: #1D4ED8; border: 1px solid #93C5FD; }
+.badge-green { background: #D1FAE5; color: #065F46; border: 1px solid #6EE7B7; }
+.badge-red { background: #FFE4E6; color: #BE123C; border: 1px solid #FDA4AF; }
+.badge-amber { background: #FEF3C7; color: #B45309; border: 1px solid #FCD34D; }
+.badge-purple { background: #EDE9FE; color: #6D28D9; border: 1px solid #C4B5FD; }
+.card {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  padding: 16px 18px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+.card-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #1E293B;
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.row { display: flex; gap: 16px; flex: 1; min-height: 0; }
+.col { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.footer-note {
+  background: #EFF6FF;
+  border-left: 4px solid #2563EB;
+  border-radius: 6px;
+  padding: 10px 14px;
+  font-size: 13px;
+  color: #1E3A8A;
+  line-height: 1.5;
+}
+
+body { width: 1440px; height: 740px; overflow: hidden; }
+.kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.kpi { background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 10px; padding: 10px 14px; border-top: 4px solid #2563EB; }
+.kpi .k-val { font-size: 22px; font-weight: 800; color: #0F172A; }
+.kpi .k-lbl { font-size: 12px; font-weight: 700; color: #475569; margin-bottom: 2px; }
+.kpi .k-sub { font-size: 11px; color: #64748B; margin-top: 2px; }
+table.clean { width: 100%; border-collapse: collapse; font-size: 12px; }
+table.clean th, table.clean td { padding: 5px 6px; border-bottom: 1px solid #F1F5F9; }
+table.clean th { text-align: left; color: #64748B; font-size: 11px; }
+</style></head><body>
+<div class="canvas">
+  <div class="header">
+    <div class="title-wrap">
+      <h1>P2 5 源异构星型数仓 Schema 与 30 款五语区定向采集规模</h1>
+      <div class="sub">双机（PC-A + PC-B）零重叠并行异步采集 | 兼容 2026-10-22 Steam 新接口 | 全程 UTF-8 JSONL 防列错位</div>
+    </div>
+    <div><span class="badge badge-blue">源 1–4 已全量合体落地 HDFS</span></div>
+  </div>
+  <div class="kpi-grid">
+    <div class="kpi" style="border-top-color:#2563EB;"><div class="k-lbl">ODS 全量五语区评论</div><div class="k-val">371,097 条</div><div class="k-sub">384.20 MB JSONL（0 条重复）</div></div>
+    <div class="kpi" style="border-top-color:#0D9488;"><div class="k-lbl">SHA-256 脱敏唯一玩家</div><div class="k-val">353,409 人</div><div class="k-sub">含 14,835 位跨作活跃玩家</div></div>
+    <div class="kpi" style="border-top-color:#D97706;"><div class="k-lbl">五组对照代表作矩阵</div><div class="k-val">30 款（29 有效）</div><div class="k-sub">8 款 ★全五语区对照 · 含媒体评分</div></div>
+    <div class="kpi" style="border-top-color:#7C3AED;"><div class="k-lbl">官方补丁流 &amp; CCU</div><div class="k-val">2,477 + 30 条</div><div class="k-sub">ISteamNews 公告 + 并发在线快照</div></div>
+  </div>
+  <div class="row">
+    <div class="card" style="flex: 1.55;">
+      <div class="card-title"><span>图 2A｜5 源星型数仓 Join 拓扑（Fact + 4 Dimensions）</span><span style="font-size:11.5px;color:#475569;">主分析 + 跨语区对照 + 外部压测</span></div>
+      
+    <svg viewBox="0 0 800 450" width="100%" height="445">
+      <defs>
+        <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+        </marker>
+      </defs>
+      <!-- Center Fact Table -->
+      <rect x="235" y="105" width="330" height="250" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.2"/>
+      <rect x="235" y="105" width="330" height="38" rx="10" fill="#1D4ED8"/>
+      <text x="400" y="129" text-anchor="middle" font-size="14" font-weight="800" fill="#FFFFFF">核心事实表：ods_reviews（371,097 行）</text>
+      <text x="250" y="164" font-size="12" font-weight="700" fill="#1E293B">主键与关联键：</text>
+      <text x="250" y="182" font-size="11.5" fill="#334155">• recommendationid (PK) | appid (FK) | language</text>
+      <text x="250" y="200" font-size="11.5" fill="#334155">• author_steamid_hash (SHA-256 跨作聚合键)</text>
+      <text x="250" y="224" font-size="12" font-weight="700" fill="#0F766E">2026-10-22 新接口 GetAppReviews/v1 原生高维字段：</text>
+      <text x="250" y="244" font-size="11.5" fill="#0F172A">• refunded（原生实锤退款：1,224 条）</text>
+      <text x="250" y="262" font-size="11.5" fill="#0F172A">• primarily_steam_deck（掌机标注：1,434 条）</text>
+      <text x="250" y="280" font-size="11.5" fill="#0F172A">• author_last_played（弃坑核心判据：70,325 弃坑）</text>
+      <text x="250" y="298" font-size="11.5" fill="#0F172A">• has_dev_response / timestamp_dev_responded</text>
+      <text x="250" y="316" font-size="11.5" fill="#0F172A">• filter=1/3 整数枚举 | playtime_at_review / votes_*</text>
+      <rect x="250" y="328" width="300" height="19" rx="5" fill="#DBEAFE"/>
+      <text x="400" y="341" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1D4ED8">显式 cast(weighted_vote_score as double) 容错防串行</text>
+
+      <!-- Source 2: dim_games (Top-Left) -->
+      <rect x="14" y="14" width="215" height="136" rx="10" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.8"/>
+      <rect x="14" y="14" width="215" height="30" rx="8" fill="#0D9488"/>
+      <text x="121" y="34" text-anchor="middle" font-size="12.5" font-weight="800" fill="#FFFFFF">源 2：dim_games（30 款）</text>
+      <text x="24" y="64" font-size="11" fill="#334155">• appdetails 串行 1.5s 防限流</text>
+      <text x="24" y="82" font-size="11" fill="#334155">• metacritic_score 媒体评分</text>
+      <text x="24" y="100" font-size="11" fill="#334155">• 原价 / 折扣 / DLC / Genres</text>
+      <text x="24" y="118" font-size="11" fill="#334155">• 是否免费（is_free）</text>
+      <text x="24" y="138" font-size="10.5" font-weight="700" fill="#0F766E">→ Spark Broadcast Join</text>
+      <path d="M 229 88 L 270 88 L 270 105" fill="none" stroke="#2563EB" stroke-width="2" marker-end="url(#arr)"/>
+
+      <!-- Source 3: dim_patches (Bottom-Left) -->
+      <rect x="14" y="295" width="215" height="138" rx="10" fill="#FFFFFF" stroke="#D97706" stroke-width="1.8"/>
+      <rect x="14" y="295" width="215" height="30" rx="8" fill="#D97706"/>
+      <text x="121" y="315" text-anchor="middle" font-size="12.5" font-weight="800" fill="#FFFFFF">源 3：dim_patches（2,477 条）</text>
+      <text x="24" y="345" font-size="11" fill="#334155">• ISteamNews 官方补丁公告流</text>
+      <text x="24" y="363" font-size="11" fill="#334155">• 历次版本发布时间戳 gid/date</text>
+      <text x="24" y="381" font-size="11" fill="#334155">• 广播二分查找 bisect_right</text>
+      <text x="24" y="399" font-size="11" fill="#334155">• 衍生 days_since_last_patch</text>
+      <text x="24" y="420" font-size="10.5" font-weight="700" fill="#B45309">→ 30 天内命中 53.64% 评论</text>
+      <path d="M 229 360 L 270 360 L 270 355" fill="none" stroke="#2563EB" stroke-width="2" marker-end="url(#arr)"/>
+
+      <!-- Source 4: dim_ccu (Top-Right) -->
+      <rect x="571" y="14" width="215" height="136" rx="10" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.8"/>
+      <rect x="571" y="14" width="215" height="30" rx="8" fill="#7C3AED"/>
+      <text x="678" y="34" text-anchor="middle" font-size="12.5" font-weight="800" fill="#FFFFFF">源 4：dim_ccu 在线人数表</text>
+      <text x="581" y="64" font-size="11" fill="#334155">• GetNumberOfCurrentPlayers</text>
+      <text x="581" y="82" font-size="11" fill="#334155">• 30 款游戏并发在线快照</text>
+      <text x="581" y="100" font-size="11" fill="#334155">• CS2 102万 / PUBG 73万 等</text>
+      <text x="581" y="118" font-size="11" fill="#334155">• 检验轰炸与真实活跃度脱钩</text>
+      <text x="581" y="138" font-size="10.5" font-weight="700" fill="#6D28D9">→ 商业大盘关联分析</text>
+      <path d="M 571 88 L 530 88 L 530 105" fill="none" stroke="#2563EB" stroke-width="2" marker-end="url(#arr)"/>
+
+      <!-- Source 5: Kaggle Scale Bench (Bottom-Right) -->
+      <rect x="571" y="295" width="215" height="138" rx="10" fill="#FFFFFF" stroke="#475569" stroke-width="1.8" stroke-dasharray="5,3"/>
+      <rect x="571" y="295" width="215" height="30" rx="8" fill="#475569"/>
+      <text x="678" y="315" text-anchor="middle" font-size="12.5" font-weight="800" fill="#FFFFFF">源 5：百万级扩展压测集</text>
+      <text x="581" y="345" font-size="11" fill="#334155">• 叠加 Kaggle Steam 百万评论</text>
+      <text x="581" y="363" font-size="11" fill="#334155">• 扩容至 100 万~200 万行</text>
+      <text x="581" y="381" font-size="11" fill="#334155">• 独立存 /steam/ods/scale_bench</text>
+      <text x="581" y="399" font-size="11" fill="#334155">• 三梯队 10万 / 35万 / 100万+</text>
+      <text x="581" y="420" font-size="10.5" font-weight="700" fill="#334155">→ 阶段 3 拐点压测专用</text>
+      <path d="M 571 360 L 530 360 L 530 355" fill="none" stroke="#64748B" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#arr)"/>
+    </svg>
+    
+    </div>
+    <div class="card" style="flex: 1.0; display:flex; flex-direction:column; justify-content:space-between;">
+      <div>
+        <div class="card-title"><span>图 2B｜五语区定向配比与选品五分组</span><span style="font-size:11.5px;color:#0F766E;">防英文挤占中文</span></div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <svg viewBox="0 0 260 270" width="230" height="238">
+            <path d="M 130.00 25.00 A 110 110 0 1 1 32.99 186.85 L 75.32 164.22 A 62 62 0 1 0 130.00 73.00 Z" fill="#2563EB" stroke="#FFFFFF" stroke-width="2"/><path d="M 32.99 186.85 A 110 110 0 0 1 66.87 44.92 L 94.42 84.23 A 62 62 0 0 0 75.32 164.22 Z" fill="#0D9488" stroke="#FFFFFF" stroke-width="2"/><path d="M 66.87 44.92 A 110 110 0 0 1 109.22 26.98 L 118.29 74.12 A 62 62 0 0 0 94.42 84.23 Z" fill="#F59E0B" stroke="#FFFFFF" stroke-width="2"/><path d="M 109.22 26.98 A 110 110 0 0 1 119.58 25.49 L 124.13 73.28 A 62 62 0 0 0 118.29 74.12 Z" fill="#7C3AED" stroke="#FFFFFF" stroke-width="2"/><path d="M 119.58 25.49 A 110 110 0 0 1 130.00 25.00 L 130.00 73.00 A 62 62 0 0 0 124.13 73.28 Z" fill="#E11D48" stroke="#FFFFFF" stroke-width="2"/>
+            <text x="130" y="130" text-anchor="middle" font-size="13" font-weight="800" fill="#0F172A">37.1 万+</text>
+            <text x="130" y="148" text-anchor="middle" font-size="11" fill="#64748B">五语区配比</text>
+          </svg>
+          <table class="clean" style="flex:1;">
+            <thead><tr><th>语区</th><th style="text-align:right;">条数</th><th style="text-align:right;">占比</th></tr></thead>
+            <tbody><tr><td><span style="display:inline-block;width:11px;height:11px;border-radius:3px;background:#2563EB;margin-right:6px;vertical-align:middle;"></span>简体中文 (schinese)</td><td style="text-align:right;font-weight:700;">249,333</td><td style="text-align:right;font-weight:700;color:#1D4ED8;">67.19%</td></tr><tr><td><span style="display:inline-block;width:11px;height:11px;border-radius:3px;background:#0D9488;margin-right:6px;vertical-align:middle;"></span>英文 (english)</td><td style="text-align:right;font-weight:700;">85,662</td><td style="text-align:right;font-weight:700;color:#1D4ED8;">23.08%</td></tr><tr><td><span style="display:inline-block;width:11px;height:11px;border-radius:3px;background:#F59E0B;margin-right:6px;vertical-align:middle;"></span>日文 (japanese)</td><td style="text-align:right;font-weight:700;">24,875</td><td style="text-align:right;font-weight:700;color:#1D4ED8;">6.70%</td></tr><tr><td><span style="display:inline-block;width:11px;height:11px;border-radius:3px;background:#7C3AED;margin-right:6px;vertical-align:middle;"></span>韩文 (koreana)</td><td style="text-align:right;font-weight:700;">5,624</td><td style="text-align:right;font-weight:700;color:#1D4ED8;">1.52%</td></tr><tr><td><span style="display:inline-block;width:11px;height:11px;border-radius:3px;background:#E11D48;margin-right:6px;vertical-align:middle;"></span>繁体中文 (tchinese)</td><td style="text-align:right;font-weight:700;">5,603</td><td style="text-align:right;font-weight:700;color:#1D4ED8;">1.51%</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+      <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:8px;padding:10px 12px;">
+        <div style="font-size:12.5px;font-weight:700;color:#1E293B;margin-bottom:6px;">30 款代表性选品五组对照结构</div>
+        <table class="clean" style="font-size:11.5px;">
+          <tr><td><b>A. 逆袭反转 (5款)</b></td><td>2077、无人深空、战地 2042、战锤 3、MHW</td></tr>
+          <tr><td><b>B. 轰炸翻车 (8款)</b></td><td>潜兵 2、荒野、龙信 2、星空、天际线 2、OW2 等</td></tr>
+          <tr><td><b>C. 长线网游 (6款)</b></td><td>CS2、Dota 2、PUBG、星际战甲、永劫、命运 2</td></tr>
+          <tr><td><b>D. 国产热点 (5款)</b></td><td>黑神话悟空、幻兽帕鲁、鬼谷八荒、戴森球、BG3</td></tr>
+          <tr><td><b>E. 神作基线 (6款)</b></td><td>老头环、巫师 3、RDR2、只狼、星露谷、空洞</td></tr>
+        </table>
+      </div>
+      <div style="font-size:11px;color:#475569;padding-top:4px;"><b>工程规范：</b>严禁转 CSV；多语言 Emoji/换行直存 UTF-8 JSONL → DWD Snappy Parquet。</div>
+    </div>
+  </div>
+</div>
+</body></html>

@@ -1,0 +1,10 @@
+{
+  "mu_0": 0.7718,
+  "table_row_counts": {
+    "game_overview_debiased": 29,
+    "language_region_stats": 108,
+    "playtime_bucket_stats": 210,
+    "patch_timeline_impact": 5471,
+    "purchase_and_dev_stats": 144
+  }
+}

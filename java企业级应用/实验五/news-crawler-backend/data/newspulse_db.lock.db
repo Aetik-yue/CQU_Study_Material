@@ -1,6 +1,6 @@
 #FileLock
-#Tue Dec 01 00:50:19 CST 2026
+#Sun Dec 13 14:41:35 CST 2026
 hostName=anbera
-id=1a22d5d4710dc3bc8f56b51fa18439c9acce3d91cea
+id=1a26e228e400dad8e70d7ca4637014844488dbda38e
 method=file
-server=198.18.0.1\:61771
+server=192.168.124.1\:56980

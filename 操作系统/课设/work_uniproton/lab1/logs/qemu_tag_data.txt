@@ -1,0 +1,9 @@
+
+build_qemu_tag/miniEuler.elf:     file format elf64-littleaarch64
+
+Contents of section .data:
+ 4012018c 00000000 5b556e69 50726f74 6f6e2d4c  ....[UniProton-L
+ 4012019c 6162312d 51454d55 2d76312e 305d2041  ab1-QEMU-v1.0] A
+ 401201ac 41726368 36342042 61726520 4d657461  Arch64 Bare Meta
+ 401201bc 6c0d0a00 00001040 00000000 38011040  l......@....8..@
+ 401201cc 00000000                             ....            

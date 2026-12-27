@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>Steam 大数据项目一答 PPT 高清截图素材看板</title>
+<style>
+  :root {
+    --bg: #0b1120; --card: #111827; --card-sub: #1e293b; --border: #263449;
+    --text: #e2e8f0; --muted: #94a3b8; --accent: #38bdf8;
+    --ok: #22c55e; --bad: #f43f5e; --amber: #f59e0b;
+  }
+  body.light {
+    --bg: #f1f5f9; --card: #ffffff; --card-sub: #f8fafc; --border: #cbd5e1;
+    --text: #0f172a; --muted: #475569; --accent: #0284c7;
+    --ok: #15803d; --bad: #be123c; --amber: #b45309;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 24px 32px 60px; background: var(--bg); color: var(--text);
+    font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif; line-height: 1.5;
+  }
+  .toolbar {
+    max-width: 1240px; margin: 0 auto 20px; display: flex; justify-content: space-between;
+    align-items: center; padding: 12px 18px; background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px;
+  }
+  .toolbar button {
+    background: var(--accent); color: #fff; border: none; padding: 8px 16px; border-radius: 8px;
+    font-weight: 600; cursor: pointer; font-size: 13px;
+  }
+  .card {
+    max-width: 1240px; margin: 0 auto 28px; padding: 22px 26px; background: var(--card);
+    border: 1px solid var(--border); border-radius: 14px; box-shadow: 0 8px 24px rgba(0,0,0,0.16);
+  }
+  .card-title {
+    margin: 0 0 14px; font-size: 18px; font-weight: 700; display: flex;
+    justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 10px;
+  }
+  .card-title small { font-size: 12px; font-weight: 400; color: var(--muted); }
+  .kpi-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 16px; }
+  .kpi {
+    background: var(--card-sub); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px;
+  }
+  .kpi .lbl { font-size: 12px; color: var(--muted); }
+  .kpi .val { font-size: 22px; font-weight: 800; margin: 4px 0 2px; color: var(--accent); }
+  .kpi .sub { font-size: 11px; color: var(--muted); }
+  .lang-bar { height: 14px; border-radius: 7px; overflow: hidden; display: flex; background: var(--card-sub); margin-bottom: 8px; }
+  .lang-legend { display: flex; flex-wrap: wrap; gap: 16px; font-size: 12px; }
+  .legend-item i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
+  th { background: var(--card-sub); color: var(--muted); font-weight: 700; white-space: nowrap; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .mono { font-family: Consolas, monospace; font-size: 12px; color: var(--muted); }
+  .muted { color: var(--muted); }
+  .text-col { max-width: 340px; }
+  .badge {
+    display: inline-block; padding: 2px 7px; border-radius: 5px; font-size: 11px; font-weight: 600; white-space: nowrap;
+  }
+  .badge.ok { background: rgba(34,197,94,.16); color: var(--ok); }
+  .badge.bad, .badge.red { background: rgba(244,63,94,.16); color: var(--bad); }
+  .badge.blue { background: rgba(56,189,248,.16); color: var(--accent); }
+  .badge.amber { background: rgba(245,158,11,.18); color: var(--amber); }
+  .badge.green { background: rgba(16,185,129,.18); color: var(--ok); }
+  .badge.gray { background: rgba(148,163,184,.16); color: var(--muted); }
+  .lang-pill { background: var(--card-sub); border: 1px solid var(--border); padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; font-size: 11px; }
+  .cases-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .case-card { background: var(--card-sub); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+  .case-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+  .case-title { font-weight: 700; font-size: 14px; }
+  .case-meta { font-size: 11.5px; color: var(--muted); margin-bottom: 8px; }
+  .case-quote { font-size: 12.5px; background: var(--card); border-left: 3px solid var(--accent); padding: 8px 10px; border-radius: 4px; }
+  .ascii-art {
+    margin: 0; padding: 8px 10px; background: var(--card); border-radius: 6px; font-family: Consolas, monospace;
+    font-size: 11px; line-height: 1.15; overflow-x: auto; max-height: 150px;
+  }
+  .delta-cell { min-width: 140px; }
+  .delta-val { display: inline-block; width: 64px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .mini-track { display: inline-block; width: 70px; height: 8px; background: var(--card-sub); border-radius: 4px; overflow: hidden; vertical-align: middle; }
+  .neg-bar { height: 100%; background: var(--bad); }
+  .pos-bar { height: 100%; background: var(--ok); }
+  .ok-txt { color: var(--ok); font-weight: 700; }
+  .bad-txt { color: var(--bad); font-weight: 700; }
+  .mc-badge { background: var(--amber); color: #fff; padding: 2px 7px; border-radius: 4px; font-weight: 700; }
+  @media print { .toolbar { display: none; } body { padding: 0; } .card { box-shadow: none; break-inside: avoid; } }
+</style>
+</head>
+<body>
+  <div class="toolbar">
+    <div><b>一答 PPT (P1–P3) 高清截图看板</b> <span class="muted">— 建议逐卡用 Win+Shift+S 截取（生成于 2026-11-25 22:19）</span></div>
+    <button onclick="document.body.classList.toggle('light')">切换 深色科技风 / 浅色白底风</button>
+  </div>
+
+  <!-- 卡片 1 -->
+  <section class="card">
+    <div class="card-title">
+      <span>【素材卡 1 · 放 P2】4 源星型数仓总览 & 五语区分布与盲标质控背书</span>
+      <small>全量 UTF-8 JSONL · 禁 CSV 防串行 · 双机零重复合并</small>
+    </div>
+    <div class="kpi-grid">
+      <div class="kpi"><div class="lbl">唯一评测总条数</div><div class="val">371,097</div><div class="sub">Raw JSONL 384.2 MB</div></div>
+      <div class="kpi"><div class="lbl">多源星型维表</div><div class="val">30 款 / 2,477</div><div class="sub">游戏详情·补丁流·CCU (30款)</div></div>
+      <div class="kpi"><div class="lbl">去重作者 & 跨作关联</div><div class="val">14,835</div><div class="sub">跨作活跃作者 / 共 353,409 人</div></div>
+      <div class="kpi"><div class="lbl">高价值业务噪声检出</div><div class="val">1,904 / 1,224</div><div class="sub">ASCII复读噪声 / 官方实锤退款</div></div>
+      <div class="kpi"><div class="lbl">100 条双人盲标 Kappa</div><div class="val">0.8116</div><div class="sub">一致率 86.0% · 二分类κ=0.798 · 规则准96.51%</div></div>
+    </div>
+    <div class="lang-bar"><div class="lang-seg" style="width:67.19%;background:#38bdf8" title="schinese: 249333 (67.19%)"></div><div class="lang-seg" style="width:23.08%;background:#818cf8" title="english: 85662 (23.08%)"></div><div class="lang-seg" style="width:6.70%;background:#f472b6" title="japanese: 24875 (6.7%)"></div><div class="lang-seg" style="width:2.00%;background:#34d399" title="koreana: 5624 (1.52%)"></div><div class="lang-seg" style="width:2.00%;background:#fbbf24" title="tchinese: 5603 (1.51%)"></div></div>
+    <div class="lang-legend"><span class="legend-item"><i style="background:#38bdf8"></i><b>schinese</b> 249,333 (67.19%)</span><span class="legend-item"><i style="background:#818cf8"></i><b>english</b> 85,662 (23.08%)</span><span class="legend-item"><i style="background:#f472b6"></i><b>japanese</b> 24,875 (6.7%)</span><span class="legend-item"><i style="background:#34d399"></i><b>koreana</b> 5,624 (1.52%)</span><span class="legend-item"><i style="background:#fbbf24"></i><b>tchinese</b> 5,603 (1.51%)</span></div>
+  </section>
+
+  <!-- 卡片 2 -->
+  <section class="card">
+    <div class="card-title">
+      <span>【素材卡 2 · 放 P2】多语区精选评论 Schema 宽表（脱敏哈希 + 原生退款/掌机/续玩时长）</span>
+      <small>覆盖五语区 · 展示核心结构化字段（真实全量库抽样）</small>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>游戏</th><th>语区</th><th>评价</th><th class="num">评测时长</th><th class="num">评后续玩</th><th>渠道/设备状态</th><th>脱敏AuthorHash</th><th>评论摘要</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>Starfield</b><br><small class="muted">AppID 1716740</small></td>
+          <td><span class="lang-pill">schinese</span></td>
+          <td><span class="badge bad">👎 差评</span></td>
+          <td class="num">155.5h</td>
+          <td class="num">0.0h</td>
+          <td><span class="badge gray">直购/正常</span></td>
+          <td class="mono">15a8a2b583…</td>
+          <td class="text-col">155小时一周目通关！主线支线剧情比辐射4有趣，星球城市设计做的却是一坨狗屎，武器护甲设计也是一坨狗屎，飞船内外部设计单一，内容更新强度还是不太...</td>
+        </tr>
+        <tr>
+          <td><b>Cyberpunk 2077</b><br><small class="muted">AppID 1091500</small></td>
+          <td><span class="lang-pill">schinese</span></td>
+          <td><span class="badge bad">👎 差评</span></td>
+          <td class="num">0.6h</td>
+          <td class="num">0.0h</td>
+          <td><span class="badge red">已退款</span></td>
+          <td class="mono">2bede54872…</td>
+          <td class="text-col">我是真的很想玩，因为大卫和露西。但是杂种养的什么总监真是一个inconsiderate, arrogant fuck! fuck u! cunt...</td>
+        </tr>
+        <tr>
+          <td><b>No Man&#x27;s Sky</b><br><small class="muted">AppID 275850</small></td>
+          <td><span class="lang-pill">schinese</span></td>
+          <td><span class="badge bad">👎 差评</span></td>
+          <td class="num">11.2h</td>
+          <td class="num">18.6h</td>
+          <td><span class="badge blue">SteamDeck</span></td>
+          <td class="mono">b2ccb934c4…</td>
+          <td class="text-col">能不能更新下steamdeck的默认操作按键额，跟着流程指引按下按键变成了截图键，适配真有够烂的</td>
+        </tr>
+        <tr>
+          <td><b>Battlefield 2042</b><br><small class="muted">AppID 1517290</small></td>
+          <td><span class="lang-pill">schinese</span></td>
+          <td><span class="badge bad">👎 差评</span></td>
+          <td class="num">0.9h</td>
+          <td class="num">73.9h</td>
+          <td><span class="badge red">已退款</span></td>
+          <td class="mono">0bbfd81724…</td>
+          <td class="text-col">先是EA app各种问题，后来好不容易登上去了又被启动游戏卡着了。直接EA启动游戏又弹出个离线无法联网，能进游戏了不停的提示连不上服务器，进到大...</td>
+        </tr>
+        <tr>
+          <td><b>Cyberpunk 2077</b><br><small class="muted">AppID 1091500</small></td>
+          <td><span class="lang-pill">english</span></td>
+          <td><span class="badge ok">👍 好评</span></td>
+          <td class="num">137.0h</td>
+          <td class="num">0.0h</td>
+          <td><span class="badge gray">直购/正常</span></td>
+          <td class="mono">e789c54fea…</td>
+          <td class="text-col">So long Night city, I&#x27;ll be back for more. Of all the characters in the ...</td>
+        </tr>
+        <tr>
+          <td><b>No Man&#x27;s Sky</b><br><small class="muted">AppID 275850</small></td>
+          <td><span class="lang-pill">english</span></td>
+          <td><span class="badge ok">👍 好评</span></td>
+          <td class="num">123.5h</td>
+          <td class="num">0.0h</td>
+          <td><span class="badge gray">直购/正常</span></td>
+          <td class="mono">94b2730edb…</td>
+          <td class="text-col">Been playing this game for years and the updates still don&#x27;t disappoint!...</td>
+        </tr>
+        <tr>
+          <td><b>Battlefield 2042</b><br><small class="muted">AppID 1517290</small></td>
+          <td><span class="lang-pill">english</span></td>
+          <td><span class="badge bad">👎 差评</span></td>
+          <td class="num">0.4h</td>
+          <td class="num">0.0h</td>
+          <td><span class="badge gray">直购/正常</span></td>
+          <td class="mono">abbc513cd5…</td>
+          <td class="text-col">I got this at -95% off and still feel ripped off</td>
+        </tr>
+        <tr>
+          <td><b>No Man&#x27;s Sky</b><br><small class="muted">AppID 275850</small></td>
+          <td><span class="lang-pill">japanese</span></td>
+          <td><span class="badge ok">👍 好评</span></td>
+          <td class="num">199.4h</td>
+          <td class="num">0.0h</td>
+          <td><span class="badge gray">直购/正常</span></td>
+          <td class="mono">4a297e10ba…</td>
+          <td class="text-col">2年前に100時間やって以来、久しぶりに立ち上げてみたら大型アップデートで見たことのない施設がいっぱい！ わっくわくで新しいセーブデータでまった...</td>
+        </tr>
+        <tr>
+          <td><b>Cyberpunk 2077</b><br><small class="muted">AppID 1091500</small></td>
+          <td><span class="lang-pill">japanese</span></td>
+          <td><span class="badge ok">👍 好评</span></td>
+          <td class="num">327.9h</td>
+          <td class="num">20.0h</td>
+          <td><span class="badge gray">直购/正常</span></td>
+          <td class="mono">904de8b4f0…</td>
+          <td class="text-col">ストーリーと街の作りこみは素晴らしいし街を散策するゲームだと感じた で肝心のゲーム性はほぼないな 武器にクラス概念を設けてあるが全く意味を感じな...</td>
+        </tr>
+        <tr>
+          <td><b>Cyberpunk 2077</b><br><small class="muted">AppID 1091500</small></td>
+          <td><span class="lang-pill">koreana</span></td>
+          <td><span class="badge ok">👍 好评</span></td>
+          <td class="num">83.2h</td>
+          <td class="num">0.0h</td>
+          <td><span class="badge gray">直购/正常</span></td>
+          <td class="mono">c6ade54e1f…</td>
+          <td class="text-col">This is the Night City</td>
+        </tr>
+        <tr>
+          <td><b>HELLDIVERS 2</b><br><small class="muted">AppID 553850</small></td>
+          <td><span class="lang-pill">koreana</span></td>
+          <td><span class="badge bad">👎 差评</span></td>
+          <td class="num">0.2h</td>
+          <td class="num">0.7h</td>
+          <td><span class="badge gray">直购/正常</span></td>
+          <td class="mono">75b69a38bf…</td>
+          <td class="text-col">친구가 함께 하자고 해서 구매를 했고, 다운로드 했고, 실행을 했으나 실행이 되지 않는다. 10분째 인터넷을 검색하며 방법을 찾고...</td>
+        </tr>
+        <tr>
+          <td><b>Cyberpunk 2077</b><br><small class="muted">AppID 1091500</small></td>
+          <td><span class="lang-pill">tchinese</span></td>
+          <td><span class="badge ok">👍 好评</span></td>
+          <td class="num">411.9h</td>
+          <td class="num">7.8h</td>
+          <td><span class="badge gray">直购/正常</span></td>
+          <td class="mono">209c7c6c48…</td>
+          <td class="text-col">都不知道玩幾輪了 玩不膩 劇情吸引人</td>
+        </tr></tbody>
+    </table>
+  </section>
+
+  <!-- 卡片 3 -->
+  <section class="card">
+    <div class="card-title">
+      <span>【素材卡 3 · 放 P1/P3】4 类典型脏数据与高价值业务边界真实原貌</span>
+      <small>直观展示为何不能只靠总好评率与单机关键词统计</small>
+    </div>
+    <div class="cases-grid">
+        <div class="case-card">
+          <div class="case-head">
+            <span class="case-title">① 典型噪声：ASCII 盲文点阵刷屏</span>
+            <span class="badge amber">is_ascii_art_or_spam=True</span>
+          </div>
+          <div class="case-meta">游戏: <b>Dragon&#x27;s Dogma 2</b> | 语区: <code>schinese</code> | 评测时长: <b>161.5h</b> | 评后续玩: <b>315.4h</b> | 赞/欢乐: 3/0</div>
+          <pre class="ascii-art">⣿⣿⣿⣿⠿⠿⠿⠿⠿⣿⠿⠿⣿⠿⠿⣿⣿⠿⠿⠿⣿⠿⠿⣿⡿⠿⢿⣿⣿⣿
+⣿⣿⣿⣿⡇⠀⣶⣶⢦⡟⠀⣾⣿⠀⢰⡟⠁⣴⣶⣆⣼⡇⠀⠟⢁⣴⣿⣿⣿⣿
+⣿⣿⣿⣿⡇⠀⣶⣶⣼⡀⠸⣿⣿⠆⢸⡇⠀⣿⣿⣿⣿⡇⠀⣦⡀⠹⣿⣿⣿⣿
+⣿⣿⣿⣿⣃⣀⣿⣿⣿⣷⣤⣉⣉⣀⣘⣿⣦⣌⣙⣋⣸⣃⣀⣿⣗⣀⣙⣿⣿⣿
+⣿⣿⣿⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⢿⣿⣿⣿⠿⣿⣿⣿⣿⣿⣿⣿⣿
+⣿⠉⣴⣶⣨⣿⡿⣠⠘⣿⣿⠀⣶⠀⣿⠁⣶⣶⣼⠋⣰⣶⣆⠙⡟⠀⠹⢀⠘⣿
+⣿⣄⠻⠿⠿⣿⢁⣤⡄⠹⣿⠀⣥⣾⣿⡀⠻⠿⢿⡄⠻⠿⠏⣠⠇⣿⣀⣿⠀⣿
+⣿⣿⣷⣶⣾⣷⣾⣿⣷⣶⣷⣶⣿⣿⣿⣿⣷⣶⣾⣿⣷⣶⣾⣿⣶⣿⣿⣿⣶⣿</pre>
+        </div>
+        <div class="case-card">
+          <div class="case-head">
+            <span class="case-title">② 实锤退款短差评：极速体验偏差</span>
+            <span class="badge red">refunded=True (&lt;2h)</span>
+          </div>
+          <div class="case-meta">游戏: <b>Cities: Skylines II</b> | 语区: <code>schinese</code> | 评测时长: <b>0.1h</b> | 评后续玩: <b>0.0h</b> | 赞/欢乐: 0/1</div>
+          <div class="case-quote">dog see ，dog dont want play。 
+bullshitttttttttttttttttt
+15fps wtf</div>
+        </div>
+        <div class="case-card">
+          <div class="case-head">
+            <span class="case-title">③ 高时长真爱痛点差评：字字干货被淹没</span>
+            <span class="badge blue">playtime &gt;= 50h 差评</span>
+          </div>
+          <div class="case-meta">游戏: <b>PUBG: BATTLEGROUNDS</b> | 语区: <code>schinese</code> | 评测时长: <b>9218.0h</b> | 评后续玩: <b>276.4h</b> | 赞/欢乐: 0/0</div>
+          <div class="case-quote">平時透視挂太多，如股你一個人落單打野，那就要小心了，透視挂會不遠千里的去抓單 ，哪怕你在圈外，哪怕你躲了起來 ，有時候一個負責開車吸引， 一個在旁邊偷襲，有時候四個人一起抓你 ，演都不願意演 ，最讓人氣氛的不是被外挂抓，而是他們這麽明顯的作弊 舉報根本沒用 就算舉報成功了 也是很久以後的事情了  而且他帶的隊友也什麽事都沒有 不然別人也不會花錢  請他們帶著上分了</div>
+        </div>
+        <div class="case-card">
+          <div class="case-head">
+            <span class="case-title">④ 嘴硬真香党：打差评后又怒玩 50h+</span>
+            <span class="badge green">post_review_playtime &gt;= 50h</span>
+          </div>
+          <div class="case-meta">游戏: <b>PUBG: BATTLEGROUNDS</b> | 语区: <code>schinese</code> | 评测时长: <b>306.2h</b> | 评后续玩: <b>42641.4h</b> | 赞/欢乐: 1162/485</div>
+          <div class="case-quote">绝地求生拿年度最佳游戏，给我的感觉就像天蚕土豆拿了诺贝尔文学奖。</div>
+        </div></div>
+  </section>
+
+  <!-- 卡片 4 -->
+  <section class="card">
+    <div class="card-title">
+      <span>【素材卡 4 · 放 P1】跨语区口碑剪刀差 Top 10 榜（简中 vs 英文 vs 日文）</span>
+      <small>量化证明“语言/地区维度”对区分本体硬伤与局部事故的必要性</small>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>游戏名称</th><th class="num">简中样本数</th><th class="num">简中好评率</th><th class="num">英文样本数</th><th class="num">英文好评率</th><th class="num">日文好评率</th><th>Δ (简中 − 英文) 落差</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>Monster Hunter Wilds</b></td>
+          <td class="num">10,295</td>
+          <td class="num"><b>25.01%</b></td>
+          <td class="num">5,030</td>
+          <td class="num">81.65%</td>
+          <td class="num">44.41%</td>
+          <td class="delta-cell">
+            <span class="delta-val bad-txt">-56.64%</span>
+            <div class="mini-track"><div class="neg-bar" style="width:100.0%"></div></div>
+          </td>
+        </tr>
+        <tr>
+          <td><b>Dragon&#x27;s Dogma 2</b></td>
+          <td class="num">9,814</td>
+          <td class="num"><b>51.65%</b></td>
+          <td class="num">2,530</td>
+          <td class="num">85.22%</td>
+          <td class="num">54.63%</td>
+          <td class="delta-cell">
+            <span class="delta-val bad-txt">-33.57%</span>
+            <div class="mini-track"><div class="neg-bar" style="width:60.4%"></div></div>
+          </td>
+        </tr>
+        <tr>
+          <td><b>永劫无间</b></td>
+          <td class="num">9,815</td>
+          <td class="num"><b>49.33%</b></td>
+          <td class="num">2,530</td>
+          <td class="num">80.36%</td>
+          <td class="num">68.67%</td>
+          <td class="delta-cell">
+            <span class="delta-val bad-txt">-31.02%</span>
+            <div class="mini-track"><div class="neg-bar" style="width:55.8%"></div></div>
+          </td>
+        </tr>
+        <tr>
+          <td><b>《都市：天际线2》</b></td>
+          <td class="num">9,377</td>
+          <td class="num"><b>49.06%</b></td>
+          <td class="num">2,530</td>
+          <td class="num">75.93%</td>
+          <td class="num">56.34%</td>
+          <td class="delta-cell">
+            <span class="delta-val bad-txt">-26.87%</span>
+            <div class="mini-track"><div class="neg-bar" style="width:48.4%"></div></div>
+          </td>
+        </tr>
+        <tr>
+          <td><b>命运2</b></td>
+          <td class="num">9,811</td>
+          <td class="num"><b>63.43%</b></td>
+          <td class="num">2,530</td>
+          <td class="num">88.74%</td>
+          <td class="num">71.28%</td>
+          <td class="delta-cell">
+            <span class="delta-val bad-txt">-25.31%</span>
+            <div class="mini-track"><div class="neg-bar" style="width:45.6%"></div></div>
+          </td>
+        </tr>
+        <tr>
+          <td><b>全面战争：战锤3</b></td>
+          <td class="num">9,817</td>
+          <td class="num"><b>67.04%</b></td>
+          <td class="num">2,530</td>
+          <td class="num">81.50%</td>
+          <td class="num">78.41%</td>
+          <td class="delta-cell">
+            <span class="delta-val bad-txt">-14.47%</span>
+            <div class="mini-track"><div class="neg-bar" style="width:26.0%"></div></div>
+          </td>
+        </tr>
+        <tr>
+          <td><b>战地风云™ 2042</b></td>
+          <td class="num">9,831</td>
+          <td class="num"><b>51.13%</b></td>
+          <td class="num">2,530</td>
+          <td class="num">65.49%</td>
+          <td class="num">43.90%</td>
+          <td class="delta-cell">
+            <span class="delta-val bad-txt">-14.36%</span>
+            <div class="mini-track"><div class="neg-bar" style="width:25.8%"></div></div>
+          </td>
+        </tr>
+        <tr>
+          <td><b>HELLDIVERS™ 绝地潜兵2</b></td>
+          <td class="num">10,306</td>
+          <td class="num"><b>41.19%</b></td>
+          <td class="num">5,030</td>
+          <td class="num">27.40%</td>
+          <td class="num">64.34%</td>
+          <td class="delta-cell">
+            <span class="delta-val ok-txt">+13.79%</span>
+            <div class="mini-track"><div class="pos-bar" style="width:24.8%"></div></div>
+          </td>
+        </tr>
+        <tr>
+          <td><b>巫师3：狂猎 — 重制版</b></td>
+          <td class="num">9,835</td>
+          <td class="num"><b>87.52%</b></td>
+          <td class="num">2,530</td>
+          <td class="num">97.19%</td>
+          <td class="num">81.46%</td>
+          <td class="delta-cell">
+            <span class="delta-val bad-txt">-9.67%</span>
+            <div class="mini-track"><div class="neg-bar" style="width:17.4%"></div></div>
+          </td>
+        </tr>
+        <tr>
+          <td><b>Warframe 星际战甲</b></td>
+          <td class="num">469</td>
+          <td class="num"><b>79.32%</b></td>
+          <td class="num">1,147</td>
+          <td class="num">88.14%</td>
+          <td class="num">—</td>
+          <td class="delta-cell">
+            <span class="delta-val bad-txt">-8.83%</span>
+            <div class="mini-track"><div class="neg-bar" style="width:15.9%"></div></div>
+          </td>
+        </tr></tbody>
+    </table>
+  </section>
+
+  <!-- 卡片 5 -->
+  <section class="card">
+    <div class="card-title">
+      <span>【素材卡 5 · 放 P1/P2】Metacritic 媒体分 vs Steam 原始好评率 vs 初步脱水好评率</span>
+      <small>初步脱水口径：剔除评测时长 &lt; 2h、已退款及 ASCII/复读噪声（共计 30 款维表 Join）</small>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>游戏名称</th><th class="num">Metacritic媒体分</th><th class="num">全站样本</th><th class="num">原始好评率</th><th class="num">脱水有效样本</th><th class="num">脱水好评率</th><th class="num">脱水净变化</th><th class="num">玩家−媒体剪刀差</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>No Man&#x27;s Sky 无人深空</b></td>
+          <td class="num"><span class="mc-badge">61</span></td>
+          <td class="num">13,177</td>
+          <td class="num">92.73%</td>
+          <td class="num">12,723</td>
+          <td class="num"><b>93.45%</b></td>
+          <td class="num ok-txt">+0.72%</td>
+          <td class="num ok-txt">+32.45%</td>
+        </tr>
+        <tr>
+          <td><b>Dragon&#x27;s Dogma 2</b></td>
+          <td class="num"><span class="mc-badge">88</span></td>
+          <td class="num">13,164</td>
+          <td class="num">58.29%</td>
+          <td class="num">12,527</td>
+          <td class="num"><b>60.19%</b></td>
+          <td class="num ok-txt">+1.90%</td>
+          <td class="num bad-txt">-27.81%</td>
+        </tr>
+        <tr>
+          <td><b>Warframe 星际战甲</b></td>
+          <td class="num"><span class="mc-badge">69</span></td>
+          <td class="num">1,622</td>
+          <td class="num">85.51%</td>
+          <td class="num">1,501</td>
+          <td class="num"><b>87.41%</b></td>
+          <td class="num ok-txt">+1.90%</td>
+          <td class="num ok-txt">+18.41%</td>
+        </tr>
+        <tr>
+          <td><b>全面战争：战锤3</b></td>
+          <td class="num"><span class="mc-badge">86</span></td>
+          <td class="num">12,435</td>
+          <td class="num">70.06%</td>
+          <td class="num">12,098</td>
+          <td class="num"><b>70.59%</b></td>
+          <td class="num ok-txt">+0.53%</td>
+          <td class="num bad-txt">-15.41%</td>
+        </tr>
+        <tr>
+          <td><b>命运2</b></td>
+          <td class="num"><span class="mc-badge">83</span></td>
+          <td class="num">12,536</td>
+          <td class="num">68.66%</td>
+          <td class="num">12,432</td>
+          <td class="num"><b>68.59%</b></td>
+          <td class="num bad-txt">-0.07%</td>
+          <td class="num bad-txt">-14.41%</td>
+        </tr>
+        <tr>
+          <td><b>Apex Legends™</b></td>
+          <td class="num"><span class="mc-badge">88</span></td>
+          <td class="num">1,308</td>
+          <td class="num">73.55%</td>
+          <td class="num">1,285</td>
+          <td class="num"><b>74.01%</b></td>
+          <td class="num ok-txt">+0.46%</td>
+          <td class="num bad-txt">-13.99%</td>
+        </tr>
+        <tr>
+          <td><b>Stardew Valley</b></td>
+          <td class="num"><span class="mc-badge">89</span></td>
+          <td class="num">13,169</td>
+          <td class="num">98.43%</td>
+          <td class="num">12,963</td>
+          <td class="num"><b>98.60%</b></td>
+          <td class="num ok-txt">+0.17%</td>
+          <td class="num ok-txt">+9.60%</td>
+        </tr>
+        <tr>
+          <td><b>Hollow Knight</b></td>
+          <td class="num"><span class="mc-badge">87</span></td>
+          <td class="num">13,169</td>
+          <td class="num">94.03%</td>
+          <td class="num">12,951</td>
+          <td class="num"><b>94.32%</b></td>
+          <td class="num ok-txt">+0.29%</td>
+          <td class="num ok-txt">+7.32%</td>
+        </tr>
+        <tr>
+          <td><b>赛博朋克 2077</b></td>
+          <td class="num"><span class="mc-badge">86</span></td>
+          <td class="num">19,183</td>
+          <td class="num">92.92%</td>
+          <td class="num">18,900</td>
+          <td class="num"><b>93.22%</b></td>
+          <td class="num ok-txt">+0.30%</td>
+          <td class="num ok-txt">+7.22%</td>
+        </tr>
+        <tr>
+          <td><b>Sekiro™: Shadows Die Twice - GOTY Edition</b></td>
+          <td class="num"><span class="mc-badge">88</span></td>
+          <td class="num">13,185</td>
+          <td class="num">93.85%</td>
+          <td class="num">12,935</td>
+          <td class="num"><b>94.26%</b></td>
+          <td class="num ok-txt">+0.41%</td>
+          <td class="num ok-txt">+6.26%</td>
+        </tr></tbody>
+    </table>
+  </section>
+</body>
+</html>

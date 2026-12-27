@@ -1,0 +1,24 @@
+# 本地 GPU 边端与 Flask Web 决策大屏依赖清单（推荐 Python 3.10 / 3.11）
+# 说明：如需 GPU 加速，请先根据本机 CUDA 版本安装 PyTorch，例如：
+#   pip install torch --index-url https://download.pytorch.org/whl/cu124
+
+# Web 服务与数据库交互
+flask>=3.0.0
+pymysql>=1.1.0
+
+# 科学计算、传统机器学习与中文分词
+numpy>=1.26.0
+pandas>=2.1.0
+scipy>=1.11.0
+scikit-learn>=1.4.0
+lightgbm>=4.3.0
+jieba>=0.42.1
+
+# 深度学习（CUDA 12.4 / CPU 通用）
+torch>=2.4.0
+
+# 数据采集与可选文档/PPT 生成工具
+requests>=2.31.0
+Pillow>=10.0.0
+python-docx>=1.1.0
+python-pptx>=0.6.23

@@ -1,0 +1,18 @@
+[
+  {
+    "rows": 50000,
+    "pandas_single_seconds": 0.219
+  },
+  {
+    "rows": 100000,
+    "pandas_single_seconds": 0.505
+  },
+  {
+    "rows": 200000,
+    "pandas_single_seconds": 1.068
+  },
+  {
+    "rows": 368114,
+    "pandas_single_seconds": 1.979
+  }
+]

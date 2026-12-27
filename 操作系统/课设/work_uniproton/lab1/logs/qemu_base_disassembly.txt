@@ -1,0 +1,105 @@
+
+build_qemu_base/miniEuler.elf:     file format elf64-littleaarch64
+
+
+Disassembly of section .start_bspinit:
+
+0000000040100000 <OsElxState>:
+    40100000:	d5384246 	mrs	x6, currentel
+    40100004:	d2800082 	mov	x2, #0x4                   	// #4
+    40100008:	6b0200df 	cmp	w6, w2
+    4010000c:	54000420 	b.eq	40100090 <Start>  // b.none
+
+0000000040100010 <OsEl2Entry>:
+    40100010:	d53ce10a 	mrs	x10, cnthctl_el2
+    40100014:	b240054a 	orr	x10, x10, #0x3
+    40100018:	d51ce10a 	msr	cnthctl_el2, x10
+    4010001c:	d538000a 	mrs	x10, midr_el1
+    40100020:	d53800a1 	mrs	x1, mpidr_el1
+    40100024:	d51c000a 	msr	vpidr_el2, x10
+    40100028:	d51c00a1 	msr	vmpidr_el2, x1
+    4010002c:	d2867fea 	mov	x10, #0x33ff                	// #13311
+    40100030:	d51c114a 	msr	cptr_el2, x10
+    40100034:	d51c117f 	msr	hstr_el2, xzr
+    40100038:	d2b0000a 	mov	x10, #0x80000000            	// #2147483648
+    4010003c:	b263014a 	orr	x10, x10, #0x20000000
+    40100040:	9265f94a 	and	x10, x10, #0xfffffffffbffffff
+    40100044:	9261f94a 	and	x10, x10, #0xffffffffbfffffff
+    40100048:	9264f94a 	and	x10, x10, #0xfffffffff7ffffff
+    4010004c:	927af94a 	and	x10, x10, #0xffffffffffffffdf
+    40100050:	927bf94a 	and	x10, x10, #0xffffffffffffffef
+    40100054:	927cf94a 	and	x10, x10, #0xfffffffffffffff7
+    40100058:	9272f94a 	and	x10, x10, #0xffffffffffffdfff
+    4010005c:	9271f94a 	and	x10, x10, #0xffffffffffffbfff
+    40100060:	d51c110a 	msr	hcr_el2, x10
+
+0000000040100064 <OsEl2SwitchToEl1>:
+    40100064:	10000160 	adr	x0, 40100090 <Start>
+    40100068:	d51c411f 	msr	sp_el1, xzr
+    4010006c:	d51c4020 	msr	elr_el2, x0
+    40100070:	aa1f03e0 	mov	x0, xzr
+    40100074:	58000234 	ldr	x20, 401000b8 <OsEnterReset+0x4>
+    40100078:	d51c4014 	msr	spsr_el2, x20
+    4010007c:	d50c839f 	tlbi	alle1is
+    40100080:	d508751f 	ic	iallu
+    40100084:	d5033f9f 	dsb	sy
+    40100088:	d5033fdf 	isb
+    4010008c:	d69f03e0 	eret
+
+0000000040100090 <Start>:
+    40100090:	58000181 	ldr	x1, 401000c0 <OsEnterReset+0xc>
+    40100094:	927cec3f 	and	sp, x1, #0xfffffffffffffff0
+    40100098:	58000182 	ldr	x2, 401000c8 <OsEnterReset+0x14>
+    4010009c:	580001a3 	ldr	x3, 401000d0 <OsEnterReset+0x1c>
+    401000a0:	eb03005f 	cmp	x2, x3
+    401000a4:	54000062 	b.cs	401000b0 <Start+0x20>  // b.hs, b.nlast
+    401000a8:	f800845f 	str	xzr, [x2], #8
+    401000ac:	17fffffd 	b	401000a0 <Start+0x10>
+    401000b0:	1400000a 	b	401000d8 <OsEnterMain>
+
+00000000401000b4 <OsEnterReset>:
+    401000b4:	14000000 	b	401000b4 <OsEnterReset>
+    401000b8:	000003c5 	.word	0x000003c5
+    401000bc:	00000000 	.word	0x00000000
+    401000c0:	40120188 	.word	0x40120188
+    401000c4:	00000000 	.word	0x00000000
+    401000c8:	401201b8 	.word	0x401201b8
+    401000cc:	00000000 	.word	0x00000000
+    401000d0:	401201b8 	.word	0x401201b8
+    401000d4:	00000000 	.word	0x00000000
+
+Disassembly of section .start_text:
+
+00000000401000d8 <OsEnterMain>:
+    401000d8:	9400000c 	bl	40100108 <main>
+    401000dc:	d2803802 	mov	x2, #0x1c0                 	// #448
+    401000e0:	d51b4222 	msr	daif, x2
+
+00000000401000e4 <EXITLOOP>:
+    401000e4:	14000000 	b	401000e4 <EXITLOOP>
+
+Disassembly of section .text:
+
+00000000401000e8 <uart_putc_min>:
+    401000e8:	d2800302 	mov	x2, #0x18                  	// #24
+    401000ec:	12001c00 	and	w0, w0, #0xff
+    401000f0:	f2a12002 	movk	x2, #0x900, lsl #16
+    401000f4:	b9400041 	ldr	w1, [x2]
+    401000f8:	372fffe1 	tbnz	w1, #5, 401000f4 <uart_putc_min+0xc>
+    401000fc:	d2a12001 	mov	x1, #0x9000000             	// #150994944
+    40100100:	b9000020 	str	w0, [x1]
+    40100104:	d65f03c0 	ret
+
+0000000040100108 <main>:
+    40100108:	90000104 	adrp	x4, 40120000 <__os_unwind_table_end+0x1fe7c>
+    4010010c:	91064084 	add	x4, x4, #0x190
+    40100110:	d2800003 	mov	x3, #0x0                   	// #0
+    40100114:	f81f0ffe 	str	x30, [sp, #-16]!
+    40100118:	38646860 	ldrb	w0, [x3, x4]
+    4010011c:	91000463 	add	x3, x3, #0x1
+    40100120:	97fffff2 	bl	401000e8 <uart_putc_min>
+    40100124:	f1004c7f 	cmp	x3, #0x13
+    40100128:	54ffff81 	b.ne	40100118 <main+0x10>  // b.any
+    4010012c:	52800000 	mov	w0, #0x0                   	// #0
+    40100130:	f84107fe 	ldr	x30, [sp], #16
+    40100134:	d65f03c0 	ret

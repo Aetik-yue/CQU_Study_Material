@@ -1,0 +1,85 @@
+
+build/miniEuler.elf:     file format elf64-littleaarch64
+
+
+Disassembly of section .start_bspinit:
+
+0000000029000000 <OsElxState>:
+    29000000:	d5384246 	mrs	x6, currentel
+    29000004:	d2800082 	mov	x2, #0x4                   	// #4
+    29000008:	6b0200df 	cmp	w6, w2
+    2900000c:	54000420 	b.eq	29000090 <Start>  // b.none
+
+0000000029000010 <OsEl2Entry>:
+    29000010:	d53ce10a 	mrs	x10, cnthctl_el2
+    29000014:	b240054a 	orr	x10, x10, #0x3
+    29000018:	d51ce10a 	msr	cnthctl_el2, x10
+    2900001c:	d538000a 	mrs	x10, midr_el1
+    29000020:	d53800a1 	mrs	x1, mpidr_el1
+    29000024:	d51c000a 	msr	vpidr_el2, x10
+    29000028:	d51c00a1 	msr	vmpidr_el2, x1
+    2900002c:	d2867fea 	mov	x10, #0x33ff                	// #13311
+    29000030:	d51c114a 	msr	cptr_el2, x10
+    29000034:	d51c117f 	msr	hstr_el2, xzr
+    29000038:	d2b0000a 	mov	x10, #0x80000000            	// #2147483648
+    2900003c:	b263014a 	orr	x10, x10, #0x20000000
+    29000040:	9265f94a 	and	x10, x10, #0xfffffffffbffffff
+    29000044:	9261f94a 	and	x10, x10, #0xffffffffbfffffff
+    29000048:	9264f94a 	and	x10, x10, #0xfffffffff7ffffff
+    2900004c:	927af94a 	and	x10, x10, #0xffffffffffffffdf
+    29000050:	927bf94a 	and	x10, x10, #0xffffffffffffffef
+    29000054:	927cf94a 	and	x10, x10, #0xfffffffffffffff7
+    29000058:	9272f94a 	and	x10, x10, #0xffffffffffffdfff
+    2900005c:	9271f94a 	and	x10, x10, #0xffffffffffffbfff
+    29000060:	d51c110a 	msr	hcr_el2, x10
+
+0000000029000064 <OsEl2SwitchToEl1>:
+    29000064:	10000160 	adr	x0, 29000090 <Start>
+    29000068:	d51c411f 	msr	sp_el1, xzr
+    2900006c:	d51c4020 	msr	elr_el2, x0
+    29000070:	aa1f03e0 	mov	x0, xzr
+    29000074:	58000174 	ldr	x20, 290000a0 <OsEnterReset+0x4>
+    29000078:	d51c4014 	msr	spsr_el2, x20
+    2900007c:	d50c839f 	tlbi	alle1is
+    29000080:	d508751f 	ic	iallu
+    29000084:	d5033f9f 	dsb	sy
+    29000088:	d5033fdf 	isb
+    2900008c:	d69f03e0 	eret
+
+0000000029000090 <Start>:
+    29000090:	580000c1 	ldr	x1, 290000a8 <OsEnterReset+0xc>
+    29000094:	927cec3f 	and	sp, x1, #0xfffffffffffffff0
+    29000098:	14000006 	b	290000b0 <OsEnterMain>
+
+000000002900009c <OsEnterReset>:
+    2900009c:	14000000 	b	2900009c <OsEnterReset>
+    290000a0:	000003c5 	.word	0x000003c5
+    290000a4:	00000000 	.word	0x00000000
+    290000a8:	29020118 	.word	0x29020118
+    290000ac:	00000000 	.word	0x00000000
+
+Disassembly of section .start_text:
+
+00000000290000b0 <OsEnterMain>:
+    290000b0:	94000004 	bl	290000c0 <main>
+    290000b4:	d2803802 	mov	x2, #0x1c0                 	// #448
+    290000b8:	d51b4222 	msr	daif, x2
+
+00000000290000bc <EXITLOOP>:
+    290000bc:	14000000 	b	290000bc <EXITLOOP>
+
+Disassembly of section .text:
+
+00000000290000c0 <main>:
+    290000c0:	90000101 	adrp	x1, 29020000 <__os_unwind_table_end+0x1fee8>
+    290000c4:	91048021 	add	x1, x1, #0x120
+    290000c8:	d2800000 	mov	x0, #0x0                   	// #0
+    290000cc:	d2b88022 	mov	x2, #0xc4010000            	// #3288399872
+    290000d0:	38616803 	ldrb	w3, [x0, x1]
+    290000d4:	91000400 	add	x0, x0, #0x1
+    290000d8:	b9000043 	str	w3, [x2]
+    290000dc:	f1004c1f 	cmp	x0, #0x13
+    290000e0:	54ffff81 	b.ne	290000d0 <main+0x10>  // b.any
+    290000e4:	52800000 	mov	w0, #0x0                   	// #0
+    290000e8:	d65f03c0 	ret
+    290000ec:	00000000 	udf	#0

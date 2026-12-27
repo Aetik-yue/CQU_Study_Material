@@ -1,0 +1,16 @@
+#IncludeRegexLine: ^[ 	]*[#%][ 	]*(include|import)[ 	]*[<"]([^">]+)([">])
+
+#IncludeRegexScan: ^.*$
+
+#IncludeRegexComplain: ^$
+
+#IncludeRegexTransform: 
+
+/home/uniproton/lab10/src/bsp/cache_asm.S
+
+/home/uniproton/lab10/src/bsp/prt_reset_vector.S
+
+/home/uniproton/lab10/src/bsp/prt_vector.S
+
+/home/uniproton/lab10/src/bsp/start.S
+

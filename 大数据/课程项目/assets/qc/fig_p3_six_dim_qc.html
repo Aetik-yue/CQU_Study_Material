@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><style>
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", Arial, sans-serif;
+  background: #F4F7FB;
+  color: #0F172A;
+  -webkit-font-smoothing: antialiased;
+  font-variant-numeric: tabular-nums;
+}
+.canvas {
+  width: 100%;
+  height: 100%;
+  padding: 22px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  border-bottom: 2px solid #E2E8F0;
+  padding-bottom: 10px;
+}
+.title-wrap h1 {
+  font-size: 24px;
+  font-weight: 800;
+  color: #0F172A;
+  letter-spacing: -0.3px;
+}
+.title-wrap .sub {
+  margin-top: 4px;
+  font-size: 13px;
+  color: #475569;
+}
+.badge {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.badge-blue { background: #DBEAFE; color: #1D4ED8; border: 1px solid #93C5FD; }
+.badge-green { background: #D1FAE5; color: #065F46; border: 1px solid #6EE7B7; }
+.badge-red { background: #FFE4E6; color: #BE123C; border: 1px solid #FDA4AF; }
+.badge-amber { background: #FEF3C7; color: #B45309; border: 1px solid #FCD34D; }
+.badge-purple { background: #EDE9FE; color: #6D28D9; border: 1px solid #C4B5FD; }
+.card {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  padding: 16px 18px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+.card-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #1E293B;
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.row { display: flex; gap: 16px; flex: 1; min-height: 0; }
+.col { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.footer-note {
+  background: #EFF6FF;
+  border-left: 4px solid #2563EB;
+  border-radius: 6px;
+  padding: 10px 14px;
+  font-size: 13px;
+  color: #1E3A8A;
+  line-height: 1.5;
+}
+
+body { width: 1440px; height: 760px; overflow: hidden; }
+table.qc { width: 100%; border-collapse: collapse; font-size: 12.8px; }
+table.qc th { background: #F1F5F9; color: #334155; text-align: left; padding: 9px 10px; font-size: 12px; border-bottom: 2px solid #CBD5E1; }
+table.qc td { padding: 11px 10px; border-bottom: 1px solid #E2E8F0; vertical-align: top; line-height: 1.48; }
+.dim-pill { display: inline-block; padding: 3px 9px; border-radius: 6px; font-size: 11.5px; font-weight: 800; white-space: nowrap; }
+</style></head><body>
+<div class="canvas">
+  <div class="header">
+    <div class="title-wrap">
+      <h1>P3 PySpark 六维质控全景核验与五语区长度尺度对齐</h1>
+      <div class="sub">华为云双节点集群实测（spark://master:7077 | 端到端 115.33s）· 原始 371,097 条 → 清洗后 367,646 条</div>
+    </div>
+    <div><span class="badge badge-green">数据保留率 99.07% · 质控前后 100% 一致</span></div>
+  </div>
+  <div class="row">
+    <div class="card" style="flex: 1.55;">
+      <div class="card-title"><span>表 3A｜PySpark 六维自动化数据质量评估与工程清洗实测</span><span style="font-size:12px;color:#0F766E;">全量 371,097 条实跑输出</span></div>
+      <table class="qc">
+        <thead><tr><th style="width:110px;">质控维度</th><th style="width:270px;">全量实测指标</th><th>清洗治理策略与工程兜底</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><span class="dim-pill" style="background:#DBEAFE;color:#1D4ED8;">1 完整性</span></td>
+            <td>主键 <code>recommendationid/appid/language</code> <b>100.00%</b>；正文非空 <b>99.76%</b>；评测时长 <b>99.999%</b></td>
+            <td>显式 <code>cast/coalesce</code> 修复 <code>weighted_vote_score</code> 字符串混杂；缺失评测时长回落至总时长，不丢行。</td>
+          </tr>
+          <tr>
+            <td><span class="dim-pill" style="background:#D1FAE5;color:#065F46;">2 唯一性</span></td>
+            <td>去重前 <b>371,097</b> 条 → 去重后 <b>371,097</b> 条<br/>发现跨分片重复 <b>0</b> 条（<b>0.00%</b>）</td>
+            <td>按 <code>recommendationid</code> 全局 <code>dropDuplicates</code>；验证双机分片采集零重叠。</td>
+          </tr>
+          <tr>
+            <td><span class="dim-pill" style="background:#FEF3C7;color:#B45309;">3 一致性</span></td>
+            <td>时长倒挂（评时&gt;总时）<b>7</b> 条；时间戳倒挂 <b>0</b> 条；非法语区 <b>0</b> 条；<code>last_played</code> 隐私滞后 <b>38,723</b> 条</td>
+            <td>用 <code>greatest(playtime_forever, playtime_at_review)</code> 修正顺序异常；<code>last_played</code> 按 7 天窗口安全判定弃坑。</td>
+          </tr>
+          <tr>
+            <td><span class="dim-pill" style="background:#FFE4E6;color:#BE123C;">4 有效性</span></td>
+            <td>剔除空文本/负值 <b>3,451</b> 条 → 保留 <b>367,646</b> 条（<b>99.07%</b>）；ASCII 盲文画/复读刷屏检出 <b>4,655</b> 条</td>
+            <td>盲文点阵 <code>\u2800-\u28ff</code> 与 10 连复读先打标 <code>is_ascii_art_or_spam</code> 再清理符号；<b>极端高时长只打标不误杀</b>！</td>
+          </tr>
+          <tr>
+            <td><span class="dim-pill" style="background:#EDE9FE;color:#6D28D9;">5 准确性分层</span></td>
+            <td><code>30h+</code> 硬核评测 <b>263,462</b> 条（硬核差评 <b>58,708</b> 条）；<code>&lt;2h</code> 短差评 <b>5,038</b> 条；原生退款 <b>1,206</b>；评后弃坑 <b>70,325</b></td>
+            <td>联合右侧 <b>100 条双人 4 分类盲标（Kappa=0.8116）</b> 校准真伪价值口径，为二阶段 7 模型消融供金标。</td>
+          </tr>
+          <tr>
+            <td><span class="dim-pill" style="background:#E0F2FE;color:#0369A1;">6 时效覆盖</span></td>
+            <td>时间跨度 <b>2014-10-14 ~ 2026-11-25</b>；维表 Join 匹配 <b>100.00%</b>；官方补丁后 30 天内发表 <b>197,215</b> 条（<b>53.64%</b>）</td>
+            <td>广播 2,477 条 <code>dim_patches</code> 用 <code>bisect_right</code> 计算距最近补丁天数，零 Range-Join Shuffle OOM。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card" style="flex: 1.0; display:flex; flex-direction:column; justify-content:space-between;">
+      <div>
+        <div class="card-title">
+          <span>图 3B｜五语区有效长度与均值差异（尺度对齐依据）</span>
+          <span style="font-size:11.5px;color:#475569;"><b style="color:#0D9488;">■ P50</b> &nbsp; <b style="color:#3B82F6;">■ 均值</b></span>
+        </div>
+        <svg viewBox="0 0 490 405" width="100%" height="405"><line x1="155.0" y1="22" x2="155.0" y2="377" stroke="#E2E8F0" stroke-dasharray="3,3"/><text x="155.0" y="395" text-anchor="middle" font-size="11" fill="#64748B">0</text><line x1="223.8" y1="22" x2="223.8" y2="377" stroke="#E2E8F0" stroke-dasharray="3,3"/><text x="223.8" y="395" text-anchor="middle" font-size="11" fill="#64748B">50</text><line x1="292.5" y1="22" x2="292.5" y2="377" stroke="#E2E8F0" stroke-dasharray="3,3"/><text x="292.5" y="395" text-anchor="middle" font-size="11" fill="#64748B">100</text><line x1="361.2" y1="22" x2="361.2" y2="377" stroke="#E2E8F0" stroke-dasharray="3,3"/><text x="361.2" y="395" text-anchor="middle" font-size="11" fill="#64748B">150</text><line x1="430.0" y1="22" x2="430.0" y2="377" stroke="#E2E8F0" stroke-dasharray="3,3"/><text x="430.0" y="395" text-anchor="middle" font-size="11" fill="#64748B">200</text><text x="145" y="59" text-anchor="end" font-size="12.5" font-weight="700" fill="#1E293B">日文 (japanese)</text><text x="145" y="76" text-anchor="end" font-size="10.5" fill="#64748B">均时长 238h | 好评 73.0%</text><rect x="155" y="47" width="255.3" height="15" rx="4" fill="#93C5FD"/><text x="416.3" y="58" font-size="11" font-weight="700" fill="#1D4ED8">均值 185.7</text><rect x="155" y="66" width="68.8" height="15" rx="4" fill="#0D9488"/><text x="229.8" y="77" font-size="11" font-weight="800" fill="#0F766E">P50 50</text><text x="145" y="127" text-anchor="end" font-size="12.5" font-weight="700" fill="#1E293B">韩文 (koreana)</text><text x="145" y="144" text-anchor="end" font-size="10.5" fill="#64748B">均时长 188h | 好评 81.7%</text><rect x="155" y="115" width="73.7" height="15" rx="4" fill="#93C5FD"/><text x="234.7" y="126" font-size="11" font-weight="700" fill="#1D4ED8">均值 53.6</text><rect x="155" y="134" width="19.3" height="15" rx="4" fill="#0D9488"/><text x="180.2" y="145" font-size="11" font-weight="800" fill="#0F766E">P50 14</text><text x="145" y="195" text-anchor="end" font-size="12.5" font-weight="700" fill="#1E293B">繁中 (tchinese)</text><text x="145" y="212" text-anchor="end" font-size="10.5" fill="#64748B">均时长 235h | 好评 71.8%</text><rect x="155" y="183" width="58.3" height="15" rx="4" fill="#93C5FD"/><text x="219.3" y="194" font-size="11" font-weight="700" fill="#1D4ED8">均值 42.4</text><rect x="155" y="202" width="15.1" height="15" rx="4" fill="#0D9488"/><text x="176.1" y="213" font-size="11" font-weight="800" fill="#0F766E">P50 11</text><text x="145" y="263" text-anchor="end" font-size="12.5" font-weight="700" fill="#1E293B">简中 (schinese)</text><text x="145" y="280" text-anchor="end" font-size="10.5" fill="#64748B">均时长 292h | 好评 75.4%</text><rect x="155" y="251" width="63.7" height="15" rx="4" fill="#93C5FD"/><text x="224.7" y="262" font-size="11" font-weight="700" fill="#1D4ED8">均值 46.3</text><rect x="155" y="270" width="13.8" height="15" rx="4" fill="#0D9488"/><text x="174.8" y="281" font-size="11" font-weight="800" fill="#0F766E">P50 10</text><text x="145" y="331" text-anchor="end" font-size="12.5" font-weight="700" fill="#1E293B">英文 (english / 按词)</text><text x="145" y="348" text-anchor="end" font-size="10.5" fill="#64748B">均时长 298h | 好评 83.6%</text><rect x="155" y="319" width="49.1" height="15" rx="4" fill="#93C5FD"/><text x="210.1" y="330" font-size="11" font-weight="700" fill="#1D4ED8">均值 35.7</text><rect x="155" y="338" width="11.0" height="15" rx="4" fill="#0D9488"/><text x="172.0" y="349" font-size="11" font-weight="800" fill="#0F766E">P50 8</text></svg>
+      </div>
+      <div class="footer-note" style="background:#F0FDFA;border-left-color:#0D9488;color:#115E59;">
+        <b>为什么严禁跨语区一刀切字数阈值？</b><br/>
+        实测日文评论 P50 长度达 <b>50 字符（均值 185.7）</b>，是英文 P50（<b>8 词</b>）的 <b>6.25 倍</b>、简中 P50（<b>10 字</b>）的 <b>5.0 倍</b>！因此本系统在 DWD 层构建语区规范化长度 <code>review_unit_len</code>，并在特征层进一步除以本语区中位数计算 <b>相对长度比 <code>rel_unit_len</code></b>，公平识别各语区建设性长评。
+      </div>
+    </div>
+  </div>
+</div>
+</body></html>

@@ -1,0 +1,4 @@
+-rwxrwxrwx 1 yanha yanha 129K Dec 21 17:24 build/miniEuler.bin
+-rwxrwxrwx 1 yanha yanha 199K Dec 21 17:24 build/miniEuler.elf
+d2dde5f8bb49d4dd42508efd2757eb297ce2667a0aa9805cf4f6272936025a42  build/miniEuler.elf
+6358a17601184ebe9e37c18a620784bec0a7f0b36ee5a1efdd3a65acd5f1b6c3  build/miniEuler.bin

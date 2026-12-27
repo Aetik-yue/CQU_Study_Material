@@ -157,3 +157,23 @@ vish_stacktrace.vstf
 # 本地工作目录（非仓库内容）
 # ========================
 .workbuddy/
+
+# ========================
+# 超过 GitHub 100MB 单文件硬限制（本地保留，不上传）
+# ========================
+/java企业级应用/实验五/video_work/edge_kiosk_profile/ProvenanceData/2025.10.7.5/vti-b-p32-visual.quant.ort
+/java企业级应用/实验五/video_work/edge_kiosk_profile/component_crx_cache/f081de18a604e95a175eaf4dd91b35b7f17ad4de24ee2f20eeb034c979bbcccb
+
+# ========================
+# 录屏脚本生成的 Edge 浏览器临时配置目录（含 Cookie/会话数据，且体积巨大）
+# ========================
+/java企业级应用/实验五/video_work/edge_kiosk_profile/
+/java企业级应用/实验五/video_work/edge_cdp_profile/
+
+# ========================
+# 运行日志与构建产物
+# ========================
+target/
+*.mbtree
+*.log.err
+*.trace.db

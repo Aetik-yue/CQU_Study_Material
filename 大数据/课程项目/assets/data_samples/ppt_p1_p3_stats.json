@@ -1,0 +1,364 @@
+{
+  "overview": {
+    "total_reviews": 371097,
+    "unique_games_with_reviews": 29,
+    "unique_authors": 353409,
+    "cross_game_authors": 14835,
+    "overall_positive_pct": 77.25,
+    "ascii_art_or_spam_count": 1904,
+    "ascii_art_or_spam_pct": 0.51,
+    "refunded_count": 1224,
+    "refunded_pct": 0.33,
+    "primarily_steam_deck_count": 1434,
+    "primarily_steam_deck_pct": 0.39,
+    "has_dev_response_count": 138,
+    "tsundere_neg_plus50h_count": 26264,
+    "language_distribution": {
+      "schinese": {
+        "count": 249333,
+        "ratio_pct": 67.19
+      },
+      "english": {
+        "count": 85662,
+        "ratio_pct": 23.08
+      },
+      "japanese": {
+        "count": 24875,
+        "ratio_pct": 6.7
+      },
+      "koreana": {
+        "count": 5624,
+        "ratio_pct": 1.52
+      },
+      "tchinese": {
+        "count": 5603,
+        "ratio_pct": 1.51
+      }
+    }
+  },
+  "meta_counts": {
+    "dim_games": 30,
+    "dim_patches": 2477,
+    "dim_ccu": 30
+  },
+  "kappa_summary": {
+    "evaluated_count": 100,
+    "progress_A": "100/100",
+    "progress_B": "100/100",
+    "four_class_kappa": {
+      "n": 100,
+      "classes": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "agreement_count": 86,
+      "agreement_pct": 86.0,
+      "po": 0.86,
+      "pe": 0.2569,
+      "cohen_kappa": 0.8116,
+      "confusion_matrix": [
+        [
+          12,
+          1,
+          2,
+          1
+        ],
+        [
+          2,
+          25,
+          0,
+          2
+        ],
+        [
+          3,
+          0,
+          25,
+          1
+        ],
+        [
+          2,
+          0,
+          0,
+          24
+        ]
+      ]
+    },
+    "binary_mapped_kappa": {
+      "n": 100,
+      "classes": [
+        0,
+        1
+      ],
+      "agreement_count": 90,
+      "agreement_pct": 90.0,
+      "po": 0.9,
+      "pe": 0.505,
+      "cohen_kappa": 0.798,
+      "confusion_matrix": [
+        [
+          40,
+          5
+        ],
+        [
+          5,
+          50
+        ]
+      ]
+    },
+    "weak_prior_accuracy_on_agreed_pct": {
+      "four_class": 93.02,
+      "binary": 96.51
+    },
+    "disagreement_count": 14
+  },
+  "cross_lang_scissors_top10": [
+    {
+      "appid": "2246340",
+      "game_name": "Monster Hunter Wilds",
+      "schinese_count": 10295,
+      "schinese_pos_pct": 25.01,
+      "english_count": 5030,
+      "english_pos_pct": 81.65,
+      "japanese_pos_pct": 44.41,
+      "delta_sc_minus_en_pct": -56.64
+    },
+    {
+      "appid": "2054970",
+      "game_name": "Dragon's Dogma 2",
+      "schinese_count": 9814,
+      "schinese_pos_pct": 51.65,
+      "english_count": 2530,
+      "english_pos_pct": 85.22,
+      "japanese_pos_pct": 54.63,
+      "delta_sc_minus_en_pct": -33.57
+    },
+    {
+      "appid": "1203220",
+      "game_name": "永劫无间",
+      "schinese_count": 9815,
+      "schinese_pos_pct": 49.33,
+      "english_count": 2530,
+      "english_pos_pct": 80.36,
+      "japanese_pos_pct": 68.67,
+      "delta_sc_minus_en_pct": -31.02
+    },
+    {
+      "appid": "949230",
+      "game_name": "《都市：天际线2》",
+      "schinese_count": 9377,
+      "schinese_pos_pct": 49.06,
+      "english_count": 2530,
+      "english_pos_pct": 75.93,
+      "japanese_pos_pct": 56.34,
+      "delta_sc_minus_en_pct": -26.87
+    },
+    {
+      "appid": "1085660",
+      "game_name": "命运2",
+      "schinese_count": 9811,
+      "schinese_pos_pct": 63.43,
+      "english_count": 2530,
+      "english_pos_pct": 88.74,
+      "japanese_pos_pct": 71.28,
+      "delta_sc_minus_en_pct": -25.31
+    },
+    {
+      "appid": "1142710",
+      "game_name": "全面战争：战锤3",
+      "schinese_count": 9817,
+      "schinese_pos_pct": 67.04,
+      "english_count": 2530,
+      "english_pos_pct": 81.5,
+      "japanese_pos_pct": 78.41,
+      "delta_sc_minus_en_pct": -14.47
+    },
+    {
+      "appid": "1517290",
+      "game_name": "战地风云™ 2042",
+      "schinese_count": 9831,
+      "schinese_pos_pct": 51.13,
+      "english_count": 2530,
+      "english_pos_pct": 65.49,
+      "japanese_pos_pct": 43.9,
+      "delta_sc_minus_en_pct": -14.36
+    },
+    {
+      "appid": "553850",
+      "game_name": "HELLDIVERS™ 绝地潜兵2",
+      "schinese_count": 10306,
+      "schinese_pos_pct": 41.19,
+      "english_count": 5030,
+      "english_pos_pct": 27.4,
+      "japanese_pos_pct": 64.34,
+      "delta_sc_minus_en_pct": 13.79
+    },
+    {
+      "appid": "292030",
+      "game_name": "巫师3：狂猎 — 重制版",
+      "schinese_count": 9835,
+      "schinese_pos_pct": 87.52,
+      "english_count": 2530,
+      "english_pos_pct": 97.19,
+      "japanese_pos_pct": 81.46,
+      "delta_sc_minus_en_pct": -9.67
+    },
+    {
+      "appid": "230410",
+      "game_name": "Warframe 星际战甲",
+      "schinese_count": 469,
+      "schinese_pos_pct": 79.32,
+      "english_count": 1147,
+      "english_pos_pct": 88.14,
+      "japanese_pos_pct": null,
+      "delta_sc_minus_en_pct": -8.83
+    }
+  ],
+  "tri_comparison_top10": [
+    {
+      "appid": "275850",
+      "game_name": "No Man's Sky 无人深空",
+      "metacritic_score": 61,
+      "raw_reviews": 13177,
+      "raw_pos_pct": 92.73,
+      "debiased_reviews": 12723,
+      "debiased_pos_pct": 93.45,
+      "debiased_shift_pct": 0.72,
+      "gap_player_minus_mc": 32.45
+    },
+    {
+      "appid": "2054970",
+      "game_name": "Dragon's Dogma 2",
+      "metacritic_score": 88,
+      "raw_reviews": 13164,
+      "raw_pos_pct": 58.29,
+      "debiased_reviews": 12527,
+      "debiased_pos_pct": 60.19,
+      "debiased_shift_pct": 1.9,
+      "gap_player_minus_mc": -27.81
+    },
+    {
+      "appid": "230410",
+      "game_name": "Warframe 星际战甲",
+      "metacritic_score": 69,
+      "raw_reviews": 1622,
+      "raw_pos_pct": 85.51,
+      "debiased_reviews": 1501,
+      "debiased_pos_pct": 87.41,
+      "debiased_shift_pct": 1.9,
+      "gap_player_minus_mc": 18.41
+    },
+    {
+      "appid": "1142710",
+      "game_name": "全面战争：战锤3",
+      "metacritic_score": 86,
+      "raw_reviews": 12435,
+      "raw_pos_pct": 70.06,
+      "debiased_reviews": 12098,
+      "debiased_pos_pct": 70.59,
+      "debiased_shift_pct": 0.53,
+      "gap_player_minus_mc": -15.41
+    },
+    {
+      "appid": "1085660",
+      "game_name": "命运2",
+      "metacritic_score": 83,
+      "raw_reviews": 12536,
+      "raw_pos_pct": 68.66,
+      "debiased_reviews": 12432,
+      "debiased_pos_pct": 68.59,
+      "debiased_shift_pct": -0.07,
+      "gap_player_minus_mc": -14.41
+    },
+    {
+      "appid": "1172470",
+      "game_name": "Apex Legends™",
+      "metacritic_score": 88,
+      "raw_reviews": 1308,
+      "raw_pos_pct": 73.55,
+      "debiased_reviews": 1285,
+      "debiased_pos_pct": 74.01,
+      "debiased_shift_pct": 0.46,
+      "gap_player_minus_mc": -13.99
+    },
+    {
+      "appid": "413150",
+      "game_name": "Stardew Valley",
+      "metacritic_score": 89,
+      "raw_reviews": 13169,
+      "raw_pos_pct": 98.43,
+      "debiased_reviews": 12963,
+      "debiased_pos_pct": 98.6,
+      "debiased_shift_pct": 0.17,
+      "gap_player_minus_mc": 9.6
+    },
+    {
+      "appid": "367520",
+      "game_name": "Hollow Knight",
+      "metacritic_score": 87,
+      "raw_reviews": 13169,
+      "raw_pos_pct": 94.03,
+      "debiased_reviews": 12951,
+      "debiased_pos_pct": 94.32,
+      "debiased_shift_pct": 0.29,
+      "gap_player_minus_mc": 7.32
+    },
+    {
+      "appid": "1091500",
+      "game_name": "赛博朋克 2077",
+      "metacritic_score": 86,
+      "raw_reviews": 19183,
+      "raw_pos_pct": 92.92,
+      "debiased_reviews": 18900,
+      "debiased_pos_pct": 93.22,
+      "debiased_shift_pct": 0.3,
+      "gap_player_minus_mc": 7.22
+    },
+    {
+      "appid": "814380",
+      "game_name": "Sekiro™: Shadows Die Twice - GOTY Edition",
+      "metacritic_score": 88,
+      "raw_reviews": 13185,
+      "raw_pos_pct": 93.85,
+      "debiased_reviews": 12935,
+      "debiased_pos_pct": 94.26,
+      "debiased_shift_pct": 0.41,
+      "gap_player_minus_mc": 6.26
+    }
+  ],
+  "four_cases_preview": {
+    "ascii_art": {
+      "appid": "2054970",
+      "game_name": "Dragon's Dogma 2",
+      "playtime_at_review": 9692,
+      "post_review_playtime": 18925,
+      "refunded": false,
+      "review_text_head": "⣿⣿⣿⣿⠿⠿⠿⠿⠿⣿⠿⠿⣿⠿⠿⣿⣿⠿⠿⠿⣿⠿⠿⣿⡿⠿⢿⣿⣿⣿\r\n⣿⣿⣿⣿⡇⠀⣶⣶⢦⡟⠀⣾⣿⠀⢰⡟⠁⣴⣶⣆⣼⡇⠀⠟⢁⣴⣿⣿⣿⣿\r\n⣿⣿⣿⣿⡇⠀⣶⣶⣼⡀⠸⣿⣿⠆⢸⡇⠀⣿⣿⣿⣿⡇⠀⣦⡀⠹⣿⣿⣿⣿\r\n⣿⣿⣿⣿⣃⣀⣿⣿⣿⣷⣤⣉⣉⣀⣘⣿⣦⣌⣙⣋⣸⣃⣀⣿"
+    },
+    "refund_short": {
+      "appid": "949230",
+      "game_name": "Cities: Skylines II",
+      "playtime_at_review": 6,
+      "post_review_playtime": 0,
+      "refunded": true,
+      "review_text_head": "dog see ，dog dont want play。 \nbullshitttttttttttttttttt\n15fps wtf"
+    },
+    "hardcore_painpoint": {
+      "appid": "578080",
+      "game_name": "PUBG: BATTLEGROUNDS",
+      "playtime_at_review": 553077,
+      "post_review_playtime": 16587,
+      "refunded": false,
+      "review_text_head": "平時透視挂太多，如股你一個人落單打野，那就要小心了，透視挂會不遠千里的去抓單 ，哪怕你在圈外，哪怕你躲了起來 ，有時候一個負責開車吸引， 一個在旁邊偷襲，有時候四個人一起抓你 ，演都不願意演 ，最讓人氣氛的不是被外挂抓，而是他們這麽明顯的作"
+    },
+    "tsundere_neg": {
+      "appid": "578080",
+      "game_name": "PUBG: BATTLEGROUNDS",
+      "playtime_at_review": 18373,
+      "post_review_playtime": 2558485,
+      "refunded": false,
+      "review_text_head": "绝地求生拿年度最佳游戏，给我的感觉就像天蚕土豆拿了诺贝尔文学奖。"
+    }
+  }
+}

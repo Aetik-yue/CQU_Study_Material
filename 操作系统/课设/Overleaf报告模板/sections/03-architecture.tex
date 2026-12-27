@@ -1,0 +1,83 @@
+\reportchapter{系统总体架构}
+\label{chap:architecture}
+
+\section{模块与源码组织}
+表\ref{tab:modules}汇总了本组在 \code{work_uniproton} 中各实验（以最终最完整的 \code{lab10} 为代表，并标注早期实验差异）的实际参与链接模块、源码路径及本组改动。全部实验均通过 \code{CMakeLists.txt} 中的 \code{TARGET_QEMU} 开关统一选择链接脚本与板级驱动。
+
+\begin{table}[htbp]
+\caption{系统模块、源文件位置与本组修改}
+\label{tab:modules}
+\centering\zihao{5}
+\begin{tabularx}{\linewidth}{@{}P{1.9cm}P{5.5cm}Y@{}}
+\toprule
+模块 & 相对当前 lab 的路径 & 职责与本组修改\\
+\midrule
+构建／布局 & \code{src/CMakeLists.txt}、\code{src/aarch64-qemu.ld}（新增）、\code{src/aarch64-kp.ld} & 交叉工具链配置与段布局；新增 \code{TARGET_QEMU} 宏与多对照构建参数，将 QEMU 镜像链接至 \code{0x40100000}，页表池置于 \code{0x40900000}\\
+启动／异常 & \code{src/bsp/start.S}、\code{prt_reset_vector.S}、\code{prt_vector.S}、\code{prt_exc.c} & EL2$\to$EL1h 降级、BSS 清零、16 项向量表与现场保护；新增 \code{mmu_init} 返回值检查、\code{OS_FLG_HWI_ACTIVE}、伪中断过滤与中断返回点调度（C1）\\
+输出／串口 & \code{src/bsp/print.c}；lab10 的 \code{src/bsp/pl011.c} & 格式化输出与 PL011 收发；改为 \code{UARTFR.TXFF} 轮询，修复 \code{PRT_UartInit} 重复符号、\code{LCR_H.PEN} 误置及先开中断后建信号量竞态（C4）\\
+中断／Tick & \code{src/bsp/hwi_init.c}、\code{timer.c}、\code{src/kernel/tick/prt_tick.c} & GICv3 分发、Generic Timer 重装与 64 位 Tick；修正 \code{IGROUPR} 偏移与 \code{GICD_IROUTER} 路由，接入 \code{OsTaskScan()} 到期唤醒（C2）\\
+任务／调度 & \code{src/kernel/task/prt_task.c}、\code{prt_task_init.c}、\code{sched/prt_sched_single.c} & TCB、就绪队列与上下文切换；实现有序延时链 \code{g_tskDelayList}、\code{PRT_TaskDelay}（C2）与 \code{g_tskRecyleList} 延迟回收（C3）\\
+同步 & \code{src/kernel/sem/prt_sem.c}、\code{prt_sem_init.c} & 计数信号量 P/V；lab7 修复有限超时毁队列并扩展 \code{PRT_SemGetCount/Delete}；lab10 完整实现 \code{OS_ERRNO_SEM_TIMEOUT}（C2/C3）\\
+分页 & lab8/lab10 的 \code{src/bsp/mmu.c}、\code{cache_asm.S} & 四级页表构建、TLB/Cache 维护与寄存器检查；适配 QEMU 三区混合粒度映射、新增 \code{OsDumpMmuInfo()} 并于 lab10 重开 MMU（C5）\\
+Shell & lab10 的 \code{src/kernel/shell/shmsg.c}、\code{include/prt_shell.h} & 字符消费与命令分发；精确匹配、CR/LF/CRLF 去重、退格编辑、271 B 截断保护及 7 个扩展运维/自测命令（C4/C5）\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{系统结构与数据流}
+图\ref{fig:s12}展示了增强版 \code{lab10} 在 QEMU \code{virt}（AArch64 Cortex-A53、GICv3）平台上的分层总体架构与三类关键控制流：蓝色实线表示同步函数调用（初始化、系统接口调用与延迟回收），红色虚线表示异步中断或同步异常进入与 ISR 分发路径，绿色点划线表示调度器上下文切换与 \code{ERET} 恢复任务执行。红色徽章 \textbf{C1--C5} 明确标注了本组相对于基线的五项核心优化创新所在模块。
+
+\evidence[0.98\linewidth]{images/s12-architecture.pdf}{本组系统总体架构、模块分层与三类执行流（S12，红色徽章标注 C1--C5 优化）}{fig:s12}{绘制本组实际模块、平台和新增部分，区分同步调用、中断异常与调度恢复路径。}
+
+在四层架构中，最底层为 QEMU \code{virt} 虚拟硬件（DTB 实测地址）；其上 BSP 层屏蔽寄存器地址差异并向上暴露统一的异常/中断分发、分页与串口原语；内核核心层维护 TCB、就绪链、有序延时链、信号量与环形缓冲不变量；最顶层 \code{ShellTask}（Prio=9）、工作/测试任务（Prio=8--40）与 \code{IdleTask}（Prio=63）均运行于 EL1 共享地址空间。
+
+\section{主要函数与执行路径}
+
+\subsection{启动和首次任务运行}
+\begin{enumerate}
+  \item \textbf{复位与早期汇编初始化}：QEMU 加载 ELF 至 \code{0x40100000} 并从 \code{_start}（\code{.start_bspinit}）启动。若 \code{CurrentEL == EL2}，经 \code{OsEl2Entry} 设置 \code{HCR_EL2.RW=1} 与 \code{SPSR_EL2=0x3c5} 执行 \code{ERET} 降至 EL1h；随后设置初始栈指针、开启 \code{CPACR_EL1.FPEN}、清零 \code{.bss} 段。
+  \item \textbf{分页与向量表装入}：在 \code{lab8} 与增强版 \code{lab10} 中调用 \code{mmu_init()}，若返回值非零立即跳入 \code{OsMmuFail} 停机；确认页表及 Cache 使能后配置 \code{VBAR_EL1 = OsVectorTable}，进入 C 入口 \code{main()}。
+  \item \textbf{内核对象初始化（调度激活前）}：\code{main()} 依次完成 \code{OsHwiInit()}（GICv3）、\code{PRT_UartInit()}、\code{OsTickInit()}（Timer PPI 30）、\code{OsTskInit()}（创建 \code{IdleTask}）、\code{OsSemInit()} 以及 \code{PRT_UartInterruptInit()}（增强版中先建信号量再开中断），然后通过 \code{PRT_TaskCreate()}（初始处于挂起态）与 \code{PRT_TaskResume()}（挂入就绪队列）创建 \code{ShellTask}。
+  \item \textbf{首次切换（初始化$\to$运行期边界）}：调用 \code{OsActivate()} 将 \code{UNI_FLAG} 置入 \code{OS_FLG_BGD_ACTIVE} 并进入 \code{OsFirstTimeSwitch()}，从就绪队列选出最高优先级任务（\code{ShellTask}），交由 \code{OsTskContextLoad} $\to$ \code{OsContextLoad} 从任务初始伪造栈帧恢复寄存器并执行 \code{ERET}，系统正式进入多任务运行期。
+\end{enumerate}
+
+\subsection{时钟中断与调度请求}
+当 Generic Timer 倒计时归零触发 PPI 30 时，CPU 硬件自动保存 \code{ELR_EL1}/\code{SPSR_EL1}、屏蔽 IRQ 并跳转到 \code{VBAR_EL1 + 0x280}（\code{vec=5}），执行如下完整路径：
+\begin{enumerate}
+  \item \code{SAVE_EXC_REGS} 压栈 \code{x0}--\code{x30}，\code{OsHwiDispatcher} 继续压栈 \code{FAR/ESR/ELR/SPSR} 并调用 \code{OsHwiDispatch()}；
+  \item \code{OsHwiDispatch()} 读取 \code{ICC_IAR1_EL1} 获取 \code{INTID}，若 \code{INTID >= 1020}（伪中断）直接返回且不发 EOI；否则置位 \code{OS_FLG_HWI_ACTIVE}，分发至 \code{OsTickDispatcher()}；
+  \item \code{OsTickDispatcher()} 递增 64 位 \code{g_uniTicks}、重新装载 \code{CNTP_TVAL_EL0}，并在增强版中调用 \code{OsTaskScan()} 扫描 \code{g_tskDelayList} 头部所有到期节点（若无到期节点则 $O(1)$ 返回）；\textbf{仅当}被唤醒任务（或 UART ISR 中 \code{PRT_SemPost} 唤醒的 \code{ShellTask}）优先级高于当前运行任务时，才置位 \code{OS_FLG_TSK_REQ}；
+  \item \code{OsHwiClear(INTID)} 写 \code{ICC_EOIR1_EL1} 完成中断去激活，并清除 \code{OS_FLG_HWI_ACTIVE}；
+  \item 返回汇编 \code{OsHwiDispatcher}（\code{prt_vector.S}:130--142），测试 \code{(g_uniFlag \& 0x1002) == 0x1002}（即调度已激活且存在挂起切换请求）：若不成立则直接从原栈恢复并 \code{ERET} 返回原任务；若成立则将当前中断帧 \code{sp} 保存至 \code{g_runningTask->stackPointer}，跳转 \code{OsMainSchedule} 切换至新最高优先级任务。
+\end{enumerate}
+
+\subsection{信号量与 Shell 输入}
+任务级 P 操作（\code{PRT_SemPend}）在关中断保护下检查信号量计数：若计数大于 0 则原子减 1 直接返回 \code{OS_OK}；若为 0 且 \code{timeout == 0} 立即返回 \code{OS_ERRNO_SEM_UNAVAILABLE (0x2000705)}；若为阻塞等待（\code{OS_WAIT_FOREVER} 或增强版有限超时），将当前任务从就绪链移至该信号量等待链，有限超时同时以 \code{g_uniTicks + timeout} 键插入 \code{g_tskDelayList}，随后主动调用 \code{OsTaskTrap()} 切出。V 操作（\code{PRT_SemPost}）若发现等待链非空，摘除队首等待任务（若有延时节点则一并摘除）、迁回就绪链并请求调度；若在 ISR 中调用，由于 \code{OS_FLG_HWI_ACTIVE} 已置位，仅设置 \code{OS_FLG_TSK_REQ} 交由 EOI 后的统一返回点切换。
+
+在 \code{lab10} 中，用户键入触发 PL011 RX/RT 中断（SPI 33）：\code{OsUartRxHandle()} 循环读取 \code{UART_FR.RXFE} 直至 FIFO 为空，每字节先检查环形队列下一写指针 \code{nextOff = (shellBufOffset + 1) \% 272} 是否撞上读指针 \code{shellBufReadOffset}；未满则写入 \code{shellBuf}、更新写指针、递增 \code{rxTotalCnt} 并调用 \code{PRT_SemPost(sem_uart_rx)}；已满则递增 \code{rxDropCnt} 并跳过 \code{Post}。随后清除 \code{UART_ICR}。\code{ShellTask} 在主循环中调用 \code{PRT_SemPend(sem_uart_rx, OS_WAIT_FOREVER)} 获取字节、回显至 PL011 并累积至行缓冲，遇到行结束符即触发精确命令解析与分发。
+
+\section{关键数据结构与不变量}
+表\ref{tab:invariants}归纳了内核五类核心数据结构及其必须维护的一致性不变量。
+
+\begin{table}[htbp]
+\caption{核心数据结构与一致性不变量}
+\label{tab:invariants}
+\centering\zihao{5}
+\begin{tabularx}{\linewidth}{@{}P{2.8cm}Y Y@{}}
+\toprule
+结构／状态 & 关键内容与不变量 & 本组证据位置\\
+\midrule
+TCB 与任务上下文 & 首字段为 \code{stackPointer}（供汇编零偏移寻址），栈帧 16 字节对齐且与 \code{ExcRegInfo} 严格同构；最多 24 个 TCB & \code{prt_vector.S:141,208}、\code{ps} 输出（图\ref{fig:s16}）\\
+就绪与延时队列 & \code{g_runQueue} 与 \code{g_tskDelayList} 互斥；所有队列操作在 \code{PRT_HwiLock} 关中断区间内原子完成；\code{g_tskDelayList} 按到期 Tick 升序 & \code{lab6}（图\ref{fig:s11}）、\code{delaytest}（图\ref{fig:s17}）\\
+信号量控制块 & 有效状态、句柄边界、计数与等待链严格匹配：有等待者时计数值必为 0，且不可被 \code{PRT_SemDelete} 删除 & \code{lab7} B1--B8（图\ref{fig:s13}）、\code{semtest}（图\ref{fig:s17}）\\
+页表与映射描述 & L1/L2/L3 页表均位于 \code{0x40900000} 起 4 KiB 对齐池内；外设页同时满足 Device 属性与 \code{PXN=UXN=1}；未映射段无有效表项 & \code{lab8} \code{AT S1E1R} 与 Monitor（图\ref{fig:s14}）\\
+Shell 环形缓冲 & 留 1 槽判满，容量 271；\textbf{未读字节数 $\equiv$ \code{sem_uart_rx} 计数}；\code{rxTotalCnt} 与 \code{rxDropCnt} 互斥累加 & \code{pl011.c}:165--176、\code{mem} 输出（图\ref{fig:s16}）\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+以下重点说明两个关键不变量为何在并发、中断与错误返回下始终成立：
+\begin{enumerate}
+  \item \textbf{“环形缓冲未读字节数 $\equiv$ \code{sem_uart_rx} 计数值”不变量}：生产者 \code{OsUartRxHandle()} 仅在关中断 ISR 内执行且先判满（\code{nextOff == shellBufReadOffset}）；只有当字节真实写入缓冲区并推进 \code{shellBufOffset} 后，才成对执行一次 \code{PRT_SemPost(sem_uart_rx)}；队满丢弃路径绝不调用 \code{Post}。消费者 \code{ShellTask} 每次 \code{PRT_SemPend(sem_uart_rx)} 成功返回后，恰好消费 1 字节并推进 \code{shellBufReadOffset}（读取前受中断锁或单消费者次序保证）。初始化阶段先创建计数为 0 的信号量再开中断，确保初值为 $0 = 0$。因此无论输入突发多快或是否溢出丢字节，\code{ShellTask} 既不会在空队列上读出脏字节，也不会因信号量计数滞后而永久遗漏缓冲中已到达的字符。
+  \item \textbf{“任务退出栈回收安全”与“队列互斥”不变量}：基线 \code{lab7} 在有限超时路径先调用 \code{OsSemPendListPut()} 将任务移出就绪链、再返回不支持错误码，破坏了“任务仍在运行但已挂入信号量等待链”的核心不变量。本组在 \code{lab7} 将不支持分支前置到入队之前，在 \code{lab10} 则将超时节点原子移入 \code{g_tskDelayList} 并由 \code{OsTaskScan()} 与 \code{PRT_SemPost()} 在关中断保护下互斥摘除（谁先摘除谁负责将任务置回就绪链，另一方跳过）。对于任务退出，运行中的任务绝不在自身栈上执行 \code{OsMemFreeAlign()}，而是将 TCB 挂入 \code{g_tskRecyleList} 并切往其他任务；待上下文彻底离开该栈后，由 \code{IdleTask}（或创建入口）回收，从时序上彻底消除“释放后继续压栈”导致的内存踩踏风险。
+\end{enumerate}

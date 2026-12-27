@@ -1,0 +1,80 @@
+\reportchapter{系统设计思路}
+\label{chap:design}
+
+\section{系统目标与完成范围}
+本设计基于 openEuler UniProton 精简微内核教学仓库 \code{os2024_exp_redo_kp-master}\cite{ref1}，在独立工作副本 \code{work_uniproton} 中完成面向 AArch64 架构的操作系统逐步构建、跨平台仿真适配及内核关键缺陷修复与增强。原始课程仓库保持零改动，全部源码修改、构建脚本、SHA-256 校验与运行日志均独立归档于工作副本中，以确保实验过程可完整复现与审计。
+
+当前阶段以 \textbf{QEMU 8.2.2 \code{virt,gic-version=3}（Cortex-A53、512 MiB RAM）} 作为主要验证平台，同时通过 CMake 选项 \code{-DTARGET_QEMU=ON/OFF} 与条件宏 \code{PLATFORM_QEMU} 保留对鲲鹏 Pro 开发板地址布局的兼容分支。实验完整覆盖 \code{lab1}、\code{lab2}、\code{lab4}、\code{lab5}、\code{lab6}、\code{lab7}、\code{lab8} 与 \code{lab10} 共 8 个实验阶段（原仓库未包含 \code{lab3} 与 \code{lab9}）。物理开发板签名烧录与双串口实物连线尚未在本阶段执行，相关板级专属步骤在正文中如实标注为仿真验证范围之外。
+
+本组实验平台为：\ExperimentPlatform。代码基线为：\SourceVersion。
+
+\begin{table}[htbp]
+\caption{本组功能与完成范围}
+\label{tab:scope}
+\zihao{5}\centering
+\begin{tabularx}{\linewidth}{@{}P{2cm}Y P{1.8cm}P{3.6cm}@{}}
+\toprule
+实验 & 功能目标 & 完成状态 & 本组改动\\
+\midrule
+lab1 / lab2 & 裸机启动、EL 降级、PL011 串口封装与格式化输出 & 已通过 & 适配 QEMU 链接与 PL011 TXFF 轮询；对比基线含 NUL 与去 NUL 标记；验证 EL2$\to$EL1 降级及 511 字节截断\\
+lab4 / lab5 & 异常向量、SVC 调用、GICv3 与 Generic Timer Tick & 已通过 & 64 位异常现场输出与已知/未知 SVC 对照；修复 \code{IGROUPR} 偏移与 \code{U64} 宽度；独立 \code{CNTPCT_EL0} 测频（1000/200 Hz）\\
+lab6 / lab7 & 任务生命周期、优先级调度与计数信号量同步 & 已通过 & 30/35、35/30、30/30 三组对照；init=0/1 对照；修复有限超时破坏队列缺陷，扩展 \code{PRT_SemGetCount/Delete} 与 B1--B8 测试\\
+lab8 & AArch64 四级页表构建、MMU 与 I/D-Cache 使能 & 已通过 & 三区域混合粒度映射（2 MiB Block / 4 KiB Page）与 \code{PXN/UXN}；内核 \code{AT S1E1R} 与 QEMU Monitor 双源互验\\
+lab10 & 中断驱动 UART Shell 与精简内核综合增强 & 已通过 & 复现基线 5 类缺陷；落地 C1--C5 增强（中断返回点调度、有序延时与超时、延迟回收、Shell 加固、重开 MMU）\\
+平台适配 & QEMU \code{virt} 与鲲鹏 Pro 条件编译兼容 & 仿真通过 & 基于导出 DTB 新增 \code{aarch64-qemu.ld} 与 \code{PLATFORM_QEMU} 分支；未开展实物开发板烧录\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{核心机制的设计选择}
+
+\subsection{启动、异常与中断}
+系统镜像在 QEMU \code{virt} 下链接至 RAM 起始偏移 1 MiB 处的 \code{0x40100000}（避开首 1 MiB DTB 保留区），入口符号 \code{_start} 位于 \code{.start_bspinit} 段。启动汇编首先判定当前异常级别 \code{CurrentEL}\cite{ref2}：若以 EL2 上电（例如启用 \code{virtualization=on}），则配置 \code{HCR_EL2.RW=1}（EL1 使用 AArch64）、\code{SPSR_EL2=0x3c5}（屏蔽 DAIF、目标模式 EL1h）并经 \code{ERET} 降级至 EL1；随后在 \code{EL1h} 模式下使能 \code{CPACR_EL1.FPEN}（防止编译器生成 SIMD/FP 指令触发未定义异常）、设置异常栈指针、显式清零 \code{[__bss_start__, __bss_end__)}（避免热复位残留脏数据），在启用分页的实验（\code{lab8} 与增强版 \code{lab10}）中调用 \code{mmu_init()} 并检查返回值（非零即进入停机保护），最后装入 2 KiB 对齐的 \code{VBAR_EL1} 向量表并跳转 \code{main()}。
+
+AArch64 异常向量表包含 16 个表项（每项 128 字节）。本系统重点使用两类路径：其一为来自低异常级别（EL0）的同步异常（偏移 \code{0x400}，编号 \code{vec=8}），用于演示 \code{SVC} 系统调用；其二为当前异常级别使用 \code{SP_ELx} 的 IRQ 异常（偏移 \code{0x280}，编号 \code{vec=5}），统一承载 Generic Timer（PPI 30）与 PL011 UART0（SPI 33）。进入处理前由汇编宏 \code{SAVE_EXC_REGS} 逆序压栈通用寄存器 \code{x0}--\code{x30}，再压栈 \code{ESR_EL1}、\code{FAR_EL1}、\code{SPSR_EL1}、\code{ELR_EL1}，形成与 C 结构体 \code{ExcRegInfo} 严格一致的异常帧，保证异常处理或上下文切换后能通过 \code{ERET} 精确恢复。针对基线中 ISR 内提前切走任务导致 EOI 被阻塞的隐患，增强版在 \code{OsHwiDispatch} 中维护 \code{OS_FLG_HWI_ACTIVE} 并过滤伪中断（\code{INTID >= 1020}），强制先写 \code{ICC_EOIR1_EL1} 完成中断确认消除，再于汇编退出路径 \code{OsHwiDispatcher} 检查调度标志决定是否切换上下文\cite{ref3}。
+
+\subsection{任务模型与调度策略}
+内核采用单核抢占式固定优先级调度模型。每个任务由任务控制块（TCB）和独立 4 KiB 任务栈组成，栈顶预先伪造与异常帧完全同构的初始上下文（恢复入口指向任务包裹函数，\code{SPSR} 设为 EL1h 且开放 IRQ），使首次启动（\code{OsFirstTimeSwitch}）与后续中断/主动切换共用同一套 \code{OsContextLoad} 汇编恢复逻辑。优先级数值越小表示优先级越高：系统创建时保留最低优先级 \code{63} 给背景任务 \code{IdleTask}（执行延迟回收与 \code{WFI} 节能），Shell 任务设为优先级 \code{9}，工作与测试任务分布于 8--40 区间。
+
+基线实现仅支持就绪队列首部最高优先级选取，不含时间片轮转，因此同优先级任务（如 \code{lab6} 的 30/30 对照）将由先入队者独占 CPU 直至退出或主动阻塞。增强版 \code{lab10}（C2）在此基础上补充按到期 Tick 升序组织的全局延时链表 \code{g_tskDelayList} 与 \code{OsTaskScan()}：任务级主动延时与带超时信号量等待均在关中断保护下完成“出就绪链—入延时链—发起 \code{OsTaskTrap()}”，仅当 Tick 中断扫描到首节点到期且唤醒了更高优先级任务时才置位 \code{OS_FLG_TSK_REQ}，并非每个 Tick 都盲目触发任务切换。
+
+\subsection{任务同步与资源管理}
+本微内核提供计数型信号量（\code{PRT_SemCreate/Pend/Post}）实现任务与任务、中断与任务间的同步。初始计数决定资源可用语义：初值为 \code{0} 适用于事件同步（如 \code{lab7} 阻塞抢占及 \code{lab10} 串口接收通知），初值为 \code{1} 可作二值信号量使用，但计数信号量不具备所有权检查与优先级继承协议，因此不能等同于完整互斥锁（Mutex）\cite{ref8}。
+
+针对基线两处明显工程缺口，本组作出如下设计取舍：第一，在 \code{lab7} 中修复有限超时路径“先改队列、后报不支持”的状态破坏 bug，在增强版 \code{lab10} 中进一步完整实现 \code{OS_ERRNO_SEM_TIMEOUT}（\code{0x2000708}）有限超时唤醒，到期后原子清理等待链与延时链；第二，在 \code{lab7} 与 \code{lab10} 中扩展 \code{PRT_SemDelete()}，拒绝删除存在等待者的信号量（返回 \code{OS_ERRNO_SEM_PENDED=0x200070a}），释放后采用\textbf{尾插法}挂回空闲链表以延缓句柄立即复用、降低 ABA 误访问风险。任务内存方面，基线静态池仅有 20 个 4 KiB 块且只分配不释放；增强版 \code{lab10}（C3）设计 \code{g_tskRecyleList} 延迟回收机制，任务退出时不在自身正在使用的栈上释放内存，而是由 \code{IdleTask}（或创建入口）调用 \code{OsMemFreeAlign()} 安全回收 4 KiB 栈块与 TCB，从根源上消除悬空栈访问并突破 20 块池上限。
+
+\subsection{地址映射与设备访问}
+在 \code{lab8} 与增强版 \code{lab10} 中，系统选用 4 KiB 转换粒度、\code{T0SZ=32}（32 位低半空间 4 GiB 虚拟地址范围，起始级别为 L1，\code{TTBR0_EL1} 指向 \code{0x40900000} 的 64 KiB 对齐页表池）的恒等映射方案（VA = PA）。内存属性通过 \code{MAIR_EL1=0xff440c0400} 配置，区分 Normal Write-Back Write-Allocate 可缓存内存与 Device-nGnRnE 强序非缓存外设内存。映射采用\textbf{混合粒度设计}：
+\begin{itemize}
+  \item RAM 区域（\code{0x40000000..0x40FFFFFF}，16 MiB，覆盖镜像、堆、栈与页表池）使用 L2 2 MiB Block 描述符，属性为 Normal WBWA（\code{ATTR=0xff, SH=3}），降低 TLB 压力；
+  \item GIC 区域（\code{0x08000000..0x08FFFFFF}，16 MiB，覆盖 GICD 与 GICR）使用 L2 2 MiB Block，属性为 Device-nGnRnE（\code{ATTR=0x00, SH=2}）并置位 \code{PXN/UXN} 禁止取指；
+  \item PL011 UART0 区域（\code{0x09000000..0x09001FFF}，8 KiB）细化至 L3 4 KiB Page 描述符，同样配置 Device-nGnRnE 与 \code{PXN/UXN}，证明页表生成器具备多级下钻能力。
+\end{itemize}
+全部页表仅消耗 4 张 4 KiB 页表（16 KiB）。未映射地址（如 \code{0x50000000}）在执行 \code{AT S1E1R} 时稳定触发 Level-2 转换故障（\code{F=1, FST=0x06}）。需要说明的是，当前阶段采用低地址恒等映射，尚未实现高半空间内核重定位、代码段 RO/X 与数据段 RW/NX 细粒度权限隔离以及独立用户态页表（\code{TTBR0/TTBR1} 分离）。
+
+\subsection{交互与错误处理}
+\code{lab10} 的交互子系统采用典型的“中断生产者—环形缓冲—信号量—任务消费者”解耦架构：PL011 开启 FIFO（1/8 阈值）及接收/超时中断（\code{RXIM|RTIM}）；\code{OsUartRxHandle()} 从 FIFO 排空字节并写入 \code{ShellCB.shellBuf[272]} 环形缓冲区，随后调用 \code{PRT_SemPost(sem_uart_rx)}；\code{ShellTask}（优先级 9）阻塞等待 \code{sem_uart_rx}，逐字节进行回显、退格编辑、行结束判定与命令分发。
+
+为根除基线的竞态与边界漏洞，增强版（C4）采取四项严格约束：（1）初始化阶段先创建信号量 \code{sem_uart_rx}，再清挂起中断并使能 UART 与 GIC 中断，彻底消除首字节中断早于信号量创建的空句柄竞态；（2）环形缓冲区预留 1 个槽位区分空与满（有效容量 \code{271} 字节），队满时丢弃新字节并递增 \code{rxDropCnt} 且不调用 \code{PRT_SemPost}，严格维持“缓冲区未读字节数 == 信号量计数”不变量；（3）词法匹配由前缀 \code{strncmp} 改为全串精确匹配，未知命令显式提示并给出 \code{help} 引导，支持 \code{CR/LF/CRLF} 去重与 \code{BS/DEL} 退格编辑；（4）超过 \code{271} 字符的突发输入触发显式截断告警而不越界，且丢弃冗余直至行尾，保证后续命令可立即恢复正常解析。
+
+\section{平台约束与设计取舍}
+表\ref{tab:tradeoff}总结了本组在平台适配、调度、同步、内存与测量方面的关键设计取舍及其已知局限。
+
+\begin{table}[htbp]
+\caption{设计取舍及其依据}
+\label{tab:tradeoff}
+\centering\zihao{5}
+\begin{tabularx}{\linewidth}{@{}P{2.2cm}Y Y@{}}
+\toprule
+设计点 & 本组选择及理由 & 局限／替代方案\\
+\midrule
+平台与 BSP & 以 QEMU 8.2.2 \code{virt,gic-version=3} 作为主验平台，用 \code{PLATFORM_QEMU} 宏与独立 \code{aarch64-qemu.ld} 保留鲲鹏 Pro 兼容性 & 无法验证真实板卡时钟、eMMC 烧录与物理引脚电气特性；后续可补双平台回归\\
+任务与栈 & 静态 24 个 TCB + 20 块 4 KiB 栈池，配合 \code{g_tskRecyleList} 延迟回收，零动态碎片且消除自释栈风险 & 并发活跃任务上限仍受 20 块池约束；无时间片轮转（同优先级 FIFO 独占）\\
+信号量 & 保留轻量的计数型信号量，补齐 \code{OS_ERRNO_SEM_TIMEOUT} 与拒绝忙删语义，空闲节点尾插延迟复用 & 未实现带所有权与优先级继承的互斥锁；句柄无代次（generation）字段\\
+内存映射 & 低地址恒等映射 + L2(2 MiB)/L3(4 KiB) 混合粒度 + 外设 \code{PXN/UXN}，表内存仅 16 KiB 且调试直观 & 未拆分 \code{TTBR1} 高半空间，也未将内核 \code{.text} 与 \code{.data} 分离为 RO/RW 权限\\
+调试输出 & 轮询 \code{UARTFR.TXFF} 保证日志完整性，用独立硬件计数器 \code{CNTPCT_EL0} 测频而非 Tick 自证 & 串口输出本身耗时显著，在 QEMU TCG 软仿真下引入毫秒级时序抖动\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+以\textbf{定时测量与中断重装}为例：基线在 \code{OsTickDispatcher()} 中使用 \code{CNTP_TVAL_EL0} 进行相对倒计时重装，而非在 \code{CNTP_CVAL_EL0} 上按绝对比较值递增。虽然相对重装实现简洁、无须处理追赶积压中断，但在 \code{lab5} 中通过独立硬件计数器 \code{CNTPCT_EL0}（62.5 MHz）实测 500 ms 窗口发现，1000 Hz 下产生负向频率偏移 $-13.4\%$（433/500），200 Hz 下偏移降至 $-6.0\%$（94/100），直观揭示了“中断响应延迟 + TCG 调度开销”在相对重装模式下会按 Tick 逐次累积的工程规律。在教学与功能验证阶段我们保留了 \code{CNTP_TVAL_EL0} 以避免改动基线时钟驱动行为，但通过受控对照实验定量暴露了其误差来源，后续若用于高精度实时调度，应改用 \code{CNTP_CVAL_EL0} 绝对比较值递增。

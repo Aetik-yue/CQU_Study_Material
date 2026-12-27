@@ -1,0 +1,96 @@
+{
+  "mode": "full",
+  "master": "spark://master:7077",
+  "total_etl_seconds": 115.33,
+  "dim1_completeness": {
+    "raw_count": 371097,
+    "recommendationid_rate": 1.0,
+    "appid_rate": 1.0,
+    "language_rate": 1.0,
+    "review_text_non_empty_rate": 0.997642,
+    "playtime_at_review_rate": 0.999992,
+    "timestamp_created_rate": 1.0,
+    "author_steamid_hash_rate": 1.0
+  },
+  "dim2_uniqueness": {
+    "before_dedup": 371097,
+    "after_dedup": 371097,
+    "duplicates_removed": 0,
+    "duplicate_rate": 0.0
+  },
+  "dim3_consistency": {
+    "playtime_order_violation": 7,
+    "timestamp_order_violation": 0,
+    "last_played_violation": 38723,
+    "unexpected_language_count": 0
+  },
+  "dim4_validity": {
+    "clean_count": 367646,
+    "retention_rate": 0.9907,
+    "invalid_rows_dropped": 3451,
+    "ascii_art_or_repeat_spam_flagged": 4655,
+    "playtime_at_review_p99_minutes": 2510425.0,
+    "review_unit_len_p99": 7998.0
+  },
+  "dim5_accuracy_buckets_preview": {
+    "hardcore_30h_plus_total": 263462,
+    "hardcore_30h_plus_negative": 58708,
+    "under_2h_negative": 5038,
+    "refunded_reviews": 1206,
+    "churned_after_review": 70325
+  },
+  "dim6_timeliness_and_coverage": {
+    "min_date": "2014-10-14",
+    "max_date": "2026-11-25",
+    "dim_games_matched_rows": 367646,
+    "within_30d_after_patch_rows": 197215,
+    "within_30d_after_patch_rate": 0.5364,
+    "language_distribution": [
+      {
+        "language": "schinese",
+        "count": 246894,
+        "share_pct": 67.16,
+        "raw_pos_rate": 0.7537,
+        "avg_unit_len": 46.3,
+        "p50_unit_len": 10,
+        "avg_hours_at_review": 291.98
+      },
+      {
+        "language": "english",
+        "count": 85362,
+        "share_pct": 23.22,
+        "raw_pos_rate": 0.8362,
+        "avg_unit_len": 35.7,
+        "p50_unit_len": 8,
+        "avg_hours_at_review": 297.95
+      },
+      {
+        "language": "japanese",
+        "count": 24403,
+        "share_pct": 6.64,
+        "raw_pos_rate": 0.7305,
+        "avg_unit_len": 185.67,
+        "p50_unit_len": 50,
+        "avg_hours_at_review": 237.64
+      },
+      {
+        "language": "tchinese",
+        "count": 5508,
+        "share_pct": 1.5,
+        "raw_pos_rate": 0.7184,
+        "avg_unit_len": 42.39,
+        "p50_unit_len": 11,
+        "avg_hours_at_review": 235.23
+      },
+      {
+        "language": "koreana",
+        "count": 5479,
+        "share_pct": 1.49,
+        "raw_pos_rate": 0.8173,
+        "avg_unit_len": 53.62,
+        "p50_unit_len": 14,
+        "avg_hours_at_review": 188.41
+      }
+    ]
+  }
+}

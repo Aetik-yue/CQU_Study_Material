@@ -1,0 +1,13 @@
+=== ENV INFO ===
+Linux anbera 6.18.33.2-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Thu Jun 18 21:54:43 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+Description:	Ubuntu 24.04.4 LTS
+cmake version 3.28.3
+Python 3.12.3
+aarch64-none-elf-gcc (GNU Toolchain for the A-profile Architecture 10.3-2021.07 (arm-10.29)) 10.3.1 20210621
+GNU ld (GNU Toolchain for the A-profile Architecture 10.3-2021.07 (arm-10.29)) 2.36.1.20210621
+GNU gdb (Ubuntu 15.1-1ubuntu1~24.04.1) 15.1
+QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.16)
+=== WORKSPACE ===
+/mnt/e/严浩睿的珍藏学习资料/操作系统
+lrwxrwxrwx 1 root root 72 Dec 21 17:13 /home/uniproton -> /mnt/e/严浩睿的珍藏学习资料/操作系统/课设/work_uniproton
+-rwxrwxrwx 1 yanha yanha 2846 Oct 22  2024 /home/uniproton/lab1/src/CMakeLists.txt

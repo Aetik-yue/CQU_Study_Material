@@ -1,0 +1,9 @@
+# 云端华为云双节点集群依赖清单（CentOS 8.2 + Spark 2.4.4 + Python 3.6.8）
+# 集群实测精确锁版，避免 Python 3.6 环境下高版本 wheel 编译失败
+
+jieba==0.42.1
+numpy==1.19.5
+PyMySQL==1.0.2
+
+# 可选：仅当 streaming/replay_producer.py 切换 --mode kafka 时需要
+kafka-python==2.0.2

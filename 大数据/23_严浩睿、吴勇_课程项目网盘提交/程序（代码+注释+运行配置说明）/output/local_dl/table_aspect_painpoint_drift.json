@@ -1,0 +1,7044 @@
+[
+  {
+    "appid": "1085660",
+    "period_ym": "2021Q1",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 31,
+    "share_pct": 6.09
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2021Q1",
+    "aspect_name": "性能优化",
+    "mention_count": 90,
+    "share_pct": 17.68
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2021Q1",
+    "aspect_name": "数值与平衡",
+    "mention_count": 30,
+    "share_pct": 5.89
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2021Q1",
+    "aspect_name": "玩法与内容",
+    "mention_count": 86,
+    "share_pct": 16.9
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2021Q1",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 132,
+    "share_pct": 25.93
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2021Q1",
+    "aspect_name": "运营与定价",
+    "mention_count": 140,
+    "share_pct": 27.5
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2021Q2",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 15,
+    "share_pct": 8.62
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2021Q2",
+    "aspect_name": "性能优化",
+    "mention_count": 39,
+    "share_pct": 22.41
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2021Q2",
+    "aspect_name": "数值与平衡",
+    "mention_count": 10,
+    "share_pct": 5.75
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2021Q2",
+    "aspect_name": "玩法与内容",
+    "mention_count": 25,
+    "share_pct": 14.37
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2021Q2",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 44,
+    "share_pct": 25.29
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2021Q2",
+    "aspect_name": "运营与定价",
+    "mention_count": 41,
+    "share_pct": 23.56
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2021Q3",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 17,
+    "share_pct": 7.94
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2021Q3",
+    "aspect_name": "性能优化",
+    "mention_count": 50,
+    "share_pct": 23.36
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2021Q3",
+    "aspect_name": "数值与平衡",
+    "mention_count": 13,
+    "share_pct": 6.07
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2021Q3",
+    "aspect_name": "玩法与内容",
+    "mention_count": 26,
+    "share_pct": 12.15
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2021Q3",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 52,
+    "share_pct": 24.3
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2021Q3",
+    "aspect_name": "运营与定价",
+    "mention_count": 56,
+    "share_pct": 26.17
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2021Q4",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 8,
+    "share_pct": 4.97
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2021Q4",
+    "aspect_name": "性能优化",
+    "mention_count": 29,
+    "share_pct": 18.01
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2021Q4",
+    "aspect_name": "数值与平衡",
+    "mention_count": 8,
+    "share_pct": 4.97
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2021Q4",
+    "aspect_name": "玩法与内容",
+    "mention_count": 36,
+    "share_pct": 22.36
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2021Q4",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 40,
+    "share_pct": 24.84
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2021Q4",
+    "aspect_name": "运营与定价",
+    "mention_count": 40,
+    "share_pct": 24.84
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2022Q1",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 12,
+    "share_pct": 9.68
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2022Q1",
+    "aspect_name": "性能优化",
+    "mention_count": 25,
+    "share_pct": 20.16
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2022Q1",
+    "aspect_name": "数值与平衡",
+    "mention_count": 6,
+    "share_pct": 4.84
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2022Q1",
+    "aspect_name": "玩法与内容",
+    "mention_count": 14,
+    "share_pct": 11.29
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2022Q1",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 39,
+    "share_pct": 31.45
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2022Q1",
+    "aspect_name": "运营与定价",
+    "mention_count": 28,
+    "share_pct": 22.58
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2022Q2",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 10,
+    "share_pct": 7.81
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2022Q2",
+    "aspect_name": "性能优化",
+    "mention_count": 31,
+    "share_pct": 24.22
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2022Q2",
+    "aspect_name": "数值与平衡",
+    "mention_count": 12,
+    "share_pct": 9.38
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2022Q2",
+    "aspect_name": "玩法与内容",
+    "mention_count": 26,
+    "share_pct": 20.31
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2022Q2",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 35,
+    "share_pct": 27.34
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2022Q2",
+    "aspect_name": "运营与定价",
+    "mention_count": 14,
+    "share_pct": 10.94
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2022Q3",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 10,
+    "share_pct": 10.64
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2022Q3",
+    "aspect_name": "性能优化",
+    "mention_count": 11,
+    "share_pct": 11.7
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2022Q3",
+    "aspect_name": "数值与平衡",
+    "mention_count": 3,
+    "share_pct": 3.19
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2022Q3",
+    "aspect_name": "玩法与内容",
+    "mention_count": 14,
+    "share_pct": 14.89
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2022Q3",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 36,
+    "share_pct": 38.3
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2022Q3",
+    "aspect_name": "运营与定价",
+    "mention_count": 20,
+    "share_pct": 21.28
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2022Q4",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 12,
+    "share_pct": 6.09
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2022Q4",
+    "aspect_name": "性能优化",
+    "mention_count": 41,
+    "share_pct": 20.81
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2022Q4",
+    "aspect_name": "数值与平衡",
+    "mention_count": 25,
+    "share_pct": 12.69
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2022Q4",
+    "aspect_name": "玩法与内容",
+    "mention_count": 30,
+    "share_pct": 15.23
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2022Q4",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 44,
+    "share_pct": 22.34
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2022Q4",
+    "aspect_name": "运营与定价",
+    "mention_count": 45,
+    "share_pct": 22.84
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2023Q1",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 21,
+    "share_pct": 13.46
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2023Q1",
+    "aspect_name": "性能优化",
+    "mention_count": 23,
+    "share_pct": 14.74
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2023Q1",
+    "aspect_name": "数值与平衡",
+    "mention_count": 15,
+    "share_pct": 9.62
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2023Q1",
+    "aspect_name": "玩法与内容",
+    "mention_count": 19,
+    "share_pct": 12.18
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2023Q1",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 45,
+    "share_pct": 28.85
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2023Q1",
+    "aspect_name": "运营与定价",
+    "mention_count": 33,
+    "share_pct": 21.15
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2023Q2",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 51,
+    "share_pct": 17.23
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2023Q2",
+    "aspect_name": "性能优化",
+    "mention_count": 26,
+    "share_pct": 8.78
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2023Q2",
+    "aspect_name": "数值与平衡",
+    "mention_count": 20,
+    "share_pct": 6.76
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2023Q2",
+    "aspect_name": "玩法与内容",
+    "mention_count": 30,
+    "share_pct": 10.14
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2023Q2",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 102,
+    "share_pct": 34.46
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2023Q2",
+    "aspect_name": "运营与定价",
+    "mention_count": 67,
+    "share_pct": 22.64
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2023Q3",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 14,
+    "share_pct": 11.11
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2023Q3",
+    "aspect_name": "性能优化",
+    "mention_count": 19,
+    "share_pct": 15.08
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2023Q3",
+    "aspect_name": "数值与平衡",
+    "mention_count": 7,
+    "share_pct": 5.56
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2023Q3",
+    "aspect_name": "玩法与内容",
+    "mention_count": 18,
+    "share_pct": 14.29
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2023Q3",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 44,
+    "share_pct": 34.92
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2023Q3",
+    "aspect_name": "运营与定价",
+    "mention_count": 24,
+    "share_pct": 19.05
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2023Q4",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 8,
+    "share_pct": 8.51
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2023Q4",
+    "aspect_name": "性能优化",
+    "mention_count": 16,
+    "share_pct": 17.02
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2023Q4",
+    "aspect_name": "数值与平衡",
+    "mention_count": 10,
+    "share_pct": 10.64
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2023Q4",
+    "aspect_name": "玩法与内容",
+    "mention_count": 9,
+    "share_pct": 9.57
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2023Q4",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 26,
+    "share_pct": 27.66
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2023Q4",
+    "aspect_name": "运营与定价",
+    "mention_count": 25,
+    "share_pct": 26.6
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2024Q1",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 5,
+    "share_pct": 6.1
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2024Q1",
+    "aspect_name": "性能优化",
+    "mention_count": 19,
+    "share_pct": 23.17
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2024Q1",
+    "aspect_name": "数值与平衡",
+    "mention_count": 4,
+    "share_pct": 4.88
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2024Q1",
+    "aspect_name": "玩法与内容",
+    "mention_count": 11,
+    "share_pct": 13.41
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2024Q1",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 25,
+    "share_pct": 30.49
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2024Q1",
+    "aspect_name": "运营与定价",
+    "mention_count": 18,
+    "share_pct": 21.95
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2024Q2",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 3,
+    "share_pct": 2.44
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2024Q2",
+    "aspect_name": "性能优化",
+    "mention_count": 25,
+    "share_pct": 20.33
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2024Q2",
+    "aspect_name": "数值与平衡",
+    "mention_count": 14,
+    "share_pct": 11.38
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2024Q2",
+    "aspect_name": "玩法与内容",
+    "mention_count": 16,
+    "share_pct": 13.01
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2024Q2",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 39,
+    "share_pct": 31.71
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2024Q2",
+    "aspect_name": "运营与定价",
+    "mention_count": 26,
+    "share_pct": 21.14
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2024Q3",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 4,
+    "share_pct": 7.02
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2024Q3",
+    "aspect_name": "性能优化",
+    "mention_count": 10,
+    "share_pct": 17.54
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2024Q3",
+    "aspect_name": "数值与平衡",
+    "mention_count": 5,
+    "share_pct": 8.77
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2024Q3",
+    "aspect_name": "玩法与内容",
+    "mention_count": 9,
+    "share_pct": 15.79
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2024Q3",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 19,
+    "share_pct": 33.33
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2024Q3",
+    "aspect_name": "运营与定价",
+    "mention_count": 10,
+    "share_pct": 17.54
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2024Q4",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 9,
+    "share_pct": 14.29
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2024Q4",
+    "aspect_name": "性能优化",
+    "mention_count": 14,
+    "share_pct": 22.22
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2024Q4",
+    "aspect_name": "数值与平衡",
+    "mention_count": 6,
+    "share_pct": 9.52
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2024Q4",
+    "aspect_name": "玩法与内容",
+    "mention_count": 9,
+    "share_pct": 14.29
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2024Q4",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 16,
+    "share_pct": 25.4
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2024Q4",
+    "aspect_name": "运营与定价",
+    "mention_count": 9,
+    "share_pct": 14.29
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2025Q1",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 5,
+    "share_pct": 12.2
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2025Q1",
+    "aspect_name": "性能优化",
+    "mention_count": 12,
+    "share_pct": 29.27
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2025Q1",
+    "aspect_name": "数值与平衡",
+    "mention_count": 1,
+    "share_pct": 2.44
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2025Q1",
+    "aspect_name": "玩法与内容",
+    "mention_count": 6,
+    "share_pct": 14.63
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2025Q1",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 10,
+    "share_pct": 24.39
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2025Q1",
+    "aspect_name": "运营与定价",
+    "mention_count": 7,
+    "share_pct": 17.07
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2025Q2",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 6,
+    "share_pct": 15.79
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2025Q2",
+    "aspect_name": "性能优化",
+    "mention_count": 6,
+    "share_pct": 15.79
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2025Q2",
+    "aspect_name": "玩法与内容",
+    "mention_count": 6,
+    "share_pct": 15.79
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2025Q2",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 7,
+    "share_pct": 18.42
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2025Q2",
+    "aspect_name": "运营与定价",
+    "mention_count": 13,
+    "share_pct": 34.21
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2025Q3",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 24,
+    "share_pct": 12.9
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2025Q3",
+    "aspect_name": "性能优化",
+    "mention_count": 32,
+    "share_pct": 17.2
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2025Q3",
+    "aspect_name": "数值与平衡",
+    "mention_count": 17,
+    "share_pct": 9.14
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2025Q3",
+    "aspect_name": "玩法与内容",
+    "mention_count": 39,
+    "share_pct": 20.97
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2025Q3",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 30,
+    "share_pct": 16.13
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2025Q3",
+    "aspect_name": "运营与定价",
+    "mention_count": 44,
+    "share_pct": 23.66
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2025Q4",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 6,
+    "share_pct": 13.95
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2025Q4",
+    "aspect_name": "性能优化",
+    "mention_count": 6,
+    "share_pct": 13.95
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2025Q4",
+    "aspect_name": "数值与平衡",
+    "mention_count": 4,
+    "share_pct": 9.3
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2025Q4",
+    "aspect_name": "玩法与内容",
+    "mention_count": 5,
+    "share_pct": 11.63
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2025Q4",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 11,
+    "share_pct": 25.58
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2025Q4",
+    "aspect_name": "运营与定价",
+    "mention_count": 11,
+    "share_pct": 25.58
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2026Q2",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 5,
+    "share_pct": 3.62
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2026Q2",
+    "aspect_name": "性能优化",
+    "mention_count": 11,
+    "share_pct": 7.97
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2026Q2",
+    "aspect_name": "数值与平衡",
+    "mention_count": 59,
+    "share_pct": 42.75
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2026Q2",
+    "aspect_name": "玩法与内容",
+    "mention_count": 23,
+    "share_pct": 16.67
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2026Q2",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 16,
+    "share_pct": 11.59
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2026Q2",
+    "aspect_name": "运营与定价",
+    "mention_count": 24,
+    "share_pct": 17.39
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2026Q3",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 7,
+    "share_pct": 5.26
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2026Q3",
+    "aspect_name": "性能优化",
+    "mention_count": 12,
+    "share_pct": 9.02
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2026Q3",
+    "aspect_name": "数值与平衡",
+    "mention_count": 62,
+    "share_pct": 46.62
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2026Q3",
+    "aspect_name": "玩法与内容",
+    "mention_count": 19,
+    "share_pct": 14.29
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2026Q3",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 20,
+    "share_pct": 15.04
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2026Q3",
+    "aspect_name": "运营与定价",
+    "mention_count": 13,
+    "share_pct": 9.77
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2026Q4",
+    "aspect_name": "性能优化",
+    "mention_count": 4,
+    "share_pct": 8.33
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2026Q4",
+    "aspect_name": "数值与平衡",
+    "mention_count": 25,
+    "share_pct": 52.08
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2026Q4",
+    "aspect_name": "玩法与内容",
+    "mention_count": 8,
+    "share_pct": 16.67
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2026Q4",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 3,
+    "share_pct": 6.25
+  },
+  {
+    "appid": "1085660",
+    "period_ym": "2026Q4",
+    "aspect_name": "运营与定价",
+    "mention_count": 8,
+    "share_pct": 16.67
+  },
+  {
+    "appid": "1142710",
+    "period_ym": "2022Q4",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 2,
+    "share_pct": 1.67
+  },
+  {
+    "appid": "1142710",
+    "period_ym": "2022Q4",
+    "aspect_name": "性能优化",
+    "mention_count": 45,
+    "share_pct": 37.5
+  },
+  {
+    "appid": "1142710",
+    "period_ym": "2022Q4",
+    "aspect_name": "数值与平衡",
+    "mention_count": 9,
+    "share_pct": 7.5
+  },
+  {
+    "appid": "1142710",
+    "period_ym": "2022Q4",
+    "aspect_name": "玩法与内容",
+    "mention_count": 19,
+    "share_pct": 15.83
+  },
+  {
+    "appid": "1142710",
+    "period_ym": "2022Q4",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 9,
+    "share_pct": 7.5
+  },
+  {
+    "appid": "1142710",
+    "period_ym": "2022Q4",
+    "aspect_name": "运营与定价",
+    "mention_count": 36,
+    "share_pct": 30.0
+  },
+  {
+    "appid": "1142710",
+    "period_ym": "2023Q1",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 4,
+    "share_pct": 3.12
+  },
+  {
+    "appid": "1142710",
+    "period_ym": "2023Q1",
+    "aspect_name": "性能优化",
+    "mention_count": 35,
+    "share_pct": 27.34
+  },
+  {
+    "appid": "1142710",
+    "period_ym": "2023Q1",
+    "aspect_name": "数值与平衡",
+    "mention_count": 9,
+    "share_pct": 7.03
+  },
+  {
+    "appid": "1142710",
+    "period_ym": "2023Q1",
+    "aspect_name": "玩法与内容",
+    "mention_count": 13,
+    "share_pct": 10.16
+  },
+  {
+    "appid": "1142710",
+    "period_ym": "2023Q1",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 12,
+    "share_pct": 9.38
+  },
+  {
+    "appid": "1142710",
+    "period_ym": "2023Q1",
+    "aspect_name": "运营与定价",
+    "mention_count": 55,
+    "share_pct": 42.97
+  },
+  {
+    "appid": "1142710",
+    "period_ym": "2023Q2",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 5,
+    "share_pct": 2.48
+  },
+  {
+    "appid": "1142710",
+    "period_ym": "2023Q2",
+    "aspect_name": "性能优化",
+    "mention_count": 82,
+    "share_pct": 40.59
+  },
+  {
+    "appid": "1142710",
+    "period_ym": "2023Q2",
+    "aspect_name": "数值与平衡",
+    "mention_count": 10,
+    "share_pct": 4.95
+  },
+  {
+    "appid": "1142710",
+    "period_ym": "2023Q2",
+    "aspect_name": "玩法与内容",
+    "mention_count": 15,
+    "share_pct": 7.43
+  },
+  {
+    "appid": "1142710",
+    "period_ym": "2023Q2",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 14,
+    "share_pct": 6.93
+  },
+  {
+    "appid": "1142710",
+    "period_ym": "2023Q2",
+    "aspect_name": "运营与定价",
+    "mention_count": 76,
+    "share_pct": 37.62
+  },
+  {
+    "appid": "1142710",
+    "period_ym": "2023Q3",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 18,
+    "share_pct": 2.09
+  },
+  {
+    "appid": "1142710",
+    "period_ym": "2023Q3",
+    "aspect_name": "性能优化",
+    "mention_count": 145,
+    "share_pct": 16.8
+  },
+  {
+    "appid": "1142710",
+    "period_ym": "2023Q3",
+    "aspect_name": "数值与平衡",
+    "mention_count": 33,
+    "share_pct": 3.82
+  },
+  {
+    "appid": "1142710",
+    "period_ym": "2023Q3",
+    "aspect_name": "玩法与内容",
+    "mention_count": 83,
+    "share_pct": 9.62
+  },
+  {
+    "appid": "1142710",
+    "period_ym": "2023Q3",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 49,
+    "share_pct": 5.68
+  },
+  {
+    "appid": "1142710",
+    "period_ym": "2023Q3",
+    "aspect_name": "运营与定价",
+    "mention_count": 535,
+    "share_pct": 61.99
+  },
+  {
+    "appid": "1142710",
+    "period_ym": "2023Q4",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 20,
+    "share_pct": 5.93
+  },
+  {
+    "appid": "1142710",
+    "period_ym": "2023Q4",
+    "aspect_name": "性能优化",
+    "mention_count": 62,
+    "share_pct": 18.4
+  },
+  {
+    "appid": "1142710",
+    "period_ym": "2023Q4",
+    "aspect_name": "数值与平衡",
+    "mention_count": 14,
+    "share_pct": 4.15
+  },
+  {
+    "appid": "1142710",
+    "period_ym": "2023Q4",
+    "aspect_name": "玩法与内容",
+    "mention_count": 45,
+    "share_pct": 13.35
+  },
+  {
+    "appid": "1142710",
+    "period_ym": "2023Q4",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 23,
+    "share_pct": 6.82
+  },
+  {
+    "appid": "1142710",
+    "period_ym": "2023Q4",
+    "aspect_name": "运营与定价",
+    "mention_count": 173,
+    "share_pct": 51.34
+  },
+  {
+    "appid": "1142710",
+    "period_ym": "2024Q1",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 7,
+    "share_pct": 6.14
+  },
+  {
+    "appid": "1142710",
+    "period_ym": "2024Q1",
+    "aspect_name": "性能优化",
+    "mention_count": 27,
+    "share_pct": 23.68
+  },
+  {
+    "appid": "1142710",
+    "period_ym": "2024Q1",
+    "aspect_name": "数值与平衡",
+    "mention_count": 6,
+    "share_pct": 5.26
+  },
+  {
+    "appid": "1142710",
+    "period_ym": "2024Q1",
+    "aspect_name": "玩法与内容",
+    "mention_count": 14,
+    "share_pct": 12.28
+  },
+  {
+    "appid": "1142710",
+    "period_ym": "2024Q1",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 13,
+    "share_pct": 11.4
+  },
+  {
+    "appid": "1142710",
+    "period_ym": "2024Q1",
+    "aspect_name": "运营与定价",
+    "mention_count": 47,
+    "share_pct": 41.23
+  },
+  {
+    "appid": "1142710",
+    "period_ym": "2024Q2",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 4,
+    "share_pct": 4.35
+  },
+  {
+    "appid": "1142710",
+    "period_ym": "2024Q2",
+    "aspect_name": "性能优化",
+    "mention_count": 23,
+    "share_pct": 25.0
+  },
+  {
+    "appid": "1142710",
+    "period_ym": "2024Q2",
+    "aspect_name": "数值与平衡",
+    "mention_count": 5,
+    "share_pct": 5.43
+  },
+  {
+    "appid": "1142710",
+    "period_ym": "2024Q2",
+    "aspect_name": "玩法与内容",
+    "mention_count": 23,
+    "share_pct": 25.0
+  },
+  {
+    "appid": "1142710",
+    "period_ym": "2024Q2",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 7,
+    "share_pct": 7.61
+  },
+  {
+    "appid": "1142710",
+    "period_ym": "2024Q2",
+    "aspect_name": "运营与定价",
+    "mention_count": 30,
+    "share_pct": 32.61
+  },
+  {
+    "appid": "1142710",
+    "period_ym": "2024Q3",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 2,
+    "share_pct": 2.67
+  },
+  {
+    "appid": "1142710",
+    "period_ym": "2024Q3",
+    "aspect_name": "性能优化",
+    "mention_count": 27,
+    "share_pct": 36.0
+  },
+  {
+    "appid": "1142710",
+    "period_ym": "2024Q3",
+    "aspect_name": "数值与平衡",
+    "mention_count": 3,
+    "share_pct": 4.0
+  },
+  {
+    "appid": "1142710",
+    "period_ym": "2024Q3",
+    "aspect_name": "玩法与内容",
+    "mention_count": 16,
+    "share_pct": 21.33
+  },
+  {
+    "appid": "1142710",
+    "period_ym": "2024Q3",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 8,
+    "share_pct": 10.67
+  },
+  {
+    "appid": "1142710",
+    "period_ym": "2024Q3",
+    "aspect_name": "运营与定价",
+    "mention_count": 19,
+    "share_pct": 25.33
+  },
+  {
+    "appid": "1142710",
+    "period_ym": "2024Q4",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 3,
+    "share_pct": 4.41
+  },
+  {
+    "appid": "1142710",
+    "period_ym": "2024Q4",
+    "aspect_name": "性能优化",
+    "mention_count": 21,
+    "share_pct": 30.88
+  },
+  {
+    "appid": "1142710",
+    "period_ym": "2024Q4",
+    "aspect_name": "数值与平衡",
+    "mention_count": 8,
+    "share_pct": 11.76
+  },
+  {
+    "appid": "1142710",
+    "period_ym": "2024Q4",
+    "aspect_name": "玩法与内容",
+    "mention_count": 16,
+    "share_pct": 23.53
+  },
+  {
+    "appid": "1142710",
+    "period_ym": "2024Q4",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 5,
+    "share_pct": 7.35
+  },
+  {
+    "appid": "1142710",
+    "period_ym": "2024Q4",
+    "aspect_name": "运营与定价",
+    "mention_count": 15,
+    "share_pct": 22.06
+  },
+  {
+    "appid": "1142710",
+    "period_ym": "2025Q1",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 2,
+    "share_pct": 2.08
+  },
+  {
+    "appid": "1142710",
+    "period_ym": "2025Q1",
+    "aspect_name": "性能优化",
+    "mention_count": 24,
+    "share_pct": 25.0
+  },
+  {
+    "appid": "1142710",
+    "period_ym": "2025Q1",
+    "aspect_name": "数值与平衡",
+    "mention_count": 11,
+    "share_pct": 11.46
+  },
+  {
+    "appid": "1142710",
+    "period_ym": "2025Q1",
+    "aspect_name": "玩法与内容",
+    "mention_count": 24,
+    "share_pct": 25.0
+  },
+  {
+    "appid": "1142710",
+    "period_ym": "2025Q1",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 18,
+    "share_pct": 18.75
+  },
+  {
+    "appid": "1142710",
+    "period_ym": "2025Q1",
+    "aspect_name": "运营与定价",
+    "mention_count": 17,
+    "share_pct": 17.71
+  },
+  {
+    "appid": "1142710",
+    "period_ym": "2025Q2",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 4,
+    "share_pct": 6.9
+  },
+  {
+    "appid": "1142710",
+    "period_ym": "2025Q2",
+    "aspect_name": "性能优化",
+    "mention_count": 18,
+    "share_pct": 31.03
+  },
+  {
+    "appid": "1142710",
+    "period_ym": "2025Q2",
+    "aspect_name": "数值与平衡",
+    "mention_count": 4,
+    "share_pct": 6.9
+  },
+  {
+    "appid": "1142710",
+    "period_ym": "2025Q2",
+    "aspect_name": "玩法与内容",
+    "mention_count": 14,
+    "share_pct": 24.14
+  },
+  {
+    "appid": "1142710",
+    "period_ym": "2025Q2",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 5,
+    "share_pct": 8.62
+  },
+  {
+    "appid": "1142710",
+    "period_ym": "2025Q2",
+    "aspect_name": "运营与定价",
+    "mention_count": 13,
+    "share_pct": 22.41
+  },
+  {
+    "appid": "1142710",
+    "period_ym": "2025Q3",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 1,
+    "share_pct": 1.32
+  },
+  {
+    "appid": "1142710",
+    "period_ym": "2025Q3",
+    "aspect_name": "性能优化",
+    "mention_count": 30,
+    "share_pct": 39.47
+  },
+  {
+    "appid": "1142710",
+    "period_ym": "2025Q3",
+    "aspect_name": "数值与平衡",
+    "mention_count": 7,
+    "share_pct": 9.21
+  },
+  {
+    "appid": "1142710",
+    "period_ym": "2025Q3",
+    "aspect_name": "玩法与内容",
+    "mention_count": 9,
+    "share_pct": 11.84
+  },
+  {
+    "appid": "1142710",
+    "period_ym": "2025Q3",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 11,
+    "share_pct": 14.47
+  },
+  {
+    "appid": "1142710",
+    "period_ym": "2025Q3",
+    "aspect_name": "运营与定价",
+    "mention_count": 18,
+    "share_pct": 23.68
+  },
+  {
+    "appid": "1142710",
+    "period_ym": "2025Q4",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 2,
+    "share_pct": 1.34
+  },
+  {
+    "appid": "1142710",
+    "period_ym": "2025Q4",
+    "aspect_name": "性能优化",
+    "mention_count": 58,
+    "share_pct": 38.93
+  },
+  {
+    "appid": "1142710",
+    "period_ym": "2025Q4",
+    "aspect_name": "数值与平衡",
+    "mention_count": 13,
+    "share_pct": 8.72
+  },
+  {
+    "appid": "1142710",
+    "period_ym": "2025Q4",
+    "aspect_name": "玩法与内容",
+    "mention_count": 12,
+    "share_pct": 8.05
+  },
+  {
+    "appid": "1142710",
+    "period_ym": "2025Q4",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 20,
+    "share_pct": 13.42
+  },
+  {
+    "appid": "1142710",
+    "period_ym": "2025Q4",
+    "aspect_name": "运营与定价",
+    "mention_count": 44,
+    "share_pct": 29.53
+  },
+  {
+    "appid": "1142710",
+    "period_ym": "2026Q1",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 2,
+    "share_pct": 4.76
+  },
+  {
+    "appid": "1142710",
+    "period_ym": "2026Q1",
+    "aspect_name": "性能优化",
+    "mention_count": 12,
+    "share_pct": 28.57
+  },
+  {
+    "appid": "1142710",
+    "period_ym": "2026Q1",
+    "aspect_name": "数值与平衡",
+    "mention_count": 5,
+    "share_pct": 11.9
+  },
+  {
+    "appid": "1142710",
+    "period_ym": "2026Q1",
+    "aspect_name": "玩法与内容",
+    "mention_count": 8,
+    "share_pct": 19.05
+  },
+  {
+    "appid": "1142710",
+    "period_ym": "2026Q1",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 4,
+    "share_pct": 9.52
+  },
+  {
+    "appid": "1142710",
+    "period_ym": "2026Q1",
+    "aspect_name": "运营与定价",
+    "mention_count": 11,
+    "share_pct": 26.19
+  },
+  {
+    "appid": "1142710",
+    "period_ym": "2026Q2",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 1,
+    "share_pct": 1.02
+  },
+  {
+    "appid": "1142710",
+    "period_ym": "2026Q2",
+    "aspect_name": "性能优化",
+    "mention_count": 31,
+    "share_pct": 31.63
+  },
+  {
+    "appid": "1142710",
+    "period_ym": "2026Q2",
+    "aspect_name": "数值与平衡",
+    "mention_count": 19,
+    "share_pct": 19.39
+  },
+  {
+    "appid": "1142710",
+    "period_ym": "2026Q2",
+    "aspect_name": "玩法与内容",
+    "mention_count": 13,
+    "share_pct": 13.27
+  },
+  {
+    "appid": "1142710",
+    "period_ym": "2026Q2",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 11,
+    "share_pct": 11.22
+  },
+  {
+    "appid": "1142710",
+    "period_ym": "2026Q2",
+    "aspect_name": "运营与定价",
+    "mention_count": 23,
+    "share_pct": 23.47
+  },
+  {
+    "appid": "1142710",
+    "period_ym": "2026Q3",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 7,
+    "share_pct": 4.12
+  },
+  {
+    "appid": "1142710",
+    "period_ym": "2026Q3",
+    "aspect_name": "性能优化",
+    "mention_count": 56,
+    "share_pct": 32.94
+  },
+  {
+    "appid": "1142710",
+    "period_ym": "2026Q3",
+    "aspect_name": "数值与平衡",
+    "mention_count": 48,
+    "share_pct": 28.24
+  },
+  {
+    "appid": "1142710",
+    "period_ym": "2026Q3",
+    "aspect_name": "玩法与内容",
+    "mention_count": 27,
+    "share_pct": 15.88
+  },
+  {
+    "appid": "1142710",
+    "period_ym": "2026Q3",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 5,
+    "share_pct": 2.94
+  },
+  {
+    "appid": "1142710",
+    "period_ym": "2026Q3",
+    "aspect_name": "运营与定价",
+    "mention_count": 27,
+    "share_pct": 15.88
+  },
+  {
+    "appid": "1142710",
+    "period_ym": "2026Q4",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 5,
+    "share_pct": 2.03
+  },
+  {
+    "appid": "1142710",
+    "period_ym": "2026Q4",
+    "aspect_name": "性能优化",
+    "mention_count": 65,
+    "share_pct": 26.42
+  },
+  {
+    "appid": "1142710",
+    "period_ym": "2026Q4",
+    "aspect_name": "数值与平衡",
+    "mention_count": 98,
+    "share_pct": 39.84
+  },
+  {
+    "appid": "1142710",
+    "period_ym": "2026Q4",
+    "aspect_name": "玩法与内容",
+    "mention_count": 31,
+    "share_pct": 12.6
+  },
+  {
+    "appid": "1142710",
+    "period_ym": "2026Q4",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 4,
+    "share_pct": 1.63
+  },
+  {
+    "appid": "1142710",
+    "period_ym": "2026Q4",
+    "aspect_name": "运营与定价",
+    "mention_count": 43,
+    "share_pct": 17.48
+  },
+  {
+    "appid": "1203220",
+    "period_ym": "2023Q1",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 3,
+    "share_pct": 6.12
+  },
+  {
+    "appid": "1203220",
+    "period_ym": "2023Q1",
+    "aspect_name": "性能优化",
+    "mention_count": 6,
+    "share_pct": 12.24
+  },
+  {
+    "appid": "1203220",
+    "period_ym": "2023Q1",
+    "aspect_name": "数值与平衡",
+    "mention_count": 19,
+    "share_pct": 38.78
+  },
+  {
+    "appid": "1203220",
+    "period_ym": "2023Q1",
+    "aspect_name": "玩法与内容",
+    "mention_count": 3,
+    "share_pct": 6.12
+  },
+  {
+    "appid": "1203220",
+    "period_ym": "2023Q1",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 13,
+    "share_pct": 26.53
+  },
+  {
+    "appid": "1203220",
+    "period_ym": "2023Q1",
+    "aspect_name": "运营与定价",
+    "mention_count": 5,
+    "share_pct": 10.2
+  },
+  {
+    "appid": "1203220",
+    "period_ym": "2023Q2",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 4,
+    "share_pct": 9.76
+  },
+  {
+    "appid": "1203220",
+    "period_ym": "2023Q2",
+    "aspect_name": "性能优化",
+    "mention_count": 7,
+    "share_pct": 17.07
+  },
+  {
+    "appid": "1203220",
+    "period_ym": "2023Q2",
+    "aspect_name": "数值与平衡",
+    "mention_count": 20,
+    "share_pct": 48.78
+  },
+  {
+    "appid": "1203220",
+    "period_ym": "2023Q2",
+    "aspect_name": "玩法与内容",
+    "mention_count": 2,
+    "share_pct": 4.88
+  },
+  {
+    "appid": "1203220",
+    "period_ym": "2023Q2",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 5,
+    "share_pct": 12.2
+  },
+  {
+    "appid": "1203220",
+    "period_ym": "2023Q2",
+    "aspect_name": "运营与定价",
+    "mention_count": 3,
+    "share_pct": 7.32
+  },
+  {
+    "appid": "1203220",
+    "period_ym": "2023Q3",
+    "aspect_name": "性能优化",
+    "mention_count": 4,
+    "share_pct": 8.33
+  },
+  {
+    "appid": "1203220",
+    "period_ym": "2023Q3",
+    "aspect_name": "数值与平衡",
+    "mention_count": 25,
+    "share_pct": 52.08
+  },
+  {
+    "appid": "1203220",
+    "period_ym": "2023Q3",
+    "aspect_name": "玩法与内容",
+    "mention_count": 2,
+    "share_pct": 4.17
+  },
+  {
+    "appid": "1203220",
+    "period_ym": "2023Q3",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 11,
+    "share_pct": 22.92
+  },
+  {
+    "appid": "1203220",
+    "period_ym": "2023Q3",
+    "aspect_name": "运营与定价",
+    "mention_count": 6,
+    "share_pct": 12.5
+  },
+  {
+    "appid": "1203220",
+    "period_ym": "2023Q4",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 3,
+    "share_pct": 7.89
+  },
+  {
+    "appid": "1203220",
+    "period_ym": "2023Q4",
+    "aspect_name": "性能优化",
+    "mention_count": 4,
+    "share_pct": 10.53
+  },
+  {
+    "appid": "1203220",
+    "period_ym": "2023Q4",
+    "aspect_name": "数值与平衡",
+    "mention_count": 15,
+    "share_pct": 39.47
+  },
+  {
+    "appid": "1203220",
+    "period_ym": "2023Q4",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 9,
+    "share_pct": 23.68
+  },
+  {
+    "appid": "1203220",
+    "period_ym": "2023Q4",
+    "aspect_name": "运营与定价",
+    "mention_count": 7,
+    "share_pct": 18.42
+  },
+  {
+    "appid": "1203220",
+    "period_ym": "2024Q1",
+    "aspect_name": "性能优化",
+    "mention_count": 2,
+    "share_pct": 5.41
+  },
+  {
+    "appid": "1203220",
+    "period_ym": "2024Q1",
+    "aspect_name": "数值与平衡",
+    "mention_count": 15,
+    "share_pct": 40.54
+  },
+  {
+    "appid": "1203220",
+    "period_ym": "2024Q1",
+    "aspect_name": "玩法与内容",
+    "mention_count": 1,
+    "share_pct": 2.7
+  },
+  {
+    "appid": "1203220",
+    "period_ym": "2024Q1",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 15,
+    "share_pct": 40.54
+  },
+  {
+    "appid": "1203220",
+    "period_ym": "2024Q1",
+    "aspect_name": "运营与定价",
+    "mention_count": 4,
+    "share_pct": 10.81
+  },
+  {
+    "appid": "1203220",
+    "period_ym": "2024Q3",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 23,
+    "share_pct": 4.94
+  },
+  {
+    "appid": "1203220",
+    "period_ym": "2024Q3",
+    "aspect_name": "性能优化",
+    "mention_count": 106,
+    "share_pct": 22.75
+  },
+  {
+    "appid": "1203220",
+    "period_ym": "2024Q3",
+    "aspect_name": "数值与平衡",
+    "mention_count": 38,
+    "share_pct": 8.15
+  },
+  {
+    "appid": "1203220",
+    "period_ym": "2024Q3",
+    "aspect_name": "玩法与内容",
+    "mention_count": 26,
+    "share_pct": 5.58
+  },
+  {
+    "appid": "1203220",
+    "period_ym": "2024Q3",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 177,
+    "share_pct": 37.98
+  },
+  {
+    "appid": "1203220",
+    "period_ym": "2024Q3",
+    "aspect_name": "运营与定价",
+    "mention_count": 96,
+    "share_pct": 20.6
+  },
+  {
+    "appid": "1203220",
+    "period_ym": "2024Q4",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 31,
+    "share_pct": 3.75
+  },
+  {
+    "appid": "1203220",
+    "period_ym": "2024Q4",
+    "aspect_name": "性能优化",
+    "mention_count": 182,
+    "share_pct": 22.01
+  },
+  {
+    "appid": "1203220",
+    "period_ym": "2024Q4",
+    "aspect_name": "数值与平衡",
+    "mention_count": 57,
+    "share_pct": 6.89
+  },
+  {
+    "appid": "1203220",
+    "period_ym": "2024Q4",
+    "aspect_name": "玩法与内容",
+    "mention_count": 44,
+    "share_pct": 5.32
+  },
+  {
+    "appid": "1203220",
+    "period_ym": "2024Q4",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 353,
+    "share_pct": 42.68
+  },
+  {
+    "appid": "1203220",
+    "period_ym": "2024Q4",
+    "aspect_name": "运营与定价",
+    "mention_count": 160,
+    "share_pct": 19.35
+  },
+  {
+    "appid": "1203220",
+    "period_ym": "2025Q1",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 24,
+    "share_pct": 3.47
+  },
+  {
+    "appid": "1203220",
+    "period_ym": "2025Q1",
+    "aspect_name": "性能优化",
+    "mention_count": 136,
+    "share_pct": 19.65
+  },
+  {
+    "appid": "1203220",
+    "period_ym": "2025Q1",
+    "aspect_name": "数值与平衡",
+    "mention_count": 45,
+    "share_pct": 6.5
+  },
+  {
+    "appid": "1203220",
+    "period_ym": "2025Q1",
+    "aspect_name": "玩法与内容",
+    "mention_count": 41,
+    "share_pct": 5.92
+  },
+  {
+    "appid": "1203220",
+    "period_ym": "2025Q1",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 289,
+    "share_pct": 41.76
+  },
+  {
+    "appid": "1203220",
+    "period_ym": "2025Q1",
+    "aspect_name": "运营与定价",
+    "mention_count": 157,
+    "share_pct": 22.69
+  },
+  {
+    "appid": "1203220",
+    "period_ym": "2025Q2",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 44,
+    "share_pct": 4.18
+  },
+  {
+    "appid": "1203220",
+    "period_ym": "2025Q2",
+    "aspect_name": "性能优化",
+    "mention_count": 221,
+    "share_pct": 21.01
+  },
+  {
+    "appid": "1203220",
+    "period_ym": "2025Q2",
+    "aspect_name": "数值与平衡",
+    "mention_count": 62,
+    "share_pct": 5.89
+  },
+  {
+    "appid": "1203220",
+    "period_ym": "2025Q2",
+    "aspect_name": "玩法与内容",
+    "mention_count": 66,
+    "share_pct": 6.27
+  },
+  {
+    "appid": "1203220",
+    "period_ym": "2025Q2",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 383,
+    "share_pct": 36.41
+  },
+  {
+    "appid": "1203220",
+    "period_ym": "2025Q2",
+    "aspect_name": "运营与定价",
+    "mention_count": 276,
+    "share_pct": 26.24
+  },
+  {
+    "appid": "1203220",
+    "period_ym": "2025Q3",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 26,
+    "share_pct": 3.84
+  },
+  {
+    "appid": "1203220",
+    "period_ym": "2025Q3",
+    "aspect_name": "性能优化",
+    "mention_count": 159,
+    "share_pct": 23.49
+  },
+  {
+    "appid": "1203220",
+    "period_ym": "2025Q3",
+    "aspect_name": "数值与平衡",
+    "mention_count": 35,
+    "share_pct": 5.17
+  },
+  {
+    "appid": "1203220",
+    "period_ym": "2025Q3",
+    "aspect_name": "玩法与内容",
+    "mention_count": 34,
+    "share_pct": 5.02
+  },
+  {
+    "appid": "1203220",
+    "period_ym": "2025Q3",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 280,
+    "share_pct": 41.36
+  },
+  {
+    "appid": "1203220",
+    "period_ym": "2025Q3",
+    "aspect_name": "运营与定价",
+    "mention_count": 143,
+    "share_pct": 21.12
+  },
+  {
+    "appid": "1203220",
+    "period_ym": "2025Q4",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 17,
+    "share_pct": 4.99
+  },
+  {
+    "appid": "1203220",
+    "period_ym": "2025Q4",
+    "aspect_name": "性能优化",
+    "mention_count": 82,
+    "share_pct": 24.05
+  },
+  {
+    "appid": "1203220",
+    "period_ym": "2025Q4",
+    "aspect_name": "数值与平衡",
+    "mention_count": 30,
+    "share_pct": 8.8
+  },
+  {
+    "appid": "1203220",
+    "period_ym": "2025Q4",
+    "aspect_name": "玩法与内容",
+    "mention_count": 23,
+    "share_pct": 6.74
+  },
+  {
+    "appid": "1203220",
+    "period_ym": "2025Q4",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 133,
+    "share_pct": 39.0
+  },
+  {
+    "appid": "1203220",
+    "period_ym": "2025Q4",
+    "aspect_name": "运营与定价",
+    "mention_count": 56,
+    "share_pct": 16.42
+  },
+  {
+    "appid": "1203220",
+    "period_ym": "2026Q1",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 6,
+    "share_pct": 3.0
+  },
+  {
+    "appid": "1203220",
+    "period_ym": "2026Q1",
+    "aspect_name": "性能优化",
+    "mention_count": 45,
+    "share_pct": 22.5
+  },
+  {
+    "appid": "1203220",
+    "period_ym": "2026Q1",
+    "aspect_name": "数值与平衡",
+    "mention_count": 17,
+    "share_pct": 8.5
+  },
+  {
+    "appid": "1203220",
+    "period_ym": "2026Q1",
+    "aspect_name": "玩法与内容",
+    "mention_count": 12,
+    "share_pct": 6.0
+  },
+  {
+    "appid": "1203220",
+    "period_ym": "2026Q1",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 84,
+    "share_pct": 42.0
+  },
+  {
+    "appid": "1203220",
+    "period_ym": "2026Q1",
+    "aspect_name": "运营与定价",
+    "mention_count": 36,
+    "share_pct": 18.0
+  },
+  {
+    "appid": "1203220",
+    "period_ym": "2026Q2",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 4,
+    "share_pct": 2.3
+  },
+  {
+    "appid": "1203220",
+    "period_ym": "2026Q2",
+    "aspect_name": "性能优化",
+    "mention_count": 53,
+    "share_pct": 30.46
+  },
+  {
+    "appid": "1203220",
+    "period_ym": "2026Q2",
+    "aspect_name": "数值与平衡",
+    "mention_count": 6,
+    "share_pct": 3.45
+  },
+  {
+    "appid": "1203220",
+    "period_ym": "2026Q2",
+    "aspect_name": "玩法与内容",
+    "mention_count": 15,
+    "share_pct": 8.62
+  },
+  {
+    "appid": "1203220",
+    "period_ym": "2026Q2",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 80,
+    "share_pct": 45.98
+  },
+  {
+    "appid": "1203220",
+    "period_ym": "2026Q2",
+    "aspect_name": "运营与定价",
+    "mention_count": 16,
+    "share_pct": 9.2
+  },
+  {
+    "appid": "1203220",
+    "period_ym": "2026Q3",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 9,
+    "share_pct": 4.05
+  },
+  {
+    "appid": "1203220",
+    "period_ym": "2026Q3",
+    "aspect_name": "性能优化",
+    "mention_count": 56,
+    "share_pct": 25.23
+  },
+  {
+    "appid": "1203220",
+    "period_ym": "2026Q3",
+    "aspect_name": "数值与平衡",
+    "mention_count": 14,
+    "share_pct": 6.31
+  },
+  {
+    "appid": "1203220",
+    "period_ym": "2026Q3",
+    "aspect_name": "玩法与内容",
+    "mention_count": 17,
+    "share_pct": 7.66
+  },
+  {
+    "appid": "1203220",
+    "period_ym": "2026Q3",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 92,
+    "share_pct": 41.44
+  },
+  {
+    "appid": "1203220",
+    "period_ym": "2026Q3",
+    "aspect_name": "运营与定价",
+    "mention_count": 34,
+    "share_pct": 15.32
+  },
+  {
+    "appid": "1203220",
+    "period_ym": "2026Q4",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 3,
+    "share_pct": 2.52
+  },
+  {
+    "appid": "1203220",
+    "period_ym": "2026Q4",
+    "aspect_name": "性能优化",
+    "mention_count": 21,
+    "share_pct": 17.65
+  },
+  {
+    "appid": "1203220",
+    "period_ym": "2026Q4",
+    "aspect_name": "数值与平衡",
+    "mention_count": 8,
+    "share_pct": 6.72
+  },
+  {
+    "appid": "1203220",
+    "period_ym": "2026Q4",
+    "aspect_name": "玩法与内容",
+    "mention_count": 11,
+    "share_pct": 9.24
+  },
+  {
+    "appid": "1203220",
+    "period_ym": "2026Q4",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 55,
+    "share_pct": 46.22
+  },
+  {
+    "appid": "1203220",
+    "period_ym": "2026Q4",
+    "aspect_name": "运营与定价",
+    "mention_count": 21,
+    "share_pct": 17.65
+  },
+  {
+    "appid": "1468810",
+    "period_ym": "2022Q2",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 8,
+    "share_pct": 3.86
+  },
+  {
+    "appid": "1468810",
+    "period_ym": "2022Q2",
+    "aspect_name": "性能优化",
+    "mention_count": 25,
+    "share_pct": 12.08
+  },
+  {
+    "appid": "1468810",
+    "period_ym": "2022Q2",
+    "aspect_name": "数值与平衡",
+    "mention_count": 104,
+    "share_pct": 50.24
+  },
+  {
+    "appid": "1468810",
+    "period_ym": "2022Q2",
+    "aspect_name": "玩法与内容",
+    "mention_count": 39,
+    "share_pct": 18.84
+  },
+  {
+    "appid": "1468810",
+    "period_ym": "2022Q2",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 8,
+    "share_pct": 3.86
+  },
+  {
+    "appid": "1468810",
+    "period_ym": "2022Q2",
+    "aspect_name": "运营与定价",
+    "mention_count": 23,
+    "share_pct": 11.11
+  },
+  {
+    "appid": "1468810",
+    "period_ym": "2022Q3",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 6,
+    "share_pct": 13.95
+  },
+  {
+    "appid": "1468810",
+    "period_ym": "2022Q3",
+    "aspect_name": "性能优化",
+    "mention_count": 3,
+    "share_pct": 6.98
+  },
+  {
+    "appid": "1468810",
+    "period_ym": "2022Q3",
+    "aspect_name": "数值与平衡",
+    "mention_count": 21,
+    "share_pct": 48.84
+  },
+  {
+    "appid": "1468810",
+    "period_ym": "2022Q3",
+    "aspect_name": "玩法与内容",
+    "mention_count": 6,
+    "share_pct": 13.95
+  },
+  {
+    "appid": "1468810",
+    "period_ym": "2022Q3",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 2,
+    "share_pct": 4.65
+  },
+  {
+    "appid": "1468810",
+    "period_ym": "2022Q3",
+    "aspect_name": "运营与定价",
+    "mention_count": 5,
+    "share_pct": 11.63
+  },
+  {
+    "appid": "1468810",
+    "period_ym": "2023Q4",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 3,
+    "share_pct": 2.56
+  },
+  {
+    "appid": "1468810",
+    "period_ym": "2023Q4",
+    "aspect_name": "性能优化",
+    "mention_count": 22,
+    "share_pct": 18.8
+  },
+  {
+    "appid": "1468810",
+    "period_ym": "2023Q4",
+    "aspect_name": "数值与平衡",
+    "mention_count": 10,
+    "share_pct": 8.55
+  },
+  {
+    "appid": "1468810",
+    "period_ym": "2023Q4",
+    "aspect_name": "玩法与内容",
+    "mention_count": 45,
+    "share_pct": 38.46
+  },
+  {
+    "appid": "1468810",
+    "period_ym": "2023Q4",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 18,
+    "share_pct": 15.38
+  },
+  {
+    "appid": "1468810",
+    "period_ym": "2023Q4",
+    "aspect_name": "运营与定价",
+    "mention_count": 19,
+    "share_pct": 16.24
+  },
+  {
+    "appid": "1468810",
+    "period_ym": "2024Q1",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 11,
+    "share_pct": 4.93
+  },
+  {
+    "appid": "1468810",
+    "period_ym": "2024Q1",
+    "aspect_name": "性能优化",
+    "mention_count": 42,
+    "share_pct": 18.83
+  },
+  {
+    "appid": "1468810",
+    "period_ym": "2024Q1",
+    "aspect_name": "数值与平衡",
+    "mention_count": 17,
+    "share_pct": 7.62
+  },
+  {
+    "appid": "1468810",
+    "period_ym": "2024Q1",
+    "aspect_name": "玩法与内容",
+    "mention_count": 83,
+    "share_pct": 37.22
+  },
+  {
+    "appid": "1468810",
+    "period_ym": "2024Q1",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 38,
+    "share_pct": 17.04
+  },
+  {
+    "appid": "1468810",
+    "period_ym": "2024Q1",
+    "aspect_name": "运营与定价",
+    "mention_count": 32,
+    "share_pct": 14.35
+  },
+  {
+    "appid": "1468810",
+    "period_ym": "2024Q2",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 5,
+    "share_pct": 3.03
+  },
+  {
+    "appid": "1468810",
+    "period_ym": "2024Q2",
+    "aspect_name": "性能优化",
+    "mention_count": 34,
+    "share_pct": 20.61
+  },
+  {
+    "appid": "1468810",
+    "period_ym": "2024Q2",
+    "aspect_name": "数值与平衡",
+    "mention_count": 12,
+    "share_pct": 7.27
+  },
+  {
+    "appid": "1468810",
+    "period_ym": "2024Q2",
+    "aspect_name": "玩法与内容",
+    "mention_count": 75,
+    "share_pct": 45.45
+  },
+  {
+    "appid": "1468810",
+    "period_ym": "2024Q2",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 21,
+    "share_pct": 12.73
+  },
+  {
+    "appid": "1468810",
+    "period_ym": "2024Q2",
+    "aspect_name": "运营与定价",
+    "mention_count": 18,
+    "share_pct": 10.91
+  },
+  {
+    "appid": "1468810",
+    "period_ym": "2024Q3",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 8,
+    "share_pct": 6.15
+  },
+  {
+    "appid": "1468810",
+    "period_ym": "2024Q3",
+    "aspect_name": "性能优化",
+    "mention_count": 25,
+    "share_pct": 19.23
+  },
+  {
+    "appid": "1468810",
+    "period_ym": "2024Q3",
+    "aspect_name": "数值与平衡",
+    "mention_count": 10,
+    "share_pct": 7.69
+  },
+  {
+    "appid": "1468810",
+    "period_ym": "2024Q3",
+    "aspect_name": "玩法与内容",
+    "mention_count": 63,
+    "share_pct": 48.46
+  },
+  {
+    "appid": "1468810",
+    "period_ym": "2024Q3",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 14,
+    "share_pct": 10.77
+  },
+  {
+    "appid": "1468810",
+    "period_ym": "2024Q3",
+    "aspect_name": "运营与定价",
+    "mention_count": 10,
+    "share_pct": 7.69
+  },
+  {
+    "appid": "1468810",
+    "period_ym": "2024Q4",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 22,
+    "share_pct": 6.92
+  },
+  {
+    "appid": "1468810",
+    "period_ym": "2024Q4",
+    "aspect_name": "性能优化",
+    "mention_count": 81,
+    "share_pct": 25.47
+  },
+  {
+    "appid": "1468810",
+    "period_ym": "2024Q4",
+    "aspect_name": "数值与平衡",
+    "mention_count": 17,
+    "share_pct": 5.35
+  },
+  {
+    "appid": "1468810",
+    "period_ym": "2024Q4",
+    "aspect_name": "玩法与内容",
+    "mention_count": 134,
+    "share_pct": 42.14
+  },
+  {
+    "appid": "1468810",
+    "period_ym": "2024Q4",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 26,
+    "share_pct": 8.18
+  },
+  {
+    "appid": "1468810",
+    "period_ym": "2024Q4",
+    "aspect_name": "运营与定价",
+    "mention_count": 38,
+    "share_pct": 11.95
+  },
+  {
+    "appid": "1468810",
+    "period_ym": "2025Q1",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 27,
+    "share_pct": 8.16
+  },
+  {
+    "appid": "1468810",
+    "period_ym": "2025Q1",
+    "aspect_name": "性能优化",
+    "mention_count": 72,
+    "share_pct": 21.75
+  },
+  {
+    "appid": "1468810",
+    "period_ym": "2025Q1",
+    "aspect_name": "数值与平衡",
+    "mention_count": 15,
+    "share_pct": 4.53
+  },
+  {
+    "appid": "1468810",
+    "period_ym": "2025Q1",
+    "aspect_name": "玩法与内容",
+    "mention_count": 129,
+    "share_pct": 38.97
+  },
+  {
+    "appid": "1468810",
+    "period_ym": "2025Q1",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 42,
+    "share_pct": 12.69
+  },
+  {
+    "appid": "1468810",
+    "period_ym": "2025Q1",
+    "aspect_name": "运营与定价",
+    "mention_count": 46,
+    "share_pct": 13.9
+  },
+  {
+    "appid": "1468810",
+    "period_ym": "2025Q2",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 12,
+    "share_pct": 9.92
+  },
+  {
+    "appid": "1468810",
+    "period_ym": "2025Q2",
+    "aspect_name": "性能优化",
+    "mention_count": 25,
+    "share_pct": 20.66
+  },
+  {
+    "appid": "1468810",
+    "period_ym": "2025Q2",
+    "aspect_name": "数值与平衡",
+    "mention_count": 6,
+    "share_pct": 4.96
+  },
+  {
+    "appid": "1468810",
+    "period_ym": "2025Q2",
+    "aspect_name": "玩法与内容",
+    "mention_count": 50,
+    "share_pct": 41.32
+  },
+  {
+    "appid": "1468810",
+    "period_ym": "2025Q2",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 17,
+    "share_pct": 14.05
+  },
+  {
+    "appid": "1468810",
+    "period_ym": "2025Q2",
+    "aspect_name": "运营与定价",
+    "mention_count": 11,
+    "share_pct": 9.09
+  },
+  {
+    "appid": "1468810",
+    "period_ym": "2025Q3",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 10,
+    "share_pct": 8.4
+  },
+  {
+    "appid": "1468810",
+    "period_ym": "2025Q3",
+    "aspect_name": "性能优化",
+    "mention_count": 24,
+    "share_pct": 20.17
+  },
+  {
+    "appid": "1468810",
+    "period_ym": "2025Q3",
+    "aspect_name": "数值与平衡",
+    "mention_count": 12,
+    "share_pct": 10.08
+  },
+  {
+    "appid": "1468810",
+    "period_ym": "2025Q3",
+    "aspect_name": "玩法与内容",
+    "mention_count": 41,
+    "share_pct": 34.45
+  },
+  {
+    "appid": "1468810",
+    "period_ym": "2025Q3",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 26,
+    "share_pct": 21.85
+  },
+  {
+    "appid": "1468810",
+    "period_ym": "2025Q3",
+    "aspect_name": "运营与定价",
+    "mention_count": 6,
+    "share_pct": 5.04
+  },
+  {
+    "appid": "1468810",
+    "period_ym": "2025Q4",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 7,
+    "share_pct": 7.07
+  },
+  {
+    "appid": "1468810",
+    "period_ym": "2025Q4",
+    "aspect_name": "性能优化",
+    "mention_count": 22,
+    "share_pct": 22.22
+  },
+  {
+    "appid": "1468810",
+    "period_ym": "2025Q4",
+    "aspect_name": "数值与平衡",
+    "mention_count": 7,
+    "share_pct": 7.07
+  },
+  {
+    "appid": "1468810",
+    "period_ym": "2025Q4",
+    "aspect_name": "玩法与内容",
+    "mention_count": 41,
+    "share_pct": 41.41
+  },
+  {
+    "appid": "1468810",
+    "period_ym": "2025Q4",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 12,
+    "share_pct": 12.12
+  },
+  {
+    "appid": "1468810",
+    "period_ym": "2025Q4",
+    "aspect_name": "运营与定价",
+    "mention_count": 10,
+    "share_pct": 10.1
+  },
+  {
+    "appid": "1468810",
+    "period_ym": "2026Q1",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 7,
+    "share_pct": 5.93
+  },
+  {
+    "appid": "1468810",
+    "period_ym": "2026Q1",
+    "aspect_name": "性能优化",
+    "mention_count": 29,
+    "share_pct": 24.58
+  },
+  {
+    "appid": "1468810",
+    "period_ym": "2026Q1",
+    "aspect_name": "数值与平衡",
+    "mention_count": 13,
+    "share_pct": 11.02
+  },
+  {
+    "appid": "1468810",
+    "period_ym": "2026Q1",
+    "aspect_name": "玩法与内容",
+    "mention_count": 50,
+    "share_pct": 42.37
+  },
+  {
+    "appid": "1468810",
+    "period_ym": "2026Q1",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 14,
+    "share_pct": 11.86
+  },
+  {
+    "appid": "1468810",
+    "period_ym": "2026Q1",
+    "aspect_name": "运营与定价",
+    "mention_count": 5,
+    "share_pct": 4.24
+  },
+  {
+    "appid": "1468810",
+    "period_ym": "2026Q2",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 6,
+    "share_pct": 8.7
+  },
+  {
+    "appid": "1468810",
+    "period_ym": "2026Q2",
+    "aspect_name": "性能优化",
+    "mention_count": 17,
+    "share_pct": 24.64
+  },
+  {
+    "appid": "1468810",
+    "period_ym": "2026Q2",
+    "aspect_name": "数值与平衡",
+    "mention_count": 4,
+    "share_pct": 5.8
+  },
+  {
+    "appid": "1468810",
+    "period_ym": "2026Q2",
+    "aspect_name": "玩法与内容",
+    "mention_count": 27,
+    "share_pct": 39.13
+  },
+  {
+    "appid": "1468810",
+    "period_ym": "2026Q2",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 11,
+    "share_pct": 15.94
+  },
+  {
+    "appid": "1468810",
+    "period_ym": "2026Q2",
+    "aspect_name": "运营与定价",
+    "mention_count": 4,
+    "share_pct": 5.8
+  },
+  {
+    "appid": "1468810",
+    "period_ym": "2026Q3",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 6,
+    "share_pct": 7.06
+  },
+  {
+    "appid": "1468810",
+    "period_ym": "2026Q3",
+    "aspect_name": "性能优化",
+    "mention_count": 12,
+    "share_pct": 14.12
+  },
+  {
+    "appid": "1468810",
+    "period_ym": "2026Q3",
+    "aspect_name": "数值与平衡",
+    "mention_count": 6,
+    "share_pct": 7.06
+  },
+  {
+    "appid": "1468810",
+    "period_ym": "2026Q3",
+    "aspect_name": "玩法与内容",
+    "mention_count": 37,
+    "share_pct": 43.53
+  },
+  {
+    "appid": "1468810",
+    "period_ym": "2026Q3",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 17,
+    "share_pct": 20.0
+  },
+  {
+    "appid": "1468810",
+    "period_ym": "2026Q3",
+    "aspect_name": "运营与定价",
+    "mention_count": 7,
+    "share_pct": 8.24
+  },
+  {
+    "appid": "1468810",
+    "period_ym": "2026Q4",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 1,
+    "share_pct": 3.57
+  },
+  {
+    "appid": "1468810",
+    "period_ym": "2026Q4",
+    "aspect_name": "性能优化",
+    "mention_count": 5,
+    "share_pct": 17.86
+  },
+  {
+    "appid": "1468810",
+    "period_ym": "2026Q4",
+    "aspect_name": "数值与平衡",
+    "mention_count": 3,
+    "share_pct": 10.71
+  },
+  {
+    "appid": "1468810",
+    "period_ym": "2026Q4",
+    "aspect_name": "玩法与内容",
+    "mention_count": 11,
+    "share_pct": 39.29
+  },
+  {
+    "appid": "1468810",
+    "period_ym": "2026Q4",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 5,
+    "share_pct": 17.86
+  },
+  {
+    "appid": "1468810",
+    "period_ym": "2026Q4",
+    "aspect_name": "运营与定价",
+    "mention_count": 3,
+    "share_pct": 10.71
+  },
+  {
+    "appid": "1517290",
+    "period_ym": "2023Q2",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 16,
+    "share_pct": 59.26
+  },
+  {
+    "appid": "1517290",
+    "period_ym": "2023Q2",
+    "aspect_name": "性能优化",
+    "mention_count": 3,
+    "share_pct": 11.11
+  },
+  {
+    "appid": "1517290",
+    "period_ym": "2023Q2",
+    "aspect_name": "数值与平衡",
+    "mention_count": 1,
+    "share_pct": 3.7
+  },
+  {
+    "appid": "1517290",
+    "period_ym": "2023Q2",
+    "aspect_name": "玩法与内容",
+    "mention_count": 1,
+    "share_pct": 3.7
+  },
+  {
+    "appid": "1517290",
+    "period_ym": "2023Q2",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 5,
+    "share_pct": 18.52
+  },
+  {
+    "appid": "1517290",
+    "period_ym": "2023Q2",
+    "aspect_name": "运营与定价",
+    "mention_count": 1,
+    "share_pct": 3.7
+  },
+  {
+    "appid": "1517290",
+    "period_ym": "2023Q4",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 26,
+    "share_pct": 47.27
+  },
+  {
+    "appid": "1517290",
+    "period_ym": "2023Q4",
+    "aspect_name": "性能优化",
+    "mention_count": 12,
+    "share_pct": 21.82
+  },
+  {
+    "appid": "1517290",
+    "period_ym": "2023Q4",
+    "aspect_name": "数值与平衡",
+    "mention_count": 8,
+    "share_pct": 14.55
+  },
+  {
+    "appid": "1517290",
+    "period_ym": "2023Q4",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 9,
+    "share_pct": 16.36
+  },
+  {
+    "appid": "1517290",
+    "period_ym": "2024Q2",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 13,
+    "share_pct": 46.43
+  },
+  {
+    "appid": "1517290",
+    "period_ym": "2024Q2",
+    "aspect_name": "性能优化",
+    "mention_count": 2,
+    "share_pct": 7.14
+  },
+  {
+    "appid": "1517290",
+    "period_ym": "2024Q2",
+    "aspect_name": "数值与平衡",
+    "mention_count": 1,
+    "share_pct": 3.57
+  },
+  {
+    "appid": "1517290",
+    "period_ym": "2024Q2",
+    "aspect_name": "玩法与内容",
+    "mention_count": 2,
+    "share_pct": 7.14
+  },
+  {
+    "appid": "1517290",
+    "period_ym": "2024Q2",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 10,
+    "share_pct": 35.71
+  },
+  {
+    "appid": "1517290",
+    "period_ym": "2025Q1",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 14,
+    "share_pct": 5.15
+  },
+  {
+    "appid": "1517290",
+    "period_ym": "2025Q1",
+    "aspect_name": "性能优化",
+    "mention_count": 56,
+    "share_pct": 20.59
+  },
+  {
+    "appid": "1517290",
+    "period_ym": "2025Q1",
+    "aspect_name": "数值与平衡",
+    "mention_count": 8,
+    "share_pct": 2.94
+  },
+  {
+    "appid": "1517290",
+    "period_ym": "2025Q1",
+    "aspect_name": "玩法与内容",
+    "mention_count": 31,
+    "share_pct": 11.4
+  },
+  {
+    "appid": "1517290",
+    "period_ym": "2025Q1",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 139,
+    "share_pct": 51.1
+  },
+  {
+    "appid": "1517290",
+    "period_ym": "2025Q1",
+    "aspect_name": "运营与定价",
+    "mention_count": 24,
+    "share_pct": 8.82
+  },
+  {
+    "appid": "1517290",
+    "period_ym": "2025Q2",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 21,
+    "share_pct": 5.59
+  },
+  {
+    "appid": "1517290",
+    "period_ym": "2025Q2",
+    "aspect_name": "性能优化",
+    "mention_count": 66,
+    "share_pct": 17.55
+  },
+  {
+    "appid": "1517290",
+    "period_ym": "2025Q2",
+    "aspect_name": "数值与平衡",
+    "mention_count": 7,
+    "share_pct": 1.86
+  },
+  {
+    "appid": "1517290",
+    "period_ym": "2025Q2",
+    "aspect_name": "玩法与内容",
+    "mention_count": 16,
+    "share_pct": 4.26
+  },
+  {
+    "appid": "1517290",
+    "period_ym": "2025Q2",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 239,
+    "share_pct": 63.56
+  },
+  {
+    "appid": "1517290",
+    "period_ym": "2025Q2",
+    "aspect_name": "运营与定价",
+    "mention_count": 27,
+    "share_pct": 7.18
+  },
+  {
+    "appid": "1517290",
+    "period_ym": "2025Q3",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 51,
+    "share_pct": 5.68
+  },
+  {
+    "appid": "1517290",
+    "period_ym": "2025Q3",
+    "aspect_name": "性能优化",
+    "mention_count": 183,
+    "share_pct": 20.38
+  },
+  {
+    "appid": "1517290",
+    "period_ym": "2025Q3",
+    "aspect_name": "数值与平衡",
+    "mention_count": 27,
+    "share_pct": 3.01
+  },
+  {
+    "appid": "1517290",
+    "period_ym": "2025Q3",
+    "aspect_name": "玩法与内容",
+    "mention_count": 97,
+    "share_pct": 10.8
+  },
+  {
+    "appid": "1517290",
+    "period_ym": "2025Q3",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 453,
+    "share_pct": 50.45
+  },
+  {
+    "appid": "1517290",
+    "period_ym": "2025Q3",
+    "aspect_name": "运营与定价",
+    "mention_count": 87,
+    "share_pct": 9.69
+  },
+  {
+    "appid": "1517290",
+    "period_ym": "2025Q4",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 22,
+    "share_pct": 7.67
+  },
+  {
+    "appid": "1517290",
+    "period_ym": "2025Q4",
+    "aspect_name": "性能优化",
+    "mention_count": 42,
+    "share_pct": 14.63
+  },
+  {
+    "appid": "1517290",
+    "period_ym": "2025Q4",
+    "aspect_name": "数值与平衡",
+    "mention_count": 82,
+    "share_pct": 28.57
+  },
+  {
+    "appid": "1517290",
+    "period_ym": "2025Q4",
+    "aspect_name": "玩法与内容",
+    "mention_count": 33,
+    "share_pct": 11.5
+  },
+  {
+    "appid": "1517290",
+    "period_ym": "2025Q4",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 85,
+    "share_pct": 29.62
+  },
+  {
+    "appid": "1517290",
+    "period_ym": "2025Q4",
+    "aspect_name": "运营与定价",
+    "mention_count": 23,
+    "share_pct": 8.01
+  },
+  {
+    "appid": "1517290",
+    "period_ym": "2026Q1",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 2,
+    "share_pct": 1.52
+  },
+  {
+    "appid": "1517290",
+    "period_ym": "2026Q1",
+    "aspect_name": "性能优化",
+    "mention_count": 24,
+    "share_pct": 18.18
+  },
+  {
+    "appid": "1517290",
+    "period_ym": "2026Q1",
+    "aspect_name": "数值与平衡",
+    "mention_count": 30,
+    "share_pct": 22.73
+  },
+  {
+    "appid": "1517290",
+    "period_ym": "2026Q1",
+    "aspect_name": "玩法与内容",
+    "mention_count": 17,
+    "share_pct": 12.88
+  },
+  {
+    "appid": "1517290",
+    "period_ym": "2026Q1",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 51,
+    "share_pct": 38.64
+  },
+  {
+    "appid": "1517290",
+    "period_ym": "2026Q1",
+    "aspect_name": "运营与定价",
+    "mention_count": 8,
+    "share_pct": 6.06
+  },
+  {
+    "appid": "1517290",
+    "period_ym": "2026Q2",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 2,
+    "share_pct": 1.39
+  },
+  {
+    "appid": "1517290",
+    "period_ym": "2026Q2",
+    "aspect_name": "性能优化",
+    "mention_count": 21,
+    "share_pct": 14.58
+  },
+  {
+    "appid": "1517290",
+    "period_ym": "2026Q2",
+    "aspect_name": "数值与平衡",
+    "mention_count": 34,
+    "share_pct": 23.61
+  },
+  {
+    "appid": "1517290",
+    "period_ym": "2026Q2",
+    "aspect_name": "玩法与内容",
+    "mention_count": 13,
+    "share_pct": 9.03
+  },
+  {
+    "appid": "1517290",
+    "period_ym": "2026Q2",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 62,
+    "share_pct": 43.06
+  },
+  {
+    "appid": "1517290",
+    "period_ym": "2026Q2",
+    "aspect_name": "运营与定价",
+    "mention_count": 12,
+    "share_pct": 8.33
+  },
+  {
+    "appid": "1517290",
+    "period_ym": "2026Q3",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 1,
+    "share_pct": 0.75
+  },
+  {
+    "appid": "1517290",
+    "period_ym": "2026Q3",
+    "aspect_name": "性能优化",
+    "mention_count": 26,
+    "share_pct": 19.55
+  },
+  {
+    "appid": "1517290",
+    "period_ym": "2026Q3",
+    "aspect_name": "数值与平衡",
+    "mention_count": 39,
+    "share_pct": 29.32
+  },
+  {
+    "appid": "1517290",
+    "period_ym": "2026Q3",
+    "aspect_name": "玩法与内容",
+    "mention_count": 10,
+    "share_pct": 7.52
+  },
+  {
+    "appid": "1517290",
+    "period_ym": "2026Q3",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 45,
+    "share_pct": 33.83
+  },
+  {
+    "appid": "1517290",
+    "period_ym": "2026Q3",
+    "aspect_name": "运营与定价",
+    "mention_count": 12,
+    "share_pct": 9.02
+  },
+  {
+    "appid": "1517290",
+    "period_ym": "2026Q4",
+    "aspect_name": "性能优化",
+    "mention_count": 11,
+    "share_pct": 17.46
+  },
+  {
+    "appid": "1517290",
+    "period_ym": "2026Q4",
+    "aspect_name": "数值与平衡",
+    "mention_count": 17,
+    "share_pct": 26.98
+  },
+  {
+    "appid": "1517290",
+    "period_ym": "2026Q4",
+    "aspect_name": "玩法与内容",
+    "mention_count": 8,
+    "share_pct": 12.7
+  },
+  {
+    "appid": "1517290",
+    "period_ym": "2026Q4",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 21,
+    "share_pct": 33.33
+  },
+  {
+    "appid": "1517290",
+    "period_ym": "2026Q4",
+    "aspect_name": "运营与定价",
+    "mention_count": 6,
+    "share_pct": 9.52
+  },
+  {
+    "appid": "1716740",
+    "period_ym": "2023Q3",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 129,
+    "share_pct": 10.9
+  },
+  {
+    "appid": "1716740",
+    "period_ym": "2023Q3",
+    "aspect_name": "性能优化",
+    "mention_count": 337,
+    "share_pct": 28.46
+  },
+  {
+    "appid": "1716740",
+    "period_ym": "2023Q3",
+    "aspect_name": "数值与平衡",
+    "mention_count": 60,
+    "share_pct": 5.07
+  },
+  {
+    "appid": "1716740",
+    "period_ym": "2023Q3",
+    "aspect_name": "玩法与内容",
+    "mention_count": 496,
+    "share_pct": 41.89
+  },
+  {
+    "appid": "1716740",
+    "period_ym": "2023Q3",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 64,
+    "share_pct": 5.41
+  },
+  {
+    "appid": "1716740",
+    "period_ym": "2023Q3",
+    "aspect_name": "运营与定价",
+    "mention_count": 98,
+    "share_pct": 8.28
+  },
+  {
+    "appid": "1716740",
+    "period_ym": "2023Q4",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 95,
+    "share_pct": 20.17
+  },
+  {
+    "appid": "1716740",
+    "period_ym": "2023Q4",
+    "aspect_name": "性能优化",
+    "mention_count": 68,
+    "share_pct": 14.44
+  },
+  {
+    "appid": "1716740",
+    "period_ym": "2023Q4",
+    "aspect_name": "数值与平衡",
+    "mention_count": 24,
+    "share_pct": 5.1
+  },
+  {
+    "appid": "1716740",
+    "period_ym": "2023Q4",
+    "aspect_name": "玩法与内容",
+    "mention_count": 203,
+    "share_pct": 43.1
+  },
+  {
+    "appid": "1716740",
+    "period_ym": "2023Q4",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 26,
+    "share_pct": 5.52
+  },
+  {
+    "appid": "1716740",
+    "period_ym": "2023Q4",
+    "aspect_name": "运营与定价",
+    "mention_count": 55,
+    "share_pct": 11.68
+  },
+  {
+    "appid": "1716740",
+    "period_ym": "2024Q1",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 46,
+    "share_pct": 23.71
+  },
+  {
+    "appid": "1716740",
+    "period_ym": "2024Q1",
+    "aspect_name": "性能优化",
+    "mention_count": 29,
+    "share_pct": 14.95
+  },
+  {
+    "appid": "1716740",
+    "period_ym": "2024Q1",
+    "aspect_name": "数值与平衡",
+    "mention_count": 7,
+    "share_pct": 3.61
+  },
+  {
+    "appid": "1716740",
+    "period_ym": "2024Q1",
+    "aspect_name": "玩法与内容",
+    "mention_count": 79,
+    "share_pct": 40.72
+  },
+  {
+    "appid": "1716740",
+    "period_ym": "2024Q1",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 15,
+    "share_pct": 7.73
+  },
+  {
+    "appid": "1716740",
+    "period_ym": "2024Q1",
+    "aspect_name": "运营与定价",
+    "mention_count": 18,
+    "share_pct": 9.28
+  },
+  {
+    "appid": "1716740",
+    "period_ym": "2024Q2",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 16,
+    "share_pct": 13.91
+  },
+  {
+    "appid": "1716740",
+    "period_ym": "2024Q2",
+    "aspect_name": "性能优化",
+    "mention_count": 18,
+    "share_pct": 15.65
+  },
+  {
+    "appid": "1716740",
+    "period_ym": "2024Q2",
+    "aspect_name": "数值与平衡",
+    "mention_count": 3,
+    "share_pct": 2.61
+  },
+  {
+    "appid": "1716740",
+    "period_ym": "2024Q2",
+    "aspect_name": "玩法与内容",
+    "mention_count": 56,
+    "share_pct": 48.7
+  },
+  {
+    "appid": "1716740",
+    "period_ym": "2024Q2",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 4,
+    "share_pct": 3.48
+  },
+  {
+    "appid": "1716740",
+    "period_ym": "2024Q2",
+    "aspect_name": "运营与定价",
+    "mention_count": 18,
+    "share_pct": 15.65
+  },
+  {
+    "appid": "1716740",
+    "period_ym": "2024Q3",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 18,
+    "share_pct": 21.18
+  },
+  {
+    "appid": "1716740",
+    "period_ym": "2024Q3",
+    "aspect_name": "性能优化",
+    "mention_count": 19,
+    "share_pct": 22.35
+  },
+  {
+    "appid": "1716740",
+    "period_ym": "2024Q3",
+    "aspect_name": "数值与平衡",
+    "mention_count": 3,
+    "share_pct": 3.53
+  },
+  {
+    "appid": "1716740",
+    "period_ym": "2024Q3",
+    "aspect_name": "玩法与内容",
+    "mention_count": 32,
+    "share_pct": 37.65
+  },
+  {
+    "appid": "1716740",
+    "period_ym": "2024Q3",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 4,
+    "share_pct": 4.71
+  },
+  {
+    "appid": "1716740",
+    "period_ym": "2024Q3",
+    "aspect_name": "运营与定价",
+    "mention_count": 9,
+    "share_pct": 10.59
+  },
+  {
+    "appid": "1716740",
+    "period_ym": "2024Q4",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 19,
+    "share_pct": 27.94
+  },
+  {
+    "appid": "1716740",
+    "period_ym": "2024Q4",
+    "aspect_name": "性能优化",
+    "mention_count": 10,
+    "share_pct": 14.71
+  },
+  {
+    "appid": "1716740",
+    "period_ym": "2024Q4",
+    "aspect_name": "玩法与内容",
+    "mention_count": 31,
+    "share_pct": 45.59
+  },
+  {
+    "appid": "1716740",
+    "period_ym": "2024Q4",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 3,
+    "share_pct": 4.41
+  },
+  {
+    "appid": "1716740",
+    "period_ym": "2024Q4",
+    "aspect_name": "运营与定价",
+    "mention_count": 5,
+    "share_pct": 7.35
+  },
+  {
+    "appid": "1716740",
+    "period_ym": "2025Q2",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 7,
+    "share_pct": 22.58
+  },
+  {
+    "appid": "1716740",
+    "period_ym": "2025Q2",
+    "aspect_name": "性能优化",
+    "mention_count": 7,
+    "share_pct": 22.58
+  },
+  {
+    "appid": "1716740",
+    "period_ym": "2025Q2",
+    "aspect_name": "数值与平衡",
+    "mention_count": 2,
+    "share_pct": 6.45
+  },
+  {
+    "appid": "1716740",
+    "period_ym": "2025Q2",
+    "aspect_name": "玩法与内容",
+    "mention_count": 12,
+    "share_pct": 38.71
+  },
+  {
+    "appid": "1716740",
+    "period_ym": "2025Q2",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 1,
+    "share_pct": 3.23
+  },
+  {
+    "appid": "1716740",
+    "period_ym": "2025Q2",
+    "aspect_name": "运营与定价",
+    "mention_count": 2,
+    "share_pct": 6.45
+  },
+  {
+    "appid": "1716740",
+    "period_ym": "2025Q3",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 11,
+    "share_pct": 22.0
+  },
+  {
+    "appid": "1716740",
+    "period_ym": "2025Q3",
+    "aspect_name": "性能优化",
+    "mention_count": 13,
+    "share_pct": 26.0
+  },
+  {
+    "appid": "1716740",
+    "period_ym": "2025Q3",
+    "aspect_name": "数值与平衡",
+    "mention_count": 1,
+    "share_pct": 2.0
+  },
+  {
+    "appid": "1716740",
+    "period_ym": "2025Q3",
+    "aspect_name": "玩法与内容",
+    "mention_count": 21,
+    "share_pct": 42.0
+  },
+  {
+    "appid": "1716740",
+    "period_ym": "2025Q3",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 2,
+    "share_pct": 4.0
+  },
+  {
+    "appid": "1716740",
+    "period_ym": "2025Q3",
+    "aspect_name": "运营与定价",
+    "mention_count": 2,
+    "share_pct": 4.0
+  },
+  {
+    "appid": "1716740",
+    "period_ym": "2026Q2",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 24,
+    "share_pct": 6.19
+  },
+  {
+    "appid": "1716740",
+    "period_ym": "2026Q2",
+    "aspect_name": "性能优化",
+    "mention_count": 74,
+    "share_pct": 19.07
+  },
+  {
+    "appid": "1716740",
+    "period_ym": "2026Q2",
+    "aspect_name": "数值与平衡",
+    "mention_count": 133,
+    "share_pct": 34.28
+  },
+  {
+    "appid": "1716740",
+    "period_ym": "2026Q2",
+    "aspect_name": "玩法与内容",
+    "mention_count": 125,
+    "share_pct": 32.22
+  },
+  {
+    "appid": "1716740",
+    "period_ym": "2026Q2",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 9,
+    "share_pct": 2.32
+  },
+  {
+    "appid": "1716740",
+    "period_ym": "2026Q2",
+    "aspect_name": "运营与定价",
+    "mention_count": 23,
+    "share_pct": 5.93
+  },
+  {
+    "appid": "1716740",
+    "period_ym": "2026Q3",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 20,
+    "share_pct": 8.44
+  },
+  {
+    "appid": "1716740",
+    "period_ym": "2026Q3",
+    "aspect_name": "性能优化",
+    "mention_count": 35,
+    "share_pct": 14.77
+  },
+  {
+    "appid": "1716740",
+    "period_ym": "2026Q3",
+    "aspect_name": "数值与平衡",
+    "mention_count": 81,
+    "share_pct": 34.18
+  },
+  {
+    "appid": "1716740",
+    "period_ym": "2026Q3",
+    "aspect_name": "玩法与内容",
+    "mention_count": 91,
+    "share_pct": 38.4
+  },
+  {
+    "appid": "1716740",
+    "period_ym": "2026Q3",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 4,
+    "share_pct": 1.69
+  },
+  {
+    "appid": "1716740",
+    "period_ym": "2026Q3",
+    "aspect_name": "运营与定价",
+    "mention_count": 6,
+    "share_pct": 2.53
+  },
+  {
+    "appid": "1716740",
+    "period_ym": "2026Q4",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 8,
+    "share_pct": 7.77
+  },
+  {
+    "appid": "1716740",
+    "period_ym": "2026Q4",
+    "aspect_name": "性能优化",
+    "mention_count": 18,
+    "share_pct": 17.48
+  },
+  {
+    "appid": "1716740",
+    "period_ym": "2026Q4",
+    "aspect_name": "数值与平衡",
+    "mention_count": 32,
+    "share_pct": 31.07
+  },
+  {
+    "appid": "1716740",
+    "period_ym": "2026Q4",
+    "aspect_name": "玩法与内容",
+    "mention_count": 41,
+    "share_pct": 39.81
+  },
+  {
+    "appid": "1716740",
+    "period_ym": "2026Q4",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 1,
+    "share_pct": 0.97
+  },
+  {
+    "appid": "1716740",
+    "period_ym": "2026Q4",
+    "aspect_name": "运营与定价",
+    "mention_count": 3,
+    "share_pct": 2.91
+  },
+  {
+    "appid": "2054970",
+    "period_ym": "2024Q1",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 55,
+    "share_pct": 9.26
+  },
+  {
+    "appid": "2054970",
+    "period_ym": "2024Q1",
+    "aspect_name": "性能优化",
+    "mention_count": 134,
+    "share_pct": 22.56
+  },
+  {
+    "appid": "2054970",
+    "period_ym": "2024Q1",
+    "aspect_name": "数值与平衡",
+    "mention_count": 62,
+    "share_pct": 10.44
+  },
+  {
+    "appid": "2054970",
+    "period_ym": "2024Q1",
+    "aspect_name": "玩法与内容",
+    "mention_count": 243,
+    "share_pct": 40.91
+  },
+  {
+    "appid": "2054970",
+    "period_ym": "2024Q1",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 33,
+    "share_pct": 5.56
+  },
+  {
+    "appid": "2054970",
+    "period_ym": "2024Q1",
+    "aspect_name": "运营与定价",
+    "mention_count": 67,
+    "share_pct": 11.28
+  },
+  {
+    "appid": "2054970",
+    "period_ym": "2024Q2",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 104,
+    "share_pct": 14.94
+  },
+  {
+    "appid": "2054970",
+    "period_ym": "2024Q2",
+    "aspect_name": "性能优化",
+    "mention_count": 185,
+    "share_pct": 26.58
+  },
+  {
+    "appid": "2054970",
+    "period_ym": "2024Q2",
+    "aspect_name": "数值与平衡",
+    "mention_count": 64,
+    "share_pct": 9.2
+  },
+  {
+    "appid": "2054970",
+    "period_ym": "2024Q2",
+    "aspect_name": "玩法与内容",
+    "mention_count": 229,
+    "share_pct": 32.9
+  },
+  {
+    "appid": "2054970",
+    "period_ym": "2024Q2",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 39,
+    "share_pct": 5.6
+  },
+  {
+    "appid": "2054970",
+    "period_ym": "2024Q2",
+    "aspect_name": "运营与定价",
+    "mention_count": 75,
+    "share_pct": 10.78
+  },
+  {
+    "appid": "2054970",
+    "period_ym": "2024Q3",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 19,
+    "share_pct": 16.24
+  },
+  {
+    "appid": "2054970",
+    "period_ym": "2024Q3",
+    "aspect_name": "性能优化",
+    "mention_count": 33,
+    "share_pct": 28.21
+  },
+  {
+    "appid": "2054970",
+    "period_ym": "2024Q3",
+    "aspect_name": "数值与平衡",
+    "mention_count": 6,
+    "share_pct": 5.13
+  },
+  {
+    "appid": "2054970",
+    "period_ym": "2024Q3",
+    "aspect_name": "玩法与内容",
+    "mention_count": 37,
+    "share_pct": 31.62
+  },
+  {
+    "appid": "2054970",
+    "period_ym": "2024Q3",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 10,
+    "share_pct": 8.55
+  },
+  {
+    "appid": "2054970",
+    "period_ym": "2024Q3",
+    "aspect_name": "运营与定价",
+    "mention_count": 12,
+    "share_pct": 10.26
+  },
+  {
+    "appid": "2054970",
+    "period_ym": "2024Q4",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 24,
+    "share_pct": 25.81
+  },
+  {
+    "appid": "2054970",
+    "period_ym": "2024Q4",
+    "aspect_name": "性能优化",
+    "mention_count": 16,
+    "share_pct": 17.2
+  },
+  {
+    "appid": "2054970",
+    "period_ym": "2024Q4",
+    "aspect_name": "数值与平衡",
+    "mention_count": 5,
+    "share_pct": 5.38
+  },
+  {
+    "appid": "2054970",
+    "period_ym": "2024Q4",
+    "aspect_name": "玩法与内容",
+    "mention_count": 31,
+    "share_pct": 33.33
+  },
+  {
+    "appid": "2054970",
+    "period_ym": "2024Q4",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 4,
+    "share_pct": 4.3
+  },
+  {
+    "appid": "2054970",
+    "period_ym": "2024Q4",
+    "aspect_name": "运营与定价",
+    "mention_count": 13,
+    "share_pct": 13.98
+  },
+  {
+    "appid": "2054970",
+    "period_ym": "2025Q1",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 6,
+    "share_pct": 10.53
+  },
+  {
+    "appid": "2054970",
+    "period_ym": "2025Q1",
+    "aspect_name": "性能优化",
+    "mention_count": 10,
+    "share_pct": 17.54
+  },
+  {
+    "appid": "2054970",
+    "period_ym": "2025Q1",
+    "aspect_name": "数值与平衡",
+    "mention_count": 10,
+    "share_pct": 17.54
+  },
+  {
+    "appid": "2054970",
+    "period_ym": "2025Q1",
+    "aspect_name": "玩法与内容",
+    "mention_count": 23,
+    "share_pct": 40.35
+  },
+  {
+    "appid": "2054970",
+    "period_ym": "2025Q1",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 2,
+    "share_pct": 3.51
+  },
+  {
+    "appid": "2054970",
+    "period_ym": "2025Q1",
+    "aspect_name": "运营与定价",
+    "mention_count": 6,
+    "share_pct": 10.53
+  },
+  {
+    "appid": "2054970",
+    "period_ym": "2025Q2",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 16,
+    "share_pct": 24.24
+  },
+  {
+    "appid": "2054970",
+    "period_ym": "2025Q2",
+    "aspect_name": "性能优化",
+    "mention_count": 10,
+    "share_pct": 15.15
+  },
+  {
+    "appid": "2054970",
+    "period_ym": "2025Q2",
+    "aspect_name": "数值与平衡",
+    "mention_count": 6,
+    "share_pct": 9.09
+  },
+  {
+    "appid": "2054970",
+    "period_ym": "2025Q2",
+    "aspect_name": "玩法与内容",
+    "mention_count": 18,
+    "share_pct": 27.27
+  },
+  {
+    "appid": "2054970",
+    "period_ym": "2025Q2",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 8,
+    "share_pct": 12.12
+  },
+  {
+    "appid": "2054970",
+    "period_ym": "2025Q2",
+    "aspect_name": "运营与定价",
+    "mention_count": 8,
+    "share_pct": 12.12
+  },
+  {
+    "appid": "2054970",
+    "period_ym": "2025Q3",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 17,
+    "share_pct": 29.31
+  },
+  {
+    "appid": "2054970",
+    "period_ym": "2025Q3",
+    "aspect_name": "性能优化",
+    "mention_count": 13,
+    "share_pct": 22.41
+  },
+  {
+    "appid": "2054970",
+    "period_ym": "2025Q3",
+    "aspect_name": "数值与平衡",
+    "mention_count": 4,
+    "share_pct": 6.9
+  },
+  {
+    "appid": "2054970",
+    "period_ym": "2025Q3",
+    "aspect_name": "玩法与内容",
+    "mention_count": 15,
+    "share_pct": 25.86
+  },
+  {
+    "appid": "2054970",
+    "period_ym": "2025Q3",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 3,
+    "share_pct": 5.17
+  },
+  {
+    "appid": "2054970",
+    "period_ym": "2025Q3",
+    "aspect_name": "运营与定价",
+    "mention_count": 6,
+    "share_pct": 10.34
+  },
+  {
+    "appid": "2054970",
+    "period_ym": "2025Q4",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 6,
+    "share_pct": 15.38
+  },
+  {
+    "appid": "2054970",
+    "period_ym": "2025Q4",
+    "aspect_name": "性能优化",
+    "mention_count": 7,
+    "share_pct": 17.95
+  },
+  {
+    "appid": "2054970",
+    "period_ym": "2025Q4",
+    "aspect_name": "数值与平衡",
+    "mention_count": 2,
+    "share_pct": 5.13
+  },
+  {
+    "appid": "2054970",
+    "period_ym": "2025Q4",
+    "aspect_name": "玩法与内容",
+    "mention_count": 13,
+    "share_pct": 33.33
+  },
+  {
+    "appid": "2054970",
+    "period_ym": "2025Q4",
+    "aspect_name": "运营与定价",
+    "mention_count": 11,
+    "share_pct": 28.21
+  },
+  {
+    "appid": "2054970",
+    "period_ym": "2026Q1",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 10,
+    "share_pct": 25.64
+  },
+  {
+    "appid": "2054970",
+    "period_ym": "2026Q1",
+    "aspect_name": "性能优化",
+    "mention_count": 10,
+    "share_pct": 25.64
+  },
+  {
+    "appid": "2054970",
+    "period_ym": "2026Q1",
+    "aspect_name": "数值与平衡",
+    "mention_count": 3,
+    "share_pct": 7.69
+  },
+  {
+    "appid": "2054970",
+    "period_ym": "2026Q1",
+    "aspect_name": "玩法与内容",
+    "mention_count": 12,
+    "share_pct": 30.77
+  },
+  {
+    "appid": "2054970",
+    "period_ym": "2026Q1",
+    "aspect_name": "运营与定价",
+    "mention_count": 4,
+    "share_pct": 10.26
+  },
+  {
+    "appid": "2054970",
+    "period_ym": "2026Q2",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 4,
+    "share_pct": 3.51
+  },
+  {
+    "appid": "2054970",
+    "period_ym": "2026Q2",
+    "aspect_name": "性能优化",
+    "mention_count": 12,
+    "share_pct": 10.53
+  },
+  {
+    "appid": "2054970",
+    "period_ym": "2026Q2",
+    "aspect_name": "数值与平衡",
+    "mention_count": 13,
+    "share_pct": 11.4
+  },
+  {
+    "appid": "2054970",
+    "period_ym": "2026Q2",
+    "aspect_name": "玩法与内容",
+    "mention_count": 13,
+    "share_pct": 11.4
+  },
+  {
+    "appid": "2054970",
+    "period_ym": "2026Q2",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 4,
+    "share_pct": 3.51
+  },
+  {
+    "appid": "2054970",
+    "period_ym": "2026Q2",
+    "aspect_name": "运营与定价",
+    "mention_count": 68,
+    "share_pct": 59.65
+  },
+  {
+    "appid": "2054970",
+    "period_ym": "2026Q3",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 15,
+    "share_pct": 10.42
+  },
+  {
+    "appid": "2054970",
+    "period_ym": "2026Q3",
+    "aspect_name": "性能优化",
+    "mention_count": 27,
+    "share_pct": 18.75
+  },
+  {
+    "appid": "2054970",
+    "period_ym": "2026Q3",
+    "aspect_name": "数值与平衡",
+    "mention_count": 20,
+    "share_pct": 13.89
+  },
+  {
+    "appid": "2054970",
+    "period_ym": "2026Q3",
+    "aspect_name": "玩法与内容",
+    "mention_count": 39,
+    "share_pct": 27.08
+  },
+  {
+    "appid": "2054970",
+    "period_ym": "2026Q3",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 2,
+    "share_pct": 1.39
+  },
+  {
+    "appid": "2054970",
+    "period_ym": "2026Q3",
+    "aspect_name": "运营与定价",
+    "mention_count": 41,
+    "share_pct": 28.47
+  },
+  {
+    "appid": "2054970",
+    "period_ym": "2026Q4",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 19,
+    "share_pct": 7.34
+  },
+  {
+    "appid": "2054970",
+    "period_ym": "2026Q4",
+    "aspect_name": "性能优化",
+    "mention_count": 60,
+    "share_pct": 23.17
+  },
+  {
+    "appid": "2054970",
+    "period_ym": "2026Q4",
+    "aspect_name": "数值与平衡",
+    "mention_count": 52,
+    "share_pct": 20.08
+  },
+  {
+    "appid": "2054970",
+    "period_ym": "2026Q4",
+    "aspect_name": "玩法与内容",
+    "mention_count": 51,
+    "share_pct": 19.69
+  },
+  {
+    "appid": "2054970",
+    "period_ym": "2026Q4",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 11,
+    "share_pct": 4.25
+  },
+  {
+    "appid": "2054970",
+    "period_ym": "2026Q4",
+    "aspect_name": "运营与定价",
+    "mention_count": 66,
+    "share_pct": 25.48
+  },
+  {
+    "appid": "2246340",
+    "period_ym": "2025Q1",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 5,
+    "share_pct": 12.82
+  },
+  {
+    "appid": "2246340",
+    "period_ym": "2025Q1",
+    "aspect_name": "性能优化",
+    "mention_count": 21,
+    "share_pct": 53.85
+  },
+  {
+    "appid": "2246340",
+    "period_ym": "2025Q1",
+    "aspect_name": "数值与平衡",
+    "mention_count": 3,
+    "share_pct": 7.69
+  },
+  {
+    "appid": "2246340",
+    "period_ym": "2025Q1",
+    "aspect_name": "玩法与内容",
+    "mention_count": 7,
+    "share_pct": 17.95
+  },
+  {
+    "appid": "2246340",
+    "period_ym": "2025Q1",
+    "aspect_name": "运营与定价",
+    "mention_count": 3,
+    "share_pct": 7.69
+  },
+  {
+    "appid": "2246340",
+    "period_ym": "2025Q3",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 138,
+    "share_pct": 5.23
+  },
+  {
+    "appid": "2246340",
+    "period_ym": "2025Q3",
+    "aspect_name": "性能优化",
+    "mention_count": 999,
+    "share_pct": 37.83
+  },
+  {
+    "appid": "2246340",
+    "period_ym": "2025Q3",
+    "aspect_name": "数值与平衡",
+    "mention_count": 191,
+    "share_pct": 7.23
+  },
+  {
+    "appid": "2246340",
+    "period_ym": "2025Q3",
+    "aspect_name": "玩法与内容",
+    "mention_count": 438,
+    "share_pct": 16.58
+  },
+  {
+    "appid": "2246340",
+    "period_ym": "2025Q3",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 374,
+    "share_pct": 14.16
+  },
+  {
+    "appid": "2246340",
+    "period_ym": "2025Q3",
+    "aspect_name": "运营与定价",
+    "mention_count": 501,
+    "share_pct": 18.97
+  },
+  {
+    "appid": "2246340",
+    "period_ym": "2025Q4",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 342,
+    "share_pct": 15.91
+  },
+  {
+    "appid": "2246340",
+    "period_ym": "2025Q4",
+    "aspect_name": "性能优化",
+    "mention_count": 764,
+    "share_pct": 35.55
+  },
+  {
+    "appid": "2246340",
+    "period_ym": "2025Q4",
+    "aspect_name": "数值与平衡",
+    "mention_count": 242,
+    "share_pct": 11.26
+  },
+  {
+    "appid": "2246340",
+    "period_ym": "2025Q4",
+    "aspect_name": "玩法与内容",
+    "mention_count": 281,
+    "share_pct": 13.08
+  },
+  {
+    "appid": "2246340",
+    "period_ym": "2025Q4",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 241,
+    "share_pct": 11.21
+  },
+  {
+    "appid": "2246340",
+    "period_ym": "2025Q4",
+    "aspect_name": "运营与定价",
+    "mention_count": 279,
+    "share_pct": 12.98
+  },
+  {
+    "appid": "2246340",
+    "period_ym": "2026Q1",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 205,
+    "share_pct": 19.98
+  },
+  {
+    "appid": "2246340",
+    "period_ym": "2026Q1",
+    "aspect_name": "性能优化",
+    "mention_count": 330,
+    "share_pct": 32.16
+  },
+  {
+    "appid": "2246340",
+    "period_ym": "2026Q1",
+    "aspect_name": "数值与平衡",
+    "mention_count": 149,
+    "share_pct": 14.52
+  },
+  {
+    "appid": "2246340",
+    "period_ym": "2026Q1",
+    "aspect_name": "玩法与内容",
+    "mention_count": 154,
+    "share_pct": 15.01
+  },
+  {
+    "appid": "2246340",
+    "period_ym": "2026Q1",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 82,
+    "share_pct": 7.99
+  },
+  {
+    "appid": "2246340",
+    "period_ym": "2026Q1",
+    "aspect_name": "运营与定价",
+    "mention_count": 106,
+    "share_pct": 10.33
+  },
+  {
+    "appid": "2246340",
+    "period_ym": "2026Q2",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 128,
+    "share_pct": 15.35
+  },
+  {
+    "appid": "2246340",
+    "period_ym": "2026Q2",
+    "aspect_name": "性能优化",
+    "mention_count": 240,
+    "share_pct": 28.78
+  },
+  {
+    "appid": "2246340",
+    "period_ym": "2026Q2",
+    "aspect_name": "数值与平衡",
+    "mention_count": 128,
+    "share_pct": 15.35
+  },
+  {
+    "appid": "2246340",
+    "period_ym": "2026Q2",
+    "aspect_name": "玩法与内容",
+    "mention_count": 119,
+    "share_pct": 14.27
+  },
+  {
+    "appid": "2246340",
+    "period_ym": "2026Q2",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 108,
+    "share_pct": 12.95
+  },
+  {
+    "appid": "2246340",
+    "period_ym": "2026Q2",
+    "aspect_name": "运营与定价",
+    "mention_count": 111,
+    "share_pct": 13.31
+  },
+  {
+    "appid": "2246340",
+    "period_ym": "2026Q3",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 139,
+    "share_pct": 10.33
+  },
+  {
+    "appid": "2246340",
+    "period_ym": "2026Q3",
+    "aspect_name": "性能优化",
+    "mention_count": 402,
+    "share_pct": 29.89
+  },
+  {
+    "appid": "2246340",
+    "period_ym": "2026Q3",
+    "aspect_name": "数值与平衡",
+    "mention_count": 265,
+    "share_pct": 19.7
+  },
+  {
+    "appid": "2246340",
+    "period_ym": "2026Q3",
+    "aspect_name": "玩法与内容",
+    "mention_count": 141,
+    "share_pct": 10.48
+  },
+  {
+    "appid": "2246340",
+    "period_ym": "2026Q3",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 162,
+    "share_pct": 12.04
+  },
+  {
+    "appid": "2246340",
+    "period_ym": "2026Q3",
+    "aspect_name": "运营与定价",
+    "mention_count": 236,
+    "share_pct": 17.55
+  },
+  {
+    "appid": "2246340",
+    "period_ym": "2026Q4",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 60,
+    "share_pct": 13.07
+  },
+  {
+    "appid": "2246340",
+    "period_ym": "2026Q4",
+    "aspect_name": "性能优化",
+    "mention_count": 125,
+    "share_pct": 27.23
+  },
+  {
+    "appid": "2246340",
+    "period_ym": "2026Q4",
+    "aspect_name": "数值与平衡",
+    "mention_count": 95,
+    "share_pct": 20.7
+  },
+  {
+    "appid": "2246340",
+    "period_ym": "2026Q4",
+    "aspect_name": "玩法与内容",
+    "mention_count": 66,
+    "share_pct": 14.38
+  },
+  {
+    "appid": "2246340",
+    "period_ym": "2026Q4",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 62,
+    "share_pct": 13.51
+  },
+  {
+    "appid": "2246340",
+    "period_ym": "2026Q4",
+    "aspect_name": "运营与定价",
+    "mention_count": 51,
+    "share_pct": 11.11
+  },
+  {
+    "appid": "553850",
+    "period_ym": "2024Q1",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 36,
+    "share_pct": 30.51
+  },
+  {
+    "appid": "553850",
+    "period_ym": "2024Q1",
+    "aspect_name": "性能优化",
+    "mention_count": 20,
+    "share_pct": 16.95
+  },
+  {
+    "appid": "553850",
+    "period_ym": "2024Q1",
+    "aspect_name": "数值与平衡",
+    "mention_count": 53,
+    "share_pct": 44.92
+  },
+  {
+    "appid": "553850",
+    "period_ym": "2024Q1",
+    "aspect_name": "玩法与内容",
+    "mention_count": 4,
+    "share_pct": 3.39
+  },
+  {
+    "appid": "553850",
+    "period_ym": "2024Q1",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 1,
+    "share_pct": 0.85
+  },
+  {
+    "appid": "553850",
+    "period_ym": "2024Q1",
+    "aspect_name": "运营与定价",
+    "mention_count": 4,
+    "share_pct": 3.39
+  },
+  {
+    "appid": "553850",
+    "period_ym": "2024Q2",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 33,
+    "share_pct": 25.19
+  },
+  {
+    "appid": "553850",
+    "period_ym": "2024Q2",
+    "aspect_name": "性能优化",
+    "mention_count": 12,
+    "share_pct": 9.16
+  },
+  {
+    "appid": "553850",
+    "period_ym": "2024Q2",
+    "aspect_name": "数值与平衡",
+    "mention_count": 42,
+    "share_pct": 32.06
+  },
+  {
+    "appid": "553850",
+    "period_ym": "2024Q2",
+    "aspect_name": "玩法与内容",
+    "mention_count": 5,
+    "share_pct": 3.82
+  },
+  {
+    "appid": "553850",
+    "period_ym": "2024Q2",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 3,
+    "share_pct": 2.29
+  },
+  {
+    "appid": "553850",
+    "period_ym": "2024Q2",
+    "aspect_name": "运营与定价",
+    "mention_count": 36,
+    "share_pct": 27.48
+  },
+  {
+    "appid": "553850",
+    "period_ym": "2025Q2",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 4,
+    "share_pct": 12.12
+  },
+  {
+    "appid": "553850",
+    "period_ym": "2025Q2",
+    "aspect_name": "性能优化",
+    "mention_count": 9,
+    "share_pct": 27.27
+  },
+  {
+    "appid": "553850",
+    "period_ym": "2025Q2",
+    "aspect_name": "数值与平衡",
+    "mention_count": 5,
+    "share_pct": 15.15
+  },
+  {
+    "appid": "553850",
+    "period_ym": "2025Q2",
+    "aspect_name": "玩法与内容",
+    "mention_count": 3,
+    "share_pct": 9.09
+  },
+  {
+    "appid": "553850",
+    "period_ym": "2025Q2",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 3,
+    "share_pct": 9.09
+  },
+  {
+    "appid": "553850",
+    "period_ym": "2025Q2",
+    "aspect_name": "运营与定价",
+    "mention_count": 9,
+    "share_pct": 27.27
+  },
+  {
+    "appid": "553850",
+    "period_ym": "2025Q3",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 24,
+    "share_pct": 2.98
+  },
+  {
+    "appid": "553850",
+    "period_ym": "2025Q3",
+    "aspect_name": "性能优化",
+    "mention_count": 435,
+    "share_pct": 54.04
+  },
+  {
+    "appid": "553850",
+    "period_ym": "2025Q3",
+    "aspect_name": "数值与平衡",
+    "mention_count": 87,
+    "share_pct": 10.81
+  },
+  {
+    "appid": "553850",
+    "period_ym": "2025Q3",
+    "aspect_name": "玩法与内容",
+    "mention_count": 85,
+    "share_pct": 10.56
+  },
+  {
+    "appid": "553850",
+    "period_ym": "2025Q3",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 127,
+    "share_pct": 15.78
+  },
+  {
+    "appid": "553850",
+    "period_ym": "2025Q3",
+    "aspect_name": "运营与定价",
+    "mention_count": 47,
+    "share_pct": 5.84
+  },
+  {
+    "appid": "553850",
+    "period_ym": "2025Q4",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 21,
+    "share_pct": 3.91
+  },
+  {
+    "appid": "553850",
+    "period_ym": "2025Q4",
+    "aspect_name": "性能优化",
+    "mention_count": 278,
+    "share_pct": 51.77
+  },
+  {
+    "appid": "553850",
+    "period_ym": "2025Q4",
+    "aspect_name": "数值与平衡",
+    "mention_count": 47,
+    "share_pct": 8.75
+  },
+  {
+    "appid": "553850",
+    "period_ym": "2025Q4",
+    "aspect_name": "玩法与内容",
+    "mention_count": 57,
+    "share_pct": 10.61
+  },
+  {
+    "appid": "553850",
+    "period_ym": "2025Q4",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 96,
+    "share_pct": 17.88
+  },
+  {
+    "appid": "553850",
+    "period_ym": "2025Q4",
+    "aspect_name": "运营与定价",
+    "mention_count": 38,
+    "share_pct": 7.08
+  },
+  {
+    "appid": "553850",
+    "period_ym": "2026Q1",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 28,
+    "share_pct": 5.18
+  },
+  {
+    "appid": "553850",
+    "period_ym": "2026Q1",
+    "aspect_name": "性能优化",
+    "mention_count": 194,
+    "share_pct": 35.86
+  },
+  {
+    "appid": "553850",
+    "period_ym": "2026Q1",
+    "aspect_name": "数值与平衡",
+    "mention_count": 85,
+    "share_pct": 15.71
+  },
+  {
+    "appid": "553850",
+    "period_ym": "2026Q1",
+    "aspect_name": "玩法与内容",
+    "mention_count": 63,
+    "share_pct": 11.65
+  },
+  {
+    "appid": "553850",
+    "period_ym": "2026Q1",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 114,
+    "share_pct": 21.07
+  },
+  {
+    "appid": "553850",
+    "period_ym": "2026Q1",
+    "aspect_name": "运营与定价",
+    "mention_count": 57,
+    "share_pct": 10.54
+  },
+  {
+    "appid": "553850",
+    "period_ym": "2026Q2",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 58,
+    "share_pct": 3.99
+  },
+  {
+    "appid": "553850",
+    "period_ym": "2026Q2",
+    "aspect_name": "性能优化",
+    "mention_count": 556,
+    "share_pct": 38.21
+  },
+  {
+    "appid": "553850",
+    "period_ym": "2026Q2",
+    "aspect_name": "数值与平衡",
+    "mention_count": 250,
+    "share_pct": 17.18
+  },
+  {
+    "appid": "553850",
+    "period_ym": "2026Q2",
+    "aspect_name": "玩法与内容",
+    "mention_count": 131,
+    "share_pct": 9.0
+  },
+  {
+    "appid": "553850",
+    "period_ym": "2026Q2",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 319,
+    "share_pct": 21.92
+  },
+  {
+    "appid": "553850",
+    "period_ym": "2026Q2",
+    "aspect_name": "运营与定价",
+    "mention_count": 141,
+    "share_pct": 9.69
+  },
+  {
+    "appid": "553850",
+    "period_ym": "2026Q3",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 24,
+    "share_pct": 4.82
+  },
+  {
+    "appid": "553850",
+    "period_ym": "2026Q3",
+    "aspect_name": "性能优化",
+    "mention_count": 205,
+    "share_pct": 41.16
+  },
+  {
+    "appid": "553850",
+    "period_ym": "2026Q3",
+    "aspect_name": "数值与平衡",
+    "mention_count": 46,
+    "share_pct": 9.24
+  },
+  {
+    "appid": "553850",
+    "period_ym": "2026Q3",
+    "aspect_name": "玩法与内容",
+    "mention_count": 66,
+    "share_pct": 13.25
+  },
+  {
+    "appid": "553850",
+    "period_ym": "2026Q3",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 119,
+    "share_pct": 23.9
+  },
+  {
+    "appid": "553850",
+    "period_ym": "2026Q3",
+    "aspect_name": "运营与定价",
+    "mention_count": 38,
+    "share_pct": 7.63
+  },
+  {
+    "appid": "553850",
+    "period_ym": "2026Q4",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 65,
+    "share_pct": 1.08
+  },
+  {
+    "appid": "553850",
+    "period_ym": "2026Q4",
+    "aspect_name": "性能优化",
+    "mention_count": 1472,
+    "share_pct": 24.46
+  },
+  {
+    "appid": "553850",
+    "period_ym": "2026Q4",
+    "aspect_name": "数值与平衡",
+    "mention_count": 2233,
+    "share_pct": 37.11
+  },
+  {
+    "appid": "553850",
+    "period_ym": "2026Q4",
+    "aspect_name": "玩法与内容",
+    "mention_count": 981,
+    "share_pct": 16.3
+  },
+  {
+    "appid": "553850",
+    "period_ym": "2026Q4",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 933,
+    "share_pct": 15.51
+  },
+  {
+    "appid": "553850",
+    "period_ym": "2026Q4",
+    "aspect_name": "运营与定价",
+    "mention_count": 333,
+    "share_pct": 5.53
+  },
+  {
+    "appid": "578080",
+    "period_ym": "2022Q1",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 12,
+    "share_pct": 48.0
+  },
+  {
+    "appid": "578080",
+    "period_ym": "2022Q1",
+    "aspect_name": "性能优化",
+    "mention_count": 5,
+    "share_pct": 20.0
+  },
+  {
+    "appid": "578080",
+    "period_ym": "2022Q1",
+    "aspect_name": "数值与平衡",
+    "mention_count": 2,
+    "share_pct": 8.0
+  },
+  {
+    "appid": "578080",
+    "period_ym": "2022Q1",
+    "aspect_name": "玩法与内容",
+    "mention_count": 1,
+    "share_pct": 4.0
+  },
+  {
+    "appid": "578080",
+    "period_ym": "2022Q1",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 5,
+    "share_pct": 20.0
+  },
+  {
+    "appid": "578080",
+    "period_ym": "2025Q4",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 6,
+    "share_pct": 1.26
+  },
+  {
+    "appid": "578080",
+    "period_ym": "2025Q4",
+    "aspect_name": "性能优化",
+    "mention_count": 66,
+    "share_pct": 13.89
+  },
+  {
+    "appid": "578080",
+    "period_ym": "2025Q4",
+    "aspect_name": "数值与平衡",
+    "mention_count": 36,
+    "share_pct": 7.58
+  },
+  {
+    "appid": "578080",
+    "period_ym": "2025Q4",
+    "aspect_name": "玩法与内容",
+    "mention_count": 16,
+    "share_pct": 3.37
+  },
+  {
+    "appid": "578080",
+    "period_ym": "2025Q4",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 279,
+    "share_pct": 58.74
+  },
+  {
+    "appid": "578080",
+    "period_ym": "2025Q4",
+    "aspect_name": "运营与定价",
+    "mention_count": 72,
+    "share_pct": 15.16
+  },
+  {
+    "appid": "578080",
+    "period_ym": "2026Q1",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 26,
+    "share_pct": 1.95
+  },
+  {
+    "appid": "578080",
+    "period_ym": "2026Q1",
+    "aspect_name": "性能优化",
+    "mention_count": 203,
+    "share_pct": 15.22
+  },
+  {
+    "appid": "578080",
+    "period_ym": "2026Q1",
+    "aspect_name": "数值与平衡",
+    "mention_count": 105,
+    "share_pct": 7.87
+  },
+  {
+    "appid": "578080",
+    "period_ym": "2026Q1",
+    "aspect_name": "玩法与内容",
+    "mention_count": 50,
+    "share_pct": 3.75
+  },
+  {
+    "appid": "578080",
+    "period_ym": "2026Q1",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 772,
+    "share_pct": 57.87
+  },
+  {
+    "appid": "578080",
+    "period_ym": "2026Q1",
+    "aspect_name": "运营与定价",
+    "mention_count": 178,
+    "share_pct": 13.34
+  },
+  {
+    "appid": "578080",
+    "period_ym": "2026Q2",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 24,
+    "share_pct": 2.04
+  },
+  {
+    "appid": "578080",
+    "period_ym": "2026Q2",
+    "aspect_name": "性能优化",
+    "mention_count": 190,
+    "share_pct": 16.18
+  },
+  {
+    "appid": "578080",
+    "period_ym": "2026Q2",
+    "aspect_name": "数值与平衡",
+    "mention_count": 118,
+    "share_pct": 10.05
+  },
+  {
+    "appid": "578080",
+    "period_ym": "2026Q2",
+    "aspect_name": "玩法与内容",
+    "mention_count": 47,
+    "share_pct": 4.0
+  },
+  {
+    "appid": "578080",
+    "period_ym": "2026Q2",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 619,
+    "share_pct": 52.73
+  },
+  {
+    "appid": "578080",
+    "period_ym": "2026Q2",
+    "aspect_name": "运营与定价",
+    "mention_count": 176,
+    "share_pct": 14.99
+  },
+  {
+    "appid": "578080",
+    "period_ym": "2026Q3",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 24,
+    "share_pct": 2.34
+  },
+  {
+    "appid": "578080",
+    "period_ym": "2026Q3",
+    "aspect_name": "性能优化",
+    "mention_count": 171,
+    "share_pct": 16.68
+  },
+  {
+    "appid": "578080",
+    "period_ym": "2026Q3",
+    "aspect_name": "数值与平衡",
+    "mention_count": 95,
+    "share_pct": 9.27
+  },
+  {
+    "appid": "578080",
+    "period_ym": "2026Q3",
+    "aspect_name": "玩法与内容",
+    "mention_count": 34,
+    "share_pct": 3.32
+  },
+  {
+    "appid": "578080",
+    "period_ym": "2026Q3",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 575,
+    "share_pct": 56.1
+  },
+  {
+    "appid": "578080",
+    "period_ym": "2026Q3",
+    "aspect_name": "运营与定价",
+    "mention_count": 126,
+    "share_pct": 12.29
+  },
+  {
+    "appid": "730",
+    "period_ym": "2023Q2",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 15,
+    "share_pct": 53.57
+  },
+  {
+    "appid": "730",
+    "period_ym": "2023Q2",
+    "aspect_name": "性能优化",
+    "mention_count": 1,
+    "share_pct": 3.57
+  },
+  {
+    "appid": "730",
+    "period_ym": "2023Q2",
+    "aspect_name": "数值与平衡",
+    "mention_count": 8,
+    "share_pct": 28.57
+  },
+  {
+    "appid": "730",
+    "period_ym": "2023Q2",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 3,
+    "share_pct": 10.71
+  },
+  {
+    "appid": "730",
+    "period_ym": "2023Q2",
+    "aspect_name": "运营与定价",
+    "mention_count": 1,
+    "share_pct": 3.57
+  },
+  {
+    "appid": "730",
+    "period_ym": "2023Q4",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 16,
+    "share_pct": 51.61
+  },
+  {
+    "appid": "730",
+    "period_ym": "2023Q4",
+    "aspect_name": "性能优化",
+    "mention_count": 4,
+    "share_pct": 12.9
+  },
+  {
+    "appid": "730",
+    "period_ym": "2023Q4",
+    "aspect_name": "数值与平衡",
+    "mention_count": 5,
+    "share_pct": 16.13
+  },
+  {
+    "appid": "730",
+    "period_ym": "2023Q4",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 5,
+    "share_pct": 16.13
+  },
+  {
+    "appid": "730",
+    "period_ym": "2023Q4",
+    "aspect_name": "运营与定价",
+    "mention_count": 1,
+    "share_pct": 3.23
+  },
+  {
+    "appid": "730",
+    "period_ym": "2025Q1",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 18,
+    "share_pct": 60.0
+  },
+  {
+    "appid": "730",
+    "period_ym": "2025Q1",
+    "aspect_name": "性能优化",
+    "mention_count": 1,
+    "share_pct": 3.33
+  },
+  {
+    "appid": "730",
+    "period_ym": "2025Q1",
+    "aspect_name": "数值与平衡",
+    "mention_count": 5,
+    "share_pct": 16.67
+  },
+  {
+    "appid": "730",
+    "period_ym": "2025Q1",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 4,
+    "share_pct": 13.33
+  },
+  {
+    "appid": "730",
+    "period_ym": "2025Q1",
+    "aspect_name": "运营与定价",
+    "mention_count": 2,
+    "share_pct": 6.67
+  },
+  {
+    "appid": "730",
+    "period_ym": "2025Q3",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 14,
+    "share_pct": 42.42
+  },
+  {
+    "appid": "730",
+    "period_ym": "2025Q3",
+    "aspect_name": "性能优化",
+    "mention_count": 1,
+    "share_pct": 3.03
+  },
+  {
+    "appid": "730",
+    "period_ym": "2025Q3",
+    "aspect_name": "数值与平衡",
+    "mention_count": 4,
+    "share_pct": 12.12
+  },
+  {
+    "appid": "730",
+    "period_ym": "2025Q3",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 11,
+    "share_pct": 33.33
+  },
+  {
+    "appid": "730",
+    "period_ym": "2025Q3",
+    "aspect_name": "运营与定价",
+    "mention_count": 3,
+    "share_pct": 9.09
+  },
+  {
+    "appid": "730",
+    "period_ym": "2025Q4",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 13,
+    "share_pct": 40.62
+  },
+  {
+    "appid": "730",
+    "period_ym": "2025Q4",
+    "aspect_name": "性能优化",
+    "mention_count": 3,
+    "share_pct": 9.38
+  },
+  {
+    "appid": "730",
+    "period_ym": "2025Q4",
+    "aspect_name": "数值与平衡",
+    "mention_count": 7,
+    "share_pct": 21.88
+  },
+  {
+    "appid": "730",
+    "period_ym": "2025Q4",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 8,
+    "share_pct": 25.0
+  },
+  {
+    "appid": "730",
+    "period_ym": "2025Q4",
+    "aspect_name": "运营与定价",
+    "mention_count": 1,
+    "share_pct": 3.12
+  },
+  {
+    "appid": "730",
+    "period_ym": "2026Q1",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 14,
+    "share_pct": 25.0
+  },
+  {
+    "appid": "730",
+    "period_ym": "2026Q1",
+    "aspect_name": "性能优化",
+    "mention_count": 6,
+    "share_pct": 10.71
+  },
+  {
+    "appid": "730",
+    "period_ym": "2026Q1",
+    "aspect_name": "数值与平衡",
+    "mention_count": 10,
+    "share_pct": 17.86
+  },
+  {
+    "appid": "730",
+    "period_ym": "2026Q1",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 21,
+    "share_pct": 37.5
+  },
+  {
+    "appid": "730",
+    "period_ym": "2026Q1",
+    "aspect_name": "运营与定价",
+    "mention_count": 5,
+    "share_pct": 8.93
+  },
+  {
+    "appid": "730",
+    "period_ym": "2026Q2",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 11,
+    "share_pct": 13.58
+  },
+  {
+    "appid": "730",
+    "period_ym": "2026Q2",
+    "aspect_name": "性能优化",
+    "mention_count": 5,
+    "share_pct": 6.17
+  },
+  {
+    "appid": "730",
+    "period_ym": "2026Q2",
+    "aspect_name": "数值与平衡",
+    "mention_count": 9,
+    "share_pct": 11.11
+  },
+  {
+    "appid": "730",
+    "period_ym": "2026Q2",
+    "aspect_name": "玩法与内容",
+    "mention_count": 1,
+    "share_pct": 1.23
+  },
+  {
+    "appid": "730",
+    "period_ym": "2026Q2",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 45,
+    "share_pct": 55.56
+  },
+  {
+    "appid": "730",
+    "period_ym": "2026Q2",
+    "aspect_name": "运营与定价",
+    "mention_count": 10,
+    "share_pct": 12.35
+  },
+  {
+    "appid": "730",
+    "period_ym": "2026Q3",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 49,
+    "share_pct": 5.51
+  },
+  {
+    "appid": "730",
+    "period_ym": "2026Q3",
+    "aspect_name": "性能优化",
+    "mention_count": 160,
+    "share_pct": 18.0
+  },
+  {
+    "appid": "730",
+    "period_ym": "2026Q3",
+    "aspect_name": "数值与平衡",
+    "mention_count": 32,
+    "share_pct": 3.6
+  },
+  {
+    "appid": "730",
+    "period_ym": "2026Q3",
+    "aspect_name": "玩法与内容",
+    "mention_count": 69,
+    "share_pct": 7.76
+  },
+  {
+    "appid": "730",
+    "period_ym": "2026Q3",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 464,
+    "share_pct": 52.19
+  },
+  {
+    "appid": "730",
+    "period_ym": "2026Q3",
+    "aspect_name": "运营与定价",
+    "mention_count": 115,
+    "share_pct": 12.94
+  },
+  {
+    "appid": "730",
+    "period_ym": "2026Q4",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 54,
+    "share_pct": 2.52
+  },
+  {
+    "appid": "730",
+    "period_ym": "2026Q4",
+    "aspect_name": "性能优化",
+    "mention_count": 316,
+    "share_pct": 14.77
+  },
+  {
+    "appid": "730",
+    "period_ym": "2026Q4",
+    "aspect_name": "数值与平衡",
+    "mention_count": 461,
+    "share_pct": 21.55
+  },
+  {
+    "appid": "730",
+    "period_ym": "2026Q4",
+    "aspect_name": "玩法与内容",
+    "mention_count": 88,
+    "share_pct": 4.11
+  },
+  {
+    "appid": "730",
+    "period_ym": "2026Q4",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 983,
+    "share_pct": 45.96
+  },
+  {
+    "appid": "730",
+    "period_ym": "2026Q4",
+    "aspect_name": "运营与定价",
+    "mention_count": 237,
+    "share_pct": 11.08
+  },
+  {
+    "appid": "949230",
+    "period_ym": "2023Q4",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 28,
+    "share_pct": 5.97
+  },
+  {
+    "appid": "949230",
+    "period_ym": "2023Q4",
+    "aspect_name": "性能优化",
+    "mention_count": 227,
+    "share_pct": 48.4
+  },
+  {
+    "appid": "949230",
+    "period_ym": "2023Q4",
+    "aspect_name": "数值与平衡",
+    "mention_count": 17,
+    "share_pct": 3.62
+  },
+  {
+    "appid": "949230",
+    "period_ym": "2023Q4",
+    "aspect_name": "玩法与内容",
+    "mention_count": 137,
+    "share_pct": 29.21
+  },
+  {
+    "appid": "949230",
+    "period_ym": "2023Q4",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 26,
+    "share_pct": 5.54
+  },
+  {
+    "appid": "949230",
+    "period_ym": "2023Q4",
+    "aspect_name": "运营与定价",
+    "mention_count": 34,
+    "share_pct": 7.25
+  },
+  {
+    "appid": "949230",
+    "period_ym": "2024Q1",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 26,
+    "share_pct": 10.0
+  },
+  {
+    "appid": "949230",
+    "period_ym": "2024Q1",
+    "aspect_name": "性能优化",
+    "mention_count": 107,
+    "share_pct": 41.15
+  },
+  {
+    "appid": "949230",
+    "period_ym": "2024Q1",
+    "aspect_name": "数值与平衡",
+    "mention_count": 6,
+    "share_pct": 2.31
+  },
+  {
+    "appid": "949230",
+    "period_ym": "2024Q1",
+    "aspect_name": "玩法与内容",
+    "mention_count": 73,
+    "share_pct": 28.08
+  },
+  {
+    "appid": "949230",
+    "period_ym": "2024Q1",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 11,
+    "share_pct": 4.23
+  },
+  {
+    "appid": "949230",
+    "period_ym": "2024Q1",
+    "aspect_name": "运营与定价",
+    "mention_count": 37,
+    "share_pct": 14.23
+  },
+  {
+    "appid": "949230",
+    "period_ym": "2024Q2",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 11,
+    "share_pct": 4.58
+  },
+  {
+    "appid": "949230",
+    "period_ym": "2024Q2",
+    "aspect_name": "性能优化",
+    "mention_count": 105,
+    "share_pct": 43.75
+  },
+  {
+    "appid": "949230",
+    "period_ym": "2024Q2",
+    "aspect_name": "数值与平衡",
+    "mention_count": 5,
+    "share_pct": 2.08
+  },
+  {
+    "appid": "949230",
+    "period_ym": "2024Q2",
+    "aspect_name": "玩法与内容",
+    "mention_count": 68,
+    "share_pct": 28.33
+  },
+  {
+    "appid": "949230",
+    "period_ym": "2024Q2",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 27,
+    "share_pct": 11.25
+  },
+  {
+    "appid": "949230",
+    "period_ym": "2024Q2",
+    "aspect_name": "运营与定价",
+    "mention_count": 24,
+    "share_pct": 10.0
+  },
+  {
+    "appid": "949230",
+    "period_ym": "2024Q3",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 13,
+    "share_pct": 8.5
+  },
+  {
+    "appid": "949230",
+    "period_ym": "2024Q3",
+    "aspect_name": "性能优化",
+    "mention_count": 70,
+    "share_pct": 45.75
+  },
+  {
+    "appid": "949230",
+    "period_ym": "2024Q3",
+    "aspect_name": "数值与平衡",
+    "mention_count": 4,
+    "share_pct": 2.61
+  },
+  {
+    "appid": "949230",
+    "period_ym": "2024Q3",
+    "aspect_name": "玩法与内容",
+    "mention_count": 46,
+    "share_pct": 30.07
+  },
+  {
+    "appid": "949230",
+    "period_ym": "2024Q3",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 11,
+    "share_pct": 7.19
+  },
+  {
+    "appid": "949230",
+    "period_ym": "2024Q3",
+    "aspect_name": "运营与定价",
+    "mention_count": 9,
+    "share_pct": 5.88
+  },
+  {
+    "appid": "949230",
+    "period_ym": "2024Q4",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 5,
+    "share_pct": 2.27
+  },
+  {
+    "appid": "949230",
+    "period_ym": "2024Q4",
+    "aspect_name": "性能优化",
+    "mention_count": 120,
+    "share_pct": 54.55
+  },
+  {
+    "appid": "949230",
+    "period_ym": "2024Q4",
+    "aspect_name": "数值与平衡",
+    "mention_count": 5,
+    "share_pct": 2.27
+  },
+  {
+    "appid": "949230",
+    "period_ym": "2024Q4",
+    "aspect_name": "玩法与内容",
+    "mention_count": 68,
+    "share_pct": 30.91
+  },
+  {
+    "appid": "949230",
+    "period_ym": "2024Q4",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 10,
+    "share_pct": 4.55
+  },
+  {
+    "appid": "949230",
+    "period_ym": "2024Q4",
+    "aspect_name": "运营与定价",
+    "mention_count": 12,
+    "share_pct": 5.45
+  },
+  {
+    "appid": "949230",
+    "period_ym": "2025Q1",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 15,
+    "share_pct": 6.55
+  },
+  {
+    "appid": "949230",
+    "period_ym": "2025Q1",
+    "aspect_name": "性能优化",
+    "mention_count": 110,
+    "share_pct": 48.03
+  },
+  {
+    "appid": "949230",
+    "period_ym": "2025Q1",
+    "aspect_name": "数值与平衡",
+    "mention_count": 3,
+    "share_pct": 1.31
+  },
+  {
+    "appid": "949230",
+    "period_ym": "2025Q1",
+    "aspect_name": "玩法与内容",
+    "mention_count": 58,
+    "share_pct": 25.33
+  },
+  {
+    "appid": "949230",
+    "period_ym": "2025Q1",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 22,
+    "share_pct": 9.61
+  },
+  {
+    "appid": "949230",
+    "period_ym": "2025Q1",
+    "aspect_name": "运营与定价",
+    "mention_count": 21,
+    "share_pct": 9.17
+  },
+  {
+    "appid": "949230",
+    "period_ym": "2025Q2",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 14,
+    "share_pct": 8.48
+  },
+  {
+    "appid": "949230",
+    "period_ym": "2025Q2",
+    "aspect_name": "性能优化",
+    "mention_count": 78,
+    "share_pct": 47.27
+  },
+  {
+    "appid": "949230",
+    "period_ym": "2025Q2",
+    "aspect_name": "数值与平衡",
+    "mention_count": 1,
+    "share_pct": 0.61
+  },
+  {
+    "appid": "949230",
+    "period_ym": "2025Q2",
+    "aspect_name": "玩法与内容",
+    "mention_count": 47,
+    "share_pct": 28.48
+  },
+  {
+    "appid": "949230",
+    "period_ym": "2025Q2",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 16,
+    "share_pct": 9.7
+  },
+  {
+    "appid": "949230",
+    "period_ym": "2025Q2",
+    "aspect_name": "运营与定价",
+    "mention_count": 9,
+    "share_pct": 5.45
+  },
+  {
+    "appid": "949230",
+    "period_ym": "2025Q3",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 9,
+    "share_pct": 7.76
+  },
+  {
+    "appid": "949230",
+    "period_ym": "2025Q3",
+    "aspect_name": "性能优化",
+    "mention_count": 48,
+    "share_pct": 41.38
+  },
+  {
+    "appid": "949230",
+    "period_ym": "2025Q3",
+    "aspect_name": "数值与平衡",
+    "mention_count": 1,
+    "share_pct": 0.86
+  },
+  {
+    "appid": "949230",
+    "period_ym": "2025Q3",
+    "aspect_name": "玩法与内容",
+    "mention_count": 38,
+    "share_pct": 32.76
+  },
+  {
+    "appid": "949230",
+    "period_ym": "2025Q3",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 18,
+    "share_pct": 15.52
+  },
+  {
+    "appid": "949230",
+    "period_ym": "2025Q3",
+    "aspect_name": "运营与定价",
+    "mention_count": 2,
+    "share_pct": 1.72
+  },
+  {
+    "appid": "949230",
+    "period_ym": "2025Q4",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 10,
+    "share_pct": 5.13
+  },
+  {
+    "appid": "949230",
+    "period_ym": "2025Q4",
+    "aspect_name": "性能优化",
+    "mention_count": 87,
+    "share_pct": 44.62
+  },
+  {
+    "appid": "949230",
+    "period_ym": "2025Q4",
+    "aspect_name": "数值与平衡",
+    "mention_count": 7,
+    "share_pct": 3.59
+  },
+  {
+    "appid": "949230",
+    "period_ym": "2025Q4",
+    "aspect_name": "玩法与内容",
+    "mention_count": 57,
+    "share_pct": 29.23
+  },
+  {
+    "appid": "949230",
+    "period_ym": "2025Q4",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 17,
+    "share_pct": 8.72
+  },
+  {
+    "appid": "949230",
+    "period_ym": "2025Q4",
+    "aspect_name": "运营与定价",
+    "mention_count": 17,
+    "share_pct": 8.72
+  },
+  {
+    "appid": "949230",
+    "period_ym": "2026Q1",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 8,
+    "share_pct": 8.79
+  },
+  {
+    "appid": "949230",
+    "period_ym": "2026Q1",
+    "aspect_name": "性能优化",
+    "mention_count": 48,
+    "share_pct": 52.75
+  },
+  {
+    "appid": "949230",
+    "period_ym": "2026Q1",
+    "aspect_name": "数值与平衡",
+    "mention_count": 1,
+    "share_pct": 1.1
+  },
+  {
+    "appid": "949230",
+    "period_ym": "2026Q1",
+    "aspect_name": "玩法与内容",
+    "mention_count": 20,
+    "share_pct": 21.98
+  },
+  {
+    "appid": "949230",
+    "period_ym": "2026Q1",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 13,
+    "share_pct": 14.29
+  },
+  {
+    "appid": "949230",
+    "period_ym": "2026Q1",
+    "aspect_name": "运营与定价",
+    "mention_count": 1,
+    "share_pct": 1.1
+  },
+  {
+    "appid": "949230",
+    "period_ym": "2026Q2",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 1,
+    "share_pct": 0.67
+  },
+  {
+    "appid": "949230",
+    "period_ym": "2026Q2",
+    "aspect_name": "性能优化",
+    "mention_count": 72,
+    "share_pct": 48.32
+  },
+  {
+    "appid": "949230",
+    "period_ym": "2026Q2",
+    "aspect_name": "数值与平衡",
+    "mention_count": 33,
+    "share_pct": 22.15
+  },
+  {
+    "appid": "949230",
+    "period_ym": "2026Q2",
+    "aspect_name": "玩法与内容",
+    "mention_count": 31,
+    "share_pct": 20.81
+  },
+  {
+    "appid": "949230",
+    "period_ym": "2026Q2",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 6,
+    "share_pct": 4.03
+  },
+  {
+    "appid": "949230",
+    "period_ym": "2026Q2",
+    "aspect_name": "运营与定价",
+    "mention_count": 6,
+    "share_pct": 4.03
+  },
+  {
+    "appid": "949230",
+    "period_ym": "2026Q3",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 2,
+    "share_pct": 0.87
+  },
+  {
+    "appid": "949230",
+    "period_ym": "2026Q3",
+    "aspect_name": "性能优化",
+    "mention_count": 96,
+    "share_pct": 41.74
+  },
+  {
+    "appid": "949230",
+    "period_ym": "2026Q3",
+    "aspect_name": "数值与平衡",
+    "mention_count": 49,
+    "share_pct": 21.3
+  },
+  {
+    "appid": "949230",
+    "period_ym": "2026Q3",
+    "aspect_name": "玩法与内容",
+    "mention_count": 38,
+    "share_pct": 16.52
+  },
+  {
+    "appid": "949230",
+    "period_ym": "2026Q3",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 16,
+    "share_pct": 6.96
+  },
+  {
+    "appid": "949230",
+    "period_ym": "2026Q3",
+    "aspect_name": "运营与定价",
+    "mention_count": 29,
+    "share_pct": 12.61
+  },
+  {
+    "appid": "949230",
+    "period_ym": "2026Q4",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 2,
+    "share_pct": 1.59
+  },
+  {
+    "appid": "949230",
+    "period_ym": "2026Q4",
+    "aspect_name": "性能优化",
+    "mention_count": 51,
+    "share_pct": 40.48
+  },
+  {
+    "appid": "949230",
+    "period_ym": "2026Q4",
+    "aspect_name": "数值与平衡",
+    "mention_count": 38,
+    "share_pct": 30.16
+  },
+  {
+    "appid": "949230",
+    "period_ym": "2026Q4",
+    "aspect_name": "玩法与内容",
+    "mention_count": 14,
+    "share_pct": 11.11
+  },
+  {
+    "appid": "949230",
+    "period_ym": "2026Q4",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 3,
+    "share_pct": 2.38
+  },
+  {
+    "appid": "949230",
+    "period_ym": "2026Q4",
+    "aspect_name": "运营与定价",
+    "mention_count": 18,
+    "share_pct": 14.29
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2021Q1",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 43,
+    "share_pct": 7.88
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2021Q1",
+    "aspect_name": "性能优化",
+    "mention_count": 92,
+    "share_pct": 16.85
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2021Q1",
+    "aspect_name": "数值与平衡",
+    "mention_count": 38,
+    "share_pct": 6.96
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2021Q1",
+    "aspect_name": "玩法与内容",
+    "mention_count": 93,
+    "share_pct": 17.03
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2021Q1",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 136,
+    "share_pct": 24.91
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2021Q1",
+    "aspect_name": "运营与定价",
+    "mention_count": 144,
+    "share_pct": 26.37
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2021Q2",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 28,
+    "share_pct": 13.4
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2021Q2",
+    "aspect_name": "性能优化",
+    "mention_count": 44,
+    "share_pct": 21.05
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2021Q2",
+    "aspect_name": "数值与平衡",
+    "mention_count": 13,
+    "share_pct": 6.22
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2021Q2",
+    "aspect_name": "玩法与内容",
+    "mention_count": 27,
+    "share_pct": 12.92
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2021Q2",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 53,
+    "share_pct": 25.36
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2021Q2",
+    "aspect_name": "运营与定价",
+    "mention_count": 44,
+    "share_pct": 21.05
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2021Q3",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 46,
+    "share_pct": 16.08
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2021Q3",
+    "aspect_name": "性能优化",
+    "mention_count": 57,
+    "share_pct": 19.93
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2021Q3",
+    "aspect_name": "数值与平衡",
+    "mention_count": 23,
+    "share_pct": 8.04
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2021Q3",
+    "aspect_name": "玩法与内容",
+    "mention_count": 27,
+    "share_pct": 9.44
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2021Q3",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 69,
+    "share_pct": 24.13
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2021Q3",
+    "aspect_name": "运营与定价",
+    "mention_count": 64,
+    "share_pct": 22.38
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2021Q4",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 27,
+    "share_pct": 10.67
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2021Q4",
+    "aspect_name": "性能优化",
+    "mention_count": 43,
+    "share_pct": 17.0
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2021Q4",
+    "aspect_name": "数值与平衡",
+    "mention_count": 30,
+    "share_pct": 11.86
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2021Q4",
+    "aspect_name": "玩法与内容",
+    "mention_count": 46,
+    "share_pct": 18.18
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2021Q4",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 52,
+    "share_pct": 20.55
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2021Q4",
+    "aspect_name": "运营与定价",
+    "mention_count": 55,
+    "share_pct": 21.74
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2022Q1",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 38,
+    "share_pct": 16.24
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2022Q1",
+    "aspect_name": "性能优化",
+    "mention_count": 41,
+    "share_pct": 17.52
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2022Q1",
+    "aspect_name": "数值与平衡",
+    "mention_count": 37,
+    "share_pct": 15.81
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2022Q1",
+    "aspect_name": "玩法与内容",
+    "mention_count": 22,
+    "share_pct": 9.4
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2022Q1",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 56,
+    "share_pct": 23.93
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2022Q1",
+    "aspect_name": "运营与定价",
+    "mention_count": 40,
+    "share_pct": 17.09
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2022Q2",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 43,
+    "share_pct": 10.41
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2022Q2",
+    "aspect_name": "性能优化",
+    "mention_count": 63,
+    "share_pct": 15.25
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2022Q2",
+    "aspect_name": "数值与平衡",
+    "mention_count": 129,
+    "share_pct": 31.23
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2022Q2",
+    "aspect_name": "玩法与内容",
+    "mention_count": 70,
+    "share_pct": 16.95
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2022Q2",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 57,
+    "share_pct": 13.8
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2022Q2",
+    "aspect_name": "运营与定价",
+    "mention_count": 51,
+    "share_pct": 12.35
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2022Q3",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 34,
+    "share_pct": 16.04
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2022Q3",
+    "aspect_name": "性能优化",
+    "mention_count": 22,
+    "share_pct": 10.38
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2022Q3",
+    "aspect_name": "数值与平衡",
+    "mention_count": 39,
+    "share_pct": 18.4
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2022Q3",
+    "aspect_name": "玩法与内容",
+    "mention_count": 25,
+    "share_pct": 11.79
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2022Q3",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 63,
+    "share_pct": 29.72
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2022Q3",
+    "aspect_name": "运营与定价",
+    "mention_count": 29,
+    "share_pct": 13.68
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2022Q4",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 41,
+    "share_pct": 9.79
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2022Q4",
+    "aspect_name": "性能优化",
+    "mention_count": 100,
+    "share_pct": 23.87
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2022Q4",
+    "aspect_name": "数值与平衡",
+    "mention_count": 59,
+    "share_pct": 14.08
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2022Q4",
+    "aspect_name": "玩法与内容",
+    "mention_count": 57,
+    "share_pct": 13.6
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2022Q4",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 69,
+    "share_pct": 16.47
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2022Q4",
+    "aspect_name": "运营与定价",
+    "mention_count": 93,
+    "share_pct": 22.2
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2023Q1",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 76,
+    "share_pct": 16.81
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2023Q1",
+    "aspect_name": "性能优化",
+    "mention_count": 84,
+    "share_pct": 18.58
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2023Q1",
+    "aspect_name": "数值与平衡",
+    "mention_count": 61,
+    "share_pct": 13.5
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2023Q1",
+    "aspect_name": "玩法与内容",
+    "mention_count": 43,
+    "share_pct": 9.51
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2023Q1",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 91,
+    "share_pct": 20.13
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2023Q1",
+    "aspect_name": "运营与定价",
+    "mention_count": 97,
+    "share_pct": 21.46
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2023Q2",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 111,
+    "share_pct": 16.62
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2023Q2",
+    "aspect_name": "性能优化",
+    "mention_count": 130,
+    "share_pct": 19.46
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2023Q2",
+    "aspect_name": "数值与平衡",
+    "mention_count": 80,
+    "share_pct": 11.98
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2023Q2",
+    "aspect_name": "玩法与内容",
+    "mention_count": 56,
+    "share_pct": 8.38
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2023Q2",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 137,
+    "share_pct": 20.51
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2023Q2",
+    "aspect_name": "运营与定价",
+    "mention_count": 154,
+    "share_pct": 23.05
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2023Q3",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 204,
+    "share_pct": 8.7
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2023Q3",
+    "aspect_name": "性能优化",
+    "mention_count": 522,
+    "share_pct": 22.25
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2023Q3",
+    "aspect_name": "数值与平衡",
+    "mention_count": 156,
+    "share_pct": 6.65
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2023Q3",
+    "aspect_name": "玩法与内容",
+    "mention_count": 613,
+    "share_pct": 26.13
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2023Q3",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 180,
+    "share_pct": 7.67
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2023Q3",
+    "aspect_name": "运营与定价",
+    "mention_count": 671,
+    "share_pct": 28.6
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2023Q4",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 228,
+    "share_pct": 13.46
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2023Q4",
+    "aspect_name": "性能优化",
+    "mention_count": 426,
+    "share_pct": 25.15
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2023Q4",
+    "aspect_name": "数值与平衡",
+    "mention_count": 123,
+    "share_pct": 7.26
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2023Q4",
+    "aspect_name": "玩法与内容",
+    "mention_count": 445,
+    "share_pct": 26.27
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2023Q4",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 150,
+    "share_pct": 8.85
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2023Q4",
+    "aspect_name": "运营与定价",
+    "mention_count": 322,
+    "share_pct": 19.01
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2024Q1",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 272,
+    "share_pct": 15.12
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2024Q1",
+    "aspect_name": "性能优化",
+    "mention_count": 404,
+    "share_pct": 22.46
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2024Q1",
+    "aspect_name": "数值与平衡",
+    "mention_count": 192,
+    "share_pct": 10.67
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2024Q1",
+    "aspect_name": "玩法与内容",
+    "mention_count": 517,
+    "share_pct": 28.74
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2024Q1",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 179,
+    "share_pct": 9.95
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2024Q1",
+    "aspect_name": "运营与定价",
+    "mention_count": 235,
+    "share_pct": 13.06
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2024Q2",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 252,
+    "share_pct": 14.1
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2024Q2",
+    "aspect_name": "性能优化",
+    "mention_count": 427,
+    "share_pct": 23.89
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2024Q2",
+    "aspect_name": "数值与平衡",
+    "mention_count": 192,
+    "share_pct": 10.74
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2024Q2",
+    "aspect_name": "玩法与内容",
+    "mention_count": 495,
+    "share_pct": 27.7
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2024Q2",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 173,
+    "share_pct": 9.68
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2024Q2",
+    "aspect_name": "运营与定价",
+    "mention_count": 248,
+    "share_pct": 13.88
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2024Q3",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 197,
+    "share_pct": 13.95
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2024Q3",
+    "aspect_name": "性能优化",
+    "mention_count": 316,
+    "share_pct": 22.38
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2024Q3",
+    "aspect_name": "数值与平衡",
+    "mention_count": 151,
+    "share_pct": 10.69
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2024Q3",
+    "aspect_name": "玩法与内容",
+    "mention_count": 271,
+    "share_pct": 19.19
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2024Q3",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 285,
+    "share_pct": 20.18
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2024Q3",
+    "aspect_name": "运营与定价",
+    "mention_count": 192,
+    "share_pct": 13.6
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2024Q4",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 186,
+    "share_pct": 10.15
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2024Q4",
+    "aspect_name": "性能优化",
+    "mention_count": 455,
+    "share_pct": 24.82
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2024Q4",
+    "aspect_name": "数值与平衡",
+    "mention_count": 132,
+    "share_pct": 7.2
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2024Q4",
+    "aspect_name": "玩法与内容",
+    "mention_count": 362,
+    "share_pct": 19.75
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2024Q4",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 434,
+    "share_pct": 23.68
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2024Q4",
+    "aspect_name": "运营与定价",
+    "mention_count": 264,
+    "share_pct": 14.4
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2025Q1",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 180,
+    "share_pct": 8.88
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2025Q1",
+    "aspect_name": "性能优化",
+    "mention_count": 480,
+    "share_pct": 23.69
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2025Q1",
+    "aspect_name": "数值与平衡",
+    "mention_count": 138,
+    "share_pct": 6.81
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2025Q1",
+    "aspect_name": "玩法与内容",
+    "mention_count": 378,
+    "share_pct": 18.66
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2025Q1",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 552,
+    "share_pct": 27.25
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2025Q1",
+    "aspect_name": "运营与定价",
+    "mention_count": 298,
+    "share_pct": 14.71
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2025Q2",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 198,
+    "share_pct": 8.82
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2025Q2",
+    "aspect_name": "性能优化",
+    "mention_count": 483,
+    "share_pct": 21.51
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2025Q2",
+    "aspect_name": "数值与平衡",
+    "mention_count": 132,
+    "share_pct": 5.88
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2025Q2",
+    "aspect_name": "玩法与内容",
+    "mention_count": 303,
+    "share_pct": 13.5
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2025Q2",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 741,
+    "share_pct": 33.01
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2025Q2",
+    "aspect_name": "运营与定价",
+    "mention_count": 388,
+    "share_pct": 17.28
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2025Q3",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 419,
+    "share_pct": 6.86
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2025Q3",
+    "aspect_name": "性能优化",
+    "mention_count": 2013,
+    "share_pct": 32.96
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2025Q3",
+    "aspect_name": "数值与平衡",
+    "mention_count": 447,
+    "share_pct": 7.32
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2025Q3",
+    "aspect_name": "玩法与内容",
+    "mention_count": 912,
+    "share_pct": 14.93
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2025Q3",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 1401,
+    "share_pct": 22.94
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2025Q3",
+    "aspect_name": "运营与定价",
+    "mention_count": 915,
+    "share_pct": 14.98
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2025Q4",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 526,
+    "share_pct": 11.08
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2025Q4",
+    "aspect_name": "性能优化",
+    "mention_count": 1484,
+    "share_pct": 31.27
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2025Q4",
+    "aspect_name": "数值与平衡",
+    "mention_count": 547,
+    "share_pct": 11.53
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2025Q4",
+    "aspect_name": "玩法与内容",
+    "mention_count": 623,
+    "share_pct": 13.13
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2025Q4",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 957,
+    "share_pct": 20.16
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2025Q4",
+    "aspect_name": "运营与定价",
+    "mention_count": 609,
+    "share_pct": 12.83
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2026Q1",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 400,
+    "share_pct": 9.58
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2026Q1",
+    "aspect_name": "性能优化",
+    "mention_count": 1017,
+    "share_pct": 24.37
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2026Q1",
+    "aspect_name": "数值与平衡",
+    "mention_count": 532,
+    "share_pct": 12.75
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2026Q1",
+    "aspect_name": "玩法与内容",
+    "mention_count": 516,
+    "share_pct": 12.36
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2026Q1",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 1246,
+    "share_pct": 29.85
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2026Q1",
+    "aspect_name": "运营与定价",
+    "mention_count": 463,
+    "share_pct": 11.09
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2026Q2",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 372,
+    "share_pct": 6.81
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2026Q2",
+    "aspect_name": "性能优化",
+    "mention_count": 1400,
+    "share_pct": 25.63
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2026Q2",
+    "aspect_name": "数值与平衡",
+    "mention_count": 937,
+    "share_pct": 17.15
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2026Q2",
+    "aspect_name": "玩法与内容",
+    "mention_count": 703,
+    "share_pct": 12.87
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2026Q2",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 1377,
+    "share_pct": 25.21
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2026Q2",
+    "aspect_name": "运营与定价",
+    "mention_count": 674,
+    "share_pct": 12.34
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2026Q3",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 566,
+    "share_pct": 7.99
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2026Q3",
+    "aspect_name": "性能优化",
+    "mention_count": 1737,
+    "share_pct": 24.52
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2026Q3",
+    "aspect_name": "数值与平衡",
+    "mention_count": 1117,
+    "share_pct": 15.77
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2026Q3",
+    "aspect_name": "玩法与内容",
+    "mention_count": 982,
+    "share_pct": 13.86
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2026Q3",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 1823,
+    "share_pct": 25.73
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2026Q3",
+    "aspect_name": "运营与定价",
+    "mention_count": 860,
+    "share_pct": 12.14
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2026Q4",
+    "aspect_name": "剧情与本地化",
+    "mention_count": 372,
+    "share_pct": 3.3
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2026Q4",
+    "aspect_name": "性能优化",
+    "mention_count": 2678,
+    "share_pct": 23.78
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2026Q4",
+    "aspect_name": "数值与平衡",
+    "mention_count": 3445,
+    "share_pct": 30.6
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2026Q4",
+    "aspect_name": "玩法与内容",
+    "mention_count": 1614,
+    "share_pct": 14.33
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2026Q4",
+    "aspect_name": "联机与反作弊",
+    "mention_count": 2245,
+    "share_pct": 19.94
+  },
+  {
+    "appid": "ALL",
+    "period_ym": "2026Q4",
+    "aspect_name": "运营与定价",
+    "mention_count": 906,
+    "share_pct": 8.05
+  }
+]

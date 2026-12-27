@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><style>
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", Arial, sans-serif;
+  background: #F4F7FB;
+  color: #0F172A;
+  -webkit-font-smoothing: antialiased;
+  font-variant-numeric: tabular-nums;
+}
+.canvas {
+  width: 100%;
+  height: 100%;
+  padding: 22px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  border-bottom: 2px solid #E2E8F0;
+  padding-bottom: 10px;
+}
+.title-wrap h1 {
+  font-size: 24px;
+  font-weight: 800;
+  color: #0F172A;
+  letter-spacing: -0.3px;
+}
+.title-wrap .sub {
+  margin-top: 4px;
+  font-size: 13px;
+  color: #475569;
+}
+.badge {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.badge-blue { background: #DBEAFE; color: #1D4ED8; border: 1px solid #93C5FD; }
+.badge-green { background: #D1FAE5; color: #065F46; border: 1px solid #6EE7B7; }
+.badge-red { background: #FFE4E6; color: #BE123C; border: 1px solid #FDA4AF; }
+.badge-amber { background: #FEF3C7; color: #B45309; border: 1px solid #FCD34D; }
+.badge-purple { background: #EDE9FE; color: #6D28D9; border: 1px solid #C4B5FD; }
+.card {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  padding: 16px 18px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+.card-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #1E293B;
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.row { display: flex; gap: 16px; flex: 1; min-height: 0; }
+.col { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.footer-note {
+  background: #EFF6FF;
+  border-left: 4px solid #2563EB;
+  border-radius: 6px;
+  padding: 10px 14px;
+  font-size: 13px;
+  color: #1E3A8A;
+  line-height: 1.5;
+}
+
+body { width: 1480px; height: 700px; overflow: hidden; }
+</style></head><body>
+<div class="canvas">
+  <div class="header">
+    <div class="title-wrap">
+      <h1>S4.2 5.87 万硬核痛点向量库检索压测（ANN 参数权衡 &amp; BM25 vs Dense vs RRF）</h1>
+      <div class="sub">128 维语义向量库（58,730 条 30h+ 差评）| Flat GPU P50=0.65ms · Flat CPU P50=3.101ms</div>
+    </div>
+    <div><span class="badge badge-green">RRF 混合检索 P@5=46.0%（较 BM25 +13.0%）</span></div>
+  </div>
+  <div class="row">
+    <div class="card" style="flex:1.05; display:flex; flex-direction:column; justify-content:space-between;">
+      <div>
+        <div class="card-title">
+          <span>图 4E｜IVF-128 ANN 索引 nprobe 与 Recall@10 / P99 延迟权衡</span>
+          <span style="font-size:11.5px;"><b style="color:#0D9488;">● Recall@10(左)</b> &nbsp; <b style="color:#E11D48;">■ P99 延迟(右)</b></span>
+        </div>
+        <svg viewBox="0 0 640 390" width="100%" height="390"><line x1="75" y1="335" x2="585" y2="335" stroke="#E2E8F0" stroke-dasharray="3,3"/><text x="67" y="339" text-anchor="end" font-size="11" fill="#0F766E">80%</text><text x="593" y="339" text-anchor="start" font-size="11" fill="#BE123C">0ms</text><line x1="75" y1="267" x2="585" y2="267" stroke="#E2E8F0" stroke-dasharray="3,3"/><text x="67" y="271" text-anchor="end" font-size="11" fill="#0F766E">85%</text><text x="593" y="271" text-anchor="start" font-size="11" fill="#BE123C">7ms</text><line x1="75" y1="199" x2="585" y2="199" stroke="#E2E8F0" stroke-dasharray="3,3"/><text x="67" y="203" text-anchor="end" font-size="11" fill="#0F766E">90%</text><text x="593" y="203" text-anchor="start" font-size="11" fill="#BE123C">14ms</text><line x1="75" y1="131" x2="585" y2="131" stroke="#E2E8F0" stroke-dasharray="3,3"/><text x="67" y="135" text-anchor="end" font-size="11" fill="#0F766E">95%</text><text x="593" y="135" text-anchor="start" font-size="11" fill="#BE123C">21ms</text><line x1="75" y1="63" x2="585" y2="63" stroke="#E2E8F0" stroke-dasharray="3,3"/><text x="67" y="67" text-anchor="end" font-size="11" fill="#0F766E">100%</text><text x="593" y="67" text-anchor="start" font-size="11" fill="#BE123C">28ms</text><rect x="99.0" y="270.2" width="48" height="64.8" rx="5" fill="#FDA4AF" stroke="#E11D48"/><text x="123.0" y="326.0" text-anchor="middle" font-size="11" font-weight="800" fill="#881337">6.7ms</text><text x="123.0" y="362" text-anchor="middle" font-size="12" font-weight="700" fill="#1E293B">nprobe=4</text><rect x="203.0" y="252.2" width="48" height="82.8" rx="5" fill="#FDA4AF" stroke="#E11D48"/><text x="227.0" y="326.0" text-anchor="middle" font-size="11" font-weight="800" fill="#881337">8.5ms</text><text x="227.0" y="362" text-anchor="middle" font-size="12" font-weight="700" fill="#1E293B">nprobe=8</text><rect x="307.0" y="211.3" width="48" height="123.7" rx="5" fill="#FDA4AF" stroke="#E11D48"/><text x="331.0" y="326.0" text-anchor="middle" font-size="11" font-weight="800" fill="#881337">12.7ms</text><text x="331.0" y="362" text-anchor="middle" font-size="12" font-weight="700" fill="#1E293B">nprobe=16</text><rect x="411.0" y="185.8" width="48" height="149.2" rx="5" fill="#FDA4AF" stroke="#E11D48"/><text x="435.0" y="326.0" text-anchor="middle" font-size="11" font-weight="800" fill="#881337">15.4ms</text><text x="435.0" y="362" text-anchor="middle" font-size="12" font-weight="700" fill="#1E293B">nprobe=32</text><rect x="515.0" y="81.7" width="48" height="253.3" rx="5" fill="#FDA4AF" stroke="#E11D48"/><text x="539.0" y="326.0" text-anchor="middle" font-size="11" font-weight="800" fill="#881337">26.1ms</text><text x="539.0" y="362" text-anchor="middle" font-size="12" font-weight="700" fill="#1E293B">nprobe=64</text><polyline fill="none" stroke="#0D9488" stroke-width="3.5" points="123.0,237.8 227.0,211.9 331.0,199.7 435.0,197.6 539.0,187.4"/><circle cx="123.0" cy="237.8" r="6" fill="#0D9488" stroke="#FFFFFF" stroke-width="1.5"/><text x="123.0" y="225.8" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0F766E">87.15%</text><circle cx="227.0" cy="211.9" r="6" fill="#0D9488" stroke="#FFFFFF" stroke-width="1.5"/><text x="227.0" y="199.9" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0F766E">89.05%</text><circle cx="331.0" cy="199.7" r="6" fill="#0D9488" stroke="#FFFFFF" stroke-width="1.5"/><text x="331.0" y="187.7" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0F766E">89.95%</text><circle cx="435.0" cy="197.6" r="6" fill="#0D9488" stroke="#FFFFFF" stroke-width="1.5"/><text x="435.0" y="185.6" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0F766E">90.10%</text><circle cx="539.0" cy="187.4" r="6" fill="#0D9488" stroke="#FFFFFF" stroke-width="1.5"/><text x="539.0" y="175.4" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0F766E">90.85%</text></svg>
+      </div>
+      <div class="footer-note" style="font-size:12px;">
+        <b>参数选择依据：</b>在 <code>nprobe=16</code> 处即达成 <b>89.95% 召回率</b> 且 P99 延迟控制在 <b>12.74 ms</b>（P50 仅 5.58ms），兼顾极低服务延迟与高精度相似差评召回。
+      </div>
+    </div>
+    <div class="card" style="flex:0.95; display:flex; flex-direction:column; justify-content:space-between;">
+      <div>
+        <div class="card-title"><span>图 4F｜60 条实测痛点查询：BM25 vs 稠密语义 vs RRF 混合检索</span></div>
+        <svg viewBox="0 0 600 245" width="100%" height="245"><text x="155" y="56" text-anchor="end" font-size="12" font-weight="700" fill="#1E293B">BM25 稀疏倒排</text><rect x="165" y="38" width="136.1" height="18" rx="4" fill="#2563EB"/><text x="309.1" y="51" font-size="11.5" font-weight="800" fill="#1D4ED8">P@5 33.0%</text><rect x="165" y="60" width="201.5" height="18" rx="4" fill="#14B8A6"/><text x="374.5" y="73" font-size="11.5" font-weight="800" fill="#0F766E">MRR@10 48.8%</text><text x="155" y="126" text-anchor="end" font-size="12" font-weight="700" fill="#1E293B">TextCNN/SVD 语义稠密</text><rect x="165" y="108" width="182.9" height="18" rx="4" fill="#2563EB"/><text x="355.9" y="121" font-size="11.5" font-weight="800" fill="#1D4ED8">P@5 44.3%</text><rect x="165" y="130" width="282.8" height="18" rx="4" fill="#14B8A6"/><text x="455.8" y="143" font-size="11.5" font-weight="800" fill="#0F766E">MRR@10 68.6%</text><text x="155" y="196" text-anchor="end" font-size="12" font-weight="700" fill="#1E293B">RRF 倒数融合混合检索</text><rect x="165" y="178" width="189.7" height="18" rx="4" fill="#2563EB"/><text x="362.8" y="191" font-size="11.5" font-weight="800" fill="#1D4ED8">P@5 46.0%</text><rect x="165" y="200" width="222.2" height="18" rx="4" fill="#14B8A6"/><text x="395.2" y="213" font-size="11.5" font-weight="800" fill="#0F766E">MRR@10 53.9%</text></svg>
+      </div>
+      <div class="footer-note" style="background:#EFF6FF;border-left-color:#2563EB;color:#1E3A8A;font-size:12px;">
+        <b>混合检索增益：</b><b>RRF 混合检索</b> 在 Top-5 同痛点命中率达到 <b>46.0%</b>，比纯词法 <code>BM25 (33.0%)</code> 绝对提升 <b>+13.0%</b>（相对 +39.4%）；同时语义稠密向量 MRR@10 达 <b>68.56%</b>，彻底打破跨语区词汇壁垒。<br/>
+        <b>单机 Pandas 窗口聚合扩展耗时基线（S3.4 对照）：</b>50,000行: 0.219s → 100,000行: 0.505s → 200,000行: 1.068s → 368,114行: 1.979s。
+      </div>
+    </div>
+  </div>
+</div>
+</body></html>

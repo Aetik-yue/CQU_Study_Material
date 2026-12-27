@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><style>
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", Arial, sans-serif;
+  background: #F4F7FB;
+  color: #0F172A;
+  -webkit-font-smoothing: antialiased;
+  font-variant-numeric: tabular-nums;
+}
+.canvas {
+  width: 100%;
+  height: 100%;
+  padding: 22px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  border-bottom: 2px solid #E2E8F0;
+  padding-bottom: 10px;
+}
+.title-wrap h1 {
+  font-size: 24px;
+  font-weight: 800;
+  color: #0F172A;
+  letter-spacing: -0.3px;
+}
+.title-wrap .sub {
+  margin-top: 4px;
+  font-size: 13px;
+  color: #475569;
+}
+.badge {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.badge-blue { background: #DBEAFE; color: #1D4ED8; border: 1px solid #93C5FD; }
+.badge-green { background: #D1FAE5; color: #065F46; border: 1px solid #6EE7B7; }
+.badge-red { background: #FFE4E6; color: #BE123C; border: 1px solid #FDA4AF; }
+.badge-amber { background: #FEF3C7; color: #B45309; border: 1px solid #FCD34D; }
+.badge-purple { background: #EDE9FE; color: #6D28D9; border: 1px solid #C4B5FD; }
+.card {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  padding: 16px 18px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+.card-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #1E293B;
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.row { display: flex; gap: 16px; flex: 1; min-height: 0; }
+.col { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.footer-note {
+  background: #EFF6FF;
+  border-left: 4px solid #2563EB;
+  border-radius: 6px;
+  padding: 10px 14px;
+  font-size: 13px;
+  color: #1E3A8A;
+  line-height: 1.5;
+}
+
+body { width: 1440px; height: 700px; overflow: hidden; }
+</style></head><body>
+<div class="canvas">
+  <div class="header">
+    <div class="title-wrap">
+      <h1>P5 ODS/DWD 分区 Parquet 湖仓压缩比与双节点集群性能实测压测</h1>
+      <div class="sub">真实全量数据集（371,097 条评论 / 384.20 MB）· 华为云双节点 CentOS 8.2 / Hadoop 2.8.5 / Spark 2.4.4</div>
+    </div>
+    <div><span class="badge badge-blue">架构必要性硬核实证（存储 + 计算双压测）</span></div>
+  </div>
+  <div class="row">
+    <div class="card" style="flex:1; display:flex; flex-direction:column; justify-content:space-between;">
+      <div>
+        <div class="card-title">
+          <span>压测 1｜Raw JSONL vs 无分区 Parquet vs 分区 Parquet</span>
+          <span class="badge badge-green">省空间 65.16% · 快 5.05x</span>
+        </div>
+        <svg viewBox="0 0 630 385" width="100%" height="385"><text x="10" y="20" font-size="12.5" font-weight="800" fill="#1E293B">① HDFS 存储占用体积对比（MB，含 Snappy 压缩）</text><text x="182" y="55" text-anchor="end" font-size="12" font-weight="600" fill="#334155">Raw JSONL (ODS)</text><rect x="192" y="39" width="292.7" height="24" rx="5" fill="#64748B"/><text x="492.7" y="56" font-size="12" font-weight="800" fill="#0F172A">384.20 MB (基准)</text><text x="182" y="99" text-anchor="end" font-size="12" font-weight="600" fill="#334155">无分区 Parquet</text><rect x="192" y="83" width="99.1" height="24" rx="5" fill="#3B82F6"/><text x="299.1" y="100" font-size="12" font-weight="800" fill="#0F172A">130.11 MB (-66.13%)</text><text x="182" y="143" text-anchor="end" font-size="12" font-weight="600" fill="#334155">分区 Parquet (appid, year)</text><rect x="192" y="127" width="102.0" height="24" rx="5" fill="#0D9488"/><text x="302.0" y="144" font-size="12" font-weight="800" fill="#0F172A">133.85 MB (-65.16%)</text><line x1="10" y1="184" x2="620" y2="184" stroke="#E2E8F0" stroke-width="1.5"/><text x="10" y="210" font-size="12.5" font-weight="800" fill="#1E293B">② Spark SQL 同款过滤聚合耗时（赛博朋克2077, 2024+, 分5语区）</text><text x="182" y="245" text-anchor="end" font-size="12" font-weight="600" fill="#334155">Raw JSONL (ODS)</text><rect x="192" y="229" width="285.6" height="24" rx="5" fill="#64748B"/><text x="485.6" y="246" font-size="12" font-weight="800" fill="#0F172A">10.265 s（提速 1.00x）</text><text x="182" y="289" text-anchor="end" font-size="12" font-weight="600" fill="#334155">无分区 Parquet</text><rect x="192" y="273" width="61.5" height="24" rx="5" fill="#3B82F6"/><text x="261.5" y="290" font-size="12" font-weight="800" fill="#0F172A">2.211 s（提速 4.64x）</text><text x="182" y="333" text-anchor="end" font-size="12" font-weight="600" fill="#334155">分区 Parquet (appid, year)</text><rect x="192" y="317" width="56.6" height="24" rx="5" fill="#0D9488"/><text x="256.6" y="334" font-size="12" font-weight="800" fill="#0F172A">2.034 s（提速 5.05x）</text></svg>
+      </div>
+      <div class="footer-note" style="font-size:12.5px;">
+        <b>工程洞察：</b>(1) 列裁剪跳过占大头的 <code>review_text</code> 长文本 + Snappy 压缩直省 <b>65.16%</b> 空间；(2) 分区键采用 <code>(appid, review_year)</code> 而非按月，避免 <code>1g</code> Worker 产生海量小文件句柄 OOM，仅增加 <b>3.74 MB</b> 目录开销即换来 <b>5.05×</b> 分区裁剪查询提速！
+      </div>
+    </div>
+    <div class="card" style="flex:1; display:flex; flex-direction:column; justify-content:space-between;">
+      <div>
+        <div class="card-title">
+          <span style="white-space:nowrap;">压测 2｜全量 371,097 条清洗：Local vs 双节点集群</span>
+          <span class="badge badge-red">耗时降 91.80% · 12.20x 加速</span>
+        </div>
+        
+    <svg viewBox="0 0 650 290" width="100%" height="290">
+      <rect x="12" y="18" width="626" height="96" rx="10" fill="#FFF1F2" stroke="#FDA4AF"/>
+      <text x="28" y="44" font-size="13.5" font-weight="800" fill="#9F1239">Local 单机模式（local[1], --driver-memory 2g, master 执行）</text>
+      <rect x="28" y="60" width="335.0" height="32" rx="6" fill="#E11D48"/>
+      <text x="375.0" y="82" font-size="15" font-weight="800" fill="#9F1239">1406.93 s（23 分 27 秒）</text>
+
+      <rect x="12" y="132" width="626" height="96" rx="10" fill="#ECFDF5" stroke="#6EE7B7"/>
+      <text x="28" y="158" font-size="13.5" font-weight="800" fill="#065F46">华为云双节点集群（spark://master:7077, 1 Core, 1g Executor）</text>
+      <rect x="28" y="174" width="27.5" height="32" rx="6" fill="#0D9488"/>
+      <text x="67.5" y="196" font-size="15" font-weight="800" fill="#065F46">115.33 s（1 分 55 秒） · 快 12.20x（-91.80%）</text>
+
+      <rect x="155" y="242" width="340" height="34" rx="17" fill="#1D4ED8"/>
+      <text x="325" y="264" text-anchor="middle" font-size="13" font-weight="800" fill="#FFFFFF">同 1 Core 实测加速 12.20× · 质控统计 100% 严格一致</text>
+    </svg>
+    
+      </div>
+      <div class="footer-note" style="background:#FFFBEB;border-left-color:#D97706;color:#78350F;font-size:12.5px;">
+        <b>为什么同样 1 个 Core 集群快出 12.20 倍？</b><br/>
+        实证大数据核心原理 <b>Data Locality（移动计算而非移动数据）</b>：<code>spark://master:7077</code> 将 Task 直接调度到存放 HDFS 数据块的 <code>slave01</code> 本地磁盘读写；而 <code>local[1]</code> 被迫从 <code>master</code> 跨网络反复拉取 384.2 MB 数据再回写分区，网络 I/O 成为绝对瓶颈。两模式所有产出数字（367,646 净行 / 4,655 刷屏）<b>100% 严格一致</b>。
+      </div>
+    </div>
+  </div>
+</div>
+</body></html>

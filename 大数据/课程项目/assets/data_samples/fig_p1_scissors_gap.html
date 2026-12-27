@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><style>
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", Arial, sans-serif;
+  background: #F4F7FB;
+  color: #0F172A;
+  -webkit-font-smoothing: antialiased;
+  font-variant-numeric: tabular-nums;
+}
+.canvas {
+  width: 100%;
+  height: 100%;
+  padding: 22px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  border-bottom: 2px solid #E2E8F0;
+  padding-bottom: 10px;
+}
+.title-wrap h1 {
+  font-size: 24px;
+  font-weight: 800;
+  color: #0F172A;
+  letter-spacing: -0.3px;
+}
+.title-wrap .sub {
+  margin-top: 4px;
+  font-size: 13px;
+  color: #475569;
+}
+.badge {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.badge-blue { background: #DBEAFE; color: #1D4ED8; border: 1px solid #93C5FD; }
+.badge-green { background: #D1FAE5; color: #065F46; border: 1px solid #6EE7B7; }
+.badge-red { background: #FFE4E6; color: #BE123C; border: 1px solid #FDA4AF; }
+.badge-amber { background: #FEF3C7; color: #B45309; border: 1px solid #FCD34D; }
+.badge-purple { background: #EDE9FE; color: #6D28D9; border: 1px solid #C4B5FD; }
+.card {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  padding: 16px 18px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+.card-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #1E293B;
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.row { display: flex; gap: 16px; flex: 1; min-height: 0; }
+.col { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.footer-note {
+  background: #EFF6FF;
+  border-left: 4px solid #2563EB;
+  border-radius: 6px;
+  padding: 10px 14px;
+  font-size: 13px;
+  color: #1E3A8A;
+  line-height: 1.5;
+}
+
+body { width: 1440px; height: 740px; overflow: hidden; }
+</style></head><body>
+<div class="canvas">
+  <div class="header">
+    <div class="title-wrap">
+      <h1>P1 核心业务痛点实证：跨语区评价“剪刀差”与媒体评分失真</h1>
+      <div class="sub">基于 371,097 条五语区真实 Steam 评论 &amp; Metacritic 媒体评分多维对标（2014–2026）</div>
+    </div>
+    <div><span class="badge badge-red">全站总好评率 (77.25%) 严重掩盖结构性偏差</span></div>
+  </div>
+  <div class="row">
+    <div class="col card">
+      <div class="card-title">
+        <span style="white-space:nowrap;">图 1A｜跨语区好评率“剪刀差”（简中 vs 英文 vs 日文）</span>
+        <span style="font-size:11.5px;font-weight:500;color:#475569;white-space:nowrap;">
+          <b style="color:#E11D48;">● 简中</b> &nbsp;<b style="color:#2563EB;">● 英文</b> &nbsp;<b style="color:#D97706;">◆ 日文</b> (Δ=简中−英)
+        </span>
+      </div>
+      <svg viewBox="0 0 650 490" width="100%" height="490"><line x1="155.0" y1="28" x2="155.0" y2="458" stroke="#E2E8F0" stroke-dasharray="3,3"/><text x="155.0" y="478" text-anchor="middle" font-size="11" fill="#64748B">0%</text><line x1="235.0" y1="28" x2="235.0" y2="458" stroke="#E2E8F0" stroke-dasharray="3,3"/><text x="235.0" y="478" text-anchor="middle" font-size="11" fill="#64748B">20%</text><line x1="315.0" y1="28" x2="315.0" y2="458" stroke="#E2E8F0" stroke-dasharray="3,3"/><text x="315.0" y="478" text-anchor="middle" font-size="11" fill="#64748B">40%</text><line x1="395.0" y1="28" x2="395.0" y2="458" stroke="#E2E8F0" stroke-dasharray="3,3"/><text x="395.0" y="478" text-anchor="middle" font-size="11" fill="#64748B">60%</text><line x1="475.0" y1="28" x2="475.0" y2="458" stroke="#E2E8F0" stroke-dasharray="3,3"/><text x="475.0" y="478" text-anchor="middle" font-size="11" fill="#64748B">80%</text><line x1="555.0" y1="28" x2="555.0" y2="458" stroke="#E2E8F0" stroke-dasharray="3,3"/><text x="555.0" y="478" text-anchor="middle" font-size="11" fill="#64748B">100%</text><rect x="4" y="32" width="642" height="44" rx="6" fill="#F8FAFC"/><text x="145" y="59" text-anchor="end" font-size="13" font-weight="600" fill="#1E293B">怪物猎人：荒野</text><line x1="255.0" y1="54" x2="481.6" y2="54" stroke="#E11D48" stroke-width="3.5" opacity="0.65"/><polygon points="332.6,48 338.6,54 332.6,60 326.6,54" fill="#F59E0B" stroke="#FFFFFF" stroke-width="1.2"/><circle cx="481.6" cy="54" r="6.5" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.5"/><circle cx="255.0" cy="54" r="6.5" fill="#E11D48" stroke="#FFFFFF" stroke-width="1.5"/><text x="245.0" y="58" text-anchor="end" font-size="11" font-weight="700" fill="#BE123C">25.0%</text><text x="491.6" y="58" text-anchor="start" font-size="11" font-weight="700" fill="#1D4ED8">81.7%</text><rect x="572" y="42" width="72" height="24" rx="12" fill="#FFE4E6"/><text x="608" y="58" text-anchor="middle" font-size="12" font-weight="800" fill="#BE123C">-56.6%</text><rect x="4" y="83" width="642" height="44" rx="6" fill="#FFFFFF"/><text x="145" y="110" text-anchor="end" font-size="13" font-weight="600" fill="#1E293B">龙之信条 2</text><line x1="361.6" y1="105" x2="495.9" y2="105" stroke="#E11D48" stroke-width="3.5" opacity="0.65"/><polygon points="373.5,99 379.5,105 373.5,111 367.5,105" fill="#F59E0B" stroke="#FFFFFF" stroke-width="1.2"/><circle cx="495.9" cy="105" r="6.5" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.5"/><circle cx="361.6" cy="105" r="6.5" fill="#E11D48" stroke="#FFFFFF" stroke-width="1.5"/><text x="351.6" y="109" text-anchor="end" font-size="11" font-weight="700" fill="#BE123C">51.6%</text><text x="505.9" y="109" text-anchor="start" font-size="11" font-weight="700" fill="#1D4ED8">85.2%</text><rect x="572" y="93" width="72" height="24" rx="12" fill="#FFE4E6"/><text x="608" y="109" text-anchor="middle" font-size="12" font-weight="800" fill="#BE123C">-33.6%</text><rect x="4" y="134" width="642" height="44" rx="6" fill="#F8FAFC"/><text x="145" y="161" text-anchor="end" font-size="13" font-weight="600" fill="#1E293B">永劫无间</text><line x1="352.3" y1="156" x2="476.4" y2="156" stroke="#E11D48" stroke-width="3.5" opacity="0.65"/><polygon points="429.7,150 435.7,156 429.7,162 423.7,156" fill="#F59E0B" stroke="#FFFFFF" stroke-width="1.2"/><circle cx="476.4" cy="156" r="6.5" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.5"/><circle cx="352.3" cy="156" r="6.5" fill="#E11D48" stroke="#FFFFFF" stroke-width="1.5"/><text x="342.3" y="160" text-anchor="end" font-size="11" font-weight="700" fill="#BE123C">49.3%</text><text x="486.4" y="160" text-anchor="start" font-size="11" font-weight="700" fill="#1D4ED8">80.4%</text><rect x="572" y="144" width="72" height="24" rx="12" fill="#FFE4E6"/><text x="608" y="160" text-anchor="middle" font-size="12" font-weight="800" fill="#BE123C">-31.0%</text><rect x="4" y="185" width="642" height="44" rx="6" fill="#FFFFFF"/><text x="145" y="212" text-anchor="end" font-size="13" font-weight="600" fill="#1E293B">都市：天际线 2</text><line x1="351.2" y1="207" x2="458.7" y2="207" stroke="#E11D48" stroke-width="3.5" opacity="0.65"/><polygon points="380.4,201 386.4,207 380.4,213 374.4,207" fill="#F59E0B" stroke="#FFFFFF" stroke-width="1.2"/><circle cx="458.7" cy="207" r="6.5" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.5"/><circle cx="351.2" cy="207" r="6.5" fill="#E11D48" stroke="#FFFFFF" stroke-width="1.5"/><text x="341.2" y="211" text-anchor="end" font-size="11" font-weight="700" fill="#BE123C">49.1%</text><text x="468.7" y="211" text-anchor="start" font-size="11" font-weight="700" fill="#1D4ED8">75.9%</text><rect x="572" y="195" width="72" height="24" rx="12" fill="#FFE4E6"/><text x="608" y="211" text-anchor="middle" font-size="12" font-weight="800" fill="#BE123C">-26.9%</text><rect x="4" y="236" width="642" height="44" rx="6" fill="#F8FAFC"/><text x="145" y="263" text-anchor="end" font-size="13" font-weight="600" fill="#1E293B">命运 2 (Destiny 2)</text><line x1="408.7" y1="258" x2="510.0" y2="258" stroke="#E11D48" stroke-width="3.5" opacity="0.65"/><polygon points="440.1,252 446.1,258 440.1,264 434.1,258" fill="#F59E0B" stroke="#FFFFFF" stroke-width="1.2"/><circle cx="510.0" cy="258" r="6.5" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.5"/><circle cx="408.7" cy="258" r="6.5" fill="#E11D48" stroke="#FFFFFF" stroke-width="1.5"/><text x="398.7" y="262" text-anchor="end" font-size="11" font-weight="700" fill="#BE123C">63.4%</text><text x="520.0" y="262" text-anchor="start" font-size="11" font-weight="700" fill="#1D4ED8">88.7%</text><rect x="572" y="246" width="72" height="24" rx="12" fill="#FFE4E6"/><text x="608" y="262" text-anchor="middle" font-size="12" font-weight="800" fill="#BE123C">-25.3%</text><rect x="4" y="287" width="642" height="44" rx="6" fill="#FFFFFF"/><text x="145" y="314" text-anchor="end" font-size="13" font-weight="600" fill="#1E293B">全战：战锤 3</text><line x1="423.2" y1="309" x2="481.0" y2="309" stroke="#E11D48" stroke-width="3.5" opacity="0.65"/><polygon points="468.6,303 474.6,309 468.6,315 462.6,309" fill="#F59E0B" stroke="#FFFFFF" stroke-width="1.2"/><circle cx="481.0" cy="309" r="6.5" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.5"/><circle cx="423.2" cy="309" r="6.5" fill="#E11D48" stroke="#FFFFFF" stroke-width="1.5"/><text x="413.2" y="313" text-anchor="end" font-size="11" font-weight="700" fill="#BE123C">67.0%</text><text x="491.0" y="313" text-anchor="start" font-size="11" font-weight="700" fill="#1D4ED8">81.5%</text><rect x="572" y="297" width="72" height="24" rx="12" fill="#FFE4E6"/><text x="608" y="313" text-anchor="middle" font-size="12" font-weight="800" fill="#BE123C">-14.5%</text><rect x="4" y="338" width="642" height="44" rx="6" fill="#F8FAFC"/><text x="145" y="365" text-anchor="end" font-size="13" font-weight="600" fill="#1E293B">战地风云 2042</text><line x1="359.5" y1="360" x2="417.0" y2="360" stroke="#E11D48" stroke-width="3.5" opacity="0.65"/><polygon points="330.6,354 336.6,360 330.6,366 324.6,360" fill="#F59E0B" stroke="#FFFFFF" stroke-width="1.2"/><circle cx="417.0" cy="360" r="6.5" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.5"/><circle cx="359.5" cy="360" r="6.5" fill="#E11D48" stroke="#FFFFFF" stroke-width="1.5"/><text x="359.5" y="349" text-anchor="middle" font-size="11" font-weight="700" fill="#BE123C">51.1%</text><text x="427.0" y="364" text-anchor="start" font-size="11" font-weight="700" fill="#1D4ED8">65.5%</text><rect x="572" y="348" width="72" height="24" rx="12" fill="#FFE4E6"/><text x="608" y="364" text-anchor="middle" font-size="12" font-weight="800" fill="#BE123C">-14.4%</text><rect x="4" y="389" width="642" height="44" rx="6" fill="#FFFFFF"/><text x="145" y="416" text-anchor="end" font-size="13" font-weight="600" fill="#1E293B">绝地潜兵 2</text><line x1="264.6" y1="411" x2="319.8" y2="411" stroke="#0D9488" stroke-width="3.5" opacity="0.65"/><polygon points="412.4,405 418.4,411 412.4,417 406.4,411" fill="#F59E0B" stroke="#FFFFFF" stroke-width="1.2"/><circle cx="264.6" cy="411" r="6.5" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.5"/><circle cx="319.8" cy="411" r="6.5" fill="#E11D48" stroke="#FFFFFF" stroke-width="1.5"/><text x="254.6" y="415" text-anchor="end" font-size="11" font-weight="700" fill="#1D4ED8">27.4%</text><text x="329.8" y="415" text-anchor="start" font-size="11" font-weight="700" fill="#BE123C">41.2%</text><rect x="572" y="399" width="72" height="24" rx="12" fill="#CCFBF1"/><text x="608" y="415" text-anchor="middle" font-size="12" font-weight="800" fill="#0F766E">+13.8%</text></svg>
+    </div>
+    <div class="col card">
+      <div class="card-title">
+        <span>图 1B｜三方视角对比：脱水玩家好评率 − Metacritic 媒体分</span>
+        <span style="font-size:12px;font-weight:500;color:#475569;">
+          <b style="color:#0D9488;">■ 玩家明显高于媒体</b> &nbsp; <b style="color:#E11D48;">■ 媒体高分玩家翻车</b>
+        </span>
+      </div>
+      <svg viewBox="0 0 650 490" width="100%" height="490"><line x1="219.0" y1="28" x2="219.0" y2="458" stroke="#E2E8F0" stroke-dasharray="3,3"/><text x="219.0" y="478" text-anchor="middle" font-size="11" fill="#64748B">-30%</text><line x1="261.0" y1="28" x2="261.0" y2="458" stroke="#E2E8F0" stroke-dasharray="3,3"/><text x="261.0" y="478" text-anchor="middle" font-size="11" fill="#64748B">-20%</text><line x1="303.0" y1="28" x2="303.0" y2="458" stroke="#E2E8F0" stroke-dasharray="3,3"/><text x="303.0" y="478" text-anchor="middle" font-size="11" fill="#64748B">-10%</text><line x1="345.0" y1="28" x2="345.0" y2="458" stroke="#475569" /><text x="345.0" y="478" text-anchor="middle" font-size="11" fill="#64748B">+0%</text><line x1="387.0" y1="28" x2="387.0" y2="458" stroke="#E2E8F0" stroke-dasharray="3,3"/><text x="387.0" y="478" text-anchor="middle" font-size="11" fill="#64748B">+10%</text><line x1="429.0" y1="28" x2="429.0" y2="458" stroke="#E2E8F0" stroke-dasharray="3,3"/><text x="429.0" y="478" text-anchor="middle" font-size="11" fill="#64748B">+20%</text><line x1="471.0" y1="28" x2="471.0" y2="458" stroke="#E2E8F0" stroke-dasharray="3,3"/><text x="471.0" y="478" text-anchor="middle" font-size="11" fill="#64748B">+30%</text><rect x="4" y="32" width="642" height="44" rx="6" fill="#F8FAFC"/><text x="150" y="53" text-anchor="end" font-size="13" font-weight="600" fill="#1E293B">无人深空</text><text x="150" y="68" text-anchor="end" font-size="10.5" fill="#64748B">MC 61 vs 脱水 93.5%</text><rect x="345" y="43" width="136.3" height="22" rx="4" fill="#0D9488"/><text x="488.3" y="58" text-anchor="start" font-size="12" font-weight="800" fill="#0F766E">+32.45%</text><rect x="4" y="83" width="642" height="44" rx="6" fill="#FFFFFF"/><text x="150" y="104" text-anchor="end" font-size="13" font-weight="600" fill="#1E293B">星际战甲</text><text x="150" y="119" text-anchor="end" font-size="10.5" fill="#64748B">MC 69 vs 脱水 87.4%</text><rect x="345" y="94" width="77.3" height="22" rx="4" fill="#0D9488"/><text x="429.3" y="109" text-anchor="start" font-size="12" font-weight="800" fill="#0F766E">+18.41%</text><rect x="4" y="134" width="642" height="44" rx="6" fill="#F8FAFC"/><text x="150" y="155" text-anchor="end" font-size="13" font-weight="600" fill="#1E293B">星露谷物语</text><text x="150" y="170" text-anchor="end" font-size="10.5" fill="#64748B">MC 89 vs 脱水 98.6%</text><rect x="345" y="145" width="40.3" height="22" rx="4" fill="#0D9488"/><text x="392.3" y="160" text-anchor="start" font-size="12" font-weight="800" fill="#0F766E">+9.60%</text><rect x="4" y="185" width="642" height="44" rx="6" fill="#FFFFFF"/><text x="150" y="206" text-anchor="end" font-size="13" font-weight="600" fill="#1E293B">赛博朋克 2077</text><text x="150" y="221" text-anchor="end" font-size="10.5" fill="#64748B">MC 86 vs 脱水 93.2%</text><rect x="345" y="196" width="30.3" height="22" rx="4" fill="#0D9488"/><text x="382.3" y="211" text-anchor="start" font-size="12" font-weight="800" fill="#0F766E">+7.22%</text><rect x="4" y="236" width="642" height="44" rx="6" fill="#F8FAFC"/><text x="150" y="257" text-anchor="end" font-size="13" font-weight="600" fill="#1E293B">Apex Legends</text><text x="150" y="272" text-anchor="end" font-size="10.5" fill="#64748B">MC 88 vs 脱水 74.0%</text><rect x="286.2" y="247" width="58.8" height="22" rx="4" fill="#E11D48"/><text x="279.2" y="262" text-anchor="end" font-size="12" font-weight="800" fill="#BE123C">-13.99%</text><rect x="4" y="287" width="642" height="44" rx="6" fill="#FFFFFF"/><text x="150" y="308" text-anchor="end" font-size="13" font-weight="600" fill="#1E293B">命运 2 (Destiny 2)</text><text x="150" y="323" text-anchor="end" font-size="10.5" fill="#64748B">MC 83 vs 脱水 68.6%</text><rect x="284.5" y="298" width="60.5" height="22" rx="4" fill="#E11D48"/><text x="277.5" y="313" text-anchor="end" font-size="12" font-weight="800" fill="#BE123C">-14.41%</text><rect x="4" y="338" width="642" height="44" rx="6" fill="#F8FAFC"/><text x="150" y="359" text-anchor="end" font-size="13" font-weight="600" fill="#1E293B">全战：战锤 3</text><text x="150" y="374" text-anchor="end" font-size="10.5" fill="#64748B">MC 86 vs 脱水 70.6%</text><rect x="280.3" y="349" width="64.7" height="22" rx="4" fill="#E11D48"/><text x="273.3" y="364" text-anchor="end" font-size="12" font-weight="800" fill="#BE123C">-15.41%</text><rect x="4" y="389" width="642" height="44" rx="6" fill="#FFFFFF"/><text x="150" y="410" text-anchor="end" font-size="13" font-weight="600" fill="#1E293B">龙之信条 2</text><text x="150" y="425" text-anchor="end" font-size="10.5" fill="#64748B">MC 88 vs 脱水 60.2%</text><rect x="228.2" y="400" width="116.8" height="22" rx="4" fill="#E11D48"/><text x="221.2" y="415" text-anchor="end" font-size="12" font-weight="800" fill="#BE123C">-27.81%</text></svg>
+    </div>
+  </div>
+  <div class="footer-note">
+    <b>痛点结论：</b>① 《怪物猎人：荒野》简中 vs 英文差值达 <b>-56.64%</b>，《绝地潜兵 2》因外服锁区风波罕见反转（<b>+13.79%</b>）；② 《无人深空》长期更新实现玩家分反超媒体分 <b>+32.45%</b>，而《龙之信条 2》媒体 88 分 vs 脱水玩家仅 60.19%（<b>-27.81%</b>）；③ 数据集中潜伏 <b>26,264</b> 条“差评后继续玩 50h+ 真香评”与 <b>58,708</b> 条 30h+ 硬核真爱差评，亟需多维度脱水与高时长痛点挖掘。
+  </div>
+</div>
+</body></html>

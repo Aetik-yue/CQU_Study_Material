@@ -1,0 +1,24 @@
+% !TeX program = xelatex
+% Overleaf: main document = main.tex; compiler = XeLaTeX.
+\documentclass[UTF8,a4paper,zihao=-4,oneside,fontset=fandol]{ctexrep}
+\usepackage{reportstyle}
+\input{config}
+
+\begin{document}
+\hypersetup{pdftitle={\ReportTitle},pdfauthor={\GroupMembers}}
+\input{sections/00-cover}
+
+\pagenumbering{Roman}
+\input{sections/01-assignment}
+\clearpage
+\tableofcontents
+\clearpage
+
+\pagenumbering{arabic}
+\input{sections/02-design}
+\input{sections/03-architecture}
+\input{sections/04-implementation}
+\input{sections/05-problems}
+\input{sections/06-summary}
+\input{sections/07-references}
+\end{document}

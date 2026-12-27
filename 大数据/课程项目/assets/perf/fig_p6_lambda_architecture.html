@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><style>
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", Arial, sans-serif;
+  background: #F4F7FB;
+  color: #0F172A;
+  -webkit-font-smoothing: antialiased;
+  font-variant-numeric: tabular-nums;
+}
+.canvas {
+  width: 100%;
+  height: 100%;
+  padding: 22px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  border-bottom: 2px solid #E2E8F0;
+  padding-bottom: 10px;
+}
+.title-wrap h1 {
+  font-size: 24px;
+  font-weight: 800;
+  color: #0F172A;
+  letter-spacing: -0.3px;
+}
+.title-wrap .sub {
+  margin-top: 4px;
+  font-size: 13px;
+  color: #475569;
+}
+.badge {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.badge-blue { background: #DBEAFE; color: #1D4ED8; border: 1px solid #93C5FD; }
+.badge-green { background: #D1FAE5; color: #065F46; border: 1px solid #6EE7B7; }
+.badge-red { background: #FFE4E6; color: #BE123C; border: 1px solid #FDA4AF; }
+.badge-amber { background: #FEF3C7; color: #B45309; border: 1px solid #FCD34D; }
+.badge-purple { background: #EDE9FE; color: #6D28D9; border: 1px solid #C4B5FD; }
+.card {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  padding: 16px 18px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+.card-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #1E293B;
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.row { display: flex; gap: 16px; flex: 1; min-height: 0; }
+.col { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.footer-note {
+  background: #EFF6FF;
+  border-left: 4px solid #2563EB;
+  border-radius: 6px;
+  padding: 10px 14px;
+  font-size: 13px;
+  color: #1E3A8A;
+  line-height: 1.5;
+}
+
+body { width: 1520px; height: 840px; overflow: hidden; }
+.arch-tier {
+  background: #FFFFFF;
+  border: 1.5px solid #CBD5E1;
+  border-radius: 12px;
+  padding: 12px 16px;
+}
+.tier-hdr {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13.5px;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+.pill-done { background:#D1FAE5;color:#065F46;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800; }
+.pill-next { background:#DBEAFE;color:#1D4ED8;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800; }
+.pill-gpu  { background:#EDE9FE;color:#6D28D9;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800; }
+.box-grid { display:grid; gap:10px; }
+.subbox {
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 8px;
+  padding: 8px 11px;
+  font-size: 12px;
+  line-height: 1.48;
+  color: #334155;
+}
+.subbox b { color: #0F172A; }
+.arrow-row {
+  text-align: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: #2563EB;
+  line-height: 1.1;
+  margin: -5px 0;
+}
+</style></head><body>
+<div class="canvas" style="gap:10px;">
+  <div class="header" style="padding-bottom:8px;">
+    <div class="title-wrap">
+      <h1>P6 端到端云边协同 Lambda 架构图与二阶段高阶算法规划</h1>
+      <div class="sub">批流双引擎 + 华为云 Py3.6.8（稳定分布式底座）&amp; 本地 RTX 4060 CUDA 12.4（深度语义与 HNSW 向量检索）解耦协同</div>
+    </div>
+    <div style="display:flex;gap:8px;">
+      <span class="badge badge-green">✅ 阶段 1 一答底座已落地</span>
+      <span class="badge badge-blue">🚀 阶段 3–5 二答冲刺</span>
+    </div>
+  </div>
+
+  <!-- Tier 1: Collection -->
+  <div class="arch-tier" style="border-left:5px solid #0D9488;">
+    <div class="tier-hdr" style="color:#0F766E;">
+      <span>1. 多源异步采集与流式仿真层（双机 PC-A + PC-B 并行）</span>
+      <span><span class="pill-done">✅ 全量采集合并已完成（371,097 条）</span> &nbsp; <span class="pill-next">🚀 事件回放器（阶段 4）</span></span>
+    </div>
+    <div class="box-grid" style="grid-template-columns: 3.1fr 1.1fr;">
+      <div class="subbox">
+        <b>5 源异构公开采集（2026-10-22 新接口 <code>GetAppReviews/v1</code>）：</b>
+        ① 五语区评论主表（简中 67.2% / 英 23.1% / 日 6.7% / 韩 1.5% / 繁中 1.5%，含 <code>refunded / steam_deck / last_played</code> + SHA-256 脱敏） ·
+        ② <code>dim_games</code>（30 款 + Metacritic 媒体分） ·
+        ③ <code>dim_patches</code>（2,477 条官方补丁） ·
+        ④ <code>dim_ccu</code>（30 款在线峰值） ·
+        ⑤ Kaggle 100万+ 百万级扩展压测集
+      </div>
+      <div class="subbox" style="background:#EFF6FF;border-color:#BFDBFE;">
+        <b>流式轰炸回放流：</b><br/>
+        按历史真实 <code>timestamp_created</code> 倍速回放至 <b>Kafka Topic</b>（替代真实舆情压测）
+      </div>
+    </div>
+  </div>
+
+  <div class="arrow-row">⬇ 离线主干写 HDFS ODS（UTF-8 JSONL, 384.20 MB） &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ⬇ 准实时流式事件入 Kafka</div>
+
+  <!-- Tier 2: Cloud Batch + Stream -->
+  <div class="row" style="flex:none; gap:12px;">
+    <div class="arch-tier" style="flex:1.9; border-left:5px solid #2563EB;">
+      <div class="tier-hdr" style="color:#1D4ED8;">
+        <span>2A. 云端批处理湖仓与分布式计算（华为云双节点 · Hadoop 2.8.5 + Spark 2.4.4 + Py3.6.8）</span>
+        <span><span class="pill-done">✅ 湖仓+压测已完成</span> &nbsp; <span class="pill-next">🚀 算法+10表（阶段 3）</span></span>
+      </div>
+      <div class="box-grid" style="grid-template-columns: 1fr 1fr;">
+        <div class="subbox" style="background:#ECFDF5;border-color:#A7F3D0;">
+          <b>DWD 分区 Parquet 湖仓（✅ 已验收）：</b><br/>
+          <code>spark_clean_qc.py</code> 六维质控 + 盲文/复读清洗 + 跨语区 <code>unit_len</code> + <code>bisect</code> 补丁 Join → <code>(appid, review_year)</code> Snappy Parquet（<b>省 65.16% · 快 5.05× · 集群 12.20×</b>）
+        </div>
+        <div class="subbox">
+          <b>分布式指标与图/ML（🚀 阶段 3）：</b><br/>
+          • <code>spark_eda_10tables.py</code> 输出离线指标经 <code>pymysql(utf8mb4)</code> 入库<br/>
+          • <b>MinHashLSH + 连通分量</b>端水军窝 + <b>RDD PageRank/HITS</b><br/>
+          • <b>MLlib (LR/RF/GBT)</b> + 百万行级集群加速拐点压测
+        </div>
+      </div>
+    </div>
+    <div class="arch-tier" style="flex:1.0; border-left:5px solid #E11D48;">
+      <div class="tier-hdr" style="color:#BE123C;">
+        <span>2B. 准实时差评轰炸预警引擎</span>
+        <span class="pill-next">🚀 阶段 4</span>
+      </div>
+      <div class="subbox" style="height:calc(100% - 28px);">
+        <b>Spark Structured Streaming：</b><br/>
+        • 基于 <b>Event Time + Watermark + 滑动窗口</b><br/>
+        • 双指标检测触发两级告警：<br/>
+        &nbsp;&nbsp;1) <b>疑似差评轰炸</b>（短时长暴增）<br/>
+        &nbsp;&nbsp;2) <b>核心玩家留存危机</b>（高时长集中差评弃坑）<br/>
+        • 实时落盘 MySQL <code>realtime_bombing_alerts</code> + Redis
+      </div>
+    </div>
+  </div>
+
+  <div class="arrow-row">⬇ 导出 DWD Parquet / 词表 / 脱水参数（云边协同解耦，云端严禁装 PyTorch/Chroma） &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ⬇ Spark 聚合与流告警入库</div>
+
+  <!-- Tier 3: Edge GPU -->
+  <div class="arch-tier" style="border-left:5px solid #7C3AED; background:#FAF5FF;">
+    <div class="tier-hdr" style="color:#6D28D9;">
+      <span>3. 云边协同本地算力层（RTX 4060 Laptop GPU · CUDA 12.4 + PyTorch 2.6 + BGE + HNSW）</span>
+      <span><span class="pill-gpu">🚀 阶段 4（12.04–12.06）：4 大高阶深度学习与向量模块</span></span>
+    </div>
+    <div class="box-grid" style="grid-template-columns: 1fr 1fr 1fr;">
+      <div class="subbox" style="background:#FFFFFF;">
+        <b>① 7 模型 × 5 组双重防泄露消融：</b><br/>
+        补齐 <b>LightGBM / TextCNN / BiGRU-Att / MacBERT-TabFusion</b>；严控 <code>G3/G4</code> 同时屏蔽时长与 <code>votes_*</code>，量化加入 <code>language</code> 的 F1/AUC 净增益
+      </div>
+      <div class="subbox" style="background:#FFFFFF;">
+        <b>② 贝叶斯口碑脱水 &amp; 6 维 ABSA 漂移：</b><br/>
+        用模型 <code>P_valid</code> 回填 <code>game_overview_debiased</code>；5~10 万高时长差评经 <b>BGE + UMAP + HDBSCAN</b> 聚类归因 6 维研发痛点与弃坑四象限
+      </div>
+      <div class="subbox" style="background:#FFFFFF;">
+        <b>③ HNSW + BM25 混合检索压测：</b><br/>
+        对比 Flat vs <b>HNSW (M, efSearch)</b> 召回率 Recall@10 与 P99 延迟，对比 BM25 vs BGE vs <b>RRF 融合</b>，支撑制作人 RAG 副驾驶
+      </div>
+    </div>
+  </div>
+
+  <div class="arrow-row">⬇ MySQL 10 张核心表 (utf8mb4) + Redis 缓存 + 推理/HNSW 向量接口 &lt; 150ms</div>
+
+  <!-- Tier 4: Serving & UI -->
+  <div class="arch-tier" style="border-left:5px solid #0F172A;">
+    <div class="tier-hdr" style="color:#0F172A;">
+      <span>4. 业务存储与三模块决策展示平台（MySQL 10 表 + Redis + Flask API + ECharts 深色大屏）</span>
+      <span class="pill-next">🚀 阶段 5（12.07–二答前）：系统集成 + 30s 录屏 + 课程报告</span>
+    </div>
+    <div class="box-grid" style="grid-template-columns: 1fr 1fr 1fr;">
+      <div class="subbox"><b>模块 1：全景脱水诊断大屏</b><br/>四方剪刀差 · 跨语区 Δ 矩阵 · 时长弃坑双轴 · 补丁波峰+告警滚屏 · ABSA 雷达/漂移/四象限 · 水军图谱</div>
+      <div class="subbox"><b>模块 2：防泄露在线鉴评台</b><br/>一键开启“模拟新发实时评论（屏蔽时长与点赞）”，实时输出 4 类概率、关键词/语区归因与 Top-3 相似差评</div>
+      <div class="subbox"><b>模块 3：AI 制作人 RAG 副驾驶</b><br/>五要素 Prompt 拼接 Spark 聚合指标 + HNSW Top-5 原文，秒级生成可溯源《版本迭代决策简报》</div>
+    </div>
+  </div>
+</div>
+</body></html>

@@ -1,0 +1,51 @@
+Change Dir: '/home/uniproton/lab1/build_qemu_base'
+
+Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile
+gmake: Warning: File 'Makefile' has modification time 0.84 s in the future
+/usr/bin/cmake -S/home/uniproton/lab1/src -B/home/uniproton/lab1/build_qemu_base --check-build-system CMakeFiles/Makefile.cmake 0
+/usr/bin/cmake -E cmake_progress_start /home/uniproton/lab1/build_qemu_base/CMakeFiles /home/uniproton/lab1/build_qemu_base//CMakeFiles/progress.marks
+/usr/bin/gmake  -f CMakeFiles/Makefile2 all
+gmake[1]: Entering directory '/mnt/e/严浩睿的珍藏学习资料/操作系统/课设/work_uniproton/lab1/build_qemu_base'
+gmake[1]: Warning: File 'CMakeFiles/Makefile2' has modification time 0.93 s in the future
+/usr/bin/gmake  -f bsp/CMakeFiles/bsp.dir/build.make bsp/CMakeFiles/bsp.dir/depend
+gmake[2]: Entering directory '/mnt/e/严浩睿的珍藏学习资料/操作系统/课设/work_uniproton/lab1/build_qemu_base'
+gmake[2]: Warning: File 'bsp/CMakeFiles/bsp.dir/flags.make' has modification time 0.83 s in the future
+cd /home/uniproton/lab1/build_qemu_base && /usr/bin/cmake -E cmake_depends "Unix Makefiles" /home/uniproton/lab1/src /home/uniproton/lab1/src/bsp /home/uniproton/lab1/build_qemu_base /home/uniproton/lab1/build_qemu_base/bsp /home/uniproton/lab1/build_qemu_base/bsp/CMakeFiles/bsp.dir/DependInfo.cmake "--color="
+Dependee "/home/uniproton/lab1/build_qemu_base/bsp/CMakeFiles/bsp.dir/DependInfo.cmake" is newer than depender "/home/uniproton/lab1/build_qemu_base/bsp/CMakeFiles/bsp.dir/depend.internal".
+Dependee "/home/uniproton/lab1/build_qemu_base/bsp/CMakeFiles/CMakeDirectoryInformation.cmake" is newer than depender "/home/uniproton/lab1/build_qemu_base/bsp/CMakeFiles/bsp.dir/depend.internal".
+Scanning dependencies of target bsp
+gmake[2]: warning:  Clock skew detected.  Your build may be incomplete.
+gmake[2]: Leaving directory '/mnt/e/严浩睿的珍藏学习资料/操作系统/课设/work_uniproton/lab1/build_qemu_base'
+/usr/bin/gmake  -f bsp/CMakeFiles/bsp.dir/build.make bsp/CMakeFiles/bsp.dir/build
+gmake[2]: Entering directory '/mnt/e/严浩睿的珍藏学习资料/操作系统/课设/work_uniproton/lab1/build_qemu_base'
+gmake[2]: Warning: File 'bsp/CMakeFiles/bsp.dir/flags.make' has modification time 0.78 s in the future
+[ 25%] Building ASM object bsp/CMakeFiles/bsp.dir/start.S.obj
+cd /home/uniproton/lab1/build_qemu_base/bsp && /opt/buildtools/gcc-arm-10.3-2021.07-x86_64-aarch64-none-elf/bin/aarch64-none-elf-gcc -DPLATFORM_QEMU=1 -I/home/uniproton/lab1/src/include -I/home/uniproton/lab1/src/bsp -Os   -Wformat-signedness    -Wl,--build-id=none   -fno-PIE -fno-PIE --specs=nosys.specs -fno-builtin -fno-dwarf2-cfi-asm -fomit-frame-pointer -fzero-initialized-in-bss -fdollars-in-identifiers -ffunction-sections -fdata-sections -fno-aggressive-loop-optimizations -fno-optimize-strlen -fno-schedule-insns -fno-inline-small-functions -fno-inline-functions-called-once -fno-strict-aliasing -finline-limit=20  -mlittle-endian -nostartfiles -funwind-tables  -g -o CMakeFiles/bsp.dir/start.S.obj -c /home/uniproton/lab1/src/bsp/start.S
+[ 50%] Building ASM object bsp/CMakeFiles/bsp.dir/prt_reset_vector.S.obj
+cd /home/uniproton/lab1/build_qemu_base/bsp && /opt/buildtools/gcc-arm-10.3-2021.07-x86_64-aarch64-none-elf/bin/aarch64-none-elf-gcc -DPLATFORM_QEMU=1 -I/home/uniproton/lab1/src/include -I/home/uniproton/lab1/src/bsp -Os   -Wformat-signedness    -Wl,--build-id=none   -fno-PIE -fno-PIE --specs=nosys.specs -fno-builtin -fno-dwarf2-cfi-asm -fomit-frame-pointer -fzero-initialized-in-bss -fdollars-in-identifiers -ffunction-sections -fdata-sections -fno-aggressive-loop-optimizations -fno-optimize-strlen -fno-schedule-insns -fno-inline-small-functions -fno-inline-functions-called-once -fno-strict-aliasing -finline-limit=20  -mlittle-endian -nostartfiles -funwind-tables  -g -o CMakeFiles/bsp.dir/prt_reset_vector.S.obj -c /home/uniproton/lab1/src/bsp/prt_reset_vector.S
+gmake[2]: warning:  Clock skew detected.  Your build may be incomplete.
+gmake[2]: Leaving directory '/mnt/e/严浩睿的珍藏学习资料/操作系统/课设/work_uniproton/lab1/build_qemu_base'
+[ 50%] Built target bsp
+/usr/bin/gmake  -f CMakeFiles/miniEuler.elf.dir/build.make CMakeFiles/miniEuler.elf.dir/depend
+gmake[2]: Entering directory '/mnt/e/严浩睿的珍藏学习资料/操作系统/课设/work_uniproton/lab1/build_qemu_base'
+gmake[2]: Warning: File 'CMakeFiles/miniEuler.elf.dir/flags.make' has modification time 0.64 s in the future
+cd /home/uniproton/lab1/build_qemu_base && /usr/bin/cmake -E cmake_depends "Unix Makefiles" /home/uniproton/lab1/src /home/uniproton/lab1/src /home/uniproton/lab1/build_qemu_base /home/uniproton/lab1/build_qemu_base /home/uniproton/lab1/build_qemu_base/CMakeFiles/miniEuler.elf.dir/DependInfo.cmake "--color="
+gmake[2]: warning:  Clock skew detected.  Your build may be incomplete.
+gmake[2]: Leaving directory '/mnt/e/严浩睿的珍藏学习资料/操作系统/课设/work_uniproton/lab1/build_qemu_base'
+/usr/bin/gmake  -f CMakeFiles/miniEuler.elf.dir/build.make CMakeFiles/miniEuler.elf.dir/build
+gmake[2]: Entering directory '/mnt/e/严浩睿的珍藏学习资料/操作系统/课设/work_uniproton/lab1/build_qemu_base'
+gmake[2]: Warning: File 'CMakeFiles/miniEuler.elf.dir/flags.make' has modification time 0.62 s in the future
+[ 75%] Building C object CMakeFiles/miniEuler.elf.dir/main.c.obj
+/opt/buildtools/gcc-arm-10.3-2021.07-x86_64-aarch64-none-elf/bin/aarch64-none-elf-gcc -DPLATFORM_QEMU=1 -I/home/uniproton/lab1/src/include -I/home/uniproton/lab1/src/bsp -Os   -Wformat-signedness    -Wl,--build-id=none   -fno-PIE -fno-PIE --specs=nosys.specs -fno-builtin -fno-dwarf2-cfi-asm -fomit-frame-pointer -fzero-initialized-in-bss -fdollars-in-identifiers -ffunction-sections -fdata-sections -fno-aggressive-loop-optimizations -fno-optimize-strlen -fno-schedule-insns -fno-inline-small-functions -fno-inline-functions-called-once -fno-strict-aliasing -finline-limit=20  -mlittle-endian -nostartfiles -funwind-tables  -g -MD -MT CMakeFiles/miniEuler.elf.dir/main.c.obj -MF CMakeFiles/miniEuler.elf.dir/main.c.obj.d -o CMakeFiles/miniEuler.elf.dir/main.c.obj -c /home/uniproton/lab1/src/main.c
+[100%] Linking C executable miniEuler.elf
+/usr/bin/cmake -E cmake_link_script CMakeFiles/miniEuler.elf.dir/link.txt --verbose=1
+/opt/buildtools/gcc-arm-10.3-2021.07-x86_64-aarch64-none-elf/bin/aarch64-none-elf-gcc -Os   -Wformat-signedness    -Wl,--build-id=none   -fno-PIE -fno-PIE --specs=nosys.specs -fno-builtin -fno-dwarf2-cfi-asm -fomit-frame-pointer -fzero-initialized-in-bss -fdollars-in-identifiers -ffunction-sections -fdata-sections -fno-aggressive-loop-optimizations -fno-optimize-strlen -fno-schedule-insns -fno-inline-small-functions -fno-inline-functions-called-once -fno-strict-aliasing -finline-limit=20  -mlittle-endian -nostartfiles -funwind-tables  -g     -T /home/uniproton/lab1/src/aarch64-qemu.ld -Wl,-Map=/home/uniproton/lab1/build_qemu_base/miniEuler.map CMakeFiles/miniEuler.elf.dir/main.c.obj bsp/CMakeFiles/bsp.dir/start.S.obj bsp/CMakeFiles/bsp.dir/prt_reset_vector.S.obj -o miniEuler.elf 
+/opt/buildtools/gcc-arm-10.3-2021.07-x86_64-aarch64-none-elf/bin/aarch64-none-elf-objcopy -O binary /home/uniproton/lab1/build_qemu_base/miniEuler.elf /home/uniproton/lab1/build_qemu_base/miniEuler.bin
+gmake[2]: warning:  Clock skew detected.  Your build may be incomplete.
+gmake[2]: Leaving directory '/mnt/e/严浩睿的珍藏学习资料/操作系统/课设/work_uniproton/lab1/build_qemu_base'
+[100%] Built target miniEuler.elf
+gmake[1]: warning:  Clock skew detected.  Your build may be incomplete.
+gmake[1]: Leaving directory '/mnt/e/严浩睿的珍藏学习资料/操作系统/课设/work_uniproton/lab1/build_qemu_base'
+/usr/bin/cmake -E cmake_progress_start /home/uniproton/lab1/build_qemu_base/CMakeFiles 0
+gmake: warning:  Clock skew detected.  Your build may be incomplete.
+
