@@ -1,0 +1,98 @@
+﻿[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+ScaledBorderAndShadow: yes
+YCbCr Matrix: TV.709
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Text,Microsoft YaHei,42,&H00FFFFFF,&H00FFFFFF,&H00150F06,&H00150F06,0,0,0,0,100,100,0,0,1,0,0,7,0,0,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:02.50,Text,,0,0,0,,{\an7\pos(65,66)\p1\1c&HEDE461&\1a&H00&}m 0 0 l 7 0 7 94 0 94
+Dialogue: 1,0:00:00.00,0:00:02.50,Text,,0,0,0,,{\an7\pos(99,51)\fnMicrosoft YaHei\fs62\b1\1c&HFFFAF1&\fad(120,80)}一条消息的四跳旅程
+Dialogue: 1,0:00:00.00,0:00:02.50,Text,,0,0,0,,{\an7\pos(102,128)\fnConsolas\fs32\b0\1c&HEDE461&\fad(120,80)}RIP   /   IPv4   /   TCP   /   Ethernet II
+Dialogue: 0,0:00:00.00,0:00:02.50,Text,,0,0,0,,{\an7\pos(0,905)\p1\1c&H211204&\1a&H0D&}m 0 0 l 1920 0 1920 175 0 175
+Dialogue: 0,0:00:00.00,0:00:02.50,Text,,0,0,0,,{\an7\pos(0,905)\p1\1c&H755532&\1a&H00&}m 0 0 l 1920 0 1920 2 0 2
+Dialogue: 1,0:00:00.00,0:00:02.50,Text,,0,0,0,,{\an7\pos(71,937)\fnMicrosoft YaHei\fs29\b0\1c&HD8C5A8&\fad(120,80)}发送消息
+Dialogue: 1,0:00:00.00,0:00:02.50,Text,,0,0,0,,{\an7\pos(71,977)\fnMicrosoft YaHei\fs50\b1\1c&HFFFAF1&\fad(120,80)}“您好，CQUer”
+Dialogue: 1,0:00:00.00,0:00:02.50,Text,,0,0,0,,{\an7\pos(815,937)\fnMicrosoft YaHei\fs29\b0\1c&HD8C5A8&\fad(120,80)}应用报文
+Dialogue: 1,0:00:00.00,0:00:02.50,Text,,0,0,0,,{\an7\pos(815,983)\fnConsolas\fs49\b1\1c&HFFFAF1&\fad(120,80)}18 B
+Dialogue: 1,0:00:00.00,0:00:02.50,Text,,0,0,0,,{\an7\pos(1115,937)\fnMicrosoft YaHei\fs29\b0\1c&HD8C5A8&\fad(120,80)}TCP 报文段
+Dialogue: 1,0:00:00.00,0:00:02.50,Text,,0,0,0,,{\an7\pos(1115,983)\fnConsolas\fs49\b1\1c&HFFFAF1&\fad(120,80)}38 B
+Dialogue: 1,0:00:00.00,0:00:02.50,Text,,0,0,0,,{\an7\pos(1425,937)\fnMicrosoft YaHei\fs29\b0\1c&HD8C5A8&\fad(120,80)}IP 数据报
+Dialogue: 1,0:00:00.00,0:00:02.50,Text,,0,0,0,,{\an7\pos(1425,983)\fnConsolas\fs49\b1\1c&HFFFAF1&\fad(120,80)}58 B
+Dialogue: 1,0:00:00.00,0:00:02.50,Text,,0,0,0,,{\an7\pos(1695,937)\fnMicrosoft YaHei\fs29\b0\1c&HD8C5A8&\fad(120,80)}以太网帧
+Dialogue: 1,0:00:00.00,0:00:02.50,Text,,0,0,0,,{\an7\pos(1695,983)\fnConsolas\fs49\b1\1c&H71CAFF&\fad(120,80)}76 B
+Dialogue: 0,0:00:02.50,0:00:05.50,Text,,0,0,0,,{\an7\pos(0,905)\p1\1c&H211204&\1a&H0D&}m 0 0 l 1920 0 1920 175 0 175
+Dialogue: 0,0:00:02.50,0:00:05.50,Text,,0,0,0,,{\an7\pos(0,905)\p1\1c&H755532&\1a&H00&}m 0 0 l 1920 0 1920 2 0 2
+Dialogue: 0,0:00:02.50,0:00:05.50,Text,,0,0,0,,{\an7\pos(0,905)\p1\1c&HEDE461&\1a&H00&}m 0 0 l 478 0 478 5 0 5
+Dialogue: 0,0:00:02.50,0:00:05.50,Text,,0,0,0,,{\an7\pos(480,905)\p1\1c&H6C5434&\1a&H00&}m 0 0 l 478 0 478 5 0 5
+Dialogue: 0,0:00:02.50,0:00:05.50,Text,,0,0,0,,{\an7\pos(960,905)\p1\1c&H6C5434&\1a&H00&}m 0 0 l 478 0 478 5 0 5
+Dialogue: 0,0:00:02.50,0:00:05.50,Text,,0,0,0,,{\an7\pos(1440,905)\p1\1c&H6C5434&\1a&H00&}m 0 0 l 478 0 478 5 0 5
+Dialogue: 1,0:00:02.50,0:00:05.50,Text,,0,0,0,,{\an7\pos(71,933)\fnMicrosoft YaHei\fs36\b1\1c&HEDE461&\fad(120,80)}第 1 跳     H1   →   A
+Dialogue: 1,0:00:02.50,0:00:05.50,Text,,0,0,0,,{\an7\pos(71,985)\fnMicrosoft YaHei\fs39\b1\1c&HFFFAF1&\fad(120,80)}H1 把帧交给默认网关 A
+Dialogue: 1,0:00:02.50,0:00:05.50,Text,,0,0,0,,{\an7\pos(956,937)\fnMicrosoft YaHei\fs29\b0\1c&HD8C5A8&\fad(120,80)}TTL
+Dialogue: 1,0:00:02.50,0:00:05.50,Text,,0,0,0,,{\an7\pos(956,983)\fnConsolas\fs49\b1\1c&H71CAFF&\fad(120,80)}64
+Dialogue: 1,0:00:02.50,0:00:05.50,Text,,0,0,0,,{\an7\pos(1152,937)\fnMicrosoft YaHei\fs29\b0\1c&HD8C5A8&\fad(120,80)}IPv4 首部检验和
+Dialogue: 1,0:00:02.50,0:00:05.50,Text,,0,0,0,,{\an7\pos(1152,983)\fnConsolas\fs49\b1\1c&HFFFAF1&\fad(120,80)}0xA435
+Dialogue: 1,0:00:02.50,0:00:05.50,Text,,0,0,0,,{\an7\pos(1540,937)\fnMicrosoft YaHei\fs29\b0\1c&HD8C5A8&\fad(120,80)}帧检验序列 FCS
+Dialogue: 1,0:00:02.50,0:00:05.50,Text,,0,0,0,,{\an7\pos(1540,983)\fnConsolas\fs49\b1\1c&HFFFAF1&\fad(120,80)}0xA6706521
+Dialogue: 0,0:00:05.50,0:00:08.50,Text,,0,0,0,,{\an7\pos(0,905)\p1\1c&H211204&\1a&H0D&}m 0 0 l 1920 0 1920 175 0 175
+Dialogue: 0,0:00:05.50,0:00:08.50,Text,,0,0,0,,{\an7\pos(0,905)\p1\1c&H755532&\1a&H00&}m 0 0 l 1920 0 1920 2 0 2
+Dialogue: 0,0:00:05.50,0:00:08.50,Text,,0,0,0,,{\an7\pos(0,905)\p1\1c&HEDE461&\1a&H00&}m 0 0 l 478 0 478 5 0 5
+Dialogue: 0,0:00:05.50,0:00:08.50,Text,,0,0,0,,{\an7\pos(480,905)\p1\1c&HEDE461&\1a&H00&}m 0 0 l 478 0 478 5 0 5
+Dialogue: 0,0:00:05.50,0:00:08.50,Text,,0,0,0,,{\an7\pos(960,905)\p1\1c&H6C5434&\1a&H00&}m 0 0 l 478 0 478 5 0 5
+Dialogue: 0,0:00:05.50,0:00:08.50,Text,,0,0,0,,{\an7\pos(1440,905)\p1\1c&H6C5434&\1a&H00&}m 0 0 l 478 0 478 5 0 5
+Dialogue: 1,0:00:05.50,0:00:08.50,Text,,0,0,0,,{\an7\pos(71,933)\fnMicrosoft YaHei\fs36\b1\1c&HEDE461&\fad(120,80)}第 2 跳     A   →   B
+Dialogue: 1,0:00:05.50,0:00:08.50,Text,,0,0,0,,{\an7\pos(71,985)\fnMicrosoft YaHei\fs39\b1\1c&HFFFAF1&\fad(120,80)}A 查表选中 B，换上新的帧头和帧尾
+Dialogue: 1,0:00:05.50,0:00:08.50,Text,,0,0,0,,{\an7\pos(956,937)\fnMicrosoft YaHei\fs29\b0\1c&HD8C5A8&\fad(120,80)}TTL
+Dialogue: 1,0:00:05.50,0:00:08.50,Text,,0,0,0,,{\an7\pos(956,983)\fnConsolas\fs49\b1\1c&H71CAFF&\fad(120,80)}63
+Dialogue: 1,0:00:05.50,0:00:08.50,Text,,0,0,0,,{\an7\pos(1152,937)\fnMicrosoft YaHei\fs29\b0\1c&HD8C5A8&\fad(120,80)}IPv4 首部检验和
+Dialogue: 1,0:00:05.50,0:00:08.50,Text,,0,0,0,,{\an7\pos(1152,983)\fnConsolas\fs49\b1\1c&HFFFAF1&\fad(120,80)}0xA535
+Dialogue: 1,0:00:05.50,0:00:08.50,Text,,0,0,0,,{\an7\pos(1540,937)\fnMicrosoft YaHei\fs29\b0\1c&HD8C5A8&\fad(120,80)}帧检验序列 FCS
+Dialogue: 1,0:00:05.50,0:00:08.50,Text,,0,0,0,,{\an7\pos(1540,983)\fnConsolas\fs49\b1\1c&HFFFAF1&\fad(120,80)}0xE32E43F1
+Dialogue: 0,0:00:08.50,0:00:11.50,Text,,0,0,0,,{\an7\pos(0,905)\p1\1c&H211204&\1a&H0D&}m 0 0 l 1920 0 1920 175 0 175
+Dialogue: 0,0:00:08.50,0:00:11.50,Text,,0,0,0,,{\an7\pos(0,905)\p1\1c&H755532&\1a&H00&}m 0 0 l 1920 0 1920 2 0 2
+Dialogue: 0,0:00:08.50,0:00:11.50,Text,,0,0,0,,{\an7\pos(0,905)\p1\1c&HEDE461&\1a&H00&}m 0 0 l 478 0 478 5 0 5
+Dialogue: 0,0:00:08.50,0:00:11.50,Text,,0,0,0,,{\an7\pos(480,905)\p1\1c&HEDE461&\1a&H00&}m 0 0 l 478 0 478 5 0 5
+Dialogue: 0,0:00:08.50,0:00:11.50,Text,,0,0,0,,{\an7\pos(960,905)\p1\1c&HEDE461&\1a&H00&}m 0 0 l 478 0 478 5 0 5
+Dialogue: 0,0:00:08.50,0:00:11.50,Text,,0,0,0,,{\an7\pos(1440,905)\p1\1c&H6C5434&\1a&H00&}m 0 0 l 478 0 478 5 0 5
+Dialogue: 1,0:00:08.50,0:00:11.50,Text,,0,0,0,,{\an7\pos(71,933)\fnMicrosoft YaHei\fs36\b1\1c&HEDE461&\fad(120,80)}第 3 跳     B   →   E
+Dialogue: 1,0:00:08.50,0:00:11.50,Text,,0,0,0,,{\an7\pos(71,985)\fnMicrosoft YaHei\fs39\b1\1c&HFFFAF1&\fad(120,80)}B 将 TTL 减一，重算 IPv4 首部检验和
+Dialogue: 1,0:00:08.50,0:00:11.50,Text,,0,0,0,,{\an7\pos(956,937)\fnMicrosoft YaHei\fs29\b0\1c&HD8C5A8&\fad(120,80)}TTL
+Dialogue: 1,0:00:08.50,0:00:11.50,Text,,0,0,0,,{\an7\pos(956,983)\fnConsolas\fs49\b1\1c&H71CAFF&\fad(120,80)}62
+Dialogue: 1,0:00:08.50,0:00:11.50,Text,,0,0,0,,{\an7\pos(1152,937)\fnMicrosoft YaHei\fs29\b0\1c&HD8C5A8&\fad(120,80)}IPv4 首部检验和
+Dialogue: 1,0:00:08.50,0:00:11.50,Text,,0,0,0,,{\an7\pos(1152,983)\fnConsolas\fs49\b1\1c&HFFFAF1&\fad(120,80)}0xA635
+Dialogue: 1,0:00:08.50,0:00:11.50,Text,,0,0,0,,{\an7\pos(1540,937)\fnMicrosoft YaHei\fs29\b0\1c&HD8C5A8&\fad(120,80)}帧检验序列 FCS
+Dialogue: 1,0:00:08.50,0:00:11.50,Text,,0,0,0,,{\an7\pos(1540,983)\fnConsolas\fs49\b1\1c&HFFFAF1&\fad(120,80)}0x46F6EB81
+Dialogue: 0,0:00:11.50,0:00:14.50,Text,,0,0,0,,{\an7\pos(0,905)\p1\1c&H211204&\1a&H0D&}m 0 0 l 1920 0 1920 175 0 175
+Dialogue: 0,0:00:11.50,0:00:14.50,Text,,0,0,0,,{\an7\pos(0,905)\p1\1c&H755532&\1a&H00&}m 0 0 l 1920 0 1920 2 0 2
+Dialogue: 0,0:00:11.50,0:00:14.50,Text,,0,0,0,,{\an7\pos(0,905)\p1\1c&HEDE461&\1a&H00&}m 0 0 l 478 0 478 5 0 5
+Dialogue: 0,0:00:11.50,0:00:14.50,Text,,0,0,0,,{\an7\pos(480,905)\p1\1c&HEDE461&\1a&H00&}m 0 0 l 478 0 478 5 0 5
+Dialogue: 0,0:00:11.50,0:00:14.50,Text,,0,0,0,,{\an7\pos(960,905)\p1\1c&HEDE461&\1a&H00&}m 0 0 l 478 0 478 5 0 5
+Dialogue: 0,0:00:11.50,0:00:14.50,Text,,0,0,0,,{\an7\pos(1440,905)\p1\1c&HEDE461&\1a&H00&}m 0 0 l 478 0 478 5 0 5
+Dialogue: 1,0:00:11.50,0:00:14.50,Text,,0,0,0,,{\an7\pos(71,933)\fnMicrosoft YaHei\fs36\b1\1c&HEDE461&\fad(120,80)}第 4 跳     E   →   H2
+Dialogue: 1,0:00:11.50,0:00:14.50,Text,,0,0,0,,{\an7\pos(71,985)\fnMicrosoft YaHei\fs39\b1\1c&HFFFAF1&\fad(120,80)}E 直连目标网段，将帧交给 H2
+Dialogue: 1,0:00:11.50,0:00:14.50,Text,,0,0,0,,{\an7\pos(956,937)\fnMicrosoft YaHei\fs29\b0\1c&HD8C5A8&\fad(120,80)}TTL
+Dialogue: 1,0:00:11.50,0:00:14.50,Text,,0,0,0,,{\an7\pos(956,983)\fnConsolas\fs49\b1\1c&H71CAFF&\fad(120,80)}61
+Dialogue: 1,0:00:11.50,0:00:14.50,Text,,0,0,0,,{\an7\pos(1152,937)\fnMicrosoft YaHei\fs29\b0\1c&HD8C5A8&\fad(120,80)}IPv4 首部检验和
+Dialogue: 1,0:00:11.50,0:00:14.50,Text,,0,0,0,,{\an7\pos(1152,983)\fnConsolas\fs49\b1\1c&HFFFAF1&\fad(120,80)}0xA735
+Dialogue: 1,0:00:11.50,0:00:14.50,Text,,0,0,0,,{\an7\pos(1540,937)\fnMicrosoft YaHei\fs29\b0\1c&HD8C5A8&\fad(120,80)}帧检验序列 FCS
+Dialogue: 1,0:00:11.50,0:00:14.50,Text,,0,0,0,,{\an7\pos(1540,983)\fnConsolas\fs49\b1\1c&HFFFAF1&\fad(120,80)}0xF4821592
+Dialogue: 0,0:00:14.50,0:00:18.00,Text,,0,0,0,,{\an7\pos(65,66)\p1\1c&HEDE461&\1a&H00&}m 0 0 l 7 0 7 94 0 94
+Dialogue: 1,0:00:14.50,0:00:18.00,Text,,0,0,0,,{\an7\pos(99,51)\fnMicrosoft YaHei\fs62\b1\1c&HFFFAF1&\fad(120,80)}H2 收到消息
+Dialogue: 1,0:00:14.50,0:00:18.00,Text,,0,0,0,,{\an7\pos(102,128)\fnMicrosoft YaHei\fs31\b1\1c&HEDE461&\fad(120,80)}H1   →   A   →   B   →   E   →   H2
+Dialogue: 0,0:00:14.50,0:00:18.00,Text,,0,0,0,,{\an7\pos(0,905)\p1\1c&H211204&\1a&H0D&}m 0 0 l 1920 0 1920 175 0 175
+Dialogue: 0,0:00:14.50,0:00:18.00,Text,,0,0,0,,{\an7\pos(0,905)\p1\1c&H755532&\1a&H00&}m 0 0 l 1920 0 1920 2 0 2
+Dialogue: 1,0:00:14.50,0:00:18.00,Text,,0,0,0,,{\an7\pos(71,937)\fnMicrosoft YaHei\fs29\b0\1c&HD8C5A8&\fad(120,80)}UTF-8 解码结果
+Dialogue: 1,0:00:14.50,0:00:18.00,Text,,0,0,0,,{\an7\pos(71,977)\fnMicrosoft YaHei\fs50\b1\1c&HFFFAF1&\fad(120,80)}“您好，CQUer”
+Dialogue: 1,0:00:14.50,0:00:18.00,Text,,0,0,0,,{\an7\pos(815,937)\fnMicrosoft YaHei\fs29\b0\1c&HD8C5A8&\fad(120,80)}接收时的 TTL
+Dialogue: 1,0:00:14.50,0:00:18.00,Text,,0,0,0,,{\an7\pos(815,983)\fnConsolas\fs49\b1\1c&H71CAFF&\fad(120,80)}61
+Dialogue: 1,0:00:14.50,0:00:18.00,Text,,0,0,0,,{\an7\pos(1120,937)\fnMicrosoft YaHei\fs29\b0\1c&HD8C5A8&\fad(120,80)}TCP 检验和保持不变
+Dialogue: 1,0:00:14.50,0:00:18.00,Text,,0,0,0,,{\an7\pos(1120,983)\fnConsolas\fs49\b1\1c&HFFFAF1&\fad(120,80)}0xDFD4
+Dialogue: 1,0:00:14.50,0:00:18.00,Text,,0,0,0,,{\an7\pos(1570,937)\fnMicrosoft YaHei\fs29\b0\1c&HD8C5A8&\fad(120,80)}正文长度
+Dialogue: 1,0:00:14.50,0:00:18.00,Text,,0,0,0,,{\an7\pos(1570,983)\fnConsolas\fs49\b1\1c&HFFFAF1&\fad(120,80)}14 B

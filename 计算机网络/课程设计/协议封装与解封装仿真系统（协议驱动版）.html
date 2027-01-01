@@ -1,0 +1,1646 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>协议封装与解封装仿真系统 · 计算机网络课程设计</title>
+<style>
+/* =====================================================================
+   协议封装与解封装仿真系统 — 样式
+   ===================================================================== */
+:root{
+  --navy:#0B2545;
+  --ink:#12233B;
+  --muted:#5A6F89;
+  --faint:#8598AE;
+  --line:#D5DFEB;
+  --line-2:#E7EDF5;
+  --bg:#EDF2F8;
+  --card:#FFFFFF;
+  --accent:#1F5FBF;
+  --accent-ink:#17478F;
+  --accent-soft:#E8F0FB;
+  --ok:#177A4C;
+  --ok-bg:#E4F5EA;
+  --warn:#A85B12;
+  --warn-bg:#FCF1D8;
+  --bad:#B42318;
+  --bad-bg:#FDECEA;
+  --app:#7452CC;
+  --tcp:#0E807A;
+  --ip:#2A6BD3;
+  --eth:#BB7412;
+  --eth2:#D29A3C;
+  --fcs:#BF4166;
+  --phy:#4B5C71;
+  --mono:"Cascadia Mono","Cascadia Code",Consolas,"SF Mono",Menlo,"Courier New",monospace;
+  --sans:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC","Helvetica Neue",Arial,sans-serif;
+}
+
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  font-family:var(--sans);
+  color:var(--ink);
+  background:var(--bg);
+  font-size:14px;
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+button{font-family:inherit;}
+h2{margin:0;font-size:15.5px;font-weight:650;letter-spacing:.2px;}
+p{margin:0;}
+
+/* ---------- 顶栏 ---------- */
+.topbar{
+  position:sticky;top:0;z-index:60;
+  background:var(--navy);
+  color:#fff;
+  box-shadow:0 2px 12px rgba(8,24,44,.28);
+}
+.topbar-inner{
+  max-width:1560px;margin:0 auto;
+  padding:11px 22px;
+  display:flex;align-items:center;gap:22px;
+}
+.brand{display:flex;align-items:center;gap:12px;min-width:0;}
+.brand-mark{
+  width:40px;height:40px;border-radius:10px;flex:none;
+  background:#1D4B7E;display:grid;place-items:center;
+}
+.brand h1{margin:0;font-size:18.5px;font-weight:650;letter-spacing:.4px;white-space:nowrap;}
+.brand p{margin:1px 0 0;font-size:11.5px;color:#9DB4CE;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.phase-nav{margin-left:auto;display:flex;gap:5px;flex-wrap:nowrap;}
+.phase-btn{
+  display:flex;align-items:center;gap:7px;
+  padding:8px 12px;border:1px solid transparent;border-radius:9px;
+  background:transparent;color:#BCD0E6;font-size:13px;cursor:pointer;
+  white-space:nowrap;transition:background .15s,color .15s;
+}
+.phase-btn .num{font-family:var(--mono);font-size:11px;color:#7FA3C8;letter-spacing:.5px;}
+.phase-btn:hover{background:rgba(255,255,255,.09);color:#fff;}
+.phase-btn.active{background:#fff;color:var(--navy);font-weight:650;}
+.phase-btn.active .num{color:var(--accent);}
+.phase-btn.done .num::after{content:" ✓";color:#62C48E;}
+
+/* ---------- 主容器 ---------- */
+.wrap{max-width:1560px;margin:0 auto;padding:16px 22px 46px;}
+.view{display:none;}
+.view.active{display:block;animation:viewIn .28s ease both;}
+@keyframes viewIn{from{opacity:0;transform:translateY(5px);}to{opacity:1;transform:none;}}
+
+.card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:15px 17px;
+  box-shadow:0 1px 2px rgba(13,35,64,.05);
+}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:11px;flex-wrap:wrap;}
+.ctrl{display:flex;align-items:center;gap:7px;flex-wrap:wrap;}
+.tag{
+  display:inline-flex;align-items:center;
+  padding:2px 9px;border-radius:99px;font-size:11.5px;font-weight:600;
+  background:var(--accent-soft);color:var(--accent-ink);margin-left:8px;vertical-align:2px;
+}
+
+/* ---------- 按钮 ---------- */
+.btn{
+  height:33px;padding:0 13px;border-radius:8px;
+  border:1px solid #C3D1E2;background:#fff;color:var(--ink);
+  font-size:13px;cursor:pointer;white-space:nowrap;
+  display:inline-flex;align-items:center;gap:6px;
+  transition:background .15s,border-color .15s;
+}
+.btn:hover:not(:disabled){background:#F1F7FD;border-color:#A9C2DE;}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600;}
+.btn.primary:hover:not(:disabled){background:var(--accent-ink);border-color:var(--accent-ink);}
+.btn.ghost{border-color:transparent;background:transparent;color:var(--muted);}
+.btn.ghost:hover:not(:disabled){background:#EAF1F9;color:var(--ink);}
+.btn:disabled{opacity:.42;cursor:not-allowed;}
+.linkbtn{border:0;background:none;padding:0 2px;color:var(--accent);font-weight:650;cursor:pointer;font-size:inherit;text-decoration:underline;text-underline-offset:3px;}
+
+/* ---------- 输入 ---------- */
+.textinput{
+  height:33px;padding:0 11px;border-radius:8px;border:1px solid #BFCFE0;
+  font-size:13.5px;font-family:inherit;color:var(--ink);background:#fff;outline:none;
+}
+.textinput:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(31,95,191,.14);}
+.preset-btn{
+  border:1px solid #D0DBE8;background:#F7FAFD;color:var(--muted);
+  font-size:12px;padding:3px 9px;border-radius:99px;cursor:pointer;
+}
+.preset-btn:hover{color:var(--accent-ink);border-color:#A9C5E4;background:#EEF5FD;}
+
+/* =====================================================================
+   视图一：数据封装
+   ===================================================================== */
+.msgbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.msgbar label{font-size:13px;font-weight:650;color:var(--ink);}
+.msgbar .lbl-sub{font-size:12px;color:var(--muted);}
+.msgbar .spacer{flex:1;}
+.msgbar .presets{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--faint);}
+
+.encap-grid{
+  display:grid;grid-template-columns:minmax(0,1.62fr) minmax(380px,1fr);
+  gap:14px;margin-top:14px;align-items:start;
+}
+
+.stage-row{
+  display:flex;align-items:center;gap:9px;
+  padding:6px 8px;border-radius:10px;border:1px solid transparent;
+  cursor:pointer;transition:background .15s,border-color .15s;
+}
+.stage-row + .stage-row{margin-top:3px;}
+.stage-row.done:hover{background:#F4F9FE;}
+.stage-row.sel{background:#F0F6FD;border-color:#BCD4EE;}
+.stage-row.todo{opacity:.5;cursor:default;}
+.stage-row.just{animation:rowflash 1s ease both;}
+@keyframes rowflash{
+  0%{background:#FFF4D2;box-shadow:inset 0 0 0 1px #F3D48B;}
+  100%{background:transparent;box-shadow:inset 0 0 0 1px transparent;}
+}
+.stage-label{width:116px;flex:none;display:flex;align-items:center;gap:8px;}
+.stage-idx{
+  width:22px;height:22px;border-radius:50%;flex:none;
+  background:#E3ECF7;color:var(--accent-ink);
+  font-size:11.5px;font-weight:700;display:grid;place-items:center;font-family:var(--mono);
+}
+.stage-row.sel .stage-idx{background:var(--accent);color:#fff;}
+.stage-label b{display:block;font-size:13.5px;font-weight:650;line-height:1.2;}
+.stage-label small{display:block;font-size:11px;color:var(--muted);line-height:1.35;white-space:nowrap;}
+.stage-bar{flex:1;min-width:0;display:flex;gap:2px;height:37px;align-items:stretch;}
+.stage-row.todo .stage-bar{
+  border:1px dashed #C6D3E2;border-radius:6px;align-items:center;justify-content:center;
+  color:#9AABBF;font-size:12px;background:#FAFCFE;
+}
+.stage-size{width:70px;flex:none;text-align:right;font-family:var(--mono);font-size:12px;color:var(--muted);white-space:nowrap;}
+.stage-row.phys .stage-bar{height:50px;}
+
+.blk{
+  display:flex;flex-direction:column;justify-content:center;
+  min-width:0;border-radius:5px;padding:0 6px;overflow:hidden;
+  white-space:nowrap;font-size:11.5px;color:#fff;line-height:1.25;
+  position:relative;flex-basis:0;
+}
+.blk b{font-weight:600;overflow:hidden;text-overflow:ellipsis;}
+.blk small{font-size:9.5px;opacity:.82;font-family:var(--mono);}
+.blk.sm{padding:0;}
+.blk.sm b,.blk.sm small{display:none;}
+.blk.app{background:var(--app);}
+.blk.tcp{background:var(--tcp);}
+.blk.ip{background:var(--ip);}
+.blk.eth{background:var(--eth);}
+.blk.eth2{background:var(--eth2);}
+.blk.fcs{background:var(--fcs);}
+.blk.phy{background:var(--phy);}
+.blk.hl{box-shadow:inset 0 0 0 2px rgba(255,255,255,.9);}
+
+.bitstream{
+  flex:1;min-width:0;font-family:var(--mono);font-size:10.5px;line-height:15px;
+  color:#334155;word-break:break-all;overflow:auto;height:100%;
+  border-radius:5px;background:#EEF3F9;padding:1px 6px;
+}
+.bitstream .b1{color:#0B2545;font-weight:700;}
+.bitstream .b0{color:#8FA3B9;}
+
+.encap-note{
+  margin-top:12px;padding:9px 12px;border-radius:9px;
+  background:#F4F9FE;border-left:3px solid var(--accent);
+  font-size:13px;color:#28425F;line-height:1.65;
+}
+.encap-note b{color:var(--accent-ink);}
+
+/* 字段面板 */
+.fp-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;}
+.fp-name{font-size:14.5px;font-weight:650;display:flex;align-items:center;gap:8px;}
+.lay-dot{width:10px;height:10px;border-radius:3px;flex:none;display:inline-block;}
+.lay-dot.app{background:var(--app);} .lay-dot.tcp{background:var(--tcp);}
+.lay-dot.ip{background:var(--ip);} .lay-dot.eth{background:var(--eth);} .lay-dot.phy{background:var(--phy);}
+.fp-size{font-family:var(--mono);font-size:12px;color:var(--muted);white-space:nowrap;}
+.fp-desc{font-size:12px;color:var(--muted);margin:-3px 0 8px;line-height:1.55;}
+
+.ftable{width:100%;border-collapse:collapse;font-size:12.3px;}
+.ftable th{
+  background:#F2F6FB;color:var(--muted);font-weight:600;text-align:left;
+  padding:6px 7px;border-bottom:1px solid var(--line);font-size:11px;letter-spacing:.3px;white-space:nowrap;
+}
+.ftable td{padding:5px 7px;border-bottom:1px solid var(--line-2);vertical-align:top;line-height:1.5;}
+.ftable td.f-name{font-weight:650;white-space:nowrap;}
+.ftable td.f-bits{font-family:var(--mono);font-size:11px;color:var(--muted);white-space:nowrap;}
+.ftable td.f-val{font-family:var(--mono);font-size:11.8px;color:var(--accent-ink);word-break:break-word;}
+.ftable td.f-val.nw{white-space:nowrap;word-break:normal;}
+.ftable td.f-val.cn{font-family:var(--sans);color:var(--ink);}
+.ftable tr:hover td{background:#F8FBFF;}
+
+.hexblock{margin-top:11px;background:#0E2238;border-radius:9px;padding:9px 12px 10px;overflow:auto;}
+.hexblock .hx-title{font-size:10.5px;color:#7FA3C8;letter-spacing:1.2px;margin-bottom:5px;font-family:var(--mono);}
+.hexblock .hx{font-family:var(--mono);font-size:11.8px;color:#D6E4F5;line-height:1.65;word-break:break-all;}
+.hg{display:inline-block;margin-right:12px;vertical-align:top;max-width:100%;}
+.hg em{font-style:normal;font-size:10px;color:#7FA3C8;display:block;line-height:1.3;}
+.hg.h0 em{color:#B9A4F0;} .hg.h1 em{color:#6BD9D1;} .hg.h2 em{color:#8FB8F2;} .hg.h3 em{color:#EBBF76;} .hg.h4 em{color:#F095B3;}
+
+.empty-hint{font-size:13px;color:var(--muted);line-height:1.7;padding:6px 2px;}
+
+/* =====================================================================
+   拓扑图
+   ===================================================================== */
+.topo-svg{width:100%;height:auto;display:block;}
+.topo-svg .link{stroke:#A9BAD0;stroke-width:2.4;stroke-linecap:round;}
+.topo-svg .link.path{stroke:#1F5FBF;stroke-width:3.6;}
+.topo-svg .link.faded{opacity:.55;}
+.topo-svg .lbl{
+  font-size:11px;fill:#647C97;font-family:var(--mono);
+  paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round;
+}
+.topo-svg .node .nshape{fill:#fff;stroke:#9DB1C8;stroke-width:2.2;}
+.topo-svg .node.router .nshape{fill:#17375E;stroke:#17375E;}
+.topo-svg .node .nname{fill:#17375E;font-weight:700;font-size:16px;font-family:var(--sans);}
+.topo-svg .node.router .nname{fill:#fff;font-size:21px;}
+.topo-svg .node .nsub{fill:#6E86A1;font-size:10.5px;font-family:var(--mono);}
+.topo-svg .node.active .nshape{stroke:#F59E0B;stroke-width:4;}
+.topo-svg .node.onpath .nshape{stroke:#1F5FBF;stroke-width:3.5;}
+.topo-svg .dot{fill:#F59E0B;}
+.topo-svg .dot.r{fill:#E8833A;}
+.topo-svg .pktdot{fill:#1F5FBF;stroke:#fff;stroke-width:2.5;}
+.topo-svg .pkt circle{fill:#1F5FBF;stroke:#fff;stroke-width:2.5;}
+.topo-svg .pkt{filter:drop-shadow(0 0 5px rgba(31,95,191,.55));}
+
+/* =====================================================================
+   视图二：RIP
+   ===================================================================== */
+.rip-top{display:grid;grid-template-columns:minmax(0,1.58fr) minmax(370px,1fr);gap:14px;align-items:stretch;}
+.topo-card{display:flex;flex-direction:column;}
+.topo-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px;}
+.legend{display:flex;gap:14px;font-size:11.5px;color:var(--muted);align-items:center;}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px;}
+.legend .lg-r{background:#17375E;}
+.legend .lg-h{background:#fff;border:2px solid #9DB1C8;}
+.legend .lg-dv{background:#F59E0B;}
+
+.rip-ctrl{display:flex;flex-direction:column;}
+.round-badge{display:flex;align-items:center;gap:8px;margin:8px 0 10px;flex-wrap:wrap;}
+.round-num{
+  font-family:var(--mono);font-size:19px;font-weight:700;color:var(--navy);
+  background:#EAF2FB;border-radius:8px;padding:2px 11px;
+}
+.round-state{font-size:13px;color:var(--ink);font-weight:600;}
+.round-state.done{color:var(--ok);}
+.rip-btns{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;}
+.rip-hint{font-size:12px;color:var(--muted);line-height:1.65;}
+.rip-hint code{font-family:var(--mono);font-size:11px;background:#EEF4FA;border-radius:4px;padding:0 4px;color:var(--accent-ink);}
+.rip-summary{margin-top:10px;font-size:12.3px;line-height:1.7;color:#28425F;background:#F5F9FE;border-radius:8px;padding:8px 10px;}
+.rip-summary b{color:var(--accent-ink);}
+.rip-summary .sline + .sline{margin-top:3px;}
+.rip-route{margin-top:auto;padding-top:10px;font-size:12.3px;color:var(--muted);line-height:1.6;}
+.rip-route b{color:var(--ok);}
+
+.rip-tables{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:14px;}
+.rt-card{border:1px solid var(--line);border-radius:11px;background:#fff;overflow:hidden;box-shadow:0 1px 2px rgba(13,35,64,.04);}
+.rt-card>header{display:flex;align-items:center;justify-content:space-between;padding:7px 10px;background:#F1F6FC;border-bottom:1px solid var(--line);}
+.rt-title{font-weight:700;font-size:13.5px;}
+.rt-cnt{font-size:11px;color:var(--muted);font-family:var(--mono);}
+.rt{width:100%;border-collapse:collapse;font-size:11.4px;table-layout:fixed;}
+.rt th{font-weight:600;color:var(--muted);text-align:left;font-size:10.4px;padding:5px 4px 4px 6px;border-bottom:1px solid var(--line-2);background:#FAFCFE;white-space:nowrap;}
+.rt td{padding:3.5px 4px;border-bottom:1px solid #F0F4F9;white-space:nowrap;overflow:hidden;}
+.rt td:first-child{padding-left:8px;font-family:var(--mono);font-size:10.9px;}
+.rt td:last-child{text-align:center;font-family:var(--mono);font-weight:700;}
+.rt tr:last-child td{border-bottom:0;}
+.rt tr.unknown td{color:#A9B7C8;}
+.rt tr.hl-new td{background:#E2F4E9;}
+.rt tr.hl-chg td{background:#FCF0D3;}
+.rt tr.hl-new td:first-child{box-shadow:inset 3px 0 0 #1E8E54;}
+.rt tr.hl-chg td:first-child{box-shadow:inset 3px 0 0 #D08A1E;}
+
+.rip-logcard{margin-top:14px;}
+.log-wrap{max-height:252px;overflow:auto;border:1px solid var(--line-2);border-radius:8px;}
+.logt{width:100%;border-collapse:collapse;font-size:12px;}
+.logt th{position:sticky;top:0;z-index:1;background:#F2F6FB;color:var(--muted);font-weight:600;text-align:left;padding:6px 9px;border-bottom:1px solid var(--line);font-size:11px;white-space:nowrap;}
+.logt td{padding:4px 9px;border-bottom:1px solid #F0F4F9;white-space:nowrap;}
+.logt td.mono{font-family:var(--mono);font-size:11.5px;}
+.logt .act{display:inline-block;padding:0 7px;border-radius:99px;font-size:10.5px;font-weight:650;background:#E2F4E9;color:#177A4C;}
+.logt .act.upd{background:#FCF0D3;color:#8A4B08;}
+.log-empty{font-size:12.5px;color:var(--muted);padding:10px 12px;line-height:1.7;}
+
+/* =====================================================================
+   视图三：逐跳传输
+   ===================================================================== */
+.transit-grid{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(400px,1fr);gap:14px;align-items:stretch;}
+.path-banner{
+  margin-top:8px;font-size:12.5px;color:#28425F;background:#F4F9FE;border-radius:8px;
+  padding:7px 11px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+}
+.path-banner b{font-family:var(--mono);color:var(--accent-ink);font-size:12.5px;}
+.path-arrow{color:var(--faint);}
+
+.hop-title{font-size:16px;font-weight:650;margin:0;}
+.hop-sub{font-size:12.5px;color:var(--muted);margin-top:2px;}
+.proc-list{list-style:none;margin:11px 0 0;padding:0;counter-reset:st;}
+.proc-list li{
+  position:relative;padding:6px 9px 6px 33px;border-radius:8px;
+  font-size:12.8px;line-height:1.6;color:#1D3550;
+  animation:liIn .32s ease both;animation-delay:calc(var(--i) * 45ms);
+}
+@keyframes liIn{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:none;}}
+.proc-list li::before{
+  counter-increment:st;content:counter(st);
+  position:absolute;left:7px;top:7px;width:19px;height:19px;border-radius:50%;
+  background:#E3ECF7;color:var(--accent-ink);font-size:10.5px;font-weight:700;
+  display:grid;place-items:center;font-family:var(--mono);
+}
+.proc-list li:nth-child(odd){background:#F7FAFD;}
+.proc-list li.last{background:#E7F5EC;}
+.proc-list li.last::before{background:#1E8E54;color:#fff;}
+.proc-list .m{font-family:var(--mono);font-size:11.8px;color:var(--accent-ink);background:#EAF2FB;border-radius:4px;padding:0 4px;}
+.proc-list .ttl-m{font-family:var(--mono);font-weight:700;color:#A85B12;}
+.hop-foot{margin-top:11px;font-size:12.5px;color:var(--muted);line-height:1.65;}
+
+.hopp-card{margin-top:14px;}
+.hopp{width:100%;border-collapse:collapse;font-size:12px;table-layout:fixed;}
+.hopp th{background:#F2F6FB;color:var(--muted);font-weight:600;text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);font-size:11px;white-space:nowrap;}
+.hopp th:first-child{width:132px;}
+.hopp td{padding:5px 8px;border-bottom:1px solid var(--line-2);font-family:var(--mono);font-size:11.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.hopp td:first-child{font-family:var(--sans);font-weight:650;font-size:12.3px;color:var(--ink);}
+.hopp td.chg{background:#FFF2D4;color:#7A4204;font-weight:700;}
+.hopp td.hidden,.hopp th.hidden{display:none;}
+.hopp tr:hover td{background:#F8FBFF;}
+.hopp tr:hover td.chg{background:#FFF2D4;}
+.hopp-note{margin-top:8px;font-size:12px;color:var(--muted);line-height:1.65;}
+
+/* =====================================================================
+   视图四：解封装
+   ===================================================================== */
+.decap-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(380px,1fr);gap:14px;align-items:start;}
+.dstrip{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:12px;}
+.dstep{
+  border:1px solid var(--line);border-radius:9px;padding:6px 8px;background:#FAFCFE;
+  display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted);transition:.15s;
+}
+.dstep .dn{width:19px;height:19px;border-radius:50%;background:#E3ECF7;color:var(--accent-ink);font:700 10.5px var(--mono);display:grid;place-items:center;flex:none;}
+.dstep.cur{border-color:var(--accent);background:#EEF5FE;color:var(--ink);font-weight:650;}
+.dstep.cur .dn{background:var(--accent);color:#fff;}
+.dstep.done{color:var(--ok);border-color:#BFE3CC;background:#F1FAF4;}
+.dstep.done .dn{background:#1E8E54;color:#fff;}
+.dstep small{display:block;font-size:10px;color:var(--faint);font-weight:400;}
+
+.dribbon{margin:2px 0 10px;}
+.dribbon .stage-bar{height:36px;}
+.dsize-line{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:5px;}
+.dsize-line b{color:var(--ink);font-size:12.8px;}
+.checks{list-style:none;margin:8px 0 0;padding:0;}
+.checks li{
+  position:relative;padding:5px 9px 5px 28px;font-size:12.8px;line-height:1.6;color:#1D3550;
+  border-radius:7px;animation:liIn .3s ease both;animation-delay:calc(var(--i) * 55ms);
+}
+.checks li::before{
+  content:"✓";position:absolute;left:7px;top:6px;width:16px;height:16px;border-radius:50%;
+  background:#1E8E54;color:#fff;font-size:10px;display:grid;place-items:center;font-weight:700;
+}
+.checks li:nth-child(odd){background:#F5FAF7;}
+.checks .m{font-family:var(--mono);font-size:11.5px;color:var(--accent-ink);background:#EAF2FB;border-radius:4px;padding:0 4px;}
+
+.msg-reveal{margin-top:12px;border-radius:10px;border:1px dashed #B8CCE4;background:#F7FBFF;padding:11px 13px;animation:liIn .4s ease both;}
+.msg-reveal .mr-label{font-size:11px;letter-spacing:1px;color:var(--faint);font-family:var(--mono);margin-bottom:5px;}
+.msg-reveal .mr-text{font-size:19px;font-weight:650;color:var(--navy);letter-spacing:.5px;}
+
+.chat-reveal{margin-top:14px;}
+.chatwin{max-width:520px;border:1px solid var(--line);border-radius:12px;overflow:hidden;}
+.chatwin-head{display:flex;align-items:center;gap:8px;background:#F1F6FC;padding:7px 12px;border-bottom:1px solid var(--line);font-size:12.5px;font-weight:650;color:#28425F;}
+.chatwin-head i{width:8px;height:8px;border-radius:50%;background:#3FA66B;display:inline-block;}
+.chatwin-body{padding:13px 12px 15px;display:flex;flex-direction:column;gap:8px;background:#FBFDFF;}
+.bubble{max-width:82%;padding:7px 11px;border-radius:12px;font-size:13.5px;line-height:1.5;}
+.bubble.in{align-self:flex-start;background:#fff;border:1px solid #D5E0EC;border-top-left-radius:4px;}
+.bubble .who{display:block;font-size:10.5px;color:var(--faint);margin-bottom:1px;font-family:var(--mono);}
+.bubble.out{align-self:flex-end;background:#DCEDFF;border:1px solid #B6D4F3;border-top-right-radius:4px;color:#17375E;}
+
+/* ---------- toast ---------- */
+.toast{
+  position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(8px);
+  background:#0B2545;color:#fff;padding:9px 16px;border-radius:9px;font-size:13px;
+  opacity:0;transition:opacity .25s,transform .25s;pointer-events:none;z-index:99;max-width:80vw;
+  box-shadow:0 6px 20px rgba(8,24,44,.3);
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+/* ---------- 页脚 ---------- */
+.foot{margin-top:22px;text-align:center;font-size:11.5px;color:var(--faint);}
+
+/* ---------- 响应 ---------- */
+@media (max-width:1240px){
+  .encap-grid,.rip-top,.transit-grid,.decap-grid{grid-template-columns:1fr;}
+  .rip-tables{grid-template-columns:repeat(3,minmax(0,1fr));}
+  .phase-btn{padding:7px 9px;font-size:12.5px;}
+  .brand p{display:none;}
+}
+@media (max-width:900px){
+  .rip-tables{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .phase-nav{flex-wrap:wrap;justify-content:flex-end;}
+  .topbar-inner{flex-wrap:wrap;}
+}
+
+
+.experiment{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0 14px;color:var(--muted);font-size:13px}
+.experiment label{font-weight:650;color:var(--ink)}
+#view-transit>.experiment{margin-top:0}
+select.textinput{max-width:100%;font:inherit;cursor:pointer;color:var(--ink)}
+.topo-svg .link.down{stroke:var(--bad);stroke-dasharray:6 7;stroke-width:3}
+.bad,.checks li.bad,.proc-list li.bad{background:var(--bad-bg)!important;color:var(--bad)!important;padding:10px 14px;border-radius:8px}
+.checks li.bad::before,.proc-list li.bad::before{display:none}
+#goTransit{margin-top:12px}
+.hopp td,.hopp th{white-space:normal;overflow-wrap:anywhere}
+.ftable td,.bubble.in,.checks li,.proc-list li{overflow-wrap:anywhere}
+.bubble.in,.f-val{white-space:pre-wrap}
+.card,.encap-grid>*,.decap-grid>*{min-width:0}
+.msgbar .presets,.ctrl,.card-head,.topo-head{flex-wrap:wrap}
+@media(max-width:1020px){.topbar-inner{flex-wrap:wrap;gap:8px}.phase-nav{margin-left:0}}
+@media(max-width:680px){
+ .wrap,.topbar-inner{padding:10px}.topbar{position:relative}.brand p{white-space:normal}.brand h1{font-size:16px}
+ .phase-nav{display:grid;grid-template-columns:repeat(2,1fr);width:100%}.phase-btn{padding:7px 5px}
+ .rip-tables{grid-template-columns:1fr}.card{padding:12px;overflow:auto}
+ .msgbar input{max-width:100%}.stage-row{grid-template-columns:88px minmax(60px,1fr) 54px;gap:4px}
+ .dstrip{overflow:auto}.ftable{min-width:430px}.hopp{min-width:640px}
+ .msgbar .spacer{display:none}
+}
+.dribbon .blk:not(.hl){opacity:.48}
+.dribbon .blk.hl{animation:rowflash .55s ease}
+
+#decapChat .chatwin{margin:auto}
+#decapChat{background:transparent;border:0;box-shadow:none;padding:0}
+.bitstream{overflow-y:auto;overflow-wrap:anywhere}
+
+.dstep.failed{color:var(--bad);background:var(--bad-bg);border-color:#edb9b5}
+.dstep.failed .dn{background:var(--bad);color:white}
+.topo-svg .pkt circle{transform:translateY(-27px)}
+
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-mark">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 3 21 7.5 12 12 3 7.5 12 3Z" fill="#2E6DB4" stroke="#BCD7F5" stroke-width="1.5" stroke-linejoin="round"/>
+          <path d="m3 12 9 4.5 9-4.5" stroke="#9CC4F0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="m3 16.5 9 4.5 9-4.5" stroke="#6FA3D6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div>
+        <h1>协议封装与解封装仿真系统</h1>
+<p>计算机网络课程设计 · RIP 距离向量路由 · 双向单报文仿真</p>
+      </div>
+    </div>
+    <nav class="phase-nav" id="phaseNav">
+      <button class="phase-btn active" data-view="encap"><span class="num">01</span><span>数据封装</span></button>
+      <button class="phase-btn" data-view="rip"><span class="num">02</span><span>RIP 路由仿真</span></button>
+      <button class="phase-btn" data-view="transit"><span class="num">03</span><span>逐跳网络传输</span></button>
+      <button class="phase-btn" data-view="decap"><span class="num">04</span><span>数据解封装</span></button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ==================== 视图 1：数据封装 ==================== -->
+  <section class="view active" id="view-encap">
+    <div class="card">
+      <div class="msgbar">
+<select id="direction" class="textinput" aria-label="发送方向"><option value="H1">H1 → H2</option><option value="H2">H2 → H1</option></select>
+        <label for="msgInput">聊天消息</label>
+        <input class="textinput" id="msgInput" type="text" autocomplete="off" value="您好，CQUer" spellcheck="false" style="width:250px">
+<label for="ttl">TTL</label><input class="textinput" style="width:75px" id="ttl" min="1" max="255" value="64" type="number">
+<button id="msgApply" class="btn">重新开始</button>
+        <span class="lbl-sub">UTF-8 编码 · <span id="msgBytes">14</span> 字节 · 最多 40 字符</span>
+        <span class="spacer"></span>
+        <span class="presets">预设：
+          <button class="preset-btn" data-msg="您好，CQUer">您好，CQUer</button>
+          <button class="preset-btn" data-msg="Hello, CQUer!">Hello, CQUer!</button>
+          <button class="preset-btn" data-msg="TCP/IP 五层封装">TCP/IP 五层封装</button>
+        </span>
+      </div>
+    </div>
+
+    <div class="encap-grid">
+      <div class="card">
+        <div class="card-head">
+          <h2>五层封装过程 <span class="tag">应用层 → 物理层</span></h2>
+          <div class="ctrl">
+            <button class="btn ghost" id="encPrev">上一步</button>
+            <button class="btn primary" id="encNext">下一步：应用层 ▸</button>
+            <button class="btn" id="encAll">全部封装</button>
+            <button class="btn ghost" id="encReset">重置</button>
+          </div>
+        </div>
+        <div id="layerStack"></div>
+        <p class="encap-note" id="encapNote"></p>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>字段解析</h2></div>
+        <div id="fieldBody"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 视图 2：RIP 路由仿真 ==================== -->
+  <section class="view" id="view-rip">
+    <div class="rip-top">
+      <div class="card topo-card">
+        <div class="topo-head">
+<h2>网络拓扑 <span class="tag">红色虚线表示断开</span></h2>
+          <div class="legend">
+            <span><i class="lg-r"></i>路由器</span>
+            <span><i class="lg-h"></i>主机</span>
+            <span><i class="lg-dv"></i>RIP 响应报文</span>
+          </div>
+        </div>
+        <div id="topoRip"></div>
+      </div>
+
+      <div class="card rip-ctrl">
+        <h2>RIP 距离向量路由仿真</h2>
+<div class="experiment"><label for="links">链路场景</label><select class="textinput" id="links"><option value="">全部连通</option><option value="B-E">断开 B–E</option><option value="B-E,C-E">断开 B–E、C–E</option><option value="A-B,A-C">隔离路由器 A</option></select></div>
+        <div class="round-badge">
+          <span class="round-num" id="ripRound">第 0 轮</span>
+          <span class="round-state" id="ripState">初始状态：仅有直连路由</span>
+        </div>
+        <div class="rip-btns">
+          <button class="btn primary" id="ripNext">发送下一轮更新 ▸</button>
+          <button class="btn" id="ripAuto">自动播放</button>
+          <button class="btn" id="ripAll">一键收敛</button>
+          <button class="btn ghost" id="ripReset">重置</button>
+        </div>
+        <p class="rip-hint">
+简化 RIP 按轮交换距离向量，直连距离记 0，每转发一跳加 1，等价时保留先学到的路径。切换链路场景后从直连路由重新收敛，并清空在途数据。
+        </p>
+        <div class="rip-summary" id="ripSummary"></div>
+        <p class="rip-route" id="ripRoute"></p>
+<button class="btn primary" data-goto="transit" id="goTransit">进入逐跳传输 →</button>
+      </div>
+    </div>
+
+    <div class="rip-tables" id="ripTables"></div>
+
+    <div class="card rip-logcard">
+      <div class="card-head"><h2>本轮更新明细</h2></div>
+      <div id="ripLog"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 视图 3：逐跳网络传输 ==================== -->
+  <section class="view" id="view-transit">
+<div class="card experiment"><label for="fault">差错实验</label><select class="textinput" id="fault"><option value="none">正常传输</option><option value="early">首跳 · 帧损坏</option><option value="fcs">末跳 · 帧损坏</option><option value="ip">末跳 · IPv4 首部损坏，重算 FCS</option><option value="tcp">末跳 · TCP 载荷损坏，重算 FCS</option></select><span>切换实验将从发送端重新开始。可在 01 设置较小的 TTL 观察丢包。</span></div>
+    <div class="transit-grid">
+      <div class="card topo-card">
+        <div class="topo-head">
+          <h2>逐跳传输路径</h2>
+          <div class="legend">
+            <span><i class="lg-r"></i>路由器</span>
+            <span><i class="lg-h"></i>主机</span>
+          </div>
+        </div>
+        <div id="topoTransit"></div>
+        <div class="path-banner">
+<span>路由表预测路径</span><b id="transitPathText"></b>
+        </div>
+      </div>
+
+      <div class="card hop-card">
+        <div class="card-head" style="margin-bottom:6px">
+          <div>
+            <h2 class="hop-title" id="hopTitle">① 发送 · 主机 H1</h2>
+            <div class="hop-sub" id="hopSub">第 1 跳：H1 → 路由器 A</div>
+          </div>
+        </div>
+        <div class="ctrl">
+          <button class="btn ghost" id="hopPrev">上一步</button>
+          <button class="btn primary" id="hopNext">下一跳 ▸</button>
+          <button class="btn" id="hopAuto">自动播放</button>
+          <button class="btn ghost" id="hopReset">重置</button>
+        </div>
+        <ol class="proc-list" id="hopSteps"></ol>
+        <p class="hop-foot" id="hopFoot"></p>
+      </div>
+    </div>
+
+    <div class="card hopp-card">
+      <div class="card-head"><h2>报文在各跳的变化 <span class="tag">逐跳对比</span></h2></div>
+      <div style="overflow-x:auto"><table class="hopp" id="hopTable"></table></div>
+      <p class="hopp-note" id="hopNote">每经过一个路由器：TTL 减 1 → IP 首部检验和随之更新；帧的源 / 目的 MAC 改为本链路两端接口的 MAC，FCS 重新计算；TCP 检验和与聊天数据端到端保持不变。</p>
+    </div>
+  </section>
+
+  <!-- ==================== 视图 4：数据解封装 ==================== -->
+  <section class="view" id="view-decap">
+    <div class="decap-grid">
+      <div class="card">
+        <div class="card-head">
+<h2><span id="recvHost"></span> 的解封装过程 <span class="tag">物理层 → 应用层</span></h2>
+          <div class="ctrl">
+            <button class="btn ghost" id="decPrev">上一步</button>
+            <button class="btn primary" id="decNext">下一步 ▸</button>
+            <button class="btn ghost" id="decReset">重置</button>
+          </div>
+        </div>
+        <div class="dstrip" id="decapStrip"></div>
+        <div class="dribbon" id="decapRibbon"></div>
+        <ul class="checks" id="decapChecks"></ul>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2>逐字段解析</h2></div>
+        <div id="decapFields"></div>
+      </div>
+    </div>
+    <div class="card chat-reveal" id="decapChat" style="display:none"></div>
+  </section>
+
+  <p class="foot">计算机网络课程设计 · 协议封装与解封装仿真系统 · HTML5 + 原生 JavaScript 单文件实现，可离线运行</p>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+'use strict';
+
+/* =====================================================================
+   0. 小工具
+   ===================================================================== */
+const $ = (s, root = document) => root.querySelector(s);
+const $$ = (s, root = document) => Array.from(root.querySelectorAll(s));
+const SVGNS = 'http://www.w3.org/2000/svg';
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+const hex2 = b => b.toString(16).toUpperCase().padStart(2, '0');
+const hexBytes = arr => arr.map(hex2).join(' ');
+const hex16 = n => '0x' + (n & 0xFFFF).toString(16).toUpperCase().padStart(4, '0');
+const hex32 = n => '0x' + (n >>> 0).toString(16).toUpperCase().padStart(8, '0');
+const u16 = v => [(v >> 8) & 0xFF, v & 0xFF];
+const u32 = v => [(v >>> 24) & 0xFF, (v >>> 16) & 0xFF, (v >>> 8) & 0xFF, v & 0xFF];
+const macBytes = s => s.split(':').map(x => parseInt(x, 16));
+const escapeHtml = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const M = s => `<span class="m">${s}</span>`;
+
+function onesSum16(bs) {
+  let sum = 0;
+  for (let i = 0; i < bs.length; i += 2) sum += (bs[i] << 8) + ((bs[i + 1] || 0) & 0xFF);
+  while (sum > 0xFFFF) sum = (sum & 0xFFFF) + (sum >>> 16);
+  return (~sum) & 0xFFFF;
+}
+
+let _crcTable = null;
+function crc32(bytes) {
+  if (!_crcTable) {
+    _crcTable = new Uint32Array(256);
+    for (let n = 0; n < 256; n++) {
+      let c = n;
+      for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+      _crcTable[n] = c >>> 0;
+    }
+  }
+  let crc = 0xFFFFFFFF;
+  for (let i = 0; i < bytes.length; i++) crc = _crcTable[(crc ^ bytes[i]) & 0xFF] ^ (crc >>> 8);
+  return (crc ^ 0xFFFFFFFF) >>> 0;
+}
+
+let toastTimer = null;
+function toast(msg) {
+  const el = $('#toast');
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+}
+
+/* =====================================================================
+   1. 协议常量与 PDU 构建
+   ===================================================================== */
+const MSG_DEFAULT = '您好，CQUer';
+
+// 每个方向模拟已建立连接上的一个独立 TCP 数据段。链路使用静态邻居映射。
+const HOST = {
+  H1:{id:1, ip:'192.168.1.2', port:50001, gateway:'A', mac:'00:1A:2B:00:00:01'},
+  H2:{id:2, ip:'192.168.2.2', port:8000, gateway:'E', mac:'00:1A:2B:00:00:02'}
+};
+const ipArr = s=>s.split('.').map(Number);
+const netOf = ip=>ip.split('.').slice(0,3).join('.')+'.0/24';
+const read16=(b,i)=>b[i]*256+b[i+1];
+const read32=(b,i)=>read16(b,i)*65536+read16(b,i+2);
+const macText=b=>b.map(hex2).join(':');
+const demand=(ok, why)=>{ if(!ok) throw new Error(why); };
+const toBits=b=>b.map(v=>v.toString(2).padStart(8,'0')).join('');
+function fromBits(bits){
+  demand(/^[01]+$/.test(bits)&&bits.length%8===0,'比特流不完整，不能按 8 位分组');
+  return bits.match(/.{8}/g).map(v=>parseInt(v,2));
+}
+const pseudo=(src,dst,n)=>[...ipArr(src),...ipArr(dst),0,6,...u16(n)];
+function putChecksum(b,i,prefix=[]){
+  b[i]=b[i+1]=0;
+  b.splice(i,2,...u16(onesSum16([...prefix,...b])));
+}
+function encodeApp(text,src){
+  const bytes=Array.from(new TextEncoder().encode(text));
+  demand(bytes.length>0 && bytes.length<=1456,'消息长度超出单段范围');
+  return [1,src.id,...u16(bytes.length),...bytes];
+}
+function encodeTcp(app,src,dst){
+  const seg=[...u16(src.port),...u16(dst.port),...u32(1),...u32(1),0x50,0x18,255,255,0,0,0,0,...app];
+  putChecksum(seg,16,pseudo(src.ip,dst.ip,seg.length));
+  return seg;
+}
+function encodeIP(seg,src,dst,ttl){
+  demand(Number.isInteger(ttl)&&ttl>0&&ttl<=255,'TTL 范围为 1～255');
+  const hdr=[0x45,0,...u16(20+seg.length),0x12,0x34,0x40,0,ttl,6,0,0,...ipArr(src.ip),...ipArr(dst.ip)];
+  putChecksum(hdr,10);
+  return [...hdr,...seg];
+}
+function withFCS(body){return [...body,...u32(crc32(body)).reverse()]}
+function encodeFrame(ip,srcMac,dstMac){
+  const pad=Array(Math.max(0,46-ip.length)).fill(0);
+  return withFCS([...macBytes(dstMac),...macBytes(srcMac),8,0,...ip,...pad]);
+}
+function parseFrame(bytes,localMac){
+  demand(bytes.length>=64&&bytes.length<=1518,`非法以太网帧长 ${bytes.length} B`);
+  const fcs=read32(bytes.slice(-4).reverse(),0), actual=crc32(bytes.slice(0,-4));
+  demand(actual===fcs,`FCS 校验失败 · 收到 ${hex32(fcs)}，重算 ${hex32(actual)}`);
+  const dst=macText(bytes.slice(0,6)),src=macText(bytes.slice(6,12)),type=read16(bytes,12);
+  demand(dst===localMac,`目的 MAC ${dst} 与入接口 ${localMac} 不符`);
+  demand(type===0x0800,`不支持的以太网类型 ${hex16(type)}`);
+  return {bytes,src,dst,type,fcs,actual,payload:bytes.slice(14,-4)};
+}
+function parseIP(data,localIP,framed=true){
+  const size=(data[0]&15)*4,total=read16(data,2);
+  demand(data.length>=20 && data[0]>>>4===4 && size>=20 && size<=data.length,'IPv4 版本或首部长度错误');
+  const hdr=data.slice(0,size),check=read16(hdr,10);
+  const copy=hdr.slice();putChecksum(copy,10);
+  demand(onesSum16(hdr)===0,`IPv4 首部检验和错误 · 收到 ${hex16(check)}，重算 ${hex16(read16(copy,10))}`);
+  demand(total>=size && total<=data.length && (framed?Math.max(46,total):total)===data.length,'IPv4 总长度与帧载荷不匹配');
+  demand((read16(hdr,6)&0xbfff)===0,'不支持分片或非法保留位');
+  const src=hdr.slice(12,16).join('.'),dst=hdr.slice(16,20).join('.');
+  demand(hdr[8]>0,'TTL 已耗尽');
+  if(localIP){
+    demand(dst===localIP,`目的 IP ${dst} 与本机不符`);
+    demand(hdr[9]===6,`上层协议 ${hdr[9]} 不是 TCP`);
+  }
+  return {hdr,total,size,src,dst,check,ttl:hdr[8],seg:data.slice(size,total),pad:data.length-total};
+}
+function parseTcp(ip,port){
+  const b=ip.seg,size=(b[12]>>>4)*4;
+  demand(b.length>=20 && size>=20 && size<=b.length,'TCP 数据偏移或段长错误');
+  const ph=pseudo(ip.src,ip.dst,b.length),check=read16(b,16),copy=b.slice();
+  putChecksum(copy,16,ph);
+  demand(onesSum16([...ph,...b])===0,`TCP 检验和错误 · 收到 ${hex16(check)}，重算 ${hex16(read16(copy,16))}`);
+  const src=read16(b,0),dst=read16(b,2);
+  demand(dst===port,`端口 ${dst} 没有监听程序`);
+  return {hdr:b.slice(0,size),src,dst,size,check,app:b.slice(size)};
+}
+function parseApp(b,srcIP){
+  demand(b.length>=4&&b[0]===1,'聊天报文类型或长度错误');
+  const sender=Object.keys(HOST).find(k=>HOST[k].ip===srcIP&&HOST[k].id===b[1]);
+  demand(sender,'应用层发送方与源 IP 不匹配');
+  const length=read16(b,2);
+  demand(length===b.length-4,'应用层长度字段与正文不匹配');
+  let text;
+  try{text=new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(Uint8Array.from(b.slice(4)))}
+  catch{throw new Error('正文含非法 UTF-8 字节')}
+  return {sender,text,length,bytes:b};
+}
+
+// 只持有接收到的比特流和本机配置。每一步只取上一层交出的字节。
+function receiveStep(rx,step,local){
+  switch(step){
+    case 1: rx.bytes=fromBits(rx.bits);break;
+    case 2: rx.eth=parseFrame(rx.bytes,local.mac);break;
+    case 3: rx.ip=parseIP(rx.eth.payload,local.ip);break;
+    case 4: rx.tcp=parseTcp(rx.ip,local.port);break;
+    case 5: rx.app=parseApp(rx.tcp.app,rx.ip.src);break;
+  }
+}
+function offline(l){return S.down.includes(l.a+'-'+l.b)}
+function iface(node,l){
+  if(HOST[node]) return {...HOST[node],name:node+' 网卡'};
+  const name=DIRECT[node][l.net],idx=Number(name.split('/')[1]);
+  const mac='00:1A:2B:00:0'+node+':'+hex2(idx);
+  const suffix=(HOST[l.a]||HOST[l.b]||node===l.a)?1:2;
+  return {name,mac,ip:l.net.split('.').slice(0,3).join('.')+'.'+suffix};
+}
+function linkPorts(from,to){
+  const l=TOPO_LINKS.find(x=>!offline(x)&&[x.a,x.b].includes(from)&&[x.a,x.b].includes(to)&&from!==to);
+  demand(l,`${from} 到 ${to} 的链路不可用`);
+  return {out:iface(from,l),input:iface(to,l)};
+}
+function route(router,dst){
+  const net=netOf(dst),e=S.rip.tables[router][net];
+  demand(e&&e.cost<16,`${router} 没有到 ${net} 的可达路由`);
+  const next=e.next==='-'?Object.keys(HOST).find(h=>HOST[h].ip===dst):e.next;
+  demand(next,`直连网段上没有 ${dst} 的邻居映射`);
+  const ports=linkPorts(router,next);
+  demand(ports.out.name===e.iface,`${router} 的路由出接口与链路不一致`);
+  return {...e,net,next};
+}
+function routePreview(){
+  let cur=HOST[S.src].gateway;
+  const path=[S.src,cur];
+  while(!HOST[cur]){
+    cur=route(cur,HOST[S.dst].ip).next;
+    demand(!path.includes(cur),'路由环路');
+    path.push(cur);
+  }
+  return path;
+}
+function makeHop(from,to,datagram,entry=null){
+  const {out,input}=linkPorts(from,to);
+  const bytes=encodeFrame(datagram,out.mac,input.mac);
+  return {from,to,out,input,entry,frameBytes:bytes,datagram};
+}
+// 路由器从链路重新收帧，不读取发送端的消息或预建路径。
+function forward(bits,router,mac){
+  const eth=parseFrame(fromBits(bits),mac);
+  const ip=parseIP(eth.payload);
+  demand(ip.ttl>1,`TTL 耗尽（${ip.ttl} → 0），路由器 ${router} 丢弃数据报`);
+  const entry=route(router,ip.dst);
+  const hdr=ip.hdr.slice();
+  hdr[8]--;putChecksum(hdr,10);
+  return {eth,ip,hop:makeHop(router,entry.next,[...hdr,...ip.seg],entry)};
+}
+function transmit(hop,fault,bits){
+  if(fault==='none')return {bits,note:''};
+  let b=fromBits(bits),note='';
+  const tcpIndex=14+4*(b[14]&15);
+  const bodyIndex=tcpIndex+4*(b[tcpIndex+12]>>>4)+4;
+  if(fault==='early'&&HOST[hop.from] || fault==='fcs'&&HOST[hop.to]){
+    b[bodyIndex]^=1;note='链路将正文首字节翻转 1 位，保留原 FCS';
+  }else if(HOST[hop.to]&&['ip','tcp'].includes(fault)){
+    b[fault==='ip'?18:bodyIndex]^=1;
+    b=withFCS(b.slice(0,-4));
+    note=(fault==='ip'?'IPv4 标识':'TCP 载荷')+'翻转 1 位，仅更新 FCS';
+  }
+  return {bits:toBits(b),note};
+}
+
+
+// 字段面板直接读取每一层的 PDU，不从原始输入框取值。
+function layerInfo(layer,p){
+  const rows=[],hex=[];
+  const row=(name,size,value,meaning)=>rows.push([name,size,String(value),meaning]);
+  const group=(cls,label,bytes)=>{if(bytes.length)hex.push({cls:'h'+cls,label:label+' '+bytes.length+' B',bytes})};
+  const binary=(v,n)=>'0b'+v.toString(2).padStart(n,'0');
+  let desc,size;
+  if(layer===0){
+    const a=p.app,b=a.bytes;
+    size=b.length+' B';desc='自定义聊天报文有 4 B 首部，正文按 UTF-8 编码。';
+    row('报文类型','8 位','0x'+hex2(b[0]),'聊天消息');
+    row('发送方','8 位','0x'+hex2(b[1]),a.sender);
+    row('内容长度','16 位',hex16(read16(b,2)),a.length+' B，仅计正文');
+    row('内容',a.length+' B',escapeHtml(a.text),'UTF-8 解码后的聊天正文');
+    group(0,'首部',b.slice(0,4));group(0,'内容',b.slice(4));
+  }else if(layer===1){
+    const t=p.tcp,b=t.hdr,flags=b[13],names=['FIN','SYN','RST','PSH','ACK','URG','ECE','CWR'];
+    size=(t.size+t.app.length)+' B';desc='TCP 检验和覆盖伪首部、TCP 首部和整个应用报文。伪首部不随报文传输。';
+    row('源端口','16 位',t.src,'发送进程端口');
+    row('目的端口','16 位',t.dst,'接收进程端口');
+    row('序号 seq','32 位',read32(b,4),'本段首字节序号');
+    row('确认号 ack','32 位',read32(b,8),'期望收到的下一个字节序号');
+    row('数据偏移','4 位',b[12]>>>4,`${t.size} B，每单位 4 B`);
+    row('保留','4 位',binary(b[12]&15,4),'此模型置零');
+    row('标志位','8 位',binary(flags,8),names.map((n,i)=>n+'='+((flags>>>i)&1)).reverse().join(' '));
+    row('窗口','16 位',read16(b,14),'接收窗口大小（字节）');
+    row('检验和','16 位',hex16(t.check),'端到端错误检测');
+    row('紧急指针','16 位',read16(b,18),'URG 置位时有效');
+    group(1,'TCP 首部',b);group(0,'应用报文',t.app);
+  }else if(layer===2){
+    const ip=p.ip,b=ip.hdr;
+    size=ip.total+' B';desc='路由器只修改 TTL 和 IPv4 首部检验和，保留源地址、目的地址及上层数据。';
+    row('版本','4 位',b[0]>>>4,'IPv4');
+    row('首部长度','4 位',b[0]&15,ip.size+' B，每单位 4 B');
+    row('区分服务','8 位','0x'+hex2(b[1]),'DSCP 与 ECN');
+    row('总长度','16 位',ip.total,`首部 ${ip.size} B + 数据 ${ip.seg.length} B，不含帧填充`);
+    row('标识','16 位',hex16(read16(b,4)),'用于分片重组');
+    row('标志','3 位',binary(b[6]>>>5,3),`DF=${(b[6]>>>6)&1} 禁止分片位，MF=${(b[6]>>>5)&1} 更多分片位`);
+    row('片偏移','13 位',read16(b,6)&8191,'单位为 8 B');
+    row('生存时间 TTL','8 位',ip.ttl,'每次路由转发减一，耗尽即丢弃');
+    row('协议','8 位',b[9],'TCP');
+    row('首部检验和','16 位',hex16(ip.check),'仅覆盖 IPv4 首部');
+    row('源地址','32 位',ip.src,'发送主机');
+    row('目的地址','32 位',ip.dst,'最终接收主机');
+    group(2,'IPv4 首部',b);group(1,'TCP 报文段',ip.seg);
+  }else if(layer===3){
+    const e=p.eth,b=e.bytes;
+    size=b.length+' B';desc=`以太网 II 最小帧长 64 B。载荷至少 46 B，填充也参与 CRC-32 计算。`;
+    row('目的 MAC','48 位',e.dst,'本链路接收接口');
+    row('源 MAC','48 位',e.src,'本链路发送接口');
+    row('类型','16 位',hex16(e.type),'IPv4');
+    row('载荷',e.payload.length+' B','IPv4 + 填充','按 IPv4 总长度区分报文与填充');
+    row('帧检验序列 FCS','32 位',hex32(e.fcs),'CRC-32，帧尾按低字节在前存放');
+    group(3,'以太网首部',b.slice(0,14));group(2,'载荷',e.payload);group(4,'FCS',b.slice(-4));
+  }else{
+    size=p.bits.length+' bit';desc='按字节从高位到低位展示逻辑比特流。仿真不计前导码、SFD 和帧间隙。';
+    row('比特流',size,p.bits.slice(0,24)+'…',`每 8 位组成 1 B，共 ${p.bits.length/8} B`);
+    group(3,'帧',p.bytes);
+  }
+  return {dot:['app','tcp','ip','eth','phy'][layer],name:STAGES[layer].name+' · '+STAGES[layer].pdu,size,desc,rows,hex,hexTitle:size};
+}
+function ribbon(i,p){
+  if(i===4)return bitstreamHTML(p.bytes);
+  const blocks=[];
+  function add(n,c,l,title){if(n)blocks.push(blockHTML({s:n,c,l,label:title,tip:title+' '+n+' B'},[i]))}
+  if(i===0){add(4,'app',0,'首部');add(p.app.length,'app',0,'正文')}
+  if(i===1){add(p.tcp.size,'tcp',1,'TCP 首部');add(p.tcp.app.length,'app',0,'应用报文')}
+  if(i===2){add(p.ip.size,'ip',2,'IPv4 首部');add(p.ip.seg.length,'tcp',1,'TCP 段')}
+  if(i===3){
+    add(14,'eth',3,'帧头');
+    add(p.ip?p.ip.total:p.eth.payload.length,'ip',2,p.ip?'IPv4 数据报':'载荷');
+    if(p.ip)add(p.eth.payload.length-p.ip.total,'phy',3,'填充');
+    add(4,'fcs',3,'FCS');
+  }
+  return blocks.join('');
+}
+
+function fieldPanelHTML(layer, sc) {
+  const info = layerInfo(layer, sc);
+  const rows = info.rows.map(r => {
+    const cls = /^([0-9A-F]{2}(:[0-9A-F]{2}){5}|\d{1,3}(\.\d{1,3}){3})$/.test(r[2]) ? 'f-val nw' : 'f-val';
+    return `<tr><td class="f-name">${r[0]}</td><td class="f-bits">${r[1]}</td><td class="${cls}">${r[2]}</td><td>${r[3]}</td></tr>`;
+  }).join('');
+  let hex = '';
+  if (info.hex) {
+    const groups = info.hex.map(g =>
+      `<span class="hg ${g.cls}"><em>${g.label}</em>${hexBytes(g.bytes)}</span>`).join('');
+    hex = `<div class="hexblock"><div class="hx-title">十六进制字节 · ${info.hexTitle}</div><div class="hx">${groups}</div></div>`;
+  }
+  return `
+    <div class="fp-top">
+      <div class="fp-name"><span class="lay-dot ${info.dot}"></span>${info.name}</div>
+      <span class="fp-size">${info.size}</span>
+    </div>
+    <p class="fp-desc">${info.desc}</p>
+    <table class="ftable">
+      <thead><tr><th>字段</th><th>位数</th><th>取值</th><th>语义</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>
+    ${hex}`;
+}
+/* =====================================================================
+   3. 拓扑图
+   ===================================================================== */
+const TOPO_NODES = {
+  H1: { x: 58,  y: 205, kind: 'host',   sub: '192.168.1.2' },
+  A:  { x: 208, y: 205, kind: 'router' },
+  B:  { x: 338, y: 98,  kind: 'router' },
+  C:  { x: 392, y: 295, kind: 'router' },
+  D:  { x: 520, y: 68,  kind: 'router' },
+  E:  { x: 640, y: 208, kind: 'router' },
+  H2: { x: 772, y: 220, kind: 'host',   sub: '192.168.2.2' },
+};
+
+const TOPO_LINKS = [
+  { a: 'H1', b: 'A',  net: '192.168.1.0/24', lx: 133, ly: 193 },
+  { a: 'A',  b: 'B',  net: '10.0.1.0/24',    lx: 254, ly: 128 },
+  { a: 'A',  b: 'C',  net: '10.0.2.0/24',    lx: 296, ly: 263 },
+  { a: 'B',  b: 'C',  net: '10.0.3.0/24',    lx: 372, ly: 193, anchor: 'start' },
+  { a: 'B',  b: 'D',  net: '10.0.4.0/24',    lx: 428, ly: 66 },
+  { a: 'B',  b: 'E',  net: '10.0.5.0/24',    lx: 494, ly: 144 },
+  { a: 'C',  b: 'E',  net: '10.0.6.0/24',    lx: 520, ly: 271 },
+  { a: 'D',  b: 'E',  net: '10.0.7.0/24',    lx: 578, ly: 122 },
+  { a: 'E',  b: 'H2', net: '192.168.2.0/24', lx: 706, ly: 198 },
+];
+
+function topoSVG() {
+  const links = TOPO_LINKS.map(l => {
+    const A = TOPO_NODES[l.a], B = TOPO_NODES[l.b];
+    return `<line class="link ${offline(l)?'down':''}" data-a="${l.a}" data-b="${l.b}" x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}"/>`;
+  }).join('');
+  const labels = TOPO_LINKS.map(l =>
+    `<text class="lbl" x="${l.lx}" y="${l.ly}" text-anchor="${l.anchor || 'middle'}">${l.net}</text>`).join('');
+  const nodes = Object.entries(TOPO_NODES).map(([name, n]) => {
+    if (n.kind === 'router') {
+      return `<g class="node router" data-node="${name}" transform="translate(${n.x},${n.y})">
+        <circle r="24" class="nshape"/><text class="nname" text-anchor="middle" dy="7">${name}</text></g>`;
+    }
+    return `<g class="node host" data-node="${name}" transform="translate(${n.x},${n.y})">
+      <rect x="-28" y="-18" width="56" height="36" rx="9" class="nshape"/>
+      <text class="nname" text-anchor="middle" dy="5.5">${name}</text>
+      <text class="nsub" text-anchor="middle" y="32">${n.sub}</text></g>`;
+  }).join('');
+  return `<svg class="topo-svg" viewBox="10 25 820 312" preserveAspectRatio="xMidYMid meet" role="img" aria-label="网络拓扑">
+    <g class="links">${links}</g><g class="linklabels">${labels}</g><g class="nodes">${nodes}</g><g class="fx"></g>
+  </svg>`;
+}
+
+function animateDot(svgEl, fromName, toName, { dur = 650, cls = 'dot', r = 5 } = {}) {
+  return new Promise(resolve => {
+    const fx = svgEl.querySelector('.fx');
+    if (!fx) { resolve(); return; }
+    const A = TOPO_NODES[fromName], B = TOPO_NODES[toName];
+    const c = document.createElementNS(SVGNS, 'circle');
+    c.setAttribute('r', r);
+    c.setAttribute('class', cls);
+    c.setAttribute('cx', A.x);
+    c.setAttribute('cy', A.y);
+    fx.appendChild(c);
+    const t0 = performance.now();
+    const step = t => {
+      const p = Math.min(1, (t - t0) / dur);
+      const e = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+      c.setAttribute('cx', A.x + (B.x - A.x) * e);
+      c.setAttribute('cy', A.y + (B.y - A.y) * e);
+      if (p < 1) requestAnimationFrame(step);
+      else { c.remove(); resolve(); }
+    };
+    requestAnimationFrame(step);
+  });
+}
+
+function ensurePkt(svgEl) {
+  let g = svgEl.querySelector('.pkt');
+  if (!g) {
+    g = document.createElementNS(SVGNS, 'g');
+    g.setAttribute('class', 'pkt');
+    const c = document.createElementNS(SVGNS, 'circle');
+    c.setAttribute('r', 8);
+    g.appendChild(c);
+    svgEl.querySelector('.fx').appendChild(g);
+  }
+  return g;
+}
+
+function setPkt(g, name) {
+  const n = TOPO_NODES[name];
+  g.setAttribute('transform', `translate(${n.x},${n.y})`);
+}
+
+/* =====================================================================
+   4. 全局状态
+   ===================================================================== */
+const ROUTERS = ['A', 'B', 'C', 'D', 'E'];
+const STAGES = [
+  { name: '应用层',    pdu: '应用层报文' },
+  { name: '运输层',    pdu: 'TCP 报文段' },
+  { name: '网络层',    pdu: 'IP 数据报' },
+  { name: '数据链路层', pdu: '以太网帧' },
+  { name: '物理层',    pdu: '比特流' },
+];
+function bitstreamHTML(bytes) {
+  let out = '';
+  for (const b of bytes) {
+    const s = b.toString(2).padStart(8, '0');
+    for (const ch of s) out += `<span class="b${ch}">${ch}</span>`;
+  }
+  return `<div class="bitstream" title="${bytes.length} B × 8 = ${bytes.length * 8} bit">${out}</div>`;
+}
+
+function blockHTML(b, hlLayers) {
+  const sm = b.s < 4 ? ' sm' : '';
+  const h = (hlLayers && hlLayers.includes(b.l)) ? ' hl' : '';
+  const inner = b.s >= 4 ? `<b>${b.label || ''}</b><small>${b.s} B</small>` : '';
+  return `<span class="blk ${b.c}${sm}${h}" style="flex:${b.s} 1 0" title="${b.tip}">${inner}</span>`;
+}
+
+const S={
+  view:'encap',src:'H1',dst:'H2',message:MSG_DEFAULT,ttl:64,down:[],fault:'none',
+  rip:null,tx:{},encapStep:0,encapSel:0,decapStep:0,rx:null,
+  hops:[],history:[],transitBusy:false,hopAuto:false,drop:'',error:'',version:0
+};
+function rewindReceive(){
+  S.decapStep=0;S.error='';S.rx=null;
+  $('#decapChat').replaceChildren();$('#decapChat').style.display='none';
+  for(const id of ['decapStrip','decapFields','decapChecks','decapRibbon'])$('#'+id).replaceChildren();
+}
+function resetTransit(){
+  S.version++;S.hopAuto=false;S.transitBusy=false;S.drop='';
+  S.hops=S.tx.bits?[S.tx.first]:[];S.history=[];
+  rewindReceive();syncNav();
+}
+function envelope(n){
+  // 前进时直接使用上一层已生成的 PDU，回退时只保留所选层及以上的数据。
+  const src=HOST[S.src],dst=HOST[S.dst];
+  const t=n>S.encapStep?S.tx:{};
+  if(n>=1&&!t.app)t.app=parseApp(encodeApp(S.message,src),src.ip);
+  if(n>=2&&!t.tcp){
+    const seg=encodeTcp(t.app.bytes,src,dst);
+    t.tcp=parseTcp({src:src.ip,dst:dst.ip,seg},dst.port);
+  }
+  if(n>=3&&!t.ip){
+    const d=encodeIP([...t.tcp.hdr,...t.tcp.app],src,dst,S.ttl);
+    t.ip=parseIP(d,null,false);
+  }
+  if(n>=4&&!t.eth){
+    t.first=makeHop(S.src,src.gateway,[...t.ip.hdr,...t.ip.seg]);
+    t.ip.pad=Math.max(0,46-t.ip.total);
+    t.bytes=t.first.frameBytes;t.eth=parseFrame(t.bytes,t.first.input.mac);
+  }
+  if(n>=5)t.bits=toBits(t.bytes);
+  S.tx=t;S.encapStep=n;S.encapSel=Math.max(0,n-1);
+  resetTransit();renderEncap();
+}
+function applyInput(n){
+  const text=$('#msgInput').value;
+  if([...text].length>40){toast('消息最多 40 个字符，请缩短后再发送');return false}
+  if(!text.trim()){toast('请先输入聊天消息');return false}
+  const ttl=Number($('#ttl').value);
+  if(!Number.isInteger(ttl)||ttl<1||ttl>255){toast('请输入 1～255 之间的整数 TTL');return false}
+  const src=$('#direction').value;
+  const changed=S.message!==text||src!==S.src||S.ttl!==ttl;
+  S.src=src;S.dst=src==='H1'?'H2':'H1';S.ttl=ttl;S.message=text;
+  $('#msgInput').value=text;
+  if(changed){S.encapStep=0;S.tx={}}
+  envelope(changed&&n!==5?Math.min(1,n):n);
+  return true;
+}
+function renderEncap(){
+  const t=S.tx,n=S.encapStep;
+  $('#msgBytes').textContent=new TextEncoder().encode($('#msgInput').value).length;
+  $('#layerStack').innerHTML=STAGES.map((s,i)=>{
+    const done=i<n,sel=done&&i===S.encapSel;
+    return `<div class="stage-row ${done?'done':'todo'} ${sel?'sel just':''} ${i===4?'phys':''}" data-stage="${i}">
+      <div class="stage-label"><span class="stage-idx">${i+1}</span><div><b>${s.name}</b><small>${s.pdu}</small></div></div>
+      <div class="stage-bar">${done?ribbon(i,t):'待封装'}</div>
+      <div class="stage-size">${done?layerInfo(i,t).size:'—'}</div></div>`;
+  }).join('');
+  $('#encNext').disabled=$('#encAll').disabled=n===5;
+  $('#encNext').textContent=n<5?'下一步：'+STAGES[n].name+' ▸':'封装完成 ✓';
+  $('#encPrev').disabled=$('#encReset').disabled=!n;
+  const notes=[
+    '选择方向，输入消息后逐层封装。每次发送独立模拟已建立连接中的一个 TCP 报文段。',
+    '聊天正文使用 UTF-8，增加类型、发送方和长度共 4 B。',
+    '增加 TCP 首部，使用源、目的 IP 等字段构造伪首部计算检验和。',
+    '增加 IPv4 首部，设置初始 TTL，并计算首部检验和。',
+    `帧头 14 B，填充 ${t.ip?.pad||0} B，帧尾 FCS 4 B。目的 MAC 来自默认网关的接口表。`,
+    `已生成 ${t.bits?.length||0} bit。<button class="linkbtn" data-goto="rip">进入 RIP 路由仿真 →</button>`
+  ];
+  $('#encapNote').innerHTML=notes[n];
+  $('#fieldBody').innerHTML=n?fieldPanelHTML(S.encapSel,t):'<p class="empty-hint">点击「下一步」构造报文。选择已完成的层，可查看字段含义和真实字节。</p>';
+  syncNav();
+}
+function ripRouteHTML(){
+  const subnet=netOf(HOST[S.dst].ip),gw=HOST[S.src].gateway,e=S.rip.tables[gw][subnet];
+  if(!S.rip.converged)return `${gw} 到 ${subnet} ${e?'当前下一跳为 '+e.next:'尚未学到路由'}`;
+  try{return `目标网段 ${subnet} · <b>${routePreview().join(' → ')}</b>`}
+  catch(err){return escapeHtml(err.message)}
+}
+function resetRip(){
+  if(S.rip)S.rip.auto=false;
+  S.rip=newRipState();
+  resetTransit();
+  $('#topoRip').innerHTML=topoSVG();
+  renderRip();
+}
+
+/* =====================================================================
+   6. 视图二：RIP 路由仿真
+   ===================================================================== */
+const NET_ORDER = ['192.168.1.0/24', '10.0.1.0/24', '10.0.2.0/24', '10.0.3.0/24', '10.0.4.0/24',
+                   '10.0.5.0/24', '10.0.6.0/24', '10.0.7.0/24', '192.168.2.0/24'];
+
+const DIRECT = {
+  A: { '192.168.1.0/24': 'G0/0', '10.0.1.0/24': 'G0/1', '10.0.2.0/24': 'G0/2' },
+  B: { '10.0.1.0/24': 'G0/0', '10.0.3.0/24': 'G0/1', '10.0.4.0/24': 'G0/2', '10.0.5.0/24': 'G0/3' },
+  C: { '10.0.2.0/24': 'G0/0', '10.0.3.0/24': 'G0/1', '10.0.6.0/24': 'G0/2' },
+  D: { '10.0.4.0/24': 'G0/0', '10.0.7.0/24': 'G0/1' },
+  E: { '10.0.5.0/24': 'G0/0', '10.0.6.0/24': 'G0/1', '10.0.7.0/24': 'G0/2', '192.168.2.0/24': 'G0/3' },
+};
+
+const NEIGH = {
+  A: [{ r: 'B', iface: 'G0/1' }, { r: 'C', iface: 'G0/2' }],
+  B: [{ r: 'A', iface: 'G0/0' }, { r: 'C', iface: 'G0/1' }, { r: 'D', iface: 'G0/2' }, { r: 'E', iface: 'G0/3' }],
+  C: [{ r: 'A', iface: 'G0/0' }, { r: 'B', iface: 'G0/1' }, { r: 'E', iface: 'G0/2' }],
+  D: [{ r: 'B', iface: 'G0/0' }, { r: 'E', iface: 'G0/1' }],
+  E: [{ r: 'B', iface: 'G0/0' }, { r: 'C', iface: 'G0/1' }, { r: 'D', iface: 'G0/2' }],
+};
+
+const RIP_LINKS = [['A', 'B'], ['A', 'C'], ['B', 'C'], ['B', 'D'], ['B', 'E'], ['C', 'E'], ['D', 'E']];
+
+function newRipState() {
+  const tables = {};
+  for (const r of ROUTERS) {
+    tables[r] = {};
+    for (const net in DIRECT[r]) if (!TOPO_LINKS.some(l=>l.net===net&&offline(l))) tables[r][net] = { cost: 0, next: '-', iface: DIRECT[r][net], round: 0 };
+  }
+  return { playId:0, tables, round: 0, converged: false, busy: false, auto: false, lastChanges: [], history: [] };
+}
+
+function computeRipRound() {
+  const r = S.rip;
+  const snap = JSON.parse(JSON.stringify(r.tables));
+  const pending = {};
+  for (const x of ROUTERS) pending[x] = {};
+
+  for (const x of ROUTERS) {
+    for (const nb of NEIGH[x]) {
+      if(S.down.includes([x,nb.r].sort().join("-"))) continue;
+      const adv = snap[nb.r];
+      for (const net of NET_ORDER) {
+        const ent = adv[net];
+        if (!ent) continue;
+        if (net in DIRECT[x]) continue;              // 直连路由优先级最高，不接受学习
+        const nc = ent.cost + 1;
+        if(nc>=16) continue;
+        const cur = pending[x][net] || snap[x][net];
+        if (!cur) {
+          pending[x][net] = { cost: nc, next: nb.r, iface: nb.iface, round: r.round + 1 };
+        } else if (cur.next === nb.r) {
+          if (nc !== cur.cost) pending[x][net] = { cost: nc, next: nb.r, iface: nb.iface, round: r.round + 1 };
+        } else if (nc < cur.cost) {
+          pending[x][net] = { cost: nc, next: nb.r, iface: nb.iface, round: r.round + 1 };
+        }
+      }
+    }
+  }
+
+  const changes = [];
+  for (const x of ROUTERS) {
+    for (const net of NET_ORDER) {
+      const nw = pending[x][net];
+      if (!nw) continue;
+      const old = snap[x][net];
+      changes.push({
+        router: x, net, next: nw.next, cost: nw.cost, iface: nw.iface,
+        action: !old ? 'new' : (old.next !== nw.next ? 'better' : 'upd'),
+      });
+    }
+  }
+  return { pending, changes };
+}
+
+async function ripAnimate() {
+  const svg = $('#topoRip svg');
+  if (!svg) return;
+  const tasks = [];
+  for (const [a, b] of RIP_LINKS) {
+    if(S.down.includes(a+"-"+b))continue;
+    tasks.push(animateDot(svg, a, b, { dur: 620, cls: 'dot', r: 5 }));
+    tasks.push(animateDot(svg, b, a, { dur: 620, cls: 'dot r', r: 5 }));
+  }
+  await Promise.all(tasks);
+  await sleep(90);
+}
+
+async function runRipRound() {
+  const r = S.rip;
+  if (r.busy || r.converged) return;
+  r.busy = true; $("#links").disabled=true;
+  renderRipCtrl();
+  const res = computeRipRound();
+  await ripAnimate(); $("#links").disabled=false;
+  if (res.changes.length === 0) {
+    r.converged = true;
+    r.lastChanges = [];
+    r.busy = false;
+    renderRip();
+    toast(`第 ${r.round + 1} 轮：各路由表均无变化，RIP 已收敛`);
+    return;
+  }
+  r.round += 1;
+  for (const x of ROUTERS) for (const net of NET_ORDER) if (res.pending[x][net]) r.tables[x][net] = res.pending[x][net];
+  r.lastChanges = res.changes;
+  r.history.push({ round: r.round, changes: res.changes });
+  r.busy = false;
+  renderRip();
+}
+
+async function ripAutoPlay() {
+  const r = S.rip;
+  const id=++r.playId;
+  if (r.auto) { r.auto = false; renderRipCtrl(); return; }
+  if (r.busy || r.converged) return;
+  r.auto = true;
+  renderRipCtrl();
+  while (r.auto && !r.converged && id===r.playId) {
+    await runRipRound();
+    if (r.converged) break;
+    await sleep(1250);
+  }
+  if(id!==r.playId)return;
+  r.auto = false;
+  renderRipCtrl();
+}
+
+function quickConverge() {
+  const r = S.rip;
+  if (r.converged) return false;
+  let guard = 0;
+  while (!r.converged && guard++ < 20) {
+    const res = computeRipRound();
+    if (res.changes.length === 0) { r.converged = true; r.lastChanges = []; break; }
+    r.round += 1;
+    for (const x of ROUTERS) for (const net of NET_ORDER) if (res.pending[x][net]) r.tables[x][net] = res.pending[x][net];
+    r.lastChanges = res.changes;
+    r.history.push({ round: r.round, changes: res.changes });
+  }
+  renderRip();
+  return true;
+}
+
+function ripSummaryHTML() {
+  const r = S.rip;
+  const lines = [];
+  if (r.round === 0) {
+    lines.push('<b>初始状态</b>：每台路由器只登记与自身直接相连的网段（距离 0，下一跳记为“直连”），远程网段一律“未学习”。');
+  } else {
+    for (const h of r.history) {
+      const cnt = {}; ROUTERS.forEach(x => cnt[x] = 0);
+      h.changes.forEach(c => cnt[c.router]++);
+      lines.push(`<b>第 ${h.round} 轮</b>：共写入 ${h.changes.length} 条路由（${ROUTERS.map(x => `${x} +${cnt[x]}`).join('，')}）`);
+    }
+    if (r.converged) lines.push(`<b>第 ${r.round + 1} 轮</b>：无任何变化，所有路由表稳定 → <b>收敛 ✓</b>`);
+    else lines.push(`已发出 ${r.round} 轮，路由表仍在变化，可继续下一轮…`);
+  }
+  return lines.map(l => `<div class="sline">${l}</div>`).join('');
+}
+
+function renderRipCtrl() {
+  const r = S.rip;
+  if (!r) return;
+  $('#ripRound').textContent = `第 ${r.round+(r.converged?1:0)} 轮`;
+  const st = $('#ripState');
+  if (r.converged) { st.textContent = `已收敛（第 ${r.round + 1} 轮无变化）`; st.classList.add('done'); }
+  else if (r.round === 0) { st.textContent = '初始状态：仅有直连路由'; st.classList.remove('done'); }
+  else { st.textContent = `第 ${r.round} 轮完成`; st.classList.remove('done'); }
+
+  $('#ripNext').disabled = r.busy || r.auto || r.converged;
+  $('#ripAll').disabled = r.busy || r.auto || r.converged;
+  $('#ripReset').disabled = r.busy;
+  const a = $('#ripAuto');
+  a.textContent = r.auto ? '停止播放' : '自动播放';
+  a.disabled = (!r.auto && (r.busy || r.converged));
+
+  $('#ripSummary').innerHTML = ripSummaryHTML();
+  $('#ripRoute').innerHTML = ripRouteHTML();
+  if(r.converged){try{routePreview()}catch{$('#ripRoute').classList.add('bad')}}else $('#ripRoute').classList.remove('bad');
+}
+
+function renderRipTables() {
+  const host = $('#ripTables');
+  const last = S.rip.lastChanges || [];
+  const map = new Map(last.map(c => [c.router + '|' + c.net, c]));
+  let html = '';
+  for (const x of ROUTERS) {
+    const t = S.rip.tables[x];
+    const known = NET_ORDER.filter(n => t[n]).length;
+    let rows = '';
+    for (const net of NET_ORDER) {
+      const e = t[net];
+      if(TOPO_LINKS.some(l=>l.net===net&&offline(l))){rows+='<tr class="unknown"><td>'+net+'</td><td colspan="3">已断开</td></tr>';continue}
+      if (!e) { rows += `<tr class="unknown"><td>${net}</td><td colspan="3">未学习</td></tr>`; continue; }
+      const c = map.get(x + '|' + net);
+      const hl = c ? (c.action === 'new' ? 'hl-new' : 'hl-chg') : '';
+      rows += `<tr class="${hl}"><td>${net}</td><td>${e.next === '-' ? '—' : e.next}</td><td>${e.iface}</td><td>${e.cost}</td></tr>`;
+    }
+    html += `<div class="rt-card">
+      <header><span class="rt-title">路由器 ${x}</span><span class="rt-cnt">${known}/${9-S.down.length} 条</span></header>
+      <table class="rt"><colgroup><col style="width:44%"><col style="width:16%"><col style="width:20%"><col style="width:20%"></colgroup>
+      <thead><tr><th>目的网络</th><th>下一跳</th><th>接口</th><th>距离</th></tr></thead>
+      <tbody>${rows}</tbody></table></div>`;
+  }
+  host.innerHTML = html;
+}
+
+function renderRipLog() {
+  const r = S.rip;
+  const box = $('#ripLog');
+  const ch = r.lastChanges || [];
+  if (ch.length === 0) {
+    let msg;
+    if (r.converged) msg = `第 ${r.round + 1} 轮：所有路由器发来的 RIP 响应报文都没有带来更优路由，路由表保持不变，算法收敛。`;
+    else if (r.round === 0) msg = '尚未发送 RIP 更新。初始时每个路由器只有直连网段，点击「发送下一轮更新」观察路由表的第一次变化。';
+    else msg = '本轮没有变化。';
+    box.innerHTML = `<div class="log-empty">${msg}</div>`;
+    return;
+  }
+  const rows = ch.map(c => {
+    const actCls = c.action === 'new' ? '' : 'upd';
+    const actTxt = c.action === 'new' ? '新增' : (c.action === 'better' ? '更优' : '更新');
+    return `<tr><td>路由器 ${c.router}</td><td>学自 ${c.next}</td><td class="mono">${c.net}</td><td class="mono">下一跳 ${c.next} · ${c.iface}</td><td class="mono">${c.cost}</td><td><span class="act ${actCls}">${actTxt}</span></td></tr>`;
+  }).join('');
+  box.innerHTML = `<div class="log-wrap"><table class="logt"><thead><tr><th>路由器</th><th>信息来源</th><th>目的网络</th><th>写入路由（下一跳 · 接口）</th><th>距离</th><th>类型</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
+function renderRip() {
+  if (!S.rip) return;
+  renderRipCtrl();
+  renderRipTables();
+  renderRipLog();
+  syncNav();
+  if(S.rip.converged){try{routePreview()}catch{$("#goTransit").disabled=true}}
+}
+
+function receiveBar(p,n){
+  if(!n){
+    const bits=p.bits;
+    return `<div class="dsize-line">接收缓冲区 · ${bits.length} bit</div><div class="stage-bar" style="height:50px"><div class="bitstream">${escapeHtml(bits)}</div></div>`;
+  }
+  const blocks=[],pieces=[];
+  function part(size,c,label,removed=false){
+    if(!size)return;
+    blocks.push(blockHTML({s:size,c,l:0,tip:label+' '+size+' B',label},removed?[]:[0]));
+    if(removed)pieces.push(`${label} ${size} B`);
+  }
+  if(n===1)part(p.bytes.length,'phy','以太网帧');
+  if(n===2){part(14,'eth','帧头',true);part(p.eth.payload.length,'ip','帧载荷');part(4,'fcs','FCS',true)}
+  if(n===3){part(p.ip.size,'ip','IP 首部',true);part(p.ip.seg.length,'tcp','TCP 段');part(p.ip.pad,'phy','填充',true)}
+  if(n===4){part(p.tcp.size,'tcp','TCP 首部',true);part(p.tcp.app.length,'app','应用报文')}
+  if(n===5){part(4,'app','聊天首部',true);part(p.app.length,'app','正文')}
+  const size=[0,p.bytes.length,p.eth?.payload.length,p.ip?.seg.length,p.tcp?.app.length,p.app?.length][n];
+  return `<div class="dsize-line"><b>${n===1?'按字节重组':'移除 '+pieces.join('、')}</b><span>${n===5?'正文':'交给下一层'} ${size} B</span></div><div class="stage-bar">${blocks.join('')}</div>`;
+}
+
+// history 每项保留线上实际比特流。回退后截断后续记录，再发送时重新查表。
+function renderTransit(){
+  const path=routePreview(),i=S.history.length,h=S.hops[i],last=S.history.at(-1);
+  const pos=last?last.to:S.src;
+  $('#transitPathText').textContent=path.join(' → ');
+  $('#topoTransit').innerHTML=topoSVG();
+  const svg=$('#topoTransit svg');
+  for(const l of $$('.link',svg)){
+    const {a,b}=l.dataset;
+    if(Math.abs(path.indexOf(a)-path.indexOf(b))===1&&path.includes(a)&&path.includes(b))l.classList.add('path');
+  }
+  for(const g of $$('.node',svg)){
+    if(path.includes(g.dataset.node))g.classList.add('onpath');
+    if(g.dataset.node===pos)g.classList.add('active');
+  }
+  if(!S.transitBusy)setPkt(ensurePkt(svg),pos);
+  const steps=[];
+  if(last)steps.push(`从 ${last.from} 收到 ${last.bits.length} bit · 入接口 ${last.input.name}`);
+  if(last?.note)steps.push('实验操作 · '+last.note);
+  if(S.drop)steps.push(S.drop);
+  else if(S.rx)steps.push('接收缓冲区已写入比特流。进入解封装，依次验证 FCS、目的地址、IPv4 和 TCP 检验和。');
+  else if(h){
+    if(h.entry){
+      const {eth,ip}=last;
+      steps.push(`FCS ${hex32(eth.fcs)} 校验通过，目的 MAC ${eth.dst} 匹配，去掉帧头和帧尾。`,
+        `IPv4 首部 ${hex16(ip.check)} 校验通过，按总长度提取 ${ip.total} B，去掉 ${ip.pad} B 填充。`,
+        `查表 ${ip.dst} → ${h.entry.net}，距离 ${h.entry.cost}，${h.entry.cost?'下一跳 '+h.to:'直接交付 '+h.to}，出接口 ${h.out.name}。`,
+        `TTL ${ip.ttl} → ${h.datagram[8]}，首部检验和更新为 ${hex16(read16(h.datagram,10))}。`);
+    }else steps.push(`从 ${h.out.ip} 发往 ${h.datagram.slice(16,20).join('.')}，目的网段不直连，交给默认网关 ${h.to}。`);
+    steps.push(`静态邻居映射 ${h.input.ip} → ${h.input.mac}。`,
+      `源 MAC ${h.out.mac}，目的 MAC ${h.input.mac}，封装 ${h.frameBytes.length} B 帧，FCS ${hex32(read32(h.frameBytes.slice(-4).reverse(),0))}。`);
+  }
+  $('#hopTitle').textContent=`${pos} · ${S.drop?'丢弃报文':S.rx?'收到比特流':i?'路由转发':'发送'}`;
+  $('#hopSub').textContent=h?`第 ${i+1} 跳 ${h.from} → ${h.to}`:`已经过 ${i} 段链路`;
+  $('#hopSteps').innerHTML=steps.map((s,j)=>`<li style="--i:${j}" class="${S.drop&&j===steps.length-1?'bad':''}">${escapeHtml(s)}</li>`).join('');
+  $('#hopFoot').textContent=S.drop?'修改参数或关闭差错实验后重新发送。':'下表仅记录已经传输的帧，黄色表示与上一跳不同。';
+  $('#hopNext').disabled=!!S.drop||S.transitBusy||S.hopAuto;
+  $('#hopNext').textContent=S.rx?'进入解封装 ▸':h?`下一跳：${h.from} → ${h.to} ▸`:'已停止';
+  $('#hopAuto').disabled=!!(S.rx||S.drop||S.transitBusy&&!S.hopAuto);
+  $('#hopAuto').textContent=S.hopAuto?'暂停':'自动播放';
+  $('#hopPrev').disabled=!i||S.transitBusy||S.hopAuto;
+  $('#hopReset').disabled=S.transitBusy;
+  $('#fault').disabled=S.transitBusy;
+  const packets=S.history.map(r=>fromBits(r.bits));
+  const rows=[
+    ['源 MAC',b=>macText(b.slice(6,12))],['目的 MAC',b=>macText(b.slice(0,6))],
+    ['TTL',b=>b[22]],['IP 首部检验和',b=>hex16(read16(b,24))],
+    ['FCS',b=>hex32(read32(b.slice(-4).reverse(),0))],['帧长',b=>b.length+' B'],
+    ['TCP 检验和',b=>hex16(read16(b,14+4*(b[14]&15)+16))],
+    ['帧内 TCP 数据',b=>{const j=14+4*(b[14]&15);return hexBytes(b.slice(j+4*(b[j+12]>>>4),14+read16(b,16)))}]
+  ];
+  $('#hopTable').innerHTML=!i?'':`<thead><tr><th>字段</th>${S.history.map((r,j)=>`<th>第 ${j+1} 跳 ${r.from} → ${r.to}</th>`).join('')}</tr></thead><tbody>`+
+    rows.map(([k,f])=>`<tr><td>${k}</td>${packets.map(f).map((v,j,arr)=>`<td class="${j&&v!==arr[j-1]?'chg':''}">${v}</td>`).join('')}</tr>`).join('')+'</tbody>';
+  $('#hopNote').textContent=i?'各列均从该跳线上比特流读出，末行包含聊天协议的 4 B 首部。':'等待发送。选择差错实验会清空传输记录并从第一跳开始。';
+  syncNav();
+}
+async function transitNext(){
+  if(S.transitBusy||S.drop)return;
+  if(S.rx){switchView('decap');return}
+  const h=S.hops[S.history.length],version=S.version;
+  S.transitBusy=true;renderTransit();
+  const wire=transmit(h,S.fault,S.history.length===0?S.tx.bits:toBits(h.frameBytes));
+  await animateDot($('#topoTransit svg'),h.from,h.to,{dur:680,cls:'pktdot',r:8});
+  if(version!==S.version)return;
+  S.transitBusy=false;
+  const record={from:h.from,to:h.to,input:h.input,...wire};
+  S.history.push(record);
+  try{
+    if(HOST[h.to]){
+      demand(h.to===S.dst,'送达错误的主机');
+      S.rx={bits:wire.bits};
+    }else{
+      const result=forward(wire.bits,h.to,h.input.mac);
+      record.eth=result.eth;record.ip=result.ip;
+      S.hops.push(result.hop);
+    }
+  }catch(err){S.drop=err.message}
+  if(S.rx||S.drop)S.hopAuto=false;
+  renderTransit();
+}
+async function autoTransit(){
+  if(S.hopAuto){S.hopAuto=false;S.playId++;$('#hopAuto').textContent='自动播放';if(!S.transitBusy)renderTransit();return}
+  const id=++S.playId,v=S.version;
+  S.hopAuto=true;
+  while(S.hopAuto&&id===S.playId&&v===S.version&&!S.rx&&!S.drop){
+    await transitNext();
+    if(S.hopAuto)await sleep(750);
+  }
+}
+function decNext(){
+  if(!S.rx||S.error||S.decapStep>=5)return;
+  try{
+    receiveStep(S.rx,S.decapStep+1,HOST[S.dst]);
+    S.decapStep++;
+  }catch(err){S.error=err.message}
+  renderDecap();
+}
+function replayDecap(n){
+  S.rx={bits:S.rx.bits};S.error='';S.decapStep=0;
+  for(let i=0;i<n&&!S.error;i++)decNext();
+  renderDecap();
+}
+function renderDecap(){
+  const p=S.rx,n=S.decapStep;
+  if(!p)return;
+  const order=STAGES.slice().reverse();
+  $('#recvHost').textContent=S.dst;
+  $('#decapStrip').innerHTML=order.map((s,i)=>`<div class="dstep ${S.error&&i===n?'failed':''} ${i<n?'done':''} ${i===n-1?'cur':''}"><span class="dn">${i<n?'✓':i+1}</span><div>${s.name}<small>${s.pdu}</small></div></div>`).join('');
+  const notes=[`接收缓冲区共有 ${p.bits.length} bit，等待按 8 位分组。`];
+  if(n>=1)notes.push(`每 8 位组成一个字节，得到 ${p.bytes.length} B 以太网帧。`);
+  if(n>=2)notes.push(`帧中的 FCS ${hex32(p.eth.fcs)} 与重算值 ${hex32(p.eth.actual)} 一致。目的 MAC 匹配，取出 ${p.eth.payload.length} B 载荷。`);
+  if(n>=3)notes.push(`IPv4 首部检验和 ${hex16(p.ip.check)} 验证通过，目的 IP ${p.ip.dst} 匹配。总长度 ${p.ip.total} B，去除 ${p.ip.pad} B 填充，提取 ${p.ip.seg.length} B TCP 段。`);
+  if(n>=4)notes.push(`TCP 伪首部和报文段校验通过，端口 ${p.tcp.dst} 匹配。按数据偏移去掉 ${p.tcp.size} B 首部。`);
+  if(n>=5)notes.push(`发送方 ${p.app.sender}，声明长度与实际 ${p.app.length} B 一致。UTF-8 解码成功。`);
+  $('#decapChecks').innerHTML=notes.slice(n?1:0).map((s,i)=>`<li style="--i:${i}">${escapeHtml(s)}</li>`).join('')+
+    (S.error?`<li class="bad">${escapeHtml(S.error)}，停止处理，未交付消息。<button class="linkbtn" data-goto="transit">返回传输页</button></li>`:'');
+  $('#decapRibbon').innerHTML=receiveBar(p,n);
+  $('#decapFields').innerHTML=n?fieldPanelHTML(5-n,p):'<p class="empty-hint">点击「下一步」，逐层读取接收缓冲区。校验失败时停止交付。</p>';
+  const chat=$('#decapChat');
+  chat.style.display=n===5?'':'none';
+  chat.innerHTML=n===5?`<div class="chatwin"><div class="chatwin-head"><i></i>${S.dst} · 已交付应用层</div><div class="chatwin-body"><div class="bubble in"><span class="who">${p.app.sender} · ${p.ip.src}</span>${escapeHtml(p.app.text)}</div><button id="reply" class="btn">回复 ${p.app.sender} →</button></div></div>`:'';
+  $('#decNext').disabled=n===5||!!S.error;
+  $('#decNext').textContent=S.error?'校验失败':n===5?'解封装完成 ✓':`下一步：${order[n].name} ▸`;
+  $('#decPrev').disabled=!n&&!S.error;
+  $('#decReset').disabled=!n&&!S.error;
+  syncNav();
+}
+
+
+function syncNav(){
+  const done={encap:S.encapStep===5,rip:S.rip?.converged,transit:!!S.rx,decap:S.decapStep===5};
+  for(const b of $$('.phase-btn'))b.classList.toggle('done',!!done[b.dataset.view]);
+  $('#goTransit').disabled=!done.rip||!done.encap;
+  $('#goTransit').textContent=done.encap?'进入逐跳传输 →':'请先完成数据封装';
+}
+function switchView(name){
+  if(S.view===name)return;
+  if(S.transitBusy||S.rip.busy){toast('请等当前动画结束后再切换');return}
+  if(name==='transit'){
+    if(S.encapStep!==5){toast('请在 01 完成五层封装');return}
+    if(!S.rip.converged){toast('请在 02 完成 RIP 收敛');return}
+    try{routePreview()}catch(err){toast(err.message);return}
+  }
+  if(name==='decap'&&!S.rx){toast('接收缓冲区为空，请先完成逐跳传输');return}
+  S.rip.auto=false;S.hopAuto=false;S.playId++;S.rip.playId++;
+  S.view=name;
+  $$('.phase-btn').forEach(b=>b.classList.toggle('active',b.dataset.view===name));
+  $$('.view').forEach(v=>v.classList.toggle('active',v.id==='view-'+name));
+  ({encap:renderEncap,rip:renderRip,transit:renderTransit,decap:renderDecap})[name]();
+  window.scrollTo(0,0);
+}
+function boot(){
+  S.playId=0;
+  resetRip();envelope(0);
+  document.addEventListener('click',e=>{
+    const el=e.target.closest('[data-view],[data-goto]');
+    if(el)switchView(el.dataset.view||el.dataset.goto);
+    if(e.target.id==='reply'){
+      $('#direction').value=S.dst;$('#msgInput').value='';$('#ttl').value=64;
+      S.fault=$('#fault').value='none';
+      envelope(0);switchView('encap');$('#msgInput').focus();
+    }
+  });
+  $('#msgApply').onclick=()=>applyInput(0);
+  $('#msgInput').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)applyInput(5)};
+  for(const id of ['msgInput','ttl','direction'])$('#'+id).oninput=()=>{
+    S.src=$('#direction').value;S.dst=S.src==='H1'?'H2':'H1';
+    envelope(0);
+  };
+  $$('.preset-btn').forEach(b=>b.onclick=()=>{$('#msgInput').value=b.dataset.msg;applyInput(0)});
+  $('#encNext').onclick=()=>applyInput(S.encapStep+1);
+  $('#encAll').onclick=()=>applyInput(5);
+  $('#encPrev').onclick=()=>envelope(S.encapStep-1);
+  $('#encReset').onclick=()=>envelope(0);
+  $('#layerStack').onclick=e=>{
+    const el=e.target.closest('.stage-row.done');
+    if(el){S.encapSel=Number(el.dataset.stage);renderEncap()}
+  };
+  $('#links').onchange=e=>{S.down=e.target.value.split(',').filter(Boolean);resetRip()};
+  $('#ripNext').onclick=runRipRound;
+  $('#ripAuto').onclick=ripAutoPlay;
+  $('#ripAll').onclick=quickConverge;
+  $('#ripReset').onclick=resetRip;
+  $('#fault').onchange=e=>{S.fault=e.target.value;resetTransit();renderTransit()};
+  $('#hopNext').onclick=transitNext;
+  $('#hopAuto').onclick=autoTransit;
+  $('#hopReset').onclick=()=>{resetTransit();renderTransit()};
+  $('#hopPrev').onclick=()=>{
+    S.history.pop();S.hops.length=S.history.length+1;S.drop='';rewindReceive();renderTransit();
+  };
+  $('#decNext').onclick=decNext;
+  $('#decReset').onclick=()=>replayDecap(0);
+  $('#decPrev').onclick=()=>replayDecap(S.decapStep-(S.error?0:1));
+}
+boot();
+
+</script>
+</body>
+</html>
